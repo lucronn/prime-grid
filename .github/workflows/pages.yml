@@ -1,0 +1,52 @@
+name: Verify and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prime-grid-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.59.0
+          python3 -m playwright install --with-deps chromium --only-shell
+      - name: Check the interactive grid and reproduce the sieve results
+        run: python3 tests/check_dashboard.py
+      - name: Prepare the standalone viewer
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir _site
+          cp 'Explore Prime Grid.html' _site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified viewer
+        id: deployment
+        uses: actions/deploy-pages@v5
