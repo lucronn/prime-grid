@@ -1,0 +1,39 @@
+# Prime Grid experiments
+
+[Try the dashboard](https://lucronn.github.io/prime-grid/) · [Latest changes](https://github.com/lucronn/prime-grid/commits/main/) · [Verification runs](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
+
+The December 18–19 entries draw on saved figures and the original dashboard. Git history starts with the first public snapshot on December 20, 2026.
+
+## December 20, 2026 · A reproducible width scan
+
+The browser test searches around 332,268,407. It checks that the same six numbers form a line at two adjacent widths, and verifies every prime in the longest runs and the twelve shared groups shown in the interface.
+
+### Checking a pattern on new numbers
+
+The longest run found in the eight test windows contains nine primes at width 510,510. They are seven rows apart, so the absolute step Δ is 3,573,570.
+
+To test a step, take the 500,000 integers from 500,000,000 through 500,499,999. Remove every integer with a prime factor at most 997. The baseline is the fraction of survivors that are prime. For each step, keep only survivors n for which n + Δ, n + 2Δ and n + 3Δ are all prime. Then check n.
+
+| Sample | Primes | Eligible integers | Prime rate |
+| --- | ---: | ---: | ---: |
+| All sieve survivors | 24,975 | 40,832 | 61.17% |
+| Nine-prime run, Δ = 3,573,570 | 469 | 782 | 59.97% |
+| Six-prime shared run, Δ = 262,140 | 119 | 193 | 61.66% |
+
+The longest run fell 1.19 percentage points below the baseline using unrounded counts. The shared run finished 0.49 points above it with only 193 eligible integers. These are descriptive results from one interval. Seeing the same primes at two widths gives one observation of that sequence.
+
+The test recomputes the counts with an independent ascending sieve in Python. [Reproduction code](tests/check_dashboard.py)
+
+## December 19, 2026 · Thirteen primes in a column
+
+At width 30,030, a vertical run passes through 15,113,803. Its members are 14,933,623 + 30,030k for k from 0 through 12. The previous term, 14,903,593, is divisible by 29. The next, 15,324,013, is divisible by 19.
+
+The step is the product of 2, 3, 5, 7, 11 and 13. Every term shares the starting value’s remainder modulo each of those primes. This makes some long runs easier to find and motivates the sieve comparison above.
+
+[View the original pattern finder result](docs/thirteen-primes.png)
+
+## December 18, 2026 · Mirror pairs and small factors
+
+An early experiment compared pairs at equal offsets from a center. At center 8,211, 158 of 2,600 pairs were both prime. The two numbers had the same remainders modulo 7, 17 and 23. Screening those factors reduced the apparent lead over other centers from 2.81 percentage points to 0.42 in the first grid.
+
+![Mirror-pair counts across centers, with a second grid and a comparison after screening small factors.](docs/mirror-pairs.png)
