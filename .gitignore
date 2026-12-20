@@ -1,0 +1,17 @@
+# This working folder also holds full-resolution plots and scratch exports.
+/*
+!/.gitignore
+!/Explore Prime Grid.html
+!/Prime Grid with Astra.command
+!/README.md
+!/PROGRESS.md
+!/.github/
+!/docs/
+!/tests/
+
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+*.pem
+*.key
