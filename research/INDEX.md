@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>306 entries</summary>
+<summary>312 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -315,6 +315,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - One ordinary interval per answer at 37 bits
 - Fixed indices remove four loops in the eleven-field square
 - Repeated step instruction counts and first fixed-index allocation
+- Negative modulus reuse, half folds and paired roots in both CUDA workers
+- Where the single power progression loses information
+- Exact interval labels with at most one balanced lift
+- Twenty characters and the limit of precomputing every start
+- Full prime powers cancel the simple-hit frequency cost
+- Distinct squarefree cutoff columns remain independent
 
 </details>
 
