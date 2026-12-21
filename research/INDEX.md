@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>162 entries</summary>
+<summary>165 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -171,6 +171,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Precision before and after a power
 - Fewer block barriers in the full-width GFN square
 - A partial final square and the limits of carry windows
+- Many ordinary rotations have large carries
+- Repricing recurring checks at the warp rates
+- Three exceptional carry positions at the first fused square depth
 
 </details>
 

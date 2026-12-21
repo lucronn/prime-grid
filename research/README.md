@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,117 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,120 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 10:40:38 UTC |
+| Pattern research ledger | 2026-12-21 10:47:55 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Three exceptional carry positions at the first fused square depth | 0 | 1 | 1.13 / 1.32 |
+| 2026-12-21 | Repricing recurring checks at the warp rates | 1 | 1 | 4.93 / 5.37 |
+| 2026-12-21 | Many ordinary rotations have large carries | 0 | 1 | — |
 | 2026-12-21 | A partial final square and the limits of carry windows | 0 | 1 | 2.92 / 3.04 |
 | 2026-12-21 | Fewer block barriers in the full-width GFN square | 0 | 3 | — |
 | 2026-12-21 | Precision before and after a power | 1 | 1 | 7.84 / 8.06 |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | Reversing the tripling carries | 1 | 1 | 5.00 / 5.54 |
 | 2026-12-21 | Small residues give complete carry correlations | 1 | 1 | 6.01 / 6.15 |
 | 2026-12-21 | Actual tripling carries over time and across digit cuts | 2 | 2 | 4.28 / 4.34 · 2.11 / 2.21 |
-| 2026-12-21 | Complete rotation products of consecutive triples | 0 | 2 | — |
-| 2026-12-21 | A trace criterion at one third of the exponent length | 0 | 1 | 6.21 / 6.34 · 1.79 / 1.85 |
-| 2026-12-21 | Spacing of rotated quadratic matches with literal three | 1 | 1 | 1.21 / 1.63 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 162 | 159 | 206 |
+| [2026-12-21](INDEX.md#2026-12-21) | 165 | 159 | 208 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
