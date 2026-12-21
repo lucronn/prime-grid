@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>431 entries</summary>
+<summary>436 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -440,6 +440,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Parity-assisted five-field carry and repeated bases
 - Nonlinear cyclotomic families with a free linear parameter
 - Universal polynomial splitting on the five-factor grid
+- Weighting sign losses by survival and balancing three mass bounds
+- Joined parity carry, restart and cost sanity check
+- A quartic splitting test for both production grids
+- How much could perfect late screening information save?
+- Actual prime fractions on long finite cyclotomic lines
 
 </details>
 
