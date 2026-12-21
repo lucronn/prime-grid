@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>134 entries</summary>
+<summary>138 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -143,6 +143,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A packing lower bound independent of the rounding table
 - Shift seven saves jobs but loses on matched timings
 - Moving shifts on either side of the half power
+- Whole-grid T4 screen reduces the projected full-test budget
+- Quantitative loss at the nearest midpoint signs
+- The actual base-three witness and 9,296 sign rules
+- Exact unit parity, its residue classes and the cost of evaluation
 
 </details>
 

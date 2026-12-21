@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,089 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,093 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 09:25:44 UTC |
+| Pattern research ledger | 2026-12-21 09:36:28 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Exact unit parity, its residue classes and the cost of evaluation | 2 | 2 | — |
+| 2026-12-21 | The actual base-three witness and 9,296 sign rules | 2 | 2 | — |
+| 2026-12-21 | Quantitative loss at the nearest midpoint signs | 1 | 1 | 4.07 / 4.26 |
+| 2026-12-21 | Whole-grid T4 screen reduces the projected full-test budget | 2 | 4 | — |
 | 2026-12-21 | Moving shifts on either side of the half power | 1 | 2 | 3.94 / 4.40 |
 | 2026-12-21 | Shift seven saves jobs but loses on matched timings | 1 | 3 | — |
 | 2026-12-21 | A packing lower bound independent of the rounding table | 1 | 1 | — |
 | 2026-12-21 | Reciprocal traces and signs at roots of unity | 1 | 2 | — |
 | 2026-12-21 | Full coverage of both midpoint sign branches | 1 | 1 | — |
 | 2026-12-21 | Smaller rounding tables cut T4 preparation time | 1 | 4 | 14.10 / 14.73 |
-| 2026-12-21 | Two actual list bases revise the rounded T4 estimate | 1 | 2 | 1.10 / 1.19 |
-| 2026-12-21 | Testing every split quadratic sign after the half power | 1 | 1 | — |
-| 2026-12-21 | The square predecessor and generic point tests | 1 | 1 | — |
-| 2026-12-21 | Fixed words and interrupted wide-image reuse | 2 | 3 | 5.24 / 5.61 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 134 | 135 | 160 |
+| [2026-12-21](INDEX.md#2026-12-21) | 138 | 141 | 169 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
