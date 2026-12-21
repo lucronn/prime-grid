@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>360 entries</summary>
+<summary>365 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -369,6 +369,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Signed collisions on the actual exponent prefixes
 - One zero sign on the shared Proth power
 - Sanity check on the retry allowance
+- Can one precompute the necessary signs above the known root?
+- Nonlinear rules with fixed algebraic observations
+- Every zero sign on the generalized Fermat plain suffix
+- Direct signed products and revised middle transform
+- Limiting the cost of a quiet retry suffix
 
 </details>
 
