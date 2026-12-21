@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>286 entries</summary>
+<summary>289 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -295,6 +295,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Sustained split saves 3.72% pooled and fails one launch order
 - Finer width groups and calibration only on cumulative counts
 - Uniform prices and the annual one-nomination law
+- Split wins all 16 continuous pairs on shift one, replication pending
+- High-bin exclusions, one ordinary bit and joint job prices
+- Ordinary parity on complete intervals and product grids
 
 </details>
 
