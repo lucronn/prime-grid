@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 
 VIEWER = Path(__file__).resolve().with_name("Explore Prime Grid.html")
 CLI = Path.home() / ".local/bin/codex-astra"
+PAGES_PORT = 49367
 MAX_NUMBER = 536838145
 TIMEOUT = 180
 BUSY = threading.Lock()
@@ -255,9 +256,15 @@ def make_server(port=0):
 
 
 if __name__ == "__main__":
-    # Reuse a running dashboard's address on restart. Finder launches choose a free port.
     port = int(os.environ.get("PRIME_GRID_PORT", "0"))
-    with make_server(port) as server:
+    try:
+        dashboard = make_server(port or PAGES_PORT)
+    except OSError:
+        if port:
+            raise
+        # The on-demand helper may already own the Pages address.
+        dashboard = make_server()
+    with dashboard as server:
         url = "http://" + server.host + "/"
         print("Prime Grid with Astra 6.3 Max\n" + url)
         print("Keep this window open while using Astra. Press Control-C to stop.")

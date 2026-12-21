@@ -62,7 +62,8 @@ def check_tiles():
 
 
 def wait_for_tiles(page):
-    page.wait_for_function("!frame && !motion && pending.size === 0 && !failed.size")
+    page.wait_for_function("""typeof registerTile === 'function' &&
+        !frame && !motion && !zoomTimer && !pending.size && !preparing.size && !failed.size""")
 
 
 def check_browser(leading, trailing):
@@ -73,13 +74,36 @@ def check_browser(leading, trailing):
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto((ROOT / "Explore Prime Grid.html").as_uri())
         page.click("#full")
-        page.wait_for_function("overview && !frame")
+        page.wait_for_function("overview && !frame && !rasterBusy && !rasterTarget")
         assert page.evaluate("""() => {
             const {x, y} = mapBounds();
             const rgb = pen.getImageData(Math.ceil(x)+15, Math.ceil(y)+15, 120, 120);
             const values = new Set(new Uint32Array(rgb.data.buffer));
             return !pen.imageSmoothingEnabled && values.size >= 3 &&
                    [...values].every(color => rgba.includes(color));
+        }""")
+        # Change the target while the previous raster is still in flight.
+        page.evaluate("""async () => {
+            go(400000000, .25);
+            await new Promise(requestAnimationFrame);
+            go(123456789, 1);
+        }""")
+        page.wait_for_function("!frame && !rasterBusy && !rasterTarget")
+        assert page.evaluate("""async () => {
+            if (visible.sample !== 1 || !visible.cells?.overlay) return false;
+            const sample = () => new Uint32Array(pen.getImageData(35, 45, 300, 200).data.buffer);
+            const marked = sample();
+            compositeLines.click();
+            await new Promise(requestAnimationFrame);
+            const plain = sample();
+            let primes = 0, changed = 0;
+            for (let i = 0; i < plain.length; i++) {
+                if (plain[i] === rgba[2] || plain[i] === rgba[3]) {
+                    if (marked[i] !== plain[i]) return false;
+                    primes++;
+                } else if (marked[i] !== plain[i]) changed++;
+            }
+            return primes > 0 && changed > 0;
         }""")
         page.click("#digits-link")
         wait_for_tiles(page)

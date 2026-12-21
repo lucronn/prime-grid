@@ -55,7 +55,9 @@ cc -O2 -std=c11 digits/build.c -lgmp -o /tmp/prime-grid-tiles
 /tmp/prime-grid-tiles digits/tiles
 ```
 
-The optional **Prime Grid with Astra.command** launcher uses Python 3 and a signed-in `codex-astra` CLI at `~/.local/bin/codex-astra` on macOS. It starts a local server. Clicking **Find with Astra** sends a small sample of grid coordinates and candidate patterns for analysis. The viewer verifies suggested shapes against the sieve.
+**Scan with Astra** opens the current view in a local tab and starts one review with Astra 6.3 Max. Further scans run in that tab. The viewer sends up to 180 prime coordinates and 12 candidate patterns, then checks suggested shapes against the sieve.
+
+On macOS, start **Prime Grid with Astra.command** with Python 3 and a signed-in `codex-astra` CLI at `~/.local/bin/codex-astra`. Keep the launcher running while using Astra. The GitHub Pages button connects to the local dashboard at `127.0.0.1:49367`. If the port is busy, use the tab opened by the launcher.
 
 To run the checks in a Python virtual environment, use
 

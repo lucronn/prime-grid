@@ -81,6 +81,43 @@ def check_milestones(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_astra(browser, valid_scan):
+    """One hosted button press transfers the view and submits one local request."""
+    hosted = "https://lucronn.github.io/prime-grid/"
+    local = "http://127.0.0.1:49367/"
+    viewer = VIEWER.read_text(encoding="utf-8")
+    calls = []
+
+    def local_dashboard(route):
+        if route.request.url == local:
+            html = viewer.replace('name="prime-grid-astra" content="offline"',
+                                  'name="prime-grid-astra" content="local"')
+            return route.fulfill(body=html, content_type="text/html; charset=utf-8")
+        if route.request.url == local + "patterns" and route.request.method == "POST":
+            calls.append(route.request.post_data_json)
+            return route.fulfill(json={"pick": 0, "reason": "Verified test match", "shapes": []})
+        route.abort()
+
+    context = browser.new_context(viewport={"width": 1280, "height": 800})
+    context.route(hosted, lambda route: route.fulfill(body=viewer, content_type="text/html; charset=utf-8"))
+    context.route(local + "**", local_dashboard)
+    page = context.new_page()
+    page.goto(hosted)
+    page.evaluate("manualWidth(32768); setDirection('down'); go(123456789, 8, true)")
+    center = page.evaluate("[view.x, view.y]")
+    with page.expect_popup() as popup:
+        page.get_by_role("button", name="Scan with Astra").click()
+    grid = popup.value
+    expect(grid.locator("#pattern-reason")).to_have_text("Verified test match")
+    assert grid.evaluate("!window.opener && downward && patternScan.zoom === 8")
+    assert grid.evaluate("[patternScan.viewX, patternScan.viewY]") == center
+    assert len(calls) == 1 and valid_scan(calls[0]) and calls[0]["stride"] == 32768
+    grid.reload()
+    grid.wait_for_function("!!visible")
+    assert len(calls) == 1 and grid.locator("#patterns-panel").is_hidden()
+    context.close()
+
+
 def main():
     # Importing the launcher validates its input contract without calling a model.
     valid_scan = runpy.run_path(str(LAUNCHER))["valid_scan"]
@@ -108,7 +145,8 @@ def main():
         page.click("#origin")
         page.click("#patterns")
         page.wait_for_function("() => !!patternScan && !patternPending")
-        assert not page.evaluate("hasAstra")
+        if not os.environ.get("GRID_URL"):
+            assert not page.evaluate("hasAstra")
         payload = page.evaluate("astraPayload(patternScan, patternScan.groups.line)")
         assert payload["stride"] == 32768 and valid_scan(payload)
         page.click("#pattern-close")
@@ -116,6 +154,7 @@ def main():
         page.click("#composite-lines")
         assert page.locator("#composite-lines").get_attribute("aria-pressed") == "false"
         check_milestones(page)
+        check_astra(browser, valid_scan)
         browser.close()
     assert not errors, errors
     print(f"Verified eight widths, 405 shared runs, {len(result['checks'])} step checks and the milestone charts.")

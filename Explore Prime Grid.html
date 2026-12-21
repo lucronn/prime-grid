@@ -459,6 +459,7 @@ footer .actions{gap:20px}
 #pattern-ask{background:#d4baff;border:0;color:#26163b}
 #pattern-ask:hover{background:#e7d8ff}
 #pattern-ask[aria-busy=true]{background:#392b55;color:#e4cfff}
+#pattern-local{display:inline-block;color:var(--teal);margin-top:6px}
 #pattern-answer{margin:8px 0 0;color:#cdc4ed;overflow-wrap:anywhere}
 #pattern-answer:empty{display:none}
 #pattern-choices{display:flex;gap:3px;background:#0c1727;border-radius:7px;padding:3px;border:1px solid var(--edge)}
@@ -619,6 +620,34 @@ header #route{gap:7px}
  #prime-key .key{gap:5px}
  #composite-lines{font-size:11px;height:26px;padding:0 6px}
 }
+@media(max-width:1570px){
+ header .search-buttons .icon{display:none}
+ header .search-buttons button{padding:0 9px}
+ header .count{display:none}
+}
+@media(max-width:1230px){
+ .search-buttons .long-label{display:none}
+ #patterns>span::first-letter{text-transform:uppercase}
+}
+@media(min-width:801px) and (max-width:1130px){
+ header form input{width:96px}
+ header .actions>button,header .search-buttons button{font-size:12px;padding:0 6px}
+}
+@media(min-width:801px) and (max-width:905px){
+ header{padding:12px 0;row-gap:8px}
+ header .actions{flex-basis:100%}
+ header .actions form{flex:1}
+ header .actions input{width:100%}
+}
+@media(max-width:800px){
+ header .search-buttons button{height:32px;font-size:12px;padding:0 7px}
+}
+@media(max-width:680px){
+ header .search-buttons button{font-size:11px;padding:0 5px}
+}
+@media(max-width:360px){
+ header .search-buttons button{padding:0 3px}
+}
 </style>
 </head>
 <body>
@@ -647,8 +676,12 @@ header #route{gap:7px}
     </div>
   </div>
   <div class="search-buttons">
-  <button id="patterns" aria-expanded="false" aria-controls="patterns-panel" title="Find verified prime patterns in this view">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 10 8l5 6 5-10"/><circle cx="5" cy="15" r="2"/><circle cx="10" cy="8" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="20" cy="4" r="2"/></svg>Find patterns
+  <button id="pattern-ask" aria-label="Scan with Astra" aria-controls="patterns-panel" title="Scan this view with Astra 6.3 Max on this Mac">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.3 7L19 12l-6.7 2L10 21l-2.3-7L1 12l6.7-2ZM19 2v6m-3-3h6"/></svg>
+    <span><span class="long-label">Scan with </span>Astra</span>
+  </button>
+  <button id="patterns" aria-label="Find patterns" aria-expanded="false" aria-controls="patterns-panel" title="Find verified prime patterns in this view">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 10 8l5 6 5-10"/><circle cx="5" cy="15" r="2"/><circle cx="10" cy="8" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="20" cy="4" r="2"/></svg><span><span class="long-label">Find </span>patterns</span>
   </button>
   <button id="scan" aria-expanded="false" aria-controls="finder" title="Rank all pairs of bands between the purple lines">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6m5 6V6m5 12v-8m5 8V3"/></svg><span>Scan bands</span>
@@ -809,12 +842,13 @@ header #route{gap:7px}
     </div>
     <span id="pattern-scope" role="status"></span>
   </div>
-  <div id="pattern-astrabox">
+  <div id="pattern-astrabox" hidden>
     <div class="pattern-line">
       <strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.3 7L19 12l-6.7 2L10 21l-2.3-7L1 12l6.7-2ZM19 2v6m-3-3h6"/></svg>Astra 6.3 · Max</strong>
-      <button id="pattern-ask" title="Ask Astra to review the last scan and suggest repeating shapes">Find with Astra</button>
+      <button id="pattern-cancel">Cancel</button>
     </div>
     <p id="pattern-answer" role="status"></p>
+    <a id="pattern-local" href="http://127.0.0.1:49367/" hidden>Open local dashboard ↗</a>
   </div>
   <div id="pattern-choices" role="group" aria-label="Pattern type">
     <button data-kind="all" aria-pressed="true">All</button>
@@ -2988,15 +3022,12 @@ function restoreScan(){
 window.addEventListener('hashchange',()=>{
   if(location.hash==='#live' && !scan && divisor && !comparing) beginScan();
 });
-const tiny = document.createElement('canvas');
-const bitmap = tiny.getContext('2d');
 const rgba = colors.map(c=>new Uint32Array(new Uint8Array([
   parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5),16),255
 ]).buffer)[0]);
-let cachedGrid=null;
 // At less than one device pixel per cell, sample a real cell in each
 // power-of-two block. A fixed stride alone would alias even numbers.
-let sampleTile=null;
+let sampleTile=null, previewTile=null;
 function sampleStep(scale){
   return 2**Math.max(0,Math.ceil(Math.log2(1/(scale*ratio))));
 }
@@ -3011,65 +3042,158 @@ function sampleColumn(i,j,step){
   return start+(((hash^(hash>>>13))>>>0)%Math.min(step,W-start));
 }
 function samplePoint(point,scale){
-  const step=sampleStep(scale);
+  const step=visible?.sample??sampleStep(scale);
   if(step===1 || point.x<0 || point.x>=W || point.y<0 || point.y>=rowCount) return point;
   const i=Math.floor(point.x/step), j=Math.floor(point.y/step);
   return {x:sampleColumn(i,j,step)+.5,y:sampleRow(j,step)+.5};
 }
-function buildSample(tile,step){
-  const image=document.createElement('canvas');
-  image.width=tile.right-tile.left;
-  image.height=tile.bottom-tile.top;
-  const ctx=image.getContext('2d');
-  const data=ctx.createImageData(image.width,image.height);
-  const pixels=new Uint32Array(data.data.buffer);
-  const left=tile.left*step, right=Math.min(W,tile.right*step);
-  // For very wide layouts only a handful of rows are visible. Test the
-  // sampled positions directly instead of sieving a million cells per row.
+
+// Shared by the worker and the small, synchronous preview. At step 1 the
+// prime flags also drive the composite lines, crosshairs and pattern finder.
+function rasterize(tile){
+  const {x,y,width,height,step}=tile;
+  const pixels=new Uint32Array(width*height);
+  const prime=step===1?new Uint8Array(width*height):null;
+  const left=x*step, right=Math.min(W,(x+width)*step);
   const composite=right-left<=65536?new Uint8Array(right-left):null;
   let index=0;
-  for(let j=tile.top;j<tile.bottom;j++){
-    const y=sampleRow(j,step);
-    const middle=both && y===C;
-    const ascending=downward || (both && y>C);
-    const high=Math.min(last,rawNumber(ascending?right-1:left,y));
-    const low=Math.max(1,rawNumber(ascending?left:right-1,y));
+  for(let j=y;j<y+height;j++){
+    const row=step===1?j:sampleRow(j,step);
+    const middle=both && row===C;
+    const ascending=downward || (both && row>C);
+    const high=Math.min(last,rawNumber(ascending?right-1:left,row));
+    const low=Math.max(1,rawNumber(ascending?left:right-1,row));
     if(composite && !middle && high>=low) sieveRow(high,high-low+1,composite);
-    for(let i=tile.left;i<tile.right;i++,index++){
-      const n=numberAt(sampleColumn(i,j,step),y);
+    for(let i=x;i<x+width;i++,index++){
+      const n=numberAt(step===1?i:sampleColumn(i,j,step),row);
       if(!n) continue;
-      const marked=middle?centerComposite[X+1-n]:composite?composite[high-n]:n===1 || smallFactor(n);
+      let marked;
+      if(middle) marked=centerComposite[X+1-n];
+      else if(composite) marked=composite[high-n];
+      else marked=n===1 || smallFactor(n);
       pixels[index]=rgba[cellColor(n,marked)];
+      if(prime && !marked) prime[index]=1;
     }
   }
-  ctx.putImageData(data,0,0);
-  return {...tile,image};
+  return {pixels,prime};
 }
-function drawSample(){
+function rasterImage(tile,pixels){
+  const image=typeof OffscreenCanvas==='function'?new OffscreenCanvas(tile.width,tile.height):document.createElement('canvas');
+  if(image.width!==tile.width) image.width=tile.width;
+  if(image.height!==tile.height) image.height=tile.height;
+  const data=new ImageData(new Uint8ClampedArray(pixels.buffer),tile.width,tile.height);
+  image.getContext('2d').putImageData(data,0,0);
+  return image;
+}
+function rasterWorkerMain(){
+  self.onmessage=({data})=>{
+    const {tile,state}=data;
+    Object.assign(self,state);
+    const {pixels,prime}=rasterize(tile);
+    const transfer=prime?[prime.buffer]:[];
+    if(typeof OffscreenCanvas==='function' && OffscreenCanvas.prototype.transferToImageBitmap){
+      const image=rasterImage(tile,pixels).transferToImageBitmap();
+      self.postMessage({tile,prime,image},[...transfer,image]);
+    }else{
+      self.postMessage({tile,prime,pixels},[...transfer,pixels.buffer]);
+    }
+  };
+}
+let rasterWorker=null, rasterBusy=false, rasterFallback=false, rasterTarget=null;
+function covers(tile,area){
+  return tile && tile.key===area.key && tile.step===area.step &&
+    tile.x<=area.x && tile.y<=area.y && tile.x+tile.width>=area.x+area.width &&
+    tile.y+tile.height>=area.y+area.height;
+}
+function rasterFailed(){
+  rasterWorker?.terminate();
+  rasterWorker=null;
+  rasterBusy=false;
+  rasterFallback=true;
+  refresh();
+}
+function requestRaster(tile){
+  // Keep at most one large calculation in flight. The next frame always
+  // requests the current viewport, even after a long wheel or pinch gesture.
+  if(rasterBusy) return;
+  if(!rasterWorker){
+    const source=['"use strict";', 'const last='+last+',small='+JSON.stringify(small)+',rgba='+JSON.stringify(rgba)+';',
+      smallFactor,sieveRow,rawNumber,numberAt,cellColor,sampleRow,sampleColumn,rasterize,rasterImage,
+      '('+rasterWorkerMain+')();'].join('\n');
+    const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+    try{
+      rasterWorker=new Worker(url);
+    }catch{
+      return rasterFailed();
+    }finally{
+      URL.revokeObjectURL(url);
+    }
+    rasterWorker.onerror=rasterFailed;
+    rasterWorker.onmessage=({data})=>{
+      rasterBusy=false;
+      const {tile,prime,image,pixels}=data;
+      if(!rasterTarget || !covers(tile,rasterTarget)){
+        image?.close();
+      }else{
+        sampleTile?.image.close?.();
+        sampleTile={...tile,prime,image:image??rasterImage(tile,pixels)};
+      }
+      if(rasterTarget) refresh();
+    };
+  }
+  rasterBusy=true;
+  rasterWorker.postMessage({tile,state:{W,X,C,both,downward,rowCount,diagonal,divisor,centerComposite}});
+}
+function makeRaster(tile){
+  const {pixels,prime}=rasterize(tile);
+  return {...tile,prime,image:rasterImage(tile,pixels)};
+}
+function drawRaster(){
   const {x,y,side,scale,offset}=plotBounds();
   const originY=y+offset*scale;
-  const step=sampleStep(scale);
-  const pitch=step*scale;
-  const cols=Math.ceil(W/step), rows=Math.ceil(rowCount/step);
-  const left=Math.max(0,Math.floor(-x/pitch));
-  const right=Math.min(cols,Math.ceil((width-x)/pitch));
-  const top=Math.max(0,Math.floor(-originY/pitch));
-  const bottom=Math.min(rows,Math.ceil((height-originY)/pitch));
-  if(right<=left || bottom<=top) return;
-  const key=[W,both,downward,step,diagonal,divisor].join('/');
-  if(!sampleTile || key!==sampleTile.key || left<sampleTile.left || top<sampleTile.top ||
-      right>sampleTile.right || bottom>sampleTile.bottom){
-    const padX=Math.ceil((right-left)*.1),padY=Math.ceil((bottom-top)*.1);
-    sampleTile=buildSample({key,left:Math.max(0,left-padX),top:Math.max(0,top-padY),
-      right:Math.min(cols,right+padX),bottom:Math.min(rows,bottom+padY)},step);
+  const key=[W,both,downward,diagonal,divisor].join('/');
+  function area(step,padding=0){
+    const pitch=step*scale;
+    const sx=Math.max(0,Math.floor((-x-width*padding)/pitch));
+    const sy=Math.max(0,Math.floor((-originY-height*padding)/pitch));
+    const right=Math.min(Math.ceil(W/step),Math.ceil((width*(1+padding)-x)/pitch));
+    const bottom=Math.min(Math.ceil(rowCount/step),Math.ceil((height*(1+padding)-originY)/pitch));
+    return {key,step,x:sx,y:sy,width:right-sx,height:bottom-sy};
   }
-  const tile=sampleTile;
+  const step=sampleStep(scale);
+  const target=area(step);
+  if(target.width<=0 || target.height<=0) return;
+  let tile=sampleTile;
+  const count=target.width*target.height;
+  const useWorker=!rasterFallback && (step>1 || count>=190000);
+  if(covers(tile,target)){
+    // Refill the margin before a pan exposes its edge. Keep drawing the
+    // current full-resolution tile while the next one is being prepared.
+    if(useWorker && !zoomMotion && !covers(tile,area(step,.05))){
+      rasterTarget=target;
+      requestRaster(area(step,.16));
+    }
+  }else if(!useWorker){
+    sampleTile?.image.close?.();
+    tile=sampleTile=makeRaster(area(step,.14));
+  }else{
+    rasterTarget=target;
+    requestRaster(area(step,.12));
+    // Use a bounded, sharp sample while the full viewport is being sieved.
+    const quickStep=step*2**Math.max(0,Math.ceil(Math.log2(Math.sqrt(count/55000))));
+    if(!covers(previewTile,area(quickStep))) previewTile=makeRaster(area(quickStep,.23));
+    tile=previewTile;
+  }
+  visible.sample=tile.step;
+  if(tile.prime) visible.cells=tile;
+  const pitch=tile.step*scale;
   pen.save();
   pen.beginPath();
   pen.rect(x,originY,side,rowCount*scale);
   pen.clip();
-  pen.drawImage(tile.image,x+tile.left*pitch,originY+tile.top*pitch,tile.image.width*pitch,tile.image.height*pitch);
+  pen.drawImage(tile.image,x+tile.x*pitch,originY+tile.y*pitch,tile.width*pitch,tile.height*pitch);
   pen.restore();
+  if(tile.step===1) return;
   const cx=x+(X+.5)*scale, cy=y+(C+.5)*scale;
   pen.fillStyle=colors[4];
   pen.fillRect(Math.round(cx)-2,Math.round(cy)-2,4,4);
@@ -3086,7 +3210,6 @@ function drawCells(){
   const y1 = Math.min(rowCount,Math.ceil(start.y+height/z));
   visible={x:x0,y:y0,width:x1-x0,height:y1-y0,labelLimit:0,cells:null};
   if(x1<=x0 || y1<=y0) return;
-  if(sampleStep(z)>1) return drawSample();
   const gap = z>20?2:1;
   const size = z-gap;
   const fontSize = Math.min(18,Math.max(10,Math.floor((z-8)/5.5)));
@@ -3096,22 +3219,8 @@ function drawCells(){
   pen.textAlign='center';
   pen.textBaseline='middle';
   if(z<=5){
-    // Reuse an overscanned sieve and bitmap while the pointer moves or zooms.
-    const style=[W,both,downward,diagonal,divisor].join('/');
-    if(!cachedGrid || cachedGrid.style!==style || x0<cachedGrid.x || y0<cachedGrid.y ||
-       x1>cachedGrid.x+cachedGrid.width || y1>cachedGrid.y+cachedGrid.height){
-      const dx=Math.ceil(visible.width*.14), dy=Math.ceil(visible.height*.14);
-      const x=Math.max(0,x0-dx), y=Math.max(0,y0-dy);
-      tiny.width=Math.min(W,x1+dx)-x;
-      tiny.height=Math.min(rowCount,y1+dy)-y;
-      const img=bitmap.createImageData(tiny.width,tiny.height);
-      cachedGrid=paintCells(x,y,tiny.width,tiny.height,new Uint32Array(img.data.buffer));
-      cachedGrid.style=style;
-      bitmap.putImageData(img,0,0);
-    }
-    visible.cells=cachedGrid;
-    const origin=screen(cachedGrid);
-    pen.drawImage(tiny,origin.x,origin.y,tiny.width*z,tiny.height*z);
+    drawRaster();
+    if(!visible.cells) return;
   }else{
     visible.cells=paintCells(x0,y0,visible.width,visible.height);
   }
@@ -3141,7 +3250,7 @@ function drawCells(){
     pen.fillText('1',pos.x,edge+side*18);
   }
 }
-function paintCells(x0,y0,nx,ny,pixels){
+function paintCells(x0,y0,nx,ny){
   const z=view.zoom, size=z-(z>20?2:1);
   const {x:left,y:top}=screen({x:x0,y:y0});
   const prime=new Uint8Array(nx*ny);
@@ -3164,10 +3273,6 @@ function paintCells(x0,y0,nx,ny,pixels){
       const isComposite=middle?centerComposite[X+1-n]:composite[i];
       const color=cellColor(n,isComposite);
       prime[row*nx+col]=1-isComposite;
-      if(pixels){
-        pixels[row*nx+col]=rgba[color];
-        continue;
-      }
       const px = Math.round((left+col*z)*ratio)/ratio;
       const cellWidth = Math.round((left+col*z+size)*ratio)/ratio-px;
       pen.fillStyle=colors[color];
@@ -3179,6 +3284,23 @@ function paintCells(x0,y0,nx,ny,pixels){
     }
   }
   return {x:x0,y:y0,width:nx,height:ny,prime};
+}
+// At small scales each line exactly fills the height of its composite cells.
+// Draw one stripe per column, then restore the primes and the outside edges
+// from a cached transparent layer instead of drawing thousands of short runs.
+function primeOverlay(cells){
+  if(cells.overlay) return cells.overlay;
+  const pixels=new Uint32Array(cells.prime.length);
+  let index=0;
+  for(let row=0;row<cells.height;row++){
+    for(let col=0;col<cells.width;col++,index++){
+      const n=numberAt(cells.x+col,cells.y+row);
+      if(!n) pixels[index]=rgba[0];
+      else if(cells.prime[index] || n===1) pixels[index]=rgba[cellColor(n,n===1)];
+    }
+  }
+  cells.overlay=rasterImage(cells,pixels);
+  return cells.overlay;
 }
 function drawCompositeLines(){
   const {x,y,width:cols,height:rows,cells}=visible;
@@ -3195,6 +3317,18 @@ function drawCompositeLines(){
   pen.resetTransform();
   pen.fillStyle=compositeInk;
   pen.globalAlpha=Math.min(.12+z*.105,.83);
+  if(z<=4 && cols*rows>90000){
+    const top=Math.round(origin.y*ratio);
+    const bottom=Math.round((origin.y+rows*z)*ratio);
+    for(let col=0;col<cols;col++){
+      const left=Math.round((origin.x+col*z+inset)*ratio-stroke/2);
+      pen.fillRect(left,top,stroke,bottom-top);
+    }
+    pen.restore();
+    const pos=screen(cells);
+    pen.drawImage(primeOverlay(cells),pos.x,pos.y,cells.width*z,cells.height*z);
+    return;
+  }
   for(let col=0;col<cols;col++){
     const left=Math.round((origin.x+col*z+inset)*ratio-stroke/2);
     let start=-1;
@@ -3258,10 +3392,11 @@ function render(time){
   pen.imageSmoothingEnabled=false;
   pen.fillStyle=colors[0];
   pen.fillRect(0,0,width,height);
+  rasterTarget=null;
   const fitted=overview || !!scan?.fit;
   if(fitted){
     visible={x:0,y:0,width:W,height:rowCount,labelLimit:0,cells:null};
-    drawSample();
+    drawRaster();
   }else{
     drawCells();
   }
@@ -3282,7 +3417,7 @@ function render(time){
   $('full').setAttribute('aria-pressed',String(fitted));
   $('full').title=scan?.fit?'Return to the scan detail':'View all '+format(W)+' × '+format(gridRows)+' cells';
   canvas.classList.toggle('map',fitted);
-  const sample=sampleStep(currentZoom());
+  const sample=visible.sample??1;
   $('legend-title').textContent=sample>1?'Sample':'Primes';
   $('legend-title').title=sample>1?'One actual cell per '+sample+' × '+sample+' block':'';
   $('trace-text').textContent=trace?'Next run':'Trace four primes';
@@ -3911,6 +4046,8 @@ const patternPanel=$('patterns-panel');
 const pinOnly=$('pattern-only');
 const askAstra=$('pattern-ask');
 const hasAstra=document.querySelector('meta[name="prime-grid-astra"]').content==='local';
+const pagesOrigin='https://lucronn.github.io';
+const localOrigin=$('pattern-local').origin;
 const patternTabs=Array.from(document.querySelectorAll('#pattern-choices button'));
 let patternScan=null, patternPending=false, patternKind='all', patternHit=null;
 let astraRequest=null;
@@ -4235,10 +4372,12 @@ function astraPayload(area,hits){
     hits:hits.map(h=>[h.kind,h.dx,h.dy,h.points.map(p=>p.n)])
   };
 }
-function astraStatus(message){
-  askAstra.textContent=astraRequest?'Cancel':hasAstra?'Find with Astra':'Enable Astra';
+function astraStatus(message,showLocal=false){
   askAstra.setAttribute('aria-busy',String(!!astraRequest));
-  askAstra.disabled=hasAstra && !astraRequest && (!patternScan || patternScan.missingPin || patternScan.primes.length<3);
+  askAstra.disabled=!!astraRequest;
+  $('pattern-astrabox').hidden=!message;
+  $('pattern-cancel').hidden=!astraRequest;
+  $('pattern-local').hidden=!showLocal;
   $('pattern-answer').textContent=message;
 }
 function cancelAstra(message=''){
@@ -4246,21 +4385,21 @@ function cancelAstra(message=''){
   astraRequest=null;
   astraStatus(message);
 }
-async function findWithAstra(){
+async function findWithAstra(area){
+  if(area.missingPin) return astraStatus('Move back to the pin or clear Through pin and scan again.');
+  if(area.primes.length<3) return astraStatus('Zoom out to include at least three prime cells and scan again.');
   if(!hasAstra){
-    astraStatus('Double-click “Prime Grid with Astra.command” beside this file. In the new tab, open Find patterns and choose Find with Astra.');
-    return;
+    return astraStatus('Use the local dashboard to scan with Astra from this Mac.',true);
   }
-  if(astraRequest) return cancelAstra('Analysis canceled.');
-  const area=patternScan;
   const hits=Object.values(area.groups).flatMap(group=>group.slice(0,4));
   const request=new AbortController();
   astraRequest=request;
-  astraStatus('Reviewing the last scan and testing new shapes…');
-  let message='Could not reach Astra. Reopen the launcher and try again.';
+  astraStatus('Reviewing this view and testing new shapes…');
+  let message='Could not reach Astra on this Mac. Start Prime Grid with Astra.command and try again.';
   try{
     const response=await fetch('/patterns',{
       method:'POST',headers:{'Content-Type':'application/json'},
+      credentials:'omit',redirect:'error',
       body:JSON.stringify(astraPayload(area,hits)),signal:request.signal
     });
     const data=await response.json();
@@ -4292,9 +4431,9 @@ async function findWithAstra(){
     }
   }
 }
-function requestPatterns(){
+function requestPatterns(mode='local'){
   cancelAstra();
-  patternPending=true;
+  patternPending=mode;
   refresh();
 }
 function renderPatterns(){
@@ -4303,13 +4442,14 @@ function renderPatterns(){
   if(!eligible) pinOnly.checked=false;
   const pin=pinOnly.checked?(selectedLower?-selected:selected):0;
   if(patternPending || pin!==patternScan?.pin){
+    const withAstra=patternPending==='astra';
     patternPending=false;
     cancelAstra();
     patternScan=patternSnapshot(pin);
     if(!patternScan) return;
     if(!patternScan.missingPin) localPatterns(patternScan);
     listPatterns(patternKind);
-    astraStatus('');
+    if(withAstra) findWithAstra(patternScan);
   }
   const area=patternScan;
   const changed=view.x!==area.viewX || view.y!==area.viewY || area.zoom!==view.zoom ||
@@ -4337,21 +4477,22 @@ function closePatterns(){
   $('patterns').setAttribute('aria-expanded','false');
   refresh();
 }
-$('patterns').onclick=()=>{
-  if(!patternPanel.hidden) return closePatterns();
-  closeLayouts();
-  if(comparing) compare(false);
-  if(overview) reset();
-  patternPanel.hidden=false;
+function openPatterns(mode){
+  if(patternPanel.hidden){
+    closeLayouts();
+    if(comparing) compare(false);
+    if(overview) reset();
+    patternPanel.hidden=false;
+    $('patterns').setAttribute('aria-expanded','true');
+    resize();
+  }
   patternPanel.scrollTop=0;
   patternKind='all';
-  $('patterns').setAttribute('aria-expanded','true');
-  resize();
-  requestPatterns();
-};
+  requestPatterns(mode);
+}
+$('patterns').onclick=()=>patternPanel.hidden?openPatterns('local'):closePatterns();
 $('pattern-close').onclick=closePatterns;
-$('pattern-rescan').onclick=requestPatterns;
-pinOnly.onchange=requestPatterns;
+$('pattern-rescan').onclick=pinOnly.onchange=()=>requestPatterns();
 $('pattern-fit').onclick=()=>fitPattern();
 $('pattern-next').onclick=()=>{
   const hit=patternHit;
@@ -4360,7 +4501,57 @@ $('pattern-next').onclick=()=>{
   showPattern(hit);
   fitPattern();
 };
-$('pattern-ask').onclick=findWithAstra;
+// The hosted page hands the camera to a local tab. Only that tab talks to
+// the same-origin analyzer, and only once for this explicit button press.
+function openAstraTab(){
+  const state={columns:W,direction:$('direction').value,...view,
+    pin:pinned?(selectedLower?-selected:selected):0,through:pinOnly.checked};
+  const tab=window.open(localOrigin+'/#astra','_blank');
+  if(!tab) return feedback('Allow the local Astra tab to open, then scan again.');
+  askAstra.disabled=true;
+  function finish(){
+    clearTimeout(timeout);
+    window.removeEventListener('message',ready);
+    askAstra.disabled=false;
+  }
+  function ready(event){
+    if(event.source!==tab || event.origin!==localOrigin || event.data!=='prime-grid-ready') return;
+    finish();
+    tab.postMessage(state,localOrigin);
+  }
+  const timeout=setTimeout(()=>{
+    finish();
+    feedback('Start Prime Grid with Astra.command on this Mac, then scan again.');
+  },10000);
+  window.addEventListener('message',ready);
+}
+function receiveAstraView(){
+  history.replaceState(null,'','/');
+  function receive(event){
+    if(event.source!==window.opener || event.origin!==pagesOrigin) return;
+    window.removeEventListener('message',receive);
+    window.opener=null;
+    const {columns,direction,x,y,zoom,pin,through}=event.data||{};
+    if(!validWidth(columns) || !['both','up','down'].includes(direction) ||
+       ![x,y,zoom].every(Number.isFinite) || !Number.isInteger(pin) || Math.abs(pin)>last) return;
+    setDirection(direction);
+    applyWidth(columns,{n:1,lower:downward});
+    Object.assign(view,{x,y,zoom:clamp(zoom,mapBounds().scale,maxZoom)});
+    constrain();
+    pinned=!!pin;
+    selected=Math.abs(pin);
+    selectedLower=pin<0;
+    pinOnly.checked=!!through;
+    openPatterns('astra');
+  }
+  window.addEventListener('message',receive);
+  window.opener.postMessage('prime-grid-ready',pagesOrigin);
+}
+askAstra.onclick=()=>{
+  if(!hasAstra && location.origin===pagesOrigin && window===window.top) return openAstraTab();
+  openPatterns('astra');
+};
+$('pattern-cancel').onclick=()=>cancelAstra('Analysis canceled.');
 for(const tab of patternTabs) tab.onclick=()=>listPatterns(tab.dataset.kind,true);
 window.addEventListener('pagehide',()=>cancelAstra());
 
@@ -4484,7 +4675,7 @@ function applyWidth(columns,anchor=layoutAnchor()){
     selectedLower=lower;
     centerComposite=new Uint8Array(X+1);
     sieveRow(X+1,X+1,centerComposite);
-    cachedGrid=visible=null;
+    visible=null;
     inverseByStride.clear();
     document.querySelector('main').classList.toggle('custom-layout',W!==originalWidth);
     const available=small.filter(p=>p<=151 && W%p===0);
@@ -4725,7 +4916,8 @@ setDirection(options.get('direction'));
 setMode('axes');
 new ResizeObserver(resize).observe($('stage'));
 resize();
-restoreScan();
+if(hasAstra && location.hash==='#astra' && window.opener) receiveAstraView();
+else restoreScan();
 const initialGridWidth=Number(options.get('gridWidth'));
 if(!scan && !comparing && validWidth(initialGridWidth)){
   $('layout-toggle').click();
