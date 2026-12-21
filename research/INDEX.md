@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>393 entries</summary>
+<summary>398 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -402,6 +402,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - What if every row and column can combine its seeds?
 - Testing row and column quality with cheaper prime counts
 - Arbitrary pauses and in-place cache replacement on the actual exponent paths
+- Eight simultaneous transforms and a failed address control
+- A repeated power must repeat its exponent tag
+- Fourteen physical exponent blocks and three signed path limits
+- Two-slot potentials remove the variable batch penalty
+- A smaller all-divisor sieve schedule
 
 </details>
 
