@@ -1,6 +1,6 @@
 # Prime Grid and the search for a 100-million-digit prime
 
-[Search milestones](https://lucronn.github.io/prime-grid/milestones/) · [Main search tracker](research/README.md) · [Live dashboard](https://lucronn.github.io/prime-grid/) · [Experiment log](PROGRESS.md) · [Commit history](https://github.com/lucronn/prime-grid/commits/main/) · [Dashboard checks](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
+[Search milestones](https://lucronn.github.io/prime-grid/milestones/) · [100M digits](https://lucronn.github.io/prime-grid/digits/) · [Main search tracker](research/README.md) · [Live dashboard](https://lucronn.github.io/prime-grid/) · [Experiment log](PROGRESS.md) · [Commit history](https://github.com/lucronn/prime-grid/commits/main/) · [Dashboard checks](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
@@ -13,6 +13,10 @@ The timeline follows the initial Mersenne shortlist, tests of prediction models 
 In two trials on an NVIDIA T4, cooperative squaring used **15.44% and 10.38% less time** than the paired controls. At the same modeled chance of discovery and proof, that reduced the projected cost from 125,908 to 113,262 T4-years. The one-year goal remains open. [Timings and assumptions](PROGRESS.md#matched-search-cost) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
 
 ## Explore the grid
+
+Select **100M digits** to explore the decimal expansion of the unverified Mersenne candidate $2^{332268407}-1$. Its 100,022,758 digits run left to right in 10,000 columns. Scroll or pinch to zoom, drag to pan, and double-click to read a digit. **Fit all** shows the entire range. Below one device pixel per cell, the viewer samples the upper-left digit of each block. **Go to digit** uses positions starting at 1. [Full number](https://lucronn.github.io/prime-grid/digits/) · [Digit 100,000,000](https://lucronn.github.io/prime-grid/digits/?digit=100000000)
+
+### Prime patterns
 
 What happens to a straight line of primes when a grid gets one column wider? In the example below, the line flips direction. The same six primes still appear in the same order.
 
@@ -35,14 +39,21 @@ This scan finds **405 recurring prime sequences** across eight layouts. The long
 
 ## How it works
 
-- **Rendering.** The default layout spans 32,767 × 32,767 cells. Two mirrored sequences meet at 1 and extend to 536,838,145. A segmented sieve computes the visible cells. Below 1× the canvas shows density, sampled for custom widths.
+- **Rendering.** The default layout spans 32,767 × 32,767 cells. Two mirrored sequences meet at 1 and extend to 536,838,145. A segmented sieve computes the visible cells. Below one device pixel per cell, each block shows the color of a reproducible sample. Selecting the block reveals its sampled integer.
 - **Interaction.** Pin a number, change the width, or drag bands to compare rows, columns and diagonals. Pink lines connect consecutive composites and stop at each prime or 1.
 - **Search.** A Web Worker scans a 180 × 120 window at each width and groups matches by their actual prime values. The band scanner packs primality into bits and counts overlapping positions with word operations.
 - **Verification.** A browser test drives the same controls as a visitor. Python independently checks the primes, spacing and endpoint counts. GitHub Pages publishes the viewer after the checks pass. [Test source](tests/check_dashboard.py) · [Workflow](.github/workflows/pages.yml)
 
 ## Run locally
 
-Download the [project archive](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip), extract it and open **Explore Prime Grid.html** in a browser. The file includes its scripts, fonts and overview image. The grid and both scanners run offline. Open **milestones/index.html** for the timeline with a saved snapshot of ledger activity.
+Download the [project archive](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip), extract it and open **Explore Prime Grid.html** in a browser. The file includes its scripts and fonts. The grid and both scanners run offline. Open **milestones/index.html** for the timeline with a saved snapshot of ledger activity.
+
+GitHub Pages builds the decimal tiles with GMP at deployment. For offline access, run these commands from the project folder with a C compiler and the GMP development library installed, then open **digits/index.html**. On Apple Silicon with Homebrew, add `-I/opt/homebrew/include -L/opt/homebrew/lib` to the compiler flags.
+
+```sh
+cc -O2 -std=c11 digits/build.c -lgmp -o /tmp/prime-grid-tiles
+/tmp/prime-grid-tiles digits/tiles
+```
 
 The optional **Prime Grid with Astra.command** launcher uses Python 3 and a signed-in `codex-astra` CLI at `~/.local/bin/codex-astra` on macOS. It starts a local server. Clicking **Find with Astra** sends a small sample of grid coordinates and candidate patterns for analysis. The viewer verifies suggested shapes against the sieve.
 
@@ -52,6 +63,7 @@ To run the checks in a Python virtual environment, use
 python3 -m pip install playwright==1.59.0
 python3 -m playwright install chromium --only-shell
 python3 tests/check_dashboard.py
+python3 tests/check_digits.py
 ```
 
 The embedded Inter and IBM Plex fonts include their SIL Open Font License notices in the viewer.

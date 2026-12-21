@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1b">
+  <title>100 million digits · Prime Grid</title>
+  <meta name="description" content="Explore all 100,022,758 decimal digits of the Mersenne candidate 2^332268407 − 1. Zoom from the entire number to individual digits.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Project">
+    <a id="back" href="../">← Prime patterns</a>
+    <a href="https://lucronn.github.io/prime-grid/milestones/#candidate-screen">Search milestones ↗</a>
+  </nav>
+  <header>
+    <div class="candidate">
+      <h1 aria-label="Two to the power 332,268,407 minus one">2<sup>332,268,407</sup> − 1</h1>
+      <div>100,022,758 digits<br><span>Unverified prime candidate</span></div>
+    </div>
+    <div class="jump">
+      <form id="jump">
+        <input id="position" type="text" inputmode="numeric" autocomplete="off" placeholder="Go to digit" aria-label="Digit position from 1 to 100,022,758" required>
+        <button type="submit" aria-label="Go to position">→</button>
+      </form>
+      <button id="first">First</button>
+      <button id="last">Last</button>
+    </div>
+  </header>
+  <div class="bar">
+    <div id="legend" aria-label="Colors by digit"></div>
+    <div class="controls">
+      <button id="minus" aria-label="Zoom out" title="Zoom out">−</button>
+      <input type="range" min="0" max="1000" value="0" id="slider" aria-label="Zoom level">
+      <button id="plus" aria-label="Zoom in" title="Zoom in">+</button>
+      <output id="scale" aria-label="Pixels per digit"></output>
+      <button id="read">Read digits</button>
+      <button id="fit">Fit all</button>
+    </div>
+  </div>
+  <section id="stage" aria-label="Decimal digits">
+    <canvas id="grid" tabindex="0" aria-label="Candidate digits in reading order. Scroll or pinch to zoom, drag to move, click to select, double click to read. Arrow keys move by digit or row."></canvas>
+    <div id="error" role="alert" hidden>
+      <span>Digit data unavailable.</span>
+      <button id="retry">Retry</button>
+      <a href="https://lucronn.github.io/prime-grid/digits/">Open hosted viewer ↗</a>
+    </div>
+  </section>
+  <div class="summary">
+    <strong id="count"></strong>
+    <span id="detail"></span>
+    <span id="loading" role="status"></span>
+  </div>
+  <footer>
+    <div>
+      <strong id="selection"></strong>
+      <div id="coords"></div>
+    </div>
+    <div id="excerpt" aria-label="Digits near selection">
+      <span id="before"></span><mark id="current"></mark><span id="after"></span>
+    </div>
+    <div class="hint">Scroll or pinch to zoom · Drag to pan<br>Double-click to read a digit</div>
+  </footer>
+</main>
+</body>
+</html>

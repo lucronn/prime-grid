@@ -4,6 +4,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import select
 import signal
 import socket
@@ -195,7 +196,18 @@ class Dashboard(BaseHTTPRequestHandler):
         self.send_body(code, body, "application/json")
 
     def do_GET(self):
-        if self.headers.get("Host") != self.server.host or urlsplit(self.path).path != "/":
+        if self.headers.get("Host") != self.server.host:
+            return self.send_error(404)
+        path = urlsplit(self.path).path
+        if re.fullmatch(r"/digits/(?:index\.html|viewer\.js|style\.css|tiles/(?:1|2|4|8|16)-\d-(?:\d|10)\.js)", path):
+            asset = VIEWER.parent / path[1:]
+            types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
+            try:
+                body = asset.read_bytes()
+            except OSError:
+                return self.send_error(404)
+            return self.send_body(200, body, types[asset.suffix] + "; charset=utf-8")
+        if path != "/":
             return self.send_error(404)
         try:
             viewer = VIEWER.read_bytes()

@@ -64,7 +64,8 @@ def check_runs(result):
 
 def check_milestones(page):
     """Check the matched projection, its timing evidence and mobile navigation."""
-    assert page.locator(".brand-title a").get_attribute("href").endswith("/prime-grid/milestones/")
+    milestones = page.get_by_role("link", name="Milestones")
+    assert milestones.get_attribute("href").endswith("/prime-grid/milestones/")
     page.goto((ROOT / "milestones" / "index.html").as_uri())
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("10.04%")

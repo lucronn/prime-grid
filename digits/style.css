@@ -1,0 +1,145 @@
+:root {
+  color-scheme: dark;
+  --bg: #080f1b;
+  --panel: #101d2e;
+  --edge: #293a50;
+  --white: #f5f8ff;
+  --muted: #a7b9d1;
+  --teal: #44e8d0;
+  --mono: Plex, "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--white); font: 14px/1.45 Inter, system-ui, sans-serif }
+main {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 510px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(14px, 2.25vw, 44px);
+}
+a { color: var(--teal); text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: 4px }
+nav, header, .bar, .candidate, .jump, form, .controls, #legend, .summary, footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav, header, .bar, footer { justify-content: space-between }
+nav { padding-top: 15px; font-size: 13px }
+nav a:last-child { color: var(--muted) }
+header { padding: 14px 0 18px; border-bottom: 1px solid var(--edge) }
+.candidate { gap: 22px }
+h1 { margin: 0; letter-spacing: -.055em; font-size: 40px; line-height: 1.2; font-weight: 600 }
+sup { font-size: .54em; vertical-align: .85em; letter-spacing: -.035em }
+.candidate div { border-left: 1px solid var(--edge); padding-left: 22px }
+.candidate span, #coords, .hint, .summary { color: var(--muted); font-size: 13px }
+.bar { padding: 13px 0 }
+input, button { font: inherit; color: inherit; min-width: 0 }
+button, form {
+  height: 36px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  padding: 0 13px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+button { cursor: pointer; font-weight: 600 }
+button:enabled:hover, form:focus-within { border-color: #5c7b9d; background: #192940 }
+button:disabled { opacity: .45; cursor: default }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px }
+form { padding: 0 2px 0 12px; gap: 2px }
+form button { background: transparent; border: none; height: 30px; padding: 0 8px; font-size: 18px }
+#position { border: 0; background: transparent; outline: none; width: 125px; font: 14px var(--mono) }
+#legend { gap: 6px }
+#legend span, mark {
+  font: 600 14px/28px var(--mono);
+  width: 28px;
+  border-radius: 4px;
+  text-align: center;
+}
+#legend span:first-child { box-shadow: inset 0 0 0 1px #42546a }
+#minus, #plus { font: 21px/1 system-ui, sans-serif; width: 36px; padding: 0 }
+#slider { width: clamp(80px, 12vw, 205px); accent-color: var(--teal); cursor: pointer; margin: 0 }
+#scale { width: 60px; text-align: center; font: 13px var(--mono) }
+#fit { background: #103530; border-color: #21655d; color: var(--teal) }
+#fit[aria-pressed=true] { background: var(--teal); color: #062423 }
+#stage { flex: 1; position: relative; background: #040912; box-shadow: 0 0 0 1px var(--edge) }
+canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+canvas.drag { cursor: grabbing }
+#error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: min(280px, 95%);
+  padding: 18px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--bg);
+}
+#error span { display: block; margin-bottom: 12px }
+#error button { margin-right: 8px }
+.summary { padding: 10px 0; flex-wrap: wrap; gap: 4px 18px }
+#count { color: var(--white); font-weight: 400 }
+#loading { margin-left: auto; color: var(--teal) }
+footer { gap: 16px; min-height: 79px; border-top: 1px solid var(--edge); padding: 12px 0 15px }
+#selection { font: 16px var(--mono) }
+#coords { margin-top: 3px }
+#excerpt { display: flex; align-items: center; gap: 6px; font: 17px var(--mono); letter-spacing: .06em }
+#before, #after { width: 11ch; color: #b9cde6 }
+#before { text-align: right }
+mark { font-size: 17px; line-height: 32px }
+.hint { text-align: right }
+@media (max-width: 945px) {
+  .hint { display: none }
+  #legend { gap: 4px }
+  #legend span { width: 22px; line-height: 25px }
+  .controls { gap: 6px }
+  .candidate { gap: 12px }
+  .candidate div { padding-left: 12px }
+  h1 { font-size: 33px }
+  button { padding-inline: 10px }
+}
+@media (max-width: 745px) {
+  main { min-height: 555px }
+  nav { padding-top: 10px; font-size: 12px }
+  header, .bar { flex-direction: column; align-items: stretch; padding: 11px 0 }
+  .candidate, .controls, #legend { justify-content: space-between }
+  .candidate div { border: 0; padding: 0; font-size: 13px; text-align: right }
+  .candidate span { font-size: 11px }
+  .jump, .controls { gap: 6px }
+  form, #position, #slider { flex: 1 }
+  #position { width: 100%; font-size: 16px }
+  #legend span { width: auto; flex: 1; font-size: 12px; line-height: 22px }
+  #scale { width: 53px; font-size: 12px }
+  #minus, #plus { width: 32px }
+  button { font-size: 12px; padding-inline: 8px }
+  .summary { font-size: 11px; gap: 3px 12px; padding: 8px 0 }
+  #loading { position: absolute; right: 18px; background: var(--bg); padding-left: 7px }
+  footer { gap: 9px; padding: 8px 0 12px; flex-direction: column; align-items: stretch }
+  footer > div:first-child { display: flex; justify-content: space-between; align-items: baseline }
+  #selection { font-size: 13px }
+  #coords { font-size: 11px }
+  #excerpt { font-size: 15px; justify-content: center }
+}
+@media (max-width: 375px) {
+  h1 { font-size: 27px }
+  .candidate { gap: 6px }
+  nav, .candidate div { font-size: 11px }
+  .candidate span { font-size: 10px }
+  .controls { gap: 4px }
+  #scale { font-size: 11px; width: 43px }
+  #coords { font-size: 10px }
+  #selection { font-size: 12px }
+}
