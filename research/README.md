@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,023 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,028 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 06:58:23 UTC |
+| Pattern research ledger | 2026-12-21 07:09:16 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Dropping 1,000 private left GFN seeds | 1 | 1 | — |
+| 2026-12-21 | Two-position sign bounds for weighted GFN height | 1 | 1 | — |
+| 2026-12-21 | Full GFN transitions with validated wide checkpoints | 2 | 2 | 2.78 / 3.05 · 2.72 / 3.03 |
+| 2026-12-21 | Reassigning shared GFN states at every square | 1 | 1 | 2.82 / 2.94 · 3.62 / 3.71 |
+| 2026-12-21 | Enlarging the first four valuation prefixes | 0 | 1 | 3.18 / 3.33 |
 | 2026-12-21 | Eleven-field phase budgets on the original GFN order | 1 | 1 | 1.45 / 1.47 |
 | 2026-12-21 | Matching high and low bits with formal product symbols | 1 | 1 | 1.38 / 1.53 · 22.09 / 23.17 |
 | 2026-12-21 | Eleven-field generalized Fermat arithmetic replicated on two T4 runs | 1 | 1 | 2.67 / 2.94 |
 | 2026-12-21 | Aggregate oriented symbols and formal factor counts | 1 | 1 | — |
 | 2026-12-21 | First-prime blocks and nested GFN recovery caps | 1 | 1 | 1.83 / 1.85 · 3.24 / 3.35 |
-| 2026-12-21 | Deterministic quartic panel and sparse local exclusions | 1 | 1 | — |
-| 2026-12-21 | Neighboring shifts on private GFN axes | 1 | 1 | 2.94 / 2.97 |
-| 2026-12-21 | Connected eleven-field CUDA arithmetic and device trial | 1 | 5 | 8.00 / 8.68 · 15.92 / 16.81 |
-| 2026-12-21 | All small-prime-power characters on every GFN axis | 1 | 1 | — |
-| 2026-12-21 | Inverse-height credit on the cost-ordered GFN list | 1 | 1 | 1.51 / 1.53 · 2.86 / 2.91 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 68 | 66 | 88 |
+| [2026-12-21](INDEX.md#2026-12-21) | 73 | 71 | 93 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |

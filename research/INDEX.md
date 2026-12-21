@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>68 entries</summary>
+<summary>73 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -77,6 +77,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Eleven-field generalized Fermat arithmetic replicated on two T4 runs
 - Matching high and low bits with formal product symbols
 - Eleven-field phase budgets on the original GFN order
+- Enlarging the first four valuation prefixes
+- Reassigning shared GFN states at every square
+- Full GFN transitions with validated wide checkpoints
+- Two-position sign bounds for weighted GFN height
+- Dropping 1,000 private left GFN seeds
 
 </details>
 
