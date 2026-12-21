@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>373 entries</summary>
+<summary>378 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -382,6 +382,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Five words are necessary at the current carry interface
 - Paired root errors permit centered columns in both directions
 - Sanity check of column arithmetic and placement costs
+- The forward and inverse middle fit in the original fields
+- Fewer native visits, longer spacing and a bound on reordering
+- An exact gap matching beats the adjacency target and fails on delays
+- Centered arithmetic through a second square and the worker exit
+- Exact scheduling with live producer delays
 
 </details>
 
