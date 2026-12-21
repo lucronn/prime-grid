@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>330 entries</summary>
+<summary>335 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -339,6 +339,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Two binary replies and the cost of the hidden coefficients
 - Removing 48 selections and checking the 50% estimate
 - Adaptive rank masks on merged Gaussian sections
+- Exact triangular endpoints and a larger projected square filter
+- Sanity check against the original T4 arithmetic and budget
+- Shared discriminants and a direct prime bit
+- Sanity check of the six-field and five-field conversion
+- Sparse degree lists and translated coordinate strips
 
 </details>
 
