@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>124 entries</summary>
+<summary>129 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -133,6 +133,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Rectangular mixed checks with a terminal correction
 - Rounded signed roots win two interleaved T4 comparisons
 - Streaming a corrected GFN power across the last mixed bit
+- Fixed words and interrupted wide-image reuse
+- The square predecessor and generic point tests
+- Testing every split quadratic sign after the half power
+- Two actual list bases revise the rounded T4 estimate
+- Smaller rounding tables cut T4 preparation time
 
 </details>
 
