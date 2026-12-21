@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>281 entries</summary>
+<summary>283 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -290,6 +290,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Validating the split schedule at full arithmetic width
 - Contracting the exact cost of the odd-square walk
 - Periodic circle tests and direct coefficient limits
+- Choosing paid jobs after the last screen and inverting the circle query
+- Charging substitutions by their actual bit cost
 
 </details>
 
