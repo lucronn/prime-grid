@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>195 entries</summary>
+<summary>197 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -204,6 +204,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Complete screens using 314 starting powers
 - Gaussian Mersenne proof, ranking and paired supply
 - Compatible five-column inverse and signed product pruning
+- A 419-issue schedule for the fixed signed graph
+- Eight-term square on two T4 allocations with repeated controls
 
 </details>
 
