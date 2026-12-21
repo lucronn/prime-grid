@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>271 entries</summary>
+<summary>274 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -280,6 +280,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Adaptive screening with noisy binary observations
 - Matched prefixes and a single circle coefficient
 - Testing adaptive screening on cubic character observations
+- Angular parity can detect every two-prime composite
+- Shared powers cut T4 screening time by 25.12%
+- An all-factor parity criterion for high shifts
 
 </details>
 
