@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,306 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,311 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 20:12:20 UTC |
+| Pattern research ledger | 2026-12-21 20:24:19 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Can whole-modulus equality reject composites early? | 1 | 0 | — |
+| 2026-12-21 | Can many exceptional local witnesses replace the seed power? | 0 | 0 | — |
+| 2026-12-21 | Preparing the next job while a short repair runs | 0 | 0 | — |
+| 2026-12-21 | Authorizing a repair after an interrupted disk write | 0 | 0 | — |
+| 2026-12-21 | Tile handoffs, checkpoint arithmetic and cost sanity check | 6 | 0 | — |
 | 2026-12-21 | Reusing a verified half of a rejected span | 0 | 1 | — |
 | 2026-12-21 | Four-slot carry and discovery cost sanity check | 3 | 0 | — |
 | 2026-12-21 | Adaptive screens, failed-row feedback and a signed upper sieve | 0 | 2 | — |
 | 2026-12-21 | Lifting certificates and the limit of a short local witness | 0 | 1 | — |
 | 2026-12-21 | Two later sign samples on one chronological likelihood | 0 | 1 | — |
-| 2026-12-21 | Raw held tile and direct comparison with the timed control | 1 | 1 | — |
-| 2026-12-21 | How much of the sign deficit is sampling noise | 1 | 1 | — |
-| 2026-12-21 | Summing all protected sign and count likelihoods | 0 | 1 | — |
-| 2026-12-21 | Continuing a joint likelihood through a wider screen | 1 | 1 | — |
-| 2026-12-21 | Nonuniform ranking on real norm lines | 4 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 351 | 341 | 426 |
+| [2026-12-21](INDEX.md#2026-12-21) | 356 | 348 | 426 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |

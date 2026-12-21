@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>351 entries</summary>
+<summary>356 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -360,6 +360,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Adaptive screens, failed-row feedback and a signed upper sieve
 - Four-slot carry and discovery cost sanity check
 - Reusing a verified half of a rejected span
+- Tile handoffs, checkpoint arithmetic and cost sanity check
+- Authorizing a repair after an interrupted disk write
+- Preparing the next job while a short repair runs
+- Can many exceptional local witnesses replace the seed power?
+- Can whole-modulus equality reject composites early?
 
 </details>
 
