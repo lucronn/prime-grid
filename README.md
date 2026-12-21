@@ -1,6 +1,12 @@
-# Prime Grid
+# Prime Grid and the search for a 100-million-digit prime
 
-[Open the live dashboard](https://lucronn.github.io/prime-grid/) · [Experiment log](PROGRESS.md) · [Commit history](https://github.com/lucronn/prime-grid/commits/main/) · [Builds and checks](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
+[Main search tracker](research/README.md) · [Live dashboard](https://lucronn.github.io/prime-grid/) · [Experiment log](PROGRESS.md) · [Commit history](https://github.com/lucronn/prime-grid/commits/main/) · [Dashboard checks](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
+
+Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
+
+**Follow the research.** The tracker follows the Mersenne search report and the prime pattern research ledger. It records new topics, reported timings and conditional cost estimates. The experiment log explains specific results, including a prediction method that lost to a cheaper sieve. [Latest activity](research/README.md) · [Research index](research/INDEX.md) · [Results and assumptions](PROGRESS.md#prime-shortcut-research)
+
+## Explore the grid
 
 What happens to a straight line of primes when a grid gets one column wider? In the example below, the line flips direction. The same six primes still appear in the same order.
 

@@ -1,0 +1,1295 @@
+# Prime shortcut research index
+
+[Research overview](README.md) · [Direct search topics](#direct-search-topics)
+
+Entries use the dates recorded in the research ledger. Expand a day to browse its headings in journal order.
+
+## 2026-12-21
+
+<details>
+<summary>62 entries</summary>
+
+- One displacement covers every odd GFN base
+- Wide GFN screening on the T4
+- Capping the expensive GFN screen at a fixed budget
+- Witness signs cannot concentrate the one-year GFN list
+- Faster full-width GFN squares on two T4 assignments
+- Resolution needed even with perfect GFN group counts
+- Sensitivity of the new GFN square price
+- A near-optimal quota bound under the prior square price
+- A shared time budget for two GFN witnesses
+- Integrated T4 arithmetic, checks and recovery
+- Seven checks and a fixed retry budget
+- Leading bits of the preceding generalized Fermat power
+- Earlier generalized Fermat powers and local density
+- All odd multipliers on neighboring power levels
+- Full-width seven-check trial against nine joint checks
+- Two sparse codes and shared retry capacity
+- An order profile after matching the direct screen
+- Shared screening across 7,650,756 generalized Fermat inputs
+- Five divisions still suffice at shift 44
+- A clipped product strip with a one-word odd part
+- Retiling the six CRT columns at shift 48
+- Full-width shared GFN screen without an inverse
+- Reuse each prime component across the clipped list
+- Two-term square replicated at witness five
+- Converter and deferred inverse normalization on the full table
+- A bounded table and checked inverse per right batch
+- Exact mixed prefix lengths over the shallow inventory
+- Euler filter before the clipped GFN join
+- Bounding direct checks and lookup work in complete bands
+- Limits on sharing a complete GFN Euler exponent
+- Discovery protection with two direct checks
+- Hard retry limit with search-wide fault protection
+- Five direct GFN checks at the original risk limits
+- Matched two-check cost and pending GPU trials
+- Clipped first-prime risk and longest eligible jobs
+- Exact cost of dropping private left factors
+- Stopping inside the last GFN screening band
+- Two kernels per internal GFN square at full width
+- Sharp limit on global cyclotomic power shortcuts
+- First T4 measurement of the two direct checks
+- A short sufficient order proof at twice the GFN exponent
+- Production spacing for the two direct checks on the host
+- Five direct divisions for the doubled GFN carry
+- One local flag replaces five lazy quotient corrections
+- Rotations and adaptive witness exponents
+- T4 test of the last inverse reductions
+- Signed reciprocal carry on clipped and doubled GFN grids
+- Repricing the doubled screen and testing its full position
+- Shift-48 T4 retry
+- Prescribing 389-bit patterns in the long proof suffix
+- Exact budget using only total survivor moments
+- Four complete GFN schedules and a balanced two-grid benchmark
+- Cheapest surviving powers with price-prefix supply moments
+- Simultaneous moments for fixed GFN price prefixes
+- Fixing all quadratic characters on the doubled grid
+- Expected price-prefix supplies with arbitrary internal dependence
+- Eleven-field square with randomized rounding
+- How many prime-label moments support the GFN projection?
+- Inverse-height credit on the cost-ordered GFN list
+- All small-prime-power characters on every GFN axis
+- Connected eleven-field CUDA arithmetic and device trial
+- Neighboring shifts on private GFN axes
+
+</details>
+
+## 2026-12-20
+
+<details>
+<summary>449 entries</summary>
+
+- Reading an address at the first odd arm
+- One 64-bit result on a single contiguous row
+- Whole-stride matching and a power-of-two alternative
+- A single weighted coefficient with no address polynomial
+- Contracting the weighted factors before listing them
+- A single level with linear weights and exact alias removal
+- One complementary term and the cost of its partner
+- Endpoint cancellation in the translated inverse
+- One inverse and one possible slot across both branches
+- Complete odd periods and one ordinary cyclic sum
+- Shared leading bits for the real cut and slot
+- Splitting a start and reading three of four groups
+- Four simultaneous parity and address coefficients
+- Complementary blocks and the cost of omitting 96 bits
+- The full inverse and signed interval rejection
+- All rows in one product and a 74-bit precision bound
+- A 32-bit row calculation and two full substitutions
+- Transporting the signed lattice and its quadratic together
+- Certifying empty blocks and selecting from two bitmaps
+- A shared polynomial and false positive moment distributions
+- One exact coordinate and a finite turn determinant
+- Whole charts, a sharp prime-power sieve and three projections
+- Every short three-projection residue class can pass
+- Conditioned harmonic lattices and a polynomial for each turn
+- Folding signed charts and bounding reuse across radii
+- An exact trace over sibling charts and its precision cost
+- Rational traces, moving poles and the integer cut
+- Shared real rounding and the last affine carry
+- Five extra carry bits and changes inside equal real intervals
+- Complete primitive traces and one lattice across a packet
+- Two shared projections recover both coordinates
+- Exact shell sums and one missing shift after screening
+- Summing all low inputs and recovering a paired start bit
+- Exact prefix means and the change of a squared carry
+- Third-bit calibration and whole sums on screened starts
+- All four calibration bits from one initial root
+- Sine multiplicities, a binary carry series and two cubic cycles
+- One conic corner and a shared 15-bit Euclidean calculation
+- An eight-bit recurrence and the complete zero-intercept sum
+- Pairing every repeated diagonal at half the modulus
+- Repeated diagonal projections and a short-interval limit
+- Telescoping reflection words and reorienting all six moments
+- One-third boundaries, twisted carries and the exact joint rank
+- Folding low residues and testing a single coefficient
+- Recovering the final row from differences and known zeros
+- Inert-prime projections and a common period chosen after the draws
+- Random periods, signed support and the cost of short votes
+- Exact vote thresholds, joint phases and ordered selection
+- Arbitrary weights, rare jumps and selecting the highest score
+- Separate eligibility, ranking and two finalists
+- A polynomial of the earlier passes on the deeper path
+- Maximum additive score on the deeper proof path
+- Parity of short cyclic products and repeated prime diagonals
+- Finite differences for real XOR lists and whole bitmaps
+- One common turn guard for two independent packets
+- One product on the compatible degree residues
+- The actual interval of compatible horizontal indices
+- Larger direct flag segments and separate sieve class prices
+- Direct proof attempts with arbitrarily clustered primes
+- Optimal adaptive parity descent and the missing arithmetic
+- Fixed parity batches and the cost of giving up adaptivity
+- A single geometric word on each raw line
+- A shared finite correction to ordinary representation counts
+- Two geometric coefficients with one common phase
+- A whole-anchor recurrence fails for almost every slope
+- Exact blank and singleton promises also force high order
+- Eight deleted Euler factors and exact pair loss
+- A partially deleted index and any one missing lag
+- Binary sections of the projected circle reader
+- One cyclic product for both circle readers
+- Exact Hasse orders and forced output equations
+- Rank of the fully multiplied dyadic reader
+- Contracting the requested low digits first
+- Matched roots, carry suffixes and progression covers
+- Whole-row quadratic solve and full-wheel carries
+- Exact first carry descent and a two-bit classification
+- Synthesis on a single derivative ratio
+- A predictive ceiling with only 25 hidden bits
+- One exact scan for every high completion
+- Counting whole blocks with the fixed wheel
+- Counting by parity and filtering one scalar axis
+- Directly reading the product at the requested addresses
+- Clipped quadratic sums and shorter-wheel limits
+- Exact curvature corrections and sparse norm endpoints
+- A shared ternary root and ranking before a deeper sieve
+- Sharing two root walks and testing their joint ranking
+- Exact curvature, one universal polynomial and the signed clip
+- Pairing both root signs and testing complete conjugate products
+- One real sign as a bounded trace or one binary inverse
+- Both binary completions and an exact cost for one Fourier transform
+- One relative trace and the price of projecting before summation
+- Two complete middle intervals and 31 weighted responses
+- Filtering before a single tagged ternary trace
+- Exact address matching and a variance bound beyond the signed axes
+- A single cyclic CRT coefficient and a bound on parity cancellation
+- One triangular fifth power and the cost of replacing an interval
+- Recovering all positions from one signed difference
+- Exact aligned conics and the cost of the first binary section
+- Paired dyadic roots and the cost of reusing a complete prime screen
+- Two flags, one field code and the exact size of a real interval mask
+- Distinguishing the entire selected panel by 512 low bits
+- One shifted coefficient per flag or code on the three Gaussian rows
+- Prime selection from the full address by affine observations
+- Nonlinear address tests and a sieve that survives adaptive selection
+- Reading three rows by one theta integral and the cost of sampling it
+- One Jacobi window and two responses on a common quintic draw
+- One binary constant for 8,388,605 marks and a floor-only selection limit
+- Recovering a prime from truncated Möbius sums on the quintic draw
+- Eliminating one coordinate and testing grouped frequencies
+- Summing whole frequency classes on the guarded rows
+- A sparse reciprocal proof and one strike per sieve prime
+- A GRH prime supply with arbitrary clustering and a priced proof
+- Guarding 8,421,602 neighbors and summing one frequency class
+- A single 64-bit residue identifies both prime positions
+- Two floor sums per Gaussian row and a 26-bit recovery rule
+- One Mellin integral, shared heights and repeated signals
+- Entire high-word blocks from 25 Euler powers
+- Integrating the two cutoffs and balancing Gaussian rings
+- A complete bilateral product and actual prime offsets
+- One derivative and a finite angular filter for the full draw
+- A signed three-section with an exact recovery word
+- One exact lattice for every signed position in a row
+- The slope carry, exact polynomial packets and both real clips
+- Nine integrals and a common periodic kernel for each row
+- Complete denominators and the cost after combining equal radii
+- Both clips in one selector with a unique signed address
+- Two inert primes protect the normalized cyclic corner
+- Combining distinct radii by ternary residue
+- Pairing all signed ranks and evaluating the first endpoint sums
+- Actual survivors after reflection and signed rank summation
+- Summed rational frequencies and two ways to sample candidates
+- Shared low starts, even terminal queries and one proof
+- Drawing candidates by signed sums on disjoint blocks
+- Four real translates and a sieve on the first prime
+- Implicit signed sums and the cost of reading one start
+- Thin linear strips, a 23-bit transcript and residual parity
+- A single coefficient per bit and five adaptive probes
+- Single comparison bits, actual stream sizes and a shorter prime screen
+- A shorter joint address and a stopped site list
+- Fewer positions at fixed cutoff and a short random walk
+- Direct 15-bit replies and prices for staged screening
+- A shared cubic address and the cost of skipping arcs
+- Four-wise shared starts and a measured first-stage batch
+- Exact origin minima and sharing rows between segments
+- Ranking all 9,830,100 positions after the first screen
+- Physical section loads and cancellations at a chosen origin
+- Odd sections after every overlap and a priced omission
+- Nine wide products, 9,830,100 scores and the ranking test
+- A signed row decision, displaced phases and a matched spacing test
+- Regular norm coordinates and competing composite marks
+- One common rounding word per signed row
+- One low coordinate, the full wheel and two fixed ends
+- One common step and three-bit prefix counts
+- Five sums joined before row evaluation and a randomized screen
+- Exact shifted windows and the price of their joint character
+- Transposed interval queries and the remaining point sweep
+- Shared timelines, a single counter and a slower two-attempt schedule
+- Aligned rank differences and a two-strip decoder
+- First-hit forecasts, one-window simulation and two proof deadlines
+- Prime yield after disclosing the relative starts
+- Testing whether matching rows identify the same primes
+- One substitution for all the high coefficients
+- Pairwise strip scores, full hit panels and the third bitmap
+- Pooled winners, signed rank weights and whole-grid Boolean selection
+- The one-answer gap on all 56 guarded quartets
+- Trading one address bit for a second proof
+- Screening during proof and overlap scores after the early grid
+- Recovering translate bits with the original period
+- Timing the first wheel pass across 6,144 rows
+- Two shared conic filters and a 50-coefficient search
+- Equal-odds time savings and two picks from spacing
+- Decoding a wheel class and pricing the false survivors
+- Guarded M4 timing and a shorter independent proof replay
+- How many occupied ranks a two-site reader must handle
+- Restarted PRP proofs and target-width file costs
+- One wrapped progression and a 24-bit prime proposal
+- Paired guarded tests, candidate limits and mixed-radix parity
+- A shared trace and a lower bound after all signed cancellations
+- Checking at proof points and pricing delayed fault detection
+- Ordinary shared steps with two short bands and a 23-bit proposal
+- Full-width products, replay completion and proof-point coverage
+- Jointly rounding the short bands still leaves too many levels
+- A radix-five Mersenne transform and its addressable work
+- Full-size M4 comparison of the 31-bit channel at 10M and 11M
+- A smaller budget for certified searches on the ordinary panels
+- Two supplied-coordinate searches and a large partial-key obstruction
+- Exact inversion when all 19 rank bits are omitted
+- Simultaneous isolation under scattered changes to the intercept
+- Weighted 10M squares lose to stock PRPLL and expose a silent alias
+- One random start after collecting the occupied indices
+- Modular certificates for every gap in an ordinary inventory
+- Streaming and inventory prices with one machine-word denominator
+- Native 10M PRPLL saves time on M4 chains
+- Real clips, exact rank extrema and a rational square test
+- A simultaneous norm test and eleven 20-bit sums
+- Native 10M saves 11.79% through two checked M4 intervals
+- A 20-bit address from one ordinary count
+- Complete Dirichlet sums and smaller arithmetic rings
+- M4 gains survive GMP replay, two errors can evade one checksum
+- Two weighted evaluations separate every bounded pair of CRT errors
+- Quotient grouping and literal output traffic
+- Stopping the small-prime test at the cube root
+- Many-factor rough rates and eight primary attempts
+- Necessary bit lengths even with free masks
+- Complete 68-bit strike records have little ranking power
+- Much deeper strike histories still give little enrichment
+- T4 catches seven errors but spends more time on arithmetic
+- Joint disclosure still leaves eight guesses far below half
+- Paying for early sieving before a second calculation
+- Repacking surviving ranks before one proof
+- Shared slopes and a padded subset before the 20-bit sum
+- Two long inputs and independent rounded offsets
+- Exact rank across a split of the masked address
+- A tiled direct sieve lowers the 50% projection to 138,043 years
+- Long CUDA comparison and two-block detection
+- Queue timings reverse the preference between two direct sieves
+- How much can an exact reader discard after the early sieve?
+- Recovering either of two prime positions from short sums
+- Offsetting both coordinates and skipping triples
+- Removing the nonlinear mask from the requested reply
+- Interleaved T4 arithmetic wins both orders
+- Consecutive survivors and a stronger shuffled comparison
+- One cube for a consecutive parity
+- Ordered queries including the holes
+- A moving interval of triangular numbers
+- Designing the high rank and the ordinary quotient
+- Exact aggregates for dyadic norm constraints
+- A one-bit rank correction on the narrow line
+- A zero initial quotient on every recovery path
+- Three products certify a proof point
+- One word for all ranks of a panel
+- Three checks on the cost of acquiring the word
+- One dyadic stride shared by every panel
+- A terminal 9 can certify earlier proof points
+- One horizontal inverse for all panels
+- Skipping entire vertical lift blocks
+- Restoring the wheel above the common congruence
+- Test rank bits before lifting either coordinate
+- Direct checks at a second T4 exponent
+- Grouping adjacent vertical words
+- Replacing the sibling loop by a linear system
+- Reserving only 1,856 high bits for the wheel
+- One set of comparisons for multiple proof points
+- A linear wheel test using every high bit
+- Every rank in the same 100-million-digit band
+- Measuring the six-coordinate search
+- A weighted interval certificate for empty words
+- One shared rank slope and 17 panel offsets
+- Matched comparison with direct sphere traversal
+- At most six suspect spans in a failed group
+- Recovering all six coordinates by exact inversion
+- Three congruences and the complete local affine hull
+- Limits of splitting the local power curve
+- Joint energy bounds halve the low-word count
+- Paired T4 run beyond the predicted crossover
+- Sharp limit for six strips on the full ring
+- Cost of subdividing the annulus after seeing the low word
+- Provisional recovery inside a rejected proof span
+- Selecting with the entire high target
+- A global ranking limit across 20 coupled panels
+- Early detection with shared products and rolling checkpoints
+- Twelve adaptive middle-bit queries over the whole draw
+- A joint character estimate for many high-bit intervals
+- Exact M19 correction and a four-product radix five
+- One-word windows for the dense Euler witnesses
+- A native quadratic transform for compact reciprocal labels
+- T4 timing of the four-product transform and simpler line addressing
+- Parity recovery and the compact wheel census
+- Varying the exponent to supply a 6.375M square
+- Both signs supply the 6.3125M proof
+- Survival density failed to rank surviving primes in transfer
+- Six 11M configurations on one Colab T4
+- Quadratic descent lowers the required two-power order
+- Shared exponents with freshly sampled starting values
+- Limits on quarter shifts and full ray classes
+- Exact M19 correction for eight coefficients per bucket
+- Comparing the partial Euler endpoint to a known root
+- Early polynomial Jacobi signs
+- Seven independent binomial Jacobi checks before the last square
+- Eight-slot correction on a Tesla T4
+- Moving a Jacobi check three squares earlier
+- Independence for joint signs of many small factors
+- Full-width changing inputs with three exact transforms
+- Odd-order signs halfway through a direct proof
+- Two selected roots and mod-four cancellation
+- Sharp cost of returning dyadic blocks
+- Matched T4 result for the eight-slot correction
+- Certifying plain two-plane arithmetic from the inputs
+- Nonreciprocal folds and the cubic supply limit
+- Recovering two missing bits on the compact square
+- A 6M primary square for every signed 6.3125M slot
+- A tighter range bound and the cost of odd radices
+- Checking negative Mersenne results after arbitrary trajectory errors
+- Distributing a quadratic unit across the proof digits
+- Fixed-table random carries on the two-field Mersenne path
+- Exact sieve and matched calendars for Lucas multipliers
+- The new Lucas band falsifies equal local removal rates
+- Complete periods explain part of the Lucas parity gap
+- Native unsigned low carry and signed predecessor
+- Actual multiplier exposures and a reversal in the next band
+- How far can eight exact class counts take eleven tests?
+- The 6M quadratic-unit square misses every prime on the leading line
+- Eight paired M4 measurements of the 10M carry table
+- Adjacent residues and actual carries cannot decode the native 6M square
+- A shifted quartic and sharp interval recovery
+- Actual split quartics and the 101-point price reversal
+- Mixed quartic widths and one four-bit threshold table
+- Reflected GPU pairs lose the integrated comparison
+- Six shifts certify a shorter direct reciprocal square
+- Four adjacent coefficients suffice for local carries
+- A sixteen-exponent sieve from three binary fractions
+- Staggered quartic testing and the cost of empty slots
+- A short reciprocal panel with a finite supply guarantee
+- Three full-width paired Metal reduction trials
+- Testing the complete arithmetic chain
+- Short quartet releases and a new trial-prime band
+- A fixed-coset theorem and fresh quartic exposure
+- Tighter reciprocal supply and a fixed-shift square
+- A true-index tail bound and exact short quartic cycles
+- Larger wheels on 4,608 fresh trial primes
+- A calendar floor across arbitrary quartic release schedules
+- Streaming reconstruction and fewer transform products
+- Ending proof launches before the deepest sieve release
+- Fixed Jacobi signs and prime alternatives for quartic roots
+- A shorter reciprocal square with shared random rounding
+- Growing powers and the resolution of a sign-based oracle
+- Accuracy required of a noisy quartic presence classifier
+- Matched Metal implementations for 18M and 16M
+- Held-out prime yield of the growing signed witnesses
+- Exact errors for every global affine sign threshold
+- A linear ranking obstruction and exact quadratic memorization
+- The limit of within-exponent prime repulsion
+- A wider multiplier range at the same primary length
+- One input read across all three 16M fields
+- Aligned reduction without writing the inverse arrays
+- Shorter exposure reaches 133,710 modeled years at .50
+- Independent width and screening checks on the TF57 queue
+- A shallow start for deeper screening
+- Removing duplicate inverse columns with exact strip handoffs
+- A second bound and physical checks on all 19 releases
+- A 12-release schedule for the slower scan price
+- How GPU speed changes the screening choice
+- Fresh recoding and a worst-input width obstruction
+- Deterministic native squares on three fields
+- Weighted CRT fits the carry step but costs more in the CPU pilot
+- Scaled split radix on two full-size quartic channels
+- Deterministic transform lengths and the cost of five fields
+- Fewer multiplications in the nine-point square
+- A grouped five-field lift and signed digit conversion
+- Faster modular products on a full length quartic channel
+- GMP confirms full 100-million-digit modular squares
+- Grouped CRT loses despite fewer short products
+- At the measured square speed one M4 test takes years
+- All short bit patterns occur at the Euler midpoint
+- Two powers on the same Euler chain
+- Full 100,000,022-digit square measured on a Tesla T4
+- Deeper filtering at the measured T4 price
+- Compact powers on the signed quartic proof chain
+- A common initial power across 109,970,845 labels
+- Adjacent packing and fused outer rows cut T4 square time 41.64%
+- Rebalance the sieve after the faster square
+- Both multiplier parities share one quartic scan
+- Two parities with twice the phase allowance
+- Two further T4 rows repeat the full-square gain
+- Large corrections, both parities and the nine releases
+- Three input changes replace the top correction
+- Control the positive tail of the true quartic orbit index
+- Sparse exponent wheels have a conditional growth limit
+- Paired T4 comparison supports a small schedule gain
+- Finite ceiling for any common exponent wheel through 65,536 bits
+- The full TF17 wheel falls short even with five attempts
+- A second cubic sign nearly doubles quartic supply
+- One common translation of the finite TF17 strip
+- Joint TF18 survival across all 633 quartic rows
+- What individual phase projections can miss
+- Fusing two conjugate rows saves about 4% per square
+- First actual overlap and a strict TF19 gain bound
+- Conditioning later marginals on an entire deep sieve event
+- Sharing CPU work across the eight deliveries
+- What a shared deep ranking can learn from rare events
+- Every fixed sieve history through TF20
+- An exact large-sieve density covers every TF22 phase
+- Shorter field products confirmed on two T4 inputs
+- TF24 plus 17,130 adaptive high-prime observations
+- Which algebraic witnesses can skip a long prefix?
+- A quarter turn supplies the third rotation coefficient
+- The product gain transfers to 96 steps and the screening depth can follow it
+- Optimal shared scans for any contiguous delivery span
+- A 54-bit then 55-bit opening removes 2,001 proof slots
+- Carry emits the next transform's digits on two T4 inputs
+- Selective depth changes recover most of the CPU wait
+- Prime alternatives persist on exact signed-power progressions
+- A primitive two-square test and its required binary support
+- Three-product rotations win 16 T4 pairs on the short input
+- An exact three-count criterion with one shared physical cutoff
+- A prime-power obstruction for the full primitive series
+- Positive norms and all neighboring triples can coincide
+- Long T4 confirmation of three-product row rotations
+- The paired center is exact but loses all 16 GPU pairs
+- Linear contact estimate reaches the screened prime series
+- Exact degree and finite cancellation on all signed rows
+- Paired FFT16 passes exact checks and loses all 16 T4 pairs
+- One finite Gaussian walk for the whole signed band
+- Exponentially many occupied positions even after deep screening
+- Nine scalar products suffice and are minimal for a fixed paired square
+- The full occupied curve misses the requested coefficient
+- A physical exclusion for every Gaussian representation
+- An apparent 75% Gaussian bias disappears when counting visits
+- Sharing the paired rotations across frequencies
+- A sharp quarter of semiprime errors for one modular coefficient
+- Wider prime-search windows win all 768 fresh CPU pairs
+- Three ordinary coefficients isolate another squarefree prime class
+- A sharp limit on blind early GPU work
+- A shared third coefficient detects two more prime classes
+- A first GPU release with zero speculative tests
+- Three shared counts cover both orientations
+- Exact dependence limits for the 61-bit schedule
+- Exact coverage and cost for adaptive valuation masks
+- Three shears on the outer GPU rotations win 32 T4 pairs
+- Joint bridge and CPU timing with two opening widths
+- Adaptive modular boxes on each fixed quartic input
+- One comparison in each field addition and product
+- Whole radial counts and the best common ordering
+- Local integer values widen the Gaussian intervals
+- One-comparison T4 pilot wins all 16 pairs
+- Sharp determinant price for arbitrary residue partitions
+- A bound for each polynomial after arbitrary local restrictions
+- One comparison confirmed on both full-size T4 inputs
+- No shared Gaussian ordinate at any fixed physical height
+- A supplied even coordinate identifies at most one physical label
+- Folding three signs passed the short T4 test
+- Two timed transform ranges at comparable modeled odds
+- One partial ordinate covers all 67 million quartic labels
+- A single deep batch replaces 528,530 Mersenne tests
+- Long folded-sign confirmation and the repriced mixed plan
+- Free convex emptiness still requires exponentially many regions
+- Overlap at the original .506294409 score
+- Two-dimensional band overlaps on verified candidates
+- Two releases absorb slower independent proof replay
+- Two proof points per original Mersenne check
+- Quadratic density and a cheaper generalized Fermat portfolio
+- Joint early Euler tests after fixing power symbols
+- Partial supply and deeper generalized Fermat screening
+- First full-width mixed check and fault recovery on a T4
+- How selective would a one-year GFN ranking have to be?
+- One earlier signed digit and 1,848,279 additional GFN bases
+- One checked GFN endpoint with bounded fallback spending
+- Full GFN schedule, damaged check rows and bounded retries
+- Fused GFN scalar bounds and two bias failures
+
+</details>
+
+## 2026-12-19
+
+<details>
+<summary>235 entries</summary>
+
+- A complete triangular sum and the inverse series
+- Dilations, Hecke relations and actual rough labels
+- Exact sieve corrections and an odd answer on known composites
+- Odd after the full sieve, then a failed localization
+- An odd child modulo 27 and a direct construction
+- The order-nine screen, digit threshold and full proof class
+- The next digit rejects all four uniform screens
+- Singular rows, exact size and a conditional half-odds decoder
+- Pure power rows and a single terminal coefficient
+- A shrinking localization algorithm and fixed input ranks
+- An eightfold cubic reduction and a rank bound with both ends fixed
+- One rational coefficient for a complete screened progression
+- What the repeated digit reveals at the sampled address
+- One 48-bit answer for several starts and the cost of rescaling
+- A five-parameter product mask and exact tag cancellations
+- Twenty-three binary answers from one Euler product
+- Fixed strides and accepted rectangles
+- Short strides, a full accepted prefix and noisy answers
+- Forcing the odd row with 31 and a binary sign system
+- Both children modulo 32 and the first seven-bit center
+- Ten bits reproduced, fifteen conditional, sixteen too costly for this stock
+- One powered wheel prime, thirty bits reproduced
+- Why a complete dyadic table still needs localization
+- Narrow windows and an odd composite singleton
+- Distinct prime parts and an exact-order pair
+- Sharp parity threshold from a binary representation tree
+- One additional sign survives all representations
+- Small ternary orbits and the signed boundary
+- Seventeen shifts without evaluating a large row
+- Two deep survivors and a shorter deterministic test
+- Exact-order quartets fail at the deep endpoint
+- A 32nd bit with three intervening bits free
+- Overlapping masks and a second signed transfer
+- Computing billions of cell parities and testing descent
+- A shorter proof and a bounded TF45 scan
+- Allowing nearby prime flags to be correlated
+- Separating cells in the actual digit band
+- A complete raw group of 21,090,281 proof candidates
+- Matching both ends of the actual sign tree
+- A different count and a test of the distribution assumptions
+- Removing the color and mixing the two sign choices
+- Whole-path rank on reachable prefixes
+- All signed traces, including the missing third
+- An exact transfer at all heights
+- The exact binary weight of every Witt coefficient
+- All contents in the binary class polynomial
+- Two limits on simpler response data
+- Two proofs of the exact modular degree
+- Direct ordinary parity and the split pairs
+- A finite obstruction at the actual lag-21 address
+- Cancelling full progressions with the witness at five
+- Two transfers for the same signed groups
+- A shared 26-question plan conditional on omission costs
+- Pulling back the single parity with both coordinates restricted
+- A weaker loss assumption for the 26-question search
+- A signed addition law and cancellation in the actual product
+- Fixed-state shortcuts across heights
+- A 27-answer plan without a prime placement assumption
+- Exact dyadic costs and the 26-question boundary
+- Taking the last section before multiplying the relative masks
+- Two 26-answer plans with a bound on discarded primes
+- Exact cancellation of the transient at the last two children
+- Closed walks for the requested bit and an exact determinant law
+- Counting the continuation after a false mark
+- Cyclic runs and simultaneous signed exclusions
+- Conjugate spectral pairs and an exact index shift
+- Both central signs in one Cartier coordinate
+- Wider TF36 starts and the remaining square divisors
+- Removing the geometric shift and taking all differences
+- Actual summands in a split of the signed coefficient
+- A finite-state obstruction for individual signed answers
+- Summing the actual spectral pairs by Newton differences
+- A common cubic unit and the first index-dependent digit
+- One state for all outer weights and a period of 504
+- Pricing the 100,237,351-digit alternative
+- Limits of interpolation on the fourth powers
+- One trace for an addressed spectral sum
+- Interval sums and reusable endpoint bits
+- Fixed rational indices through successive scales
+- Unbounded interpolation loss even after summation
+- A uniform quotient rule and its first transient
+- The alternating phase is a derivative
+- First-order interpolation of the requested even slots
+- Reflection and a limit on higher-order interpolation
+- Which inputs are missing from a recurrence?
+- Mixed sections, marked walks and a symmetric trace join
+- Short spin labels and a sharp cost for a signed address
+- Primitive counts in every class and 24 conditional answers
+- Class selectors, simultaneous central cuts and conditioned signs
+- Primitive density, simultaneous trial screening and a limit on coarse predictions
+- Which signs can be summed before extracting the prime bit?
+- Exact precision of ordinary signed child differences
+- Removing the trial flags and streaming one exact parity
+- Lifting the real cycle and testing local cancellation
+- Skipping fixed-norm levels and pricing a two-layer parity
+- An ordinary divisor bit from two independent coordinates
+- Odd centers, signed neighbors and the cost of moving binary steps
+- Synchronized strikes, private row points and a schedule without preliminary strikes
+- Actual integer support and an uncorrected four-variable parity
+- Real ideal divisors, a reflected product and one 280-bit address
+- Forced split primes and a 105-bit quadratic answer
+- Counting the coupled shell and recovering an isolated lift
+- A full-row certificate at 52,677,882 low bits
+- Two field roots for all grid positions
+- Eight prefixes share a tangent on a fixed grid
+- What a parent parity can recover
+- A joint stopping bound and eight bits at the root
+- Shared wheel strides and isolated theta contributions
+- One 48-bit constant term for the whole wheel search
+- Shorter geometric recurrences and one positive theta series
+- A pure power-of-two alternative and a unary wheel coefficient
+- Binary sections and the complete weighted wheel word
+- Exact pairs, occupied positions and shorter high periods
+- Five adaptive forms and a two-block proof selection
+- Unweighted interval search and 404 single-row coefficients
+- Which wheel sections survive the low congruences?
+- Local signs, hidden lifts and one binary coefficient on the wheel
+- Cancelling low Hasse terms and compressing both matching coordinates
+- A scalar fourth root and the number of active terms after grouping
+- Decoding a proposed block and replacing it by one linear congruence
+- One signed linear sum for every slot on a row
+- Disjoint address checks after fixing the exact height
+- A global pair bound and a six-interval read
+- Unit transport and a regular bilinear block
+- One unary ladder and the cost of a full tilted sum
+- Pooling 172 starts and testing exact high carries
+- Terminal coefficients and the order of rational slope recurrences
+- Exact slope masks, rescaled coefficients and the limits of row prediction
+- A forced Hecke coefficient, one Laurent expression and the cost of expansion
+- Cyclic trace, active kernels and surviving nonzero square positions
+- One field coefficient for two shared square rows
+- One affine row and a bound on prime and false marks together
+- A joint lattice calculation and the cost of postponing the high digits
+- Solving an angular block with the high equation and the low digits
+- Full-word recurrences and adaptive local screening
+- Fixed rotations and a variable height with one square test
+- Whole-row residue and character screens
+- Recovering the multiplier from a centered integer
+- Two below a square and an exact primitive prime marker
+- Recovering the label from a coordinate and testing a split start
+- A density-only draw and short arithmetic progressions
+- What a common quadratic step actually shares
+- What survives a common dyadic section
+- A proof-ready affine wheel and two translated rows
+- Twenty-four short shifts with a controlled success event
+- Completing the mask and removing inert dilation
+- One reciprocal for the original norm sequence
+- Three checks on acquiring the reciprocal word
+- One finite dyadic circle with all 24 shifts
+- Solving an entire cube row from one coordinate
+- How many coordinate bits identify a point
+- A shared lookup and its missing input
+- Can cheap anchor information choose the residue?
+- Three limits on grouping by local norm tests
+- One polynomial for all completions of a shorter coordinate
+- Eight coefficients and a delayed constant
+- Reusing one equation at neighboring coordinates
+- Moving equations of every polynomial degree
+- Integer evaluations save one supplied bit
+- How much can a predictor learn from shared digits?
+- A stronger bound for full-list ranking and redraws
+- Long-range features beyond short summaries
+- One exact distance shared by 16,777,216 scores
+- Repeating one reflection on the original labels
+- Two cuts for exact rankings and shared profiles
+- Mixing the entire parity vector before selection
+- Sorting the full Walsh spectrum
+- Can the first proof reductions select a prime?
+- Jacobi signs of the proof traces, including redraws
+- Ranking both first-reduction signs on the whole grid
+- Removing one eighth of the exact norm mask
+- Halving the dyadic grid and pricing two trace-three paths
+- Direct screening to 63 bits with an actual root pilot
+- Overlapping the near-square sieve with deterministic tests
+- Shorter answers with a second sieve on the proposals
+- Twenty-three adaptive parity replies on the physical cube
+- Predicting a parity from almost the entire anchor
+- Translated parity answers on the physical window
+- Removing cyclic aliases by choosing the wheel
+- Recovering tag counts from two sums of genuine terms
+- Recovering addresses without estimating carries
+- One displacement, 13,987,640 labels and a nine-byte answer
+- A full unsigned word for the direct search
+- What the forward recurrence needs
+- Eliminating boundary labels before multiplication
+- One fixed product at three or four addresses
+- A full period with no unknown corner
+- The reciprocal and its missing high coefficients
+- One class for a projected quarter product
+- The ordinary and reflected product sums
+- Entire residue blocks and a lower bound on output traffic
+- Two empty bands with the same sieve primes
+- Consecutive floors and short intervals
+- Fitting only the weighted field value
+- Sparse residue classes and a measured decoder
+- What a parent knows about its children
+- Reading positive norm counts by three sums
+- Completing whole input periods inside the guards
+- Keeping the full odd stride
+- How many classes survive an additional affine test?
+- Solving a supplied class by two extrema
+- Full-wheel counts and exact addresses
+- Can choosing a representation improve the odds?
+- Sampling a true point with prescribed address bits
+- Curved norm lifts and the cost of finding a point
+- Choosing the norm direction before the dyadic slope
+- Counting every direction and prescribing bits on every row
+- Shared inverses and parity after cancellation
+- One-index arithmetic and weighted prime selection
+- Screening by high words and interior square bits
+- Arbitrary modular quadratics and two more direct sieve bits
+- Capped counts, paired forms and a bounded congruence obstruction
+- Tangential precision and exact agreement at a neighboring prime
+- Exact paired counts, two-bit localization and periodic errors
+- Twenty-three single prefixes, compressed inputs and active work
+- Selection after the common-divisor test
+- Ordered nonzero sums and a public 22-answer search
+- One divisor sum, complementary products and eight triple tests
+- Frequent publication and a deeper direct sieve
+- One half-divisor scan for both interval answers
+- Exactly 22 private replies with full public strike records
+- Sampling, three-stage selection and one fixed batch
+- Binary sections of the aligned geometric answer
+- Three common-stride rows and direct late sections
+- Occupied secants, polynomial clipping and rational summation
+- Which coordinate tests can sum a parity by boundary differences?
+- A joint signed scan and the cost of grouping its survivors
+- Primitive directions at final precision and a simultaneous pairing
+- Adaptive lines, projection costs and a sharp two-record bound
+- Split wheel primes in the simultaneous lift
+- A planar range query for a group of opposite points
+- Stopping the explicit two-list search
+- What survives a shorter norm period
+- One additional bit and two folded norm answers
+- One progression, one series and 23 scalar replies
+
+</details>
+
+## 2026-12-18
+
+<details>
+<summary>109 entries</summary>
+
+- Limits on partial digits and full-block ranking
+- What the weighted absorption curve can recover
+- 544,537 new exclusions and a six-query decoder
+- One divisor sum and the cost of finding matching rows
+- Summatory sharing and the cost of resolving adjacent endpoints
+- A 54.7% affine sample and exact costs for supplied divisors
+- Finite Heath-Brown products and the minimum anonymous sample
+- A fully pre-sieved Proth family with a 47-layer group parity
+- The lowest sections and an exact one-layer block
+- Four shorter coordinates and a bilinear condition
+- One coefficient for a signed group on the exact shell
+- A finite output bound after both constraints
+- Inverse Gram classes and output size at a prescribed slope
+- Prime concentration under partial input observations
+- Whole-input binary projections and nonlinear aggregates
+- Fixed-start completion and uniqueness at half precision
+- Recovering intermediate seeds and the limit of polynomial covers
+- Angle information, shared polynomials and a prime-specific bound
+- Fourier support, prime-bearing angles and exact moment collisions
+- Exact signed sums over compatible seed lifts
+- Exact sums on radial Fourier shells
+- Three theta series for the dyadic line sum
+- Quadratic projection and binary sections with carries
+- One polynomial for each odd direction orbit
+- A Gaussian product with one extra angular bit
+- Angular Hecke action and the cost of the odd level
+- A scaled prime bit and the singleton schedule
+- Exact cost of lifting the angular coefficient past parity
+- One row correction and rank on accepted sums
+- Uniform one-bit false bound at a fixed first coordinate
+- Coprime neighboring norms at a fixed first coordinate
+- A unique quaternion fraction and an exact denominator density
+- A finite auxiliary sphere with 4,423,680 directions
+- One direction and an alternate quadratic prime bit
+- Exact bits and guesses at a fixed coordinate
+- Four linear cones and the limit of Pell slices
+- A screened quartic with a known real witness
+- A sparse proof path and simultaneous power limits
+- Finite window supply and selection by parity
+- Exact interval formula and cost of a universal table
+- Private rows, exact cancellation and a deeper wheel
+- Complementary pairs near the square root
+- Indistinguishable composites and full first-query rank
+- How informative is a residue class?
+- Fixed imperfect marks and paid proof attempts
+- A deeper control and the price of 22 answers
+- Exact adaptive parity optimum on sparse flags
+- Optimal ternary queries and exact weights on the sparse quartic
+- Three locations from one product and a limit on shared factors
+- External products and polynomial gcd probes
+- A finite cube bound and a shorter signed search
+- Direct aggregate acquisition and a million-bit sieve
+- A fourth-power correction and a single binary coefficient
+- Ordinary parity on both widths and a 23-call search
+- Compressing the ordinary coefficient and testing symmetries
+- A six-wise draw within sixteen slots of independent sampling
+- Summing the quadratic phases of a whole scan
+- Direct binary extraction and finite-field remainders
+- Affine sampling within two slots of the six-wise threshold
+- Approximating the group answer and specializing to one draw
+- Approximate counts and a bound on actual prime selection
+- Nonlinear thresholds, comparisons and a shared square filter
+- A Proth line with an exact high-word fold
+- A full-word parity obstruction on both long lines
+- One complete ternary coefficient for 8,192 candidates
+- Shared wheel section and the 65,537 twist
+- Exact slope from 28 bits and limits of shortened checks
+- A determinant per low prefix and an inverse occupancy bound
+- Partial symmetries of the complete radius
+- Full-seed affine predictions and scattered seed bits
+- A determinant for modular inversions and analytic predictions
+- One odd trace and the cost of a linear recurrence
+- A triangular minor after splitting the seed in half
+- Finite divisor traces and a common orientation
+- Matching the high and low ends of a product
+- Approximating the two hyperbola endpoints
+- Exact product ranges and an unsigned cyclic sum
+- A square-root algorithm for one phase
+- One relative trace for the complete word
+- What survives after the sums and traces
+- Fewer residue products with exact character masks
+- The final scalar and the cost of combining the rows
+- Support after summing all signs, aliases and tags
+- Strict order through 104,125,000 trace steps
+- Fewer required batches and a full-width density test
+- Composite fixed coordinates and untwisted subset parity
+- The common binary section and one Gaussian source
+- Single-index Gaussian folds and global symmetries
+- A byte per batch and recovery from a short progression
+- Eight pooled answers with a signed pair decoder
+- From signed products to one progression of labels
+- Three whole words under one assumed density floor
+- Whole-core census and exact rank after the geometric sum
+- Approximating a pooled word from individual bits
+- What the split sieve reveals before a word is read
+- Repairing the signed arrays and preserving the pair law
+- Clean words without position-by-position corrections
+- Locating a mark with short binary answers
+- A 23-bit search with fixed intervals and a matching information bound
+- Seven window parities and two shared scans
+- One coefficient per reply and a digit rectangle
+- Enforcing copies by the actual theta zeros
+- Completing the central cut at 3 and 11
+- Whole rows, columns and Gaussian disks
+- Contiguous windows and a fixed cubic witness
+- A cube-root certificate and conditional density in every class
+- Four progressions without wraparound
+- A squared step, one octant and hidden start bits
+- Adaptive arcs, CRT signs and occupied prefixes
+
+</details>
+
+## 2026-12-17
+
+<details>
+<summary>72 entries</summary>
+
+- Exact boxes for billions of multipliers
+- Elliptic division and a full Eisenstein cube
+- The hidden shift has a degree-nine test
+- A ternary scalar and limits on quadratic sums
+- Cyclic products and a randomized ternary test
+- A 26-bit ordered-factorization criterion and short filters
+- One ordinary coefficient covers repeated factors
+- An exact valuation gap and two aggregate queries
+- 4,447 more target composites and the Jacobi order
+- Eight-byte divisor sum and a reached-query rank bound
+- One power product for up to two hits
+- Adjacent products and a free trial screen
+- Coding positions into an ordinary divisor sum
+- Recovering twenty labels from one collision count
+- Signed trace products and a reduction from factoring
+- Eight quadratic factors and a single ternary sum
+- Changed divisor indices and a screened Euler coefficient
+- Can diffusion prioritize primes or expose factors?
+- Lifting the signed sum to two continued-fraction cycles
+- Compressing the two paths for signed diffusion
+- Weighted gap counts stabilize at a known exponent
+- Exact gap transfer and a shared polynomial
+- Exact cancellation across signed diffusion paths
+- All branch histories and the cost of a shared equation
+- Reflection, filtered sections and an isolated coefficient
+- Three squares, auxiliary rotations and a binary recurrence
+- Carrying overlapping terms through the theta calculation
+- Every overlap, determinant grouping and common whole factors
+- Does discrete denoising replicate, and which exact diffusion terms can we sum?
+- Complete third contribution and 61 independent factor exclusions
+- Two independent evaluations of the full orbit sums
+- Weighted interval queries and a one-finalist search
+- Discrete diffusion and a faster interval calculation
+- Summing upper choices after evaluating the first row
+- A second equation and two unrestricted digits
+- Exact starting point and additional square offsets
+- Grouping the high costs for the first Proth label
+- Reducing a window of the first Proth calculation to three bits
+- Two simultaneous cancellations and a test for arbitrary cost words
+- Testing heat diffusion against an exact minimum and cancelling a third window
+- Grouping upper costs and testing whether the table stays small
+- Contracting actual paths through 83,048,196 scales
+- Diffusion on quadratic residues and a bound on final noise
+- Factoring the square height and summing three generations
+- One sign test for all four heights and the cost of summing subtrees
+- Cancelling whole slope classes in the strict divisor counts
+- Diffusion with perfect guidance and a four-height reflection
+- Eliminating mixed and endpoint sums in the signed diffusion calculation
+- A determinant-58 test on whole candidates and a fresh pool
+- Diffusion on the new quadratic pool and seven check bits
+- A first-layer test, two truncation budgets and 5,799 new exclusions
+- Diffusion from the known point and a shared product
+- Joint dyadic returns, complete slope groups and 231 new exclusions
+- Guided bit choices, exact order averages and 2,940,706 new exclusions
+- Inverting the direction test and compressing shifted GCDs
+- Diffusion on ten arithmetic phases and the cost of finding the right group
+- Shared factors, batch arithmetic and diffusion with noisy group answers
+- Direct extraction from the combined product and regular interval queries
+- Masked diffusion and direct searches for the quadratic interval
+- Exact prime counts from a narrow rational interval
+- Diffusion near the roots of the two-factor parity test
+- Large diffusion jumps, whole windows and 385 new factors
+- Shared lattices and a uniform exclusion for sparse windows
+- Neural diffusion on short Jacobi symbols and a new exact period
+- Diffusion on multiplicative signs and its full-size limit
+- Distinguishing identical diffusion inputs with a fixed polynomial
+- Testing diffusion on the degree-sixteen root condition
+- Strict prime residues and the cost of computing them
+- Compressing a heat sum and testing the missing terms
+- Fourier symmetry and six cubic root decisions
+- Diffusion on squarefree divisors
+- Computing a weighted hitting time and restricting the factors
+
+</details>
+
+## 2026-12-16
+
+<details>
+<summary>90 entries</summary>
+
+- Award conditions and baseline audit
+- Binary ranking fails the held-out comparison
+- Forced orders and algebraic exclusions
+- How much bias can survive in polynomial families?
+- A sharp obstruction for two square roots
+- Single-carry test resolved
+- All signed carries eliminated
+- Sharing a Proth chain across changing groups
+- Fusing steps in that same population
+- Can small prime powers compress a common checkpoint?
+- A finite bound on binary ranking at 100 million digits
+- Arbitrary reflected patterns
+- A deterministic negacyclic Proth certificate
+- Two-state witnesses and repeated rules
+- Two shifted terms in the common Proth chain
+- Sparse fractions and skipped powers
+- Adaptive modular screens on the wide binary interval
+- Power and Lucas order screens
+- Random elliptic curves combined with the order screens
+- A sufficient bit and a failed way to compute it
+- A single cyclotomic coefficient
+- Carry parity and the first detecting shift
+- Two small arguments and four quadratic signs
+- Quadratic sign recurrences and sampling
+- The analytic class-number product
+- Partial continued fractions across a whole block
+- A cyclotomic norm that would certify primality
+- Independent rotations of cyclotomic factors
+- Prime extraction by a signed lattice gcd
+- Distinct labels on failed exponentiations
+- Additive split proofs and fixed formulas
+- Binary rank of a multiplicatively invariant function
+- A high-order cycle bit
+- Testing one root count in a small field
+- Dense finite-field tables on failed inputs
+- A weighted sum for a whole screened block
+- One deterministic 50-bit position sum
+- A complete inverse table and a shared Lucas test
+- A pure binary step and the exact screened mask
+- Finite recurrences after both sums
+- Complete phase sums on the actual inverse graph
+- Primitive Pell representations and an affine lift
+- Sparse modular roots at the actual witnesses
+- One witness and the seventh Euler power
+- Prime diagonals at every binary ordering
+- Trace one and the cost of selecting it
+- The midpoint product on the actual TF28 mask
+- The order of the ideal over two
+- Two jumps in the class group and one residue
+- Square products at two ends of a polynomial
+- Square-root scale and independent translations
+- One random binomial per candidate
+- An exact binary cutoff and two scalar bits
+- Comparing two quadratic floors
+- A parity table of prime powers from one half theta sum
+- Excluding signed divisors and shortening independent verification
+- Conic signs and a permutation of all vectors
+- Limits of selecting by short random conic orbits
+- Compressed Jacobi probes and six shifts on the actual mask
+- Adaptive sign ranking on a wide minus progression
+- Long powers and the number of whole-modulus collisions
+- Telescoping order tests and an entire 256-bit family
+- Joint bounds for signs and adaptive gcd tests
+- A random cubic test and the time needed per parity
+- Testing shortened cubic products and fresh arguments
+- Reducing the arguments of the cubic test
+- Global cubic symbols and independent small bases
+- Predicting prime Frobenius with a 31-bit denominator
+- One nonlinear statistic and a guaranteed cubic pivot
+- Gaussian periods fix the formula but leave three components
+- Limits of transferring an auxiliary cubic root
+- Independent sign information and increasing retry limits
+- A scalar quartic trace and a second certificate
+- Signed roots, paid retries and a sixth-power certificate
+- Quotient certificates and shared multiplicative checks
+- Fixed short arguments and simultaneous sparse lifts
+- Bit access, arbitrary tables and short-prime packing
+- Fitting all coefficients after observing the bank
+- Compressing many roots into one residue
+- A fitted rational scale at every product
+- Paying for only the first successful position
+- Can a short conic orientation replace the first long power?
+- Lifting to odd powers and reducing the lattice
+- Real auxiliaries and the cost of filtering
+- Gauss completion and regularly spaced digits
+- Reconstructing the fraction from its carries
+- Carry words at two and the cost of finding one
+- Planting a sparse first root
+- Adaptive 128-bit pairs and uniqueness
+- Dense denominators and common multipliers
+
+</details>
+
+## Direct search topics
+
+These headings follow the order of the Mersenne report.
+
+- Current GPU estimate, December 20
+- Faster evaluation of the neighboring-address screen
+- Which terms can be skipped?
+- One sum over neighboring addresses
+- One interval per draw
+- Exact dyadic tests
+- Counting square residues
+- Shared subset calculation
+- Predicting where to sample
+- Sharing powers
+- Short Frobenius tests
+- Equivalent primality tests
+- Testing predictions
+- One-year selection target
+- Exact group counts
+- Proth group test
+- Proof costs
+- Exact group queries
+- Nonlinear group queries
+- Shared exponent calculation
+- Faster line enumeration
+- Other ways to share work
+- One coefficient for the screening bit
+- Mersenne screening
+- Sharing the Mersenne calculation
+- Shorter shared sum
+- Combining residue sums
+- Cancellation at prize size
+- Other reductions
+- One-year screening target
+- Selected Mersenne exponent
+- Inspector check
+- Quartic search cost
+- Shorter exact answers
+- Exact circle count
+- Sharing work across candidates
+- Limits on reuse
+- Earlier trial cutoff
+- Exact primality test
+- Tests for shared calculations
+- Certificate costs
+- Shared exponent
+- Locating a hit
+- Archived products
+- Companion forms
+- Paired grid
+- Current estimate
+- Paired proof timing
+- Compressed arithmetic
+- Companion signs
+- One-year target
+- Grid patterns
+- Other counting methods
+- Previous fixed-sign grid
+- Fixed-sign estimate
+- Screening speed
+- Limits of deeper screening
+- Grid contacts
+- Alternate tests
+- Original 40-bit screen
+- Original 40-bit estimate
+- Independent verification
+- Elliptic certificate
+- Batch experiment
+- Prediction check
+- Original sign test
+- Pattern checks
+- Other proof methods
+- Previous grid
+- Previous one-year target
+- Diagonal overlaps
+- Predicting primes
+- Shared calculations and proofs
+- Previous grid after the archive
+- Previous modeled threshold
+- Batch test
+- Pattern selection
+- Automatic proofs and reuse
+- Archive reuse
+- Shared calculations
+- Previous screen through 268,435,456
+- Previous estimate
+- Useful bands
+- Other families
+- Earlier checkpoint through 134,217,728
+- Earlier estimate
+- Grid overlaps
+- Early tests
+- Scan strategy
+- Other shortcuts
+- Earlier screen through 67,108,864
+- Estimate before the scan through 134,217,728
+- Group test
+- Sharing the long powers
+- Archive comparison
+- Grid patterns
+- Shared prime count
+- Earlier selective screen
+- Prediction check
+- Shorter prime test
+- Earlier screen through 16,777,216
+- Combined prime test
+- Pattern checks
+- Previous check at 8,881,216 survivors
+- Combining the tests
+- Other shortcuts
+- Shared powers
+- Other ways to read the grid
+- Earlier grid screen
+- Chance of a hit
+- Shared test
+- Original two-dimensional screen
+- Producing checkpoints
+- Archived screens and independent verification
+- Shared calculations
+- Eight composites excluded
+- Skipping intermediate steps
+- Shared group counts
+- Constructing the shared test
+- Joint prime tests
+- Limit on direct grid scans
+- Partial grid results
+- Sampling limit
+- Source calculation
+- Direct selection tests
+- Fifth-power tests
+- Dense grid update
+- December 19 dense grid
+- December 19 centered grid
+- December 19 fixed group search
+- December 19 quadratic family
+- December 19 coefficient search
+- December 19 paired screen
+- December 19 shared calculation
+- December 19 mirror check
+- December 19 low scales
+- December 19 direct calculation
+- December 19 full disk check
+- December 19 shared disk calculation
+- December 19 grid and timing check
+- December 19 disk grid
+- December 19 shifted grid
+- December 19 spacing on prize candidates
+- December 19 single-square experiment
+- December 19 related experiments
+- December 19 check on the proposed shortcut
+- December 19 ternary checks
+- December 19 grid sanity check
+- December 19 one-year limits
+- December 19 common base and deeper sieve
+- December 19 follow-up checks
+- December 19 shared low words
+- December 19 grid sanity check
+- December 19 binary grids
+- December 19 independent checks
+- December 19 diagonal candidate
+- December 19 combined periods
+- December 19 combined grid observations
+- December 19 compressed square counts
+- December 19 sanity check
+- December 19 shared square roots
+- December 19 spacing check
+- December 19 shared Euler test
+- December 19 divisor counts
+- December 19 quadratic grid
+- December 19 sanity check
+- December 19 selection cost
+- December 19 quintic norm generator
+- December 19 updated grid and group test
+- December 19 comparison at the same divisor limit
+- December 19 Bernoulli check
+- December 19 prime positions from Bernoulli digits
+- December 19 shared screens
+- December 19 grid sanity check
+- December 19 shared and sparse powers
+- December 19 compressed prime count
+- December 19 direct evaluation checks
+- December 19 screen through 2⁴¹
+- December 19 prediction and decoding checks
+- December 19 full screen through 2⁴⁰
+- December 19 pooled proof
+- December 19 grid and timing check
+- December 19 candidate and proof checks
+- December 19 shared divisors
+- December 19 overlap check
+- December 19 fourth-power search
+- December 19 fresh grid check
+- December 19 filter budget
+- December 19 sampling cost check
+- December 19 one-draw threshold
+- December 19 unweighted products
+- December 19 distinct-row check
+- December 19 two-round search
+- December 19 grid check
+- December 19 adaptive search
+- December 19 independent check
+- December 19 collective search
+- December 19 prediction tests
+- December 19 screening sanity check
+- December 19 shared prefixes and ranking
+- December 19 grid ranking check
+- December 19 shared primality tests
+- December 19 shared screening
+- December 19 Mersenne word tests
+- December 19 Prime Grid check
+- December 19 proof and search costs
+- December 19 sanity check
+- December 19 candidate selection
+- December 19 shared work
+- December 19 diagonal check
+- December 19 search costs
+- December 19 combined sweep
+- December 19 spacing check
+- December 19 shared calculation
+- December 19 sanity check
+- December 19 fixed spacing
+- December 19 shared calculations
+- December 19 grid check
+- December 19, 2026 UTC
+- December 16, 2026 UTC

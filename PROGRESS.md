@@ -1,8 +1,35 @@
-# Prime Grid experiments
+# Prime search and grid experiments
 
-[Try the dashboard](https://lucronn.github.io/prime-grid/) · [Latest changes](https://github.com/lucronn/prime-grid/commits/main/) · [Verification runs](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
+[Main search tracker](research/README.md) · [Try the dashboard](https://lucronn.github.io/prime-grid/) · [Latest changes](https://github.com/lucronn/prime-grid/commits/main/) · [Dashboard verification runs](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
 
-The December 18–19 entries draw on saved figures and the original dashboard. Git history starts with the first public snapshot on December 20, 2026.
+## Prime shortcut research
+
+The search aims to find and prove a prime with at least 100 million decimal digits. The working benchmark is a 50% chance within one year on a single NVIDIA T4. The public tracker follows two research journals. Git history for the grid began on December 20, 2026. The December 21 research import includes earlier entries under their original dates. [Browse the research chronology](research/INDEX.md)
+
+### December 21, 2026 · Does a neighboring shift help rank candidates?
+
+After an initial screen, the experiment ranked candidates by how often nearby shifts were divisible by small primes. It kept a quarter of each row. The two small test sets gave opposite signals. One returned 137 primes against 131.51 expected, the other 43 against 47.66 expected.
+
+On the larger panel, both methods selected 255,566 candidates from 1,024,462 survivors of a common screen. The outcome was survival through another 64 primes. The timings cover the extra scoring or sieving step.
+
+| Selection method | Survivors at the next screen | Extra CPU seconds |
+| --- | ---: | ---: |
+| Score nearby shifts | 241,397 | 0.1319 |
+| Screen with 24 more primes | 248,707 | 0.0822 |
+
+The direct sieve retained **7,310 more candidates** and used about **38% less CPU time** for that step. The research ledger reports an independent calculation that reproduced the counts. Survival here means that a number passed more small-factor checks. It still needs a primality test.
+
+### December 20–21, 2026 · How much work would discovery take?
+
+The December 20 Mersenne report projects 2,032,622 tests and 165,480 T4 GPU-years for a 50% chance before confirmation. It extrapolates a measured rate to larger inputs. A model that ranked historical candidates placed zero of twelve known winners in its first fourteen guesses.
+
+The December 21 generalized Fermat model estimates 110,115.26 T4 GPU-years for 1,659,085 jobs including proof, capped retries and independent replay. It assumes that shorter surviving candidates are more likely to be prime in inverse proportion to bit length. That assumption saves about 0.104% against the same model at constant bit length. A relative drop of 1,066 parts per million in the assumed prime rate erases the gain.
+
+These are projections for different candidate families and cost models. The one-year target remains open. [Follow subsequent research](research/README.md)
+
+## Prime Grid experiments
+
+The December 18–19 entries draw on saved figures and the original dashboard.
 
 ## December 20, 2026 · A reproducible width scan
 

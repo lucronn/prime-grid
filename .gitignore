@@ -8,6 +8,10 @@
 !/.github/
 !/docs/
 !/tests/
+!/research/
+/research/*
+!/research/README.md
+!/research/INDEX.md
 
 .DS_Store
 __pycache__/
