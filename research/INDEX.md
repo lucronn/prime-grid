@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>407 entries</summary>
+<summary>413 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -416,6 +416,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Absorb the inverse weights into the stored digit scales
 - Native no-spill result and the matched time threshold
 - Gap ranking, pooled quotas and the cost of a deeper screen
+- Ordered paths in the free power table model
+- Sparse and dense exact checks of the shifted carry
+- A single verified export word for fresh rounding
+- Public prediction after accounting for shared rows
+- Dense restart and the size of the redraw saving
+- How much information could replace a primary test?
 
 </details>
 
