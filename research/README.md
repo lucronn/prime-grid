@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,177 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,182 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 13:01:21 UTC |
+| Pattern research ledger | 2026-12-21 13:11:26 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Relaxed odd witnesses and a fragile 0.40% projection | 0 | 1 | 1.38 / 1.61 |
+| 2026-12-21 | Screening 5.76 million scale labels through 36 bits | 0 | 1 | 2.05 / 7.47 |
+| 2026-12-21 | Smooth rational scales supply a cheaper Gaussian screen | 2 | 1 | 1.08 / 1.84 |
+| 2026-12-21 | Replicated cooperative square cuts the matched campaign price by 10.04% | 3 | 3 | — |
+| 2026-12-21 | Tag separation rules out one fixed decomposition at 12 bytes | 0 | 1 | — |
 | 2026-12-21 | Sign folding reopens the 12-byte root table case | 0 | 1 | — |
 | 2026-12-21 | Coupled norm parities and the same list at every order | 0 | 1 | 1.20 / 1.45 |
 | 2026-12-21 | Combined smooth character filters with free large orders | 0 | 1 | — |
 | 2026-12-21 | Free quartic tags on any sparse final list | 0 | 2 | 3.62 / 4.13 |
 | 2026-12-21 | Two saved edges fit a single extra element per warp | 0 | 1 | — |
-| 2026-12-21 | Quartic filtering cuts edges but leaves all powered keys | 0 | 1 | 5.53 / 22.39 |
-| 2026-12-21 | Shared factors invalidate a 16-color survival model | 0 | 1 | — |
-| 2026-12-21 | Whole Gaussian pivot census through 36 split bits | 0 | 2 | — |
-| 2026-12-21 | Immediate retirement and selection after the final strike | 0 | 1 | — |
-| 2026-12-21 | Testing the effect of free additions and cancellations | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 222 | 186 | 279 |
+| [2026-12-21](INDEX.md#2026-12-21) | 227 | 190 | 286 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |

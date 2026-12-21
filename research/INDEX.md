@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>222 entries</summary>
+<summary>227 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -231,6 +231,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Combined smooth character filters with free large orders
 - Coupled norm parities and the same list at every order
 - Sign folding reopens the 12-byte root table case
+- Tag separation rules out one fixed decomposition at 12 bytes
+- Replicated cooperative square cuts the matched campaign price by 10.04%
+- Smooth rational scales supply a cheaper Gaussian screen
+- Screening 5.76 million scale labels through 36 bits
+- Relaxed odd witnesses and a fragile 0.40% projection
 
 </details>
 
