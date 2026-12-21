@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>155 entries</summary>
+<summary>159 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -164,6 +164,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Spacing of rotated quadratic matches with literal three
 - A trace criterion at one third of the exponent length
 - Complete rotation products of consecutive triples
+- Actual tripling carries over time and across digit cuts
+- Small residues give complete carry correlations
+- Reversing the tripling carries
+- A constant gap on every nonrotation
 
 </details>
 
