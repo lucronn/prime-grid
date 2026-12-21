@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>289 entries</summary>
+<summary>291 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -298,6 +298,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Split wins all 16 continuous pairs on shift one, replication pending
 - High-bin exclusions, one ordinary bit and joint job prices
 - Ordinary parity on complete intervals and product grids
+- Weighted octet input and exact byte carry
+- Twenty-three parity answers and a single nomination
 
 </details>
 
