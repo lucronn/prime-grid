@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>206 entries</summary>
+<summary>213 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -215,6 +215,13 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Matched high-band screening with five false full-key matches
 - Signed exposure in sixteen price strata per phase tariff
 - Three-slot GPU scratch for the signed inverse and carry
+- Twelve-word handoff and a scaled inverse alternative
+- One conclusive Euler witness for two Gaussian signs
+- Screening costs consume the apparent Gaussian gain
+- Cooperative T4 ring won all 48 slices but missed stability
+- Conjugate keys and exact Gaussian product inventory
+- Removing the maximum axis size from the screen bound
+- Testing the effect of free additions and cancellations
 
 </details>
 
