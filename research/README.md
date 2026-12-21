@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,055 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,061 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 07:57:30 UTC |
+| Pattern research ledger | 2026-12-21 08:07:44 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | An explicit 2-adic formula for the higher uniformizer | 1 | 1 | 82 / 1.01 |
+| 2026-12-21 | Lifting the complete product to arbitrary symbol orders | 1 | 1 | — |
+| 2026-12-21 | Minimum warp-sector requests and a measured order effect | 1 | 2 | — |
+| 2026-12-21 | A six-bit Taylor predictor on disjoint smooth primes | 1 | 1 | 2.90 / 3.28 |
+| 2026-12-21 | Summing reciprocal carries at odd roots | 1 | 1 | 6.38 / 6.53 |
+| 2026-12-21 | Keeping four adjacent carry outputs with the field owner | 1 | 0 | — |
 | 2026-12-21 | A short Taylor sum at the target and a collision | 1 | 1 | — |
 | 2026-12-21 | Signed byte matrix arithmetic in the prime-test carry | 1 | 1 | — |
 | 2026-12-21 | Why the binary sections still need a large linear state | 2 | 1 | 2.21 / 2.35 |
 | 2026-12-21 | Exact divisor-count tests and a seven-second evaluation budget | 1 | 1 | 1.65 / 2.37 |
-| 2026-12-21 | How accurately must the grid identify jobs to skip? | 1 | 0 | — |
-| 2026-12-21 | 42,635 certified small primes and the cost of screening deeper | 1 | 0 | — |
-| 2026-12-21 | Combining the guaranteed width and phase savings | 1 | 1 | — |
-| 2026-12-21 | Exact exponent recoding and a failed timing model | 1 | 1 | 5.14 / 8.09 |
-| 2026-12-21 | Trading mixed steps for plain ones with two smooth lists | 1 | 1 | 13.73 / 14.17 |
-| 2026-12-21 | Matched overhead changes the shift-one crossover | 2 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 100 | 101 | 106 |
+| [2026-12-21](INDEX.md#2026-12-21) | 106 | 107 | 112 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |

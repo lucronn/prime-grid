@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>100 entries</summary>
+<summary>106 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -109,6 +109,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Why the binary sections still need a large linear state
 - Signed byte matrix arithmetic in the prime-test carry
 - A short Taylor sum at the target and a collision
+- Keeping four adjacent carry outputs with the field owner
+- Summing reciprocal carries at odd roots
+- A six-bit Taylor predictor on disjoint smooth primes
+- Minimum warp-sector requests and a measured order effect
+- Lifting the complete product to arbitrary symbol orders
+- An explicit 2-adic formula for the higher uniformizer
 
 </details>
 
