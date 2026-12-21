@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,152 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,157 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 12:04:59 UTC |
+| Pattern research ledger | 2026-12-21 12:21:00 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | T4 timing of the floor products and final local bounds | 0 | 0 | — |
+| 2026-12-21 | Sharing the fractional projection with the carry correction | 0 | 1 | 20.04 / 22.83 |
+| 2026-12-21 | Shared transform factors and a four-column carry | 1 | 0 | — |
+| 2026-12-21 | Adaptive symbols and shorter Euler endpoints | 2 | 0 | — |
+| 2026-12-21 | Alternating low-cost reductions for the full signed GFN square | 2 | 1 | — |
 | 2026-12-21 | Eight-term square on two T4 allocations with repeated controls | 1 | 0 | — |
 | 2026-12-21 | A 419-issue schedule for the fixed signed graph | 1 | 1 | — |
 | 2026-12-21 | Compatible five-column inverse and signed product pruning | 4 | 1 | 4.30 / 5.66 |
 | 2026-12-21 | Gaussian Mersenne proof, ranking and paired supply | 1 | 1 | — |
 | 2026-12-21 | Complete screens using 314 starting powers | 1 | 2 | — |
-| 2026-12-21 | Conditional independence through three factor locations | 1 | 1 | 1.13 / 1.53 |
-| 2026-12-21 | Diagonal squares on 391 shared seed ladders | 1 | 2 | 5.25 / 6.34 |
-| 2026-12-21 | Fused inverse Euler checks over the full high bands | 1 | 1 | 7.04 / 8.37 |
-| 2026-12-21 | Reducing GFN mask operations before Euler tests | 1 | 1 | — |
-| 2026-12-21 | Matched cyclotomic alternatives and deterministic side checks | 1 | 2 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 197 | 179 | 251 |
+| [2026-12-21](INDEX.md#2026-12-21) | 202 | 184 | 253 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
