@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>233 entries</summary>
+<summary>240 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -242,6 +242,13 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - One-word carry passes GMP and cuts 45 virtual instructions
 - Row-local carry missed timing on a T4
 - The shortened carry fits both cooperative layouts
+- Guarded compact outputs can exceed the restart range
+- Additive addressing failed on device and timing bounds rule out both pilots within controls
+- True square inputs force different digit images
+- Connected carry replay passed with 52 unequal exits
+- Exact orders across strict windows and all prefixes
+- Full shift-four exponent has a 146-bit prefix lcm
+- Midpoint rounding supports compact carry through the final square
 
 </details>
 
