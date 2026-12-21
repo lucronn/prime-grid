@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>312 entries</summary>
+<summary>316 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -321,6 +321,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Twenty characters and the limit of precomputing every start
 - Full prime powers cancel the simple-hit frequency cost
 - Distinct squarefree cutoff columns remain independent
+- Joint valuation pricing, alternating starts and signed alarm coverage
+- Two binary lifts per segment and the cost of the complementary sum
+- Most translates differ and the clipped list is still enormous
+- Shorter signed rounding seeds and the first combined GPU request
 
 </details>
 

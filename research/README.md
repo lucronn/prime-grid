@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,267 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,271 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 17:54:58 UTC |
+| Pattern research ledger | 2026-12-21 18:05:00 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Shorter signed rounding seeds and the first combined GPU request | 0 | 2 | 35.23 / 38.00 · 1.26 / 1.59 · 1.54 / 66.60 |
+| 2026-12-21 | Most translates differ and the clipped list is still enormous | 3 | 1 | — |
+| 2026-12-21 | Two binary lifts per segment and the cost of the complementary sum | 4 | 0 | — |
+| 2026-12-21 | Joint valuation pricing, alternating starts and signed alarm coverage | 1 | 3 | 7.77 / 8.70 |
 | 2026-12-21 | Distinct squarefree cutoff columns remain independent | 2 | 1 | — |
 | 2026-12-21 | Full prime powers cancel the simple-hit frequency cost | 2 | 1 | — |
 | 2026-12-21 | Twenty characters and the limit of precomputing every start | 5 | 0 | — |
 | 2026-12-21 | Exact interval labels with at most one balanced lift | 3 | 1 | — |
 | 2026-12-21 | Where the single power progression loses information | 3 | 0 | — |
 | 2026-12-21 | Negative modulus reuse, half folds and paired roots in both CUDA workers | 1 | 6 | — |
-| 2026-12-21 | Repeated step instruction counts and first fixed-index allocation | 0 | 0 | — |
-| 2026-12-21 | Fixed indices remove four loops in the eleven-field square | 3 | 4 | — |
-| 2026-12-21 | One ordinary interval per answer at 37 bits | 5 | 1 | — |
-| 2026-12-21 | Two actual progressions with independent model coordinates | 3 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 312 | 257 | 344 |
+| [2026-12-21](INDEX.md#2026-12-21) | 316 | 263 | 350 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
