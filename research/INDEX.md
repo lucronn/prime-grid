@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>378 entries</summary>
+<summary>382 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -387,6 +387,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - An exact gap matching beats the adjacency target and fails on delays
 - Centered arithmetic through a second square and the worker exit
 - Exact scheduling with live producer delays
+- Adaptive relatives and two prime-chain holdouts
+- Sharp degree limits and a residual bound on the active grid
+- Staggered reductions and exact verification of the second square
+- Free separator order wins in isolation and fails the boundary guarantee
 
 </details>
 
