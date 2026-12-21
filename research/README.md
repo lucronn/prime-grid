@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,337 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,342 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 21:37:33 UTC |
+| Pattern research ledger | 2026-12-21 21:46:07 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Short fractions on the measured generalized Fermat grid | 0 | 0 | — |
+| 2026-12-21 | Conditional period overlaps lose to the same deeper sieve | 0 | 0 | — |
+| 2026-12-21 | Both arithmetic schedules benefit from the same exchanges | 0 | 0 | — |
+| 2026-12-21 | A direct sieve explains the apparent overlap gain | 1 | 2 | — |
+| 2026-12-21 | How much can separate summaries improve selection? | 3 | 3 | — |
 | 2026-12-21 | Free separator order wins in isolation and fails the boundary guarantee | 0 | 0 | — |
 | 2026-12-21 | Staggered reductions and exact verification of the second square | 1 | 0 | — |
 | 2026-12-21 | Sharp degree limits and a residual bound on the active grid | 0 | 0 | — |
 | 2026-12-21 | Adaptive relatives and two prime-chain holdouts | 0 | 0 | — |
 | 2026-12-21 | Exact scheduling with live producer delays | 0 | 0 | — |
-| 2026-12-21 | Centered arithmetic through a second square and the worker exit | 0 | 0 | — |
-| 2026-12-21 | An exact gap matching beats the adjacency target and fails on delays | 2 | 2 | — |
-| 2026-12-21 | Fewer native visits, longer spacing and a bound on reordering | 2 | 2 | — |
-| 2026-12-21 | The forward and inverse middle fit in the original fields | 4 | 4 | — |
-| 2026-12-21 | Sanity check of column arithmetic and placement costs | 1 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 382 | 391 | 458 |
+| [2026-12-21](INDEX.md#2026-12-21) | 387 | 395 | 463 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
