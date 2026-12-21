@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>244 entries</summary>
+<summary>250 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -253,6 +253,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Signs of 27 literal powers fail the ranking test
 - Packed draws and a separate warp exchange experiment
 - One-pair middle gap closed throughout the physical strip
+- Compact midpoint arithmetic passed on a T4 and missed the speed target
+- Five shared transform primes give a viable supply and a cheaper carry
+- A ceiling for tuning the existing high-band screen
+- Expected search costs with ordered releases and a matched booking test
+- How much can shorter recovery intervals save?
+- A denser five-factor screen passed four host panels
 
 </details>
 
