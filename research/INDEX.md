@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>145 entries</summary>
+<summary>149 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -154,6 +154,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Power fibers on both equal-neighbor branches
 - Full support for signed cross-ratios on four consecutive states
 - Scalar recoding with bounded access to the input
+- Adaptive base-three signs at two adjacent powers
+- Classifying pairwise Boolean decisions on whole sign groups
+- Physical inverse shortcut misses the rounded control
+- Required equalities of saved base-three powers
 
 </details>
 
