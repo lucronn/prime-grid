@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>338 entries</summary>
+<summary>340 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -347,6 +347,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Moving the prime search with the full start
 - Full-width scaled square and the column bottleneck
 - Generating the candidate from a real norm point
+- Choosing an entire coordinate before sampling the other
+- Moving the forward roots and splitting the column load
 
 </details>
 
