@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>111 entries</summary>
+<summary>114 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -120,6 +120,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A shorter order certificate from integral remainders
 - A derivative bound for earlier three-term signs
 - A periodic certificate covering 4,278,190,080 three-term signs
+- Comparing two marked generalized Fermat inputs
+- Testing the actual base components at early checkpoints
+- Simultaneous symbols on millions of fixed comparisons
 
 </details>
 
