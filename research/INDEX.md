@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>189 entries</summary>
+<summary>195 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -198,6 +198,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Can the full visible record expose a ranking?
 - Matched cyclotomic alternatives and deterministic side checks
 - Reducing GFN mask operations before Euler tests
+- Fused inverse Euler checks over the full high bands
+- Diagonal squares on 391 shared seed ladders
+- Conditional independence through three factor locations
+- Complete screens using 314 starting powers
+- Gaussian Mersenne proof, ranking and paired supply
+- Compatible five-column inverse and signed product pruning
 
 </details>
 

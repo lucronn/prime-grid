@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,144 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,150 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 11:45:06 UTC |
+| Pattern research ledger | 2026-12-21 12:00:55 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Compatible five-column inverse and signed product pruning | 4 | 1 | 4.30 / 5.66 |
+| 2026-12-21 | Gaussian Mersenne proof, ranking and paired supply | 1 | 1 | — |
+| 2026-12-21 | Complete screens using 314 starting powers | 1 | 2 | — |
+| 2026-12-21 | Conditional independence through three factor locations | 1 | 1 | 1.13 / 1.53 |
+| 2026-12-21 | Diagonal squares on 391 shared seed ladders | 1 | 2 | 5.25 / 6.34 |
+| 2026-12-21 | Fused inverse Euler checks over the full high bands | 1 | 1 | 7.04 / 8.37 |
 | 2026-12-21 | Reducing GFN mask operations before Euler tests | 1 | 1 | — |
 | 2026-12-21 | Matched cyclotomic alternatives and deterministic side checks | 1 | 2 | — |
 | 2026-12-21 | Can the full visible record expose a ranking? | 1 | 2 | 4.54 / 4.93 |
 | 2026-12-21 | Eight-term GPU square and independent timing controls | 1 | 0 | — |
-| 2026-12-21 | What a global ranking can hide in count moments | 1 | 2 | 2.13 / 2.30 |
-| 2026-12-21 | A supply ceiling for all nontrivial odd power parameters | 0 | 1 | — |
-| 2026-12-21 | Cross-band cubic residue scores on 6,700 verified rows | 1 | 1 | 2.01 / 2.12 |
-| 2026-12-21 | A ranking benchmark allowing interactions between factors | 1 | 1 | 1.28 / 1.41 |
-| 2026-12-21 | A bound for every fragmented factor-size mask | 0 | 1 | 1.43 / 1.66 |
-| 2026-12-21 | Full-period quadratic scores fail on two GFN panels | 1 | 1 | 1.80 / 1.87 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 189 | 170 | 243 |
+| [2026-12-21](INDEX.md#2026-12-21) | 195 | 178 | 250 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
