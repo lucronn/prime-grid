@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>349 entries</summary>
+<summary>351 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -358,6 +358,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Two later sign samples on one chronological likelihood
 - Lifting certificates and the limit of a short local witness
 - Adaptive screens, failed-row feedback and a signed upper sieve
+- Four-slot carry and discovery cost sanity check
+- Reusing a verified half of a rejected span
 
 </details>
 

@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,304 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,306 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 20:07:53 UTC |
+| Pattern research ledger | 2026-12-21 20:12:20 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Reusing a verified half of a rejected span | 0 | 1 | — |
+| 2026-12-21 | Four-slot carry and discovery cost sanity check | 3 | 0 | — |
 | 2026-12-21 | Adaptive screens, failed-row feedback and a signed upper sieve | 0 | 2 | — |
 | 2026-12-21 | Lifting certificates and the limit of a short local witness | 0 | 1 | — |
 | 2026-12-21 | Two later sign samples on one chronological likelihood | 0 | 1 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | Summing all protected sign and count likelihoods | 0 | 1 | — |
 | 2026-12-21 | Continuing a joint likelihood through a wider screen | 1 | 1 | — |
 | 2026-12-21 | Nonuniform ranking on real norm lines | 4 | 1 | — |
-| 2026-12-21 | Moving both column products into the carry | 4 | 3 | — |
-| 2026-12-21 | Moving the forward roots and splitting the column load | 10 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 349 | 338 | 425 |
+| [2026-12-21](INDEX.md#2026-12-21) | 351 | 341 | 426 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
