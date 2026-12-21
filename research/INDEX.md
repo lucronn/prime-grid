@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>213 entries</summary>
+<summary>218 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -222,6 +222,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Conjugate keys and exact Gaussian product inventory
 - Removing the maximum axis size from the screen bound
 - Testing the effect of free additions and cancellations
+- Immediate retirement and selection after the final strike
+- Whole Gaussian pivot census through 36 split bits
+- Shared factors invalidate a 16-color survival model
+- Quartic filtering cuts edges but leaves all powered keys
+- Two saved edges fit a single extra element per warp
 
 </details>
 
