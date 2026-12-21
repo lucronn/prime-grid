@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>149 entries</summary>
+<summary>152 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -158,6 +158,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Classifying pairwise Boolean decisions on whole sign groups
 - Physical inverse shortcut misses the rounded control
 - Required equalities of saved base-three powers
+- Sign support with millions of actual state bits fixed
+- Literal three and arbitrary mixed windows in the original power
+- Quartic characters of consecutive saved triples
 
 </details>
 
