@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>340 entries</summary>
+<summary>345 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -349,6 +349,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Generating the candidate from a real norm point
 - Choosing an entire coordinate before sampling the other
 - Moving the forward roots and splitting the column load
+- Moving both column products into the carry
+- Nonuniform ranking on real norm lines
+- Continuing a joint likelihood through a wider screen
+- Summing all protected sign and count likelihoods
+- How much of the sign deficit is sampling noise
 
 </details>
 

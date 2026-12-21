@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,295 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,300 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 19:42:47 UTC |
+| Pattern research ledger | 2026-12-21 19:56:35 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | How much of the sign deficit is sampling noise | 1 | 1 | — |
+| 2026-12-21 | Summing all protected sign and count likelihoods | 0 | 1 | — |
+| 2026-12-21 | Continuing a joint likelihood through a wider screen | 1 | 1 | — |
+| 2026-12-21 | Nonuniform ranking on real norm lines | 4 | 1 | — |
+| 2026-12-21 | Moving both column products into the carry | 4 | 3 | — |
 | 2026-12-21 | Moving the forward roots and splitting the column load | 10 | 1 | — |
 | 2026-12-21 | Choosing an entire coordinate before sampling the other | 0 | 1 | — |
 | 2026-12-21 | Generating the candidate from a real norm point | 5 | 5 | 1.61 / 1.67 |
 | 2026-12-21 | Full-width scaled square and the column bottleneck | 6 | 2 | — |
 | 2026-12-21 | Moving the prime search with the full start | 3 | 3 | — |
-| 2026-12-21 | Sparse degree lists and translated coordinate strips | 2 | 2 | — |
-| 2026-12-21 | Sanity check of the six-field and five-field conversion | 3 | 3 | — |
-| 2026-12-21 | Shared discriminants and a direct prime bit | 5 | 5 | — |
-| 2026-12-21 | Sanity check against the original T4 arithmetic and budget | 2 | 1 | — |
-| 2026-12-21 | Exact triangular endpoints and a larger projected square filter | 3 | 3 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 340 | 330 | 413 |
+| [2026-12-21](INDEX.md#2026-12-21) | 345 | 337 | 420 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
