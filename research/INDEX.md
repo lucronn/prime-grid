@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>261 entries</summary>
+<summary>267 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -270,6 +270,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Bivariate residual factors on the actual axis coordinates
 - Streaming hints helped the retimed ring but the original won every slice
 - The full column loop changes the price of the tile-major layout
+- Limited benefit from combining the two current search lists
+- Delaying the unused seam halves saves a wait but loses the matched comparison
+- Adaptive probes of related products and selective full observations
+- Cache hints on the original ring fell short in a T4 pilot
+- A one-job screening target and compact masks for a global parity
+- Reducing the coefficient rank while keeping the one-sided guarantee
 
 </details>
 

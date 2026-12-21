@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,216 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,222 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 14:20:40 UTC |
+| Pattern research ledger | 2026-12-21 14:30:24 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Reducing the coefficient rank while keeping the one-sided guarantee | 0 | 0 | — |
+| 2026-12-21 | A one-job screening target and compact masks for a global parity | 0 | 0 | — |
+| 2026-12-21 | Cache hints on the original ring fell short in a T4 pilot | 0 | 0 | — |
+| 2026-12-21 | Adaptive probes of related products and selective full observations | 0 | 0 | — |
+| 2026-12-21 | Delaying the unused seam halves saves a wait but loses the matched comparison | 0 | 1 | — |
+| 2026-12-21 | Limited benefit from combining the two current search lists | 0 | 0 | — |
 | 2026-12-21 | The full column loop changes the price of the tile-major layout | 0 | 0 | — |
 | 2026-12-21 | Streaming hints helped the retimed ring but the original won every slice | 0 | 0 | — |
 | 2026-12-21 | Bivariate residual factors on the actual axis coordinates | 0 | 0 | — |
 | 2026-12-21 | The two-slot ring passed correctness and missed the T4 speed target | 0 | 0 | — |
-| 2026-12-21 | A polynomial rigidity threshold on the actual grid | 0 | 0 | — |
-| 2026-12-21 | A proof of optimal scratch reuse and a different layout | 0 | 0 | — |
-| 2026-12-21 | Streaming hints could protect the retimed scratch ring | 0 | 0 | — |
-| 2026-12-21 | A carry bottleneck bound and a minimum scratch schedule | 1 | 0 | — |
-| 2026-12-21 | A signed cooperative exchange and two independent full-width replays | 0 | 0 | — |
-| 2026-12-21 | Fourth-moment supply and adaptive screen limits | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 261 | 202 | 302 |
+| [2026-12-21](INDEX.md#2026-12-21) | 267 | 202 | 303 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
