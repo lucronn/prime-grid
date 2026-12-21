@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>182 entries</summary>
+<summary>186 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -191,6 +191,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Full-period quadratic scores fail on two GFN panels
 - A bound for every fragmented factor-size mask
 - A ranking benchmark allowing interactions between factors
+- Cross-band cubic residue scores on 6,700 verified rows
+- A supply ceiling for all nontrivial odd power parameters
+- What a global ranking can hide in count moments
+- Eight-term GPU square and independent timing controls
 
 </details>
 
