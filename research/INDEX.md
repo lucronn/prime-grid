@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>301 entries</summary>
+<summary>306 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -310,6 +310,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Six word products for a 27-bit terminal tag
 - Whole-grid 40-bit census permits 22 binary replies
 - Removing the terminal split in the eleven-field square
+- What can be shared across complete rows?
+- Two actual progressions with independent model coordinates
+- One ordinary interval per answer at 37 bits
+- Fixed indices remove four loops in the eleven-field square
+- Repeated step instruction counts and first fixed-index allocation
 
 </details>
 
