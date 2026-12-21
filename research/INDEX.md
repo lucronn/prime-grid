@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>177 entries</summary>
+<summary>182 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -186,6 +186,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Warp scheduling and table-free progression residues
 - Phase timing sensitivity on the revised discovery budget
 - Two released T4 comparisons of direct four-term squaring
+- How common are primes among matching products?
+- Late signals without persistence across sieve bands
+- Full-period quadratic scores fail on two GFN panels
+- A bound for every fragmented factor-size mask
+- A ranking benchmark allowing interactions between factors
 
 </details>
 
