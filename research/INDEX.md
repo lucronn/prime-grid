@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>63 entries</summary>
+<summary>68 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -72,6 +72,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Connected eleven-field CUDA arithmetic and device trial
 - Neighboring shifts on private GFN axes
 - Deterministic quartic panel and sparse local exclusions
+- First-prime blocks and nested GFN recovery caps
+- Aggregate oriented symbols and formal factor counts
+- Eleven-field generalized Fermat arithmetic replicated on two T4 runs
+- Matching high and low bits with formal product symbols
+- Eleven-field phase budgets on the original GFN order
 
 </details>
 
