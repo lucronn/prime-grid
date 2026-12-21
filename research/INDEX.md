@@ -1,13 +1,13 @@
 # Prime shortcut research index
 
-[Research overview](README.md) · [Direct search topics](#direct-search-topics)
+[Search milestones](https://lucronn.github.io/prime-grid/milestones/) · [Research overview](README.md) · [Direct search topics](#direct-search-topics)
 
 Entries use the dates recorded in the research ledger. Expand a day to browse its headings in journal order.
 
 ## 2026-12-21
 
 <details>
-<summary>227 entries</summary>
+<summary>233 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -236,6 +236,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Smooth rational scales supply a cheaper Gaussian screen
 - Screening 5.76 million scale labels through 36 bits
 - Relaxed odd witnesses and a fragile 0.40% projection
+- The full split keys fit in 46,648 bytes
+- The Gaussian square fits eleven fields but the direct carry loses
+- One scaled sum replaces two predecessor projections
+- One-word carry passes GMP and cuts 45 virtual instructions
+- Row-local carry missed timing on a T4
+- The shortened carry fits both cooperative layouts
 
 </details>
 
