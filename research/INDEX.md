@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>324 entries</summary>
+<summary>325 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -333,6 +333,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A bound on surviving composites and the cost of one nomination
 - One ordinary circle with a five-bit terminal sum
 - Compact parity row passes native arithmetic and interval preflight
+- A microsecond in mixed steps is worth 5.33 times as much
 
 </details>
 
