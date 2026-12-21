@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>167 entries</summary>
+<summary>171 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -176,6 +176,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Three exceptional carry positions at the first fused square depth
 - A sustained warp speedup and a higher absolute search estimate
 - Finding possible small carries and testing whether they help
+- Conditioning the GFN prime rate on the full candidate size
+- Persistent intensity shifts under fixed physical signs
+- Random selection on overflow lowers the matched budget
+- A partial 84th divisor band at matched cyclic odds
 
 </details>
 
