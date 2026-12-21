@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>267 entries</summary>
+<summary>271 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -276,6 +276,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Cache hints on the original ring fell short in a T4 pilot
 - A one-job screening target and compact masks for a global parity
 - Reducing the coefficient rank while keeping the one-sided guarantee
+- One unweighted residue removes the prime-position filter
+- Adaptive screening with noisy binary observations
+- Matched prefixes and a single circle coefficient
+- Testing adaptive screening on cubic character observations
 
 </details>
 
