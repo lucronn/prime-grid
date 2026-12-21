@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>138 entries</summary>
+<summary>145 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -147,6 +147,13 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Quantitative loss at the nearest midpoint signs
 - The actual base-three witness and 9,296 sign rules
 - Exact unit parity, its residue classes and the cost of evaluation
+- New 43–44-bit holdout and narrower whole-grid work bounds
+- Rotation cannot make the exact parity cheap to enumerate
+- Paired sign estimates and joint pricing of the 44-bit inventory
+- Removing the last signed inverse multiplication
+- Power fibers on both equal-neighbor branches
+- Full support for signed cross-ratios on four consecutive states
+- Scalar recoding with bounded access to the input
 
 </details>
 
