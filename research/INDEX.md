@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>73 entries</summary>
+<summary>77 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -82,6 +82,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Full GFN transitions with validated wide checkpoints
 - Two-position sign bounds for weighted GFN height
 - Dropping 1,000 private left GFN seeds
+- Joint replay after both protected T4 receipts closed
+- Single-transpose GFN squares and unreduced narrow words
+- Preserving short jobs while cutting both private axes
+- Exact collapse of all oriented conjugate symbols
 
 </details>
 
