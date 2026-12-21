@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>77 entries</summary>
+<summary>83 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -86,6 +86,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Single-transpose GFN squares and unreduced narrow words
 - Preserving short jobs while cutting both private axes
 - Exact collapse of all oriented conjugate symbols
+- Exact resolution of the full dyadic panel
+- Full 40-bit census and one-year cost of acting on a hint
+- Compact twelve-bit independent proof replay
+- Error tolerance of one predicted bit per class
+- Native four-arm comparison and stack-frame repair
+- A matched test of quadratic signs on individual primes
 
 </details>
 
