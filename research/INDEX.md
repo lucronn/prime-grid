@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>129 entries</summary>
+<summary>134 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -138,6 +138,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Testing every split quadratic sign after the half power
 - Two actual list bases revise the rounded T4 estimate
 - Smaller rounding tables cut T4 preparation time
+- Full coverage of both midpoint sign branches
+- Reciprocal traces and signs at roots of unity
+- A packing lower bound independent of the rounding table
+- Shift seven saves jobs but loses on matched timings
+- Moving shifts on either side of the half power
 
 </details>
 
