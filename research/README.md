@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,173 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,177 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 12:49:41 UTC |
+| Pattern research ledger | 2026-12-21 13:01:21 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Sign folding reopens the 12-byte root table case | 0 | 1 | — |
+| 2026-12-21 | Coupled norm parities and the same list at every order | 0 | 1 | 1.20 / 1.45 |
+| 2026-12-21 | Combined smooth character filters with free large orders | 0 | 1 | — |
+| 2026-12-21 | Free quartic tags on any sparse final list | 0 | 2 | 3.62 / 4.13 |
 | 2026-12-21 | Two saved edges fit a single extra element per warp | 0 | 1 | — |
 | 2026-12-21 | Quartic filtering cuts edges but leaves all powered keys | 0 | 1 | 5.53 / 22.39 |
 | 2026-12-21 | Shared factors invalidate a 16-color survival model | 0 | 1 | — |
 | 2026-12-21 | Whole Gaussian pivot census through 36 split bits | 0 | 2 | — |
 | 2026-12-21 | Immediate retirement and selection after the final strike | 0 | 1 | — |
 | 2026-12-21 | Testing the effect of free additions and cancellations | 0 | 1 | — |
-| 2026-12-21 | Removing the maximum axis size from the screen bound | 0 | 1 | — |
-| 2026-12-21 | Conjugate keys and exact Gaussian product inventory | 0 | 1 | — |
-| 2026-12-21 | Cooperative T4 ring won all 48 slices but missed stability | 0 | 3 | — |
-| 2026-12-21 | Screening costs consume the apparent Gaussian gain | 0 | 1 | 12.95 / 23.94 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 218 | 186 | 275 |
+| [2026-12-21](INDEX.md#2026-12-21) | 222 | 186 | 279 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |

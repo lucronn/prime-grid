@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>218 entries</summary>
+<summary>222 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -227,6 +227,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Shared factors invalidate a 16-color survival model
 - Quartic filtering cuts edges but leaves all powered keys
 - Two saved edges fit a single extra element per warp
+- Free quartic tags on any sparse final list
+- Combined smooth character filters with free large orders
+- Coupled norm parities and the same list at every order
+- Sign folding reopens the 12-byte root table case
 
 </details>
 
