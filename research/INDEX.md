@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>420 entries</summary>
+<summary>423 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -429,6 +429,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Can another assignment repair the linear carry?
 - What joint observations of several seeds can save
 - Sanity check on the 21-field grid and matched T4 pilot
+- Live rectangle counts limit the return on deeper screening
+- Required price reductions for further shared screens
+- Several layers of polynomial observations and signed endpoints
 
 </details>
 
