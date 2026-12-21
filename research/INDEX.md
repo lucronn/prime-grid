@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>387 entries</summary>
+<summary>393 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -396,6 +396,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Both arithmetic schedules benefit from the same exchanges
 - Conditional period overlaps lose to the same deeper sieve
 - Short fractions on the measured generalized Fermat grid
+- Counting short-period strikes jointly across eight exponents
+- Consecutive updates restrict changing fraction dictionaries
+- Pairwise packing on actual powers can fail on a triple
+- What if every row and column can combine its seeds?
+- Testing row and column quality with cheaper prime counts
+- Arbitrary pauses and in-place cache replacement on the actual exponent paths
 
 </details>
 
