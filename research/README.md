@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,206 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,211 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 14:00:58 UTC |
+| Pattern research ledger | 2026-12-21 14:11:23 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | A proof of optimal scratch reuse and a different layout | 0 | 0 | — |
+| 2026-12-21 | Streaming hints could protect the retimed scratch ring | 0 | 0 | — |
+| 2026-12-21 | A carry bottleneck bound and a minimum scratch schedule | 1 | 0 | — |
+| 2026-12-21 | A signed cooperative exchange and two independent full-width replays | 0 | 0 | — |
+| 2026-12-21 | Fourth-moment supply and adaptive screen limits | 0 | 0 | — |
 | 2026-12-21 | Two scratch slots passed the full-width host replay | 0 | 0 | — |
 | 2026-12-21 | A denser five-factor screen passed four host panels | 0 | 0 | — |
 | 2026-12-21 | How much can shorter recovery intervals save? | 3 | 1 | 1.74 / 1.90 |
 | 2026-12-21 | Expected search costs with ordered releases and a matched booking test | 0 | 1 | 2.68 / 2.79 |
 | 2026-12-21 | A ceiling for tuning the existing high-band screen | 0 | 1 | — |
-| 2026-12-21 | Five shared transform primes give a viable supply and a cheaper carry | 0 | 0 | — |
-| 2026-12-21 | Compact midpoint arithmetic passed on a T4 and missed the speed target | 0 | 0 | — |
-| 2026-12-21 | One-pair middle gap closed throughout the physical strip | 0 | 0 | 1.90 / 2.14 |
-| 2026-12-21 | Packed draws and a separate warp exchange experiment | 3 | 0 | — |
-| 2026-12-21 | Signs of 27 literal powers fail the ranking test | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 251 | 201 | 302 |
+| [2026-12-21](INDEX.md#2026-12-21) | 256 | 202 | 302 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
