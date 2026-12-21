@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>413 entries</summary>
+<summary>416 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -422,6 +422,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Public prediction after accounting for shared rows
 - Dense restart and the size of the redraw saving
 - How much information could replace a primary test?
+- Choose the next seed after seeing the previous answer
+- What odd path coefficients can save in a power table
+- Checking the 141-round squaring schedules
 
 </details>
 
