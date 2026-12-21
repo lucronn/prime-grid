@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>171 entries</summary>
+<summary>177 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -180,6 +180,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Persistent intensity shifts under fixed physical signs
 - Random selection on overflow lowers the matched budget
 - A partial 84th divisor band at matched cyclic odds
+- Counting sign and mass uncertainty in one likelihood
+- Testing a tenfold ranking gain against the observed sieve
+- Shared inverse powers in one wave for the grid screen
+- Warp scheduling and table-free progression residues
+- Phase timing sensitivity on the revised discovery budget
+- Two released T4 comparisons of direct four-term squaring
 
 </details>
 
