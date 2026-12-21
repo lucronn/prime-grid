@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>117 entries</summary>
+<summary>120 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -126,6 +126,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A parity-free signed square under the existing recovery caps
 - Signs at the checkpoint before the odd part
 - Simultaneous signs and full dyadic symbols across a power chain
+- Signed square loses in both T4 execution orders
+- Three-term signs, independent phases and an exact duplication
+- Four-term duplicates and longer sums of power prefixes
 
 </details>
 
