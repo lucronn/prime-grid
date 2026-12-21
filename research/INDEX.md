@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>356 entries</summary>
+<summary>360 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -365,6 +365,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Preparing the next job while a short repair runs
 - Can many exceptional local witnesses replace the seed power?
 - Can whole-modulus equality reject composites early?
+- Alternating ownership and three address bases
+- Signed collisions on the actual exponent prefixes
+- One zero sign on the shared Proth power
+- Sanity check on the retry allowance
 
 </details>
 
