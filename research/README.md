@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,077 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,079 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 08:59:54 UTC |
+| Pattern research ledger | 2026-12-21 09:06:32 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Streaming a corrected GFN power across the last mixed bit | 3 | 1 | 15.48 / 16.51 |
+| 2026-12-21 | Rounded signed roots win two interleaved T4 comparisons | 2 | 4 | 16.97 / 18.43 |
 | 2026-12-21 | Rectangular mixed checks with a terminal correction | 2 | 1 | 6.39 / 6.58 |
 | 2026-12-21 | Constant terms on every binary prefix stream | 2 | 1 | 6.57 / 6.65 |
 | 2026-12-21 | Four-term duplicates and longer sums of power prefixes | 2 | 1 | 11.24 / 12.00 |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | Simultaneous signs and full dyadic symbols across a power chain | 2 | 2 | 13.49 / 14.62 |
 | 2026-12-21 | Signs at the checkpoint before the odd part | 2 | 1 | 1.45 / 1.81 |
 | 2026-12-21 | A parity-free signed square under the existing recovery caps | 3 | 2 | — |
-| 2026-12-21 | Simultaneous symbols on millions of fixed comparisons | 2 | 1 | 1.82 / 2.23 |
-| 2026-12-21 | Testing the actual base components at early checkpoints | 1 | 2 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 122 | 123 | 136 |
+| [2026-12-21](INDEX.md#2026-12-21) | 124 | 125 | 141 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |

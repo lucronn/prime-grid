@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>122 entries</summary>
+<summary>124 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -131,6 +131,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Four-term duplicates and longer sums of power prefixes
 - Constant terms on every binary prefix stream
 - Rectangular mixed checks with a terminal correction
+- Rounded signed roots win two interleaved T4 comparisons
+- Streaming a corrected GFN power across the last mixed bit
 
 </details>
 
