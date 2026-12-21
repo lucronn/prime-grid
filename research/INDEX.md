@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>95 entries</summary>
+<summary>100 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -104,6 +104,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Exact exponent recoding and a failed timing model
 - Combining the guaranteed width and phase savings
 - 42,635 certified small primes and the cost of screening deeper
+- How accurately must the grid identify jobs to skip?
+- Exact divisor-count tests and a seven-second evaluation budget
+- Why the binary sections still need a large linear state
+- Signed byte matrix arithmetic in the prime-test carry
+- A short Taylor sum at the target and a collision
 
 </details>
 
