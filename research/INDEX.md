@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>240 entries</summary>
+<summary>244 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -249,6 +249,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Exact orders across strict windows and all prefixes
 - Full shift-four exponent has a 146-bit prefix lcm
 - Midpoint rounding supports compact carry through the final square
+- A common witness preserves the terminal proof across both ends
+- Signs of 27 literal powers fail the ranking test
+- Packed draws and a separate warp exchange experiment
+- One-pair middle gap closed throughout the physical strip
 
 </details>
 
