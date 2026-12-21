@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>202 entries</summary>
+<summary>206 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -211,6 +211,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Shared transform factors and a four-column carry
 - Sharing the fractional projection with the carry correction
 - T4 timing of the floor products and final local bounds
+- A unique 2,400 by 2,400 grid with shared residual primes
+- Matched high-band screening with five false full-key matches
+- Signed exposure in sixteen price strata per phase tariff
+- Three-slot GPU scratch for the signed inverse and carry
 
 </details>
 
