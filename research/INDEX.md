@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>165 entries</summary>
+<summary>167 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -174,6 +174,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Many ordinary rotations have large carries
 - Repricing recurring checks at the warp rates
 - Three exceptional carry positions at the first fused square depth
+- A sustained warp speedup and a higher absolute search estimate
+- Finding possible small carries and testing whether they help
 
 </details>
 
