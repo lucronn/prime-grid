@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>89 entries</summary>
+<summary>95 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -98,6 +98,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A symmetric smooth axis and a timing-dependent reduction
 - A compact axis passes four cost tests with narrow margins
 - Direct ranking and a 15-job price across classes
+- Disjoint smooth lists, shared powers and a width stress test
+- Matched overhead changes the shift-one crossover
+- Trading mixed steps for plain ones with two smooth lists
+- Exact exponent recoding and a failed timing model
+- Combining the guaranteed width and phase savings
+- 42,635 certified small primes and the cost of screening deeper
 
 </details>
 
