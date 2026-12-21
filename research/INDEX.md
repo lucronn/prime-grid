@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>256 entries</summary>
+<summary>261 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -265,6 +265,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A carry bottleneck bound and a minimum scratch schedule
 - Streaming hints could protect the retimed scratch ring
 - A proof of optimal scratch reuse and a different layout
+- A polynomial rigidity threshold on the actual grid
+- The two-slot ring passed correctness and missed the T4 speed target
+- Bivariate residual factors on the actual axis coordinates
+- Streaming hints helped the retimed ring but the original won every slice
+- The full column loop changes the price of the tile-major layout
 
 </details>
 
