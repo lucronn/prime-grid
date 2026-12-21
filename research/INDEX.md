@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>368 entries</summary>
+<summary>370 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -377,6 +377,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - How much can two grid products actually share?
 - Two separately chosen intervals of shared powers
 - Packed columns and GPU timing sanity check
+- Reusing a transformed square under one shared table
+- Five carry words at the existing checkpoint scale
 
 </details>
 
