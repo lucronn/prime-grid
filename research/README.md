@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,235 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,236 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 15:12:51 UTC |
+| Pattern research ledger | 2026-12-21 15:21:07 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Periodic circle tests and direct coefficient limits | 0 | 0 | — |
 | 2026-12-21 | Contracting the exact cost of the odd-square walk | 0 | 0 | — |
 | 2026-12-21 | Validating the split schedule at full arithmetic width | 0 | 0 | — |
 | 2026-12-21 | Split columns pass the longer T4 timing check | 0 | 0 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | An all-factor parity criterion for high shifts | 0 | 0 | — |
 | 2026-12-21 | Shared powers cut T4 screening time by 25.12% | 1 | 0 | — |
 | 2026-12-21 | Angular parity can detect every two-prime composite | 0 | 0 | 10.83 / 11.15 |
-| 2026-12-21 | Testing adaptive screening on cubic character observations | 0 | 3 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 280 | 204 | 309 |
+| [2026-12-21](INDEX.md#2026-12-21) | 281 | 204 | 309 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
