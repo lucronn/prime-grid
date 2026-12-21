@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>106 entries</summary>
+<summary>111 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -115,6 +115,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Minimum warp-sector requests and a measured order effect
 - Lifting the complete product to arbitrary symbol orders
 - An explicit 2-adic formula for the higher uniformizer
+- An early sign test with every base rotation
+- Complete rational symbols on both generalized Fermat grids
+- A shorter order certificate from integral remainders
+- A derivative bound for earlier three-term signs
+- A periodic certificate covering 4,278,190,080 three-term signs
 
 </details>
 
