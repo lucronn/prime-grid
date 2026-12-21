@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>403 entries</summary>
+<summary>407 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -412,6 +412,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A seven-word carry and a verified change of scale
 - Six fewer corrections and a matched 50% price test
 - Checking discovery odds against 3,783 PrimeGrid reports
+- A free shifted-power table still leaves private work
+- Absorb the inverse weights into the stored digit scales
+- Native no-spill result and the matched time threshold
+- Gap ranking, pooled quotas and the cost of a deeper screen
 
 </details>
 
