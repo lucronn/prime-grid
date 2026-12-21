@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>291 entries</summary>
+<summary>296 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -299,7 +299,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - High-bin exclusions, one ordinary bit and joint job prices
 - Ordinary parity on complete intervals and product grids
 - Weighted octet input and exact byte carry
+- Moving normalization into the inverse and sharing one carry word
 - Twenty-three parity answers and a single nomination
+- Changed ordinary sums inside the physical width
+- Fundamental negative Pell units at arbitrary even base valuation
+- First-reply obstruction without conditioning on a previous answer
+- Weighted arithmetic and the split layout
 
 </details>
 
