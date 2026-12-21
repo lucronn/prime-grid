@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>83 entries</summary>
+<summary>89 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -92,6 +92,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Error tolerance of one predicted bit per class
 - Native four-arm comparison and stack-frame repair
 - A matched test of quadratic signs on individual primes
+- Complete shuffle comparison fails, incumbent rate sensitivity
+- All two- and three-power components of the GFN residue
+- Matched T4 costs under slower observed rates
+- A symmetric smooth axis and a timing-dependent reduction
+- A compact axis passes four cost tests with narrow margins
+- Direct ranking and a 15-job price across classes
 
 </details>
 

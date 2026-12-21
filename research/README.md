@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,038 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,044 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 07:29:01 UTC |
+| Pattern research ledger | 2026-12-21 07:37:36 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Direct ranking and a 15-job price across classes | 1 | 0 | — |
+| 2026-12-21 | A compact axis passes four cost tests with narrow margins | 1 | 0 | 8.38 / 9.35 · 3.12 / 3.33 |
+| 2026-12-21 | A symmetric smooth axis and a timing-dependent reduction | 3 | 0 | 9.17 / 9.62 |
+| 2026-12-21 | Matched T4 costs under slower observed rates | 0 | 0 | — |
+| 2026-12-21 | All two- and three-power components of the GFN residue | 1 | 0 | 1.41 / 1.47 |
+| 2026-12-21 | Complete shuffle comparison fails, incumbent rate sensitivity | 0 | 1 | — |
 | 2026-12-21 | A matched test of quadratic signs on individual primes | 2 | 0 | 1.78 / 1.91 |
 | 2026-12-21 | Native four-arm comparison and stack-frame repair | 2 | 2 | — |
 | 2026-12-21 | Error tolerance of one predicted bit per class | 1 | 0 | 5.31 / 5.40 |
 | 2026-12-21 | Compact twelve-bit independent proof replay | 1 | 0 | 6.58 / 6.67 |
-| 2026-12-21 | Full 40-bit census and one-year cost of acting on a hint | 1 | 0 | 9.42 / 10.08 |
-| 2026-12-21 | Exact resolution of the full dyadic panel | 1 | 0 | 2.78 / 2.83 |
-| 2026-12-21 | Exact collapse of all oriented conjugate symbols | 1 | 0 | 96 / 1.03 |
-| 2026-12-21 | Preserving short jobs while cutting both private axes | 1 | 1 | 16.16 / 16.91 |
-| 2026-12-21 | Single-transpose GFN squares and unreduced narrow words | 2 | 1 | 28.80 / 31.03 |
-| 2026-12-21 | Joint replay after both protected T4 receipts closed | 3 | 0 | 6.79 / 6.93 · 31.08 / 34.79 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 83 | 84 | 97 |
+| [2026-12-21](INDEX.md#2026-12-21) | 89 | 90 | 98 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
