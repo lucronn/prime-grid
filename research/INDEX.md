@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>296 entries</summary>
+<summary>300 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -305,6 +305,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Fundamental negative Pell units at arbitrary even base valuation
 - First-reply obstruction without conditioning on a previous answer
 - Weighted arithmetic and the split layout
+- A deeper final screen at the replicated wave price
+- Which work survives removing the shared power of two?
+- Six word products for a 27-bit terminal tag
+- Whole-grid 40-bit census permits 22 binary replies
 
 </details>
 

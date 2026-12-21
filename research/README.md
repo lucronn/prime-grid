@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,251 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,255 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 16:22:06 UTC |
+| Pattern research ledger | 2026-12-21 16:32:29 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Whole-grid 40-bit census permits 22 binary replies | 4 | 1 | — |
+| 2026-12-21 | Six word products for a 27-bit terminal tag | 4 | 0 | — |
+| 2026-12-21 | Which work survives removing the shared power of two? | 4 | 0 | — |
+| 2026-12-21 | A deeper final screen at the replicated wave price | 1 | 1 | — |
 | 2026-12-21 | Weighted arithmetic and the split layout | 1 | 2 | — |
 | 2026-12-21 | First-reply obstruction without conditioning on a previous answer | 2 | 0 | — |
 | 2026-12-21 | Fundamental negative Pell units at arbitrary even base valuation | 2 | 0 | — |
 | 2026-12-21 | Changed ordinary sums inside the physical width | 4 | 0 | — |
 | 2026-12-21 | Twenty-three parity answers and a single nomination | 6 | 0 | — |
 | 2026-12-21 | Moving normalization into the inverse and sharing one carry word | 3 | 3 | — |
-| 2026-12-21 | Weighted octet input and exact byte carry | 2 | 4 | — |
-| 2026-12-21 | Ordinary parity on complete intervals and product grids | 2 | 0 | — |
-| 2026-12-21 | High-bin exclusions, one ordinary bit and joint job prices | 1 | 2 | — |
-| 2026-12-21 | Split wins all 16 continuous pairs on shift one, replication pending | 1 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 296 | 223 | 327 |
+| [2026-12-21](INDEX.md#2026-12-21) | 300 | 235 | 329 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
