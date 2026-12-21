@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>416 entries</summary>
+<summary>420 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -425,6 +425,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Choose the next seed after seeing the previous answer
 - What odd path coefficients can save in a power table
 - Checking the 141-round squaring schedules
+- Plain constant products shorten the carry but increase waits
+- Can another assignment repair the linear carry?
+- What joint observations of several seeds can save
+- Sanity check on the 21-field grid and matched T4 pilot
 
 </details>
 

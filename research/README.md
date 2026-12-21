@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,371 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,375 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 22:47:14 UTC |
+| Pattern research ledger | 2026-12-21 22:58:32 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Sanity check on the 21-field grid and matched T4 pilot | 0 | 1 | — |
+| 2026-12-21 | What joint observations of several seeds can save | 0 | 3 | — |
+| 2026-12-21 | Can another assignment repair the linear carry? | 0 | 2 | — |
+| 2026-12-21 | Plain constant products shorten the carry but increase waits | 0 | 3 | — |
 | 2026-12-21 | Checking the 141-round squaring schedules | 0 | 1 | — |
 | 2026-12-21 | What odd path coefficients can save in a power table | 0 | 1 | — |
 | 2026-12-21 | Choose the next seed after seeing the previous answer | 0 | 1 | — |
 | 2026-12-21 | How much information could replace a primary test? | 0 | 1 | — |
 | 2026-12-21 | Dense restart and the size of the redraw saving | 0 | 0 | — |
 | 2026-12-21 | Public prediction after accounting for shared rows | 0 | 1 | — |
-| 2026-12-21 | A single verified export word for fresh rounding | 0 | 1 | 4.85 / 5.34 |
-| 2026-12-21 | Sparse and dense exact checks of the shifted carry | 0 | 1 | — |
-| 2026-12-21 | Ordered paths in the free power table model | 0 | 2 | — |
-| 2026-12-21 | Gap ranking, pooled quotas and the cost of a deeper screen | 0 | 2 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 416 | 401 | 503 |
+| [2026-12-21](INDEX.md#2026-12-21) | 420 | 401 | 511 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
