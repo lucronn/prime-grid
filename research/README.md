@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,290 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,293 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 19:24:25 UTC |
+| Pattern research ledger | 2026-12-21 19:37:36 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Generating the candidate from a real norm point | 5 | 5 | 1.61 / 1.67 |
+| 2026-12-21 | Full-width scaled square and the column bottleneck | 6 | 2 | — |
+| 2026-12-21 | Moving the prime search with the full start | 3 | 3 | — |
 | 2026-12-21 | Sparse degree lists and translated coordinate strips | 2 | 2 | — |
 | 2026-12-21 | Sanity check of the six-field and five-field conversion | 3 | 3 | — |
 | 2026-12-21 | Shared discriminants and a direct prime bit | 5 | 5 | — |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | Exact triangular endpoints and a larger projected square filter | 3 | 3 | — |
 | 2026-12-21 | Adaptive rank masks on merged Gaussian sections | 3 | 3 | — |
 | 2026-12-21 | Removing 48 selections and checking the 50% estimate | 5 | 3 | 8.58 / 8.67 |
-| 2026-12-21 | Two binary replies and the cost of the hidden coefficients | 3 | 4 | — |
-| 2026-12-21 | Recovering the coefficient in two final inverse roots | 2 | 5 | 15.88 / 16.92 · 1.64 / 66.60 |
-| 2026-12-21 | Signed coefficients and fourteen queries for one nomination | 2 | 6 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 335 | 309 | 401 |
+| [2026-12-21](INDEX.md#2026-12-21) | 338 | 321 | 411 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
