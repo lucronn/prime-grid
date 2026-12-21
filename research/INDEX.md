@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>423 entries</summary>
+<summary>426 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -432,6 +432,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Live rectangle counts limit the return on deeper screening
 - Required price reductions for further shared screens
 - Several layers of polynomial observations and signed endpoints
+- A safe mixed reciprocal for all shifted octet fields
+- Optimizing the mix of two exact placements
+- Affine preconditioning of a cyclotomic family
 
 </details>
 
