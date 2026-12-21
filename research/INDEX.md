@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>250 entries</summary>
+<summary>251 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -259,6 +259,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Expected search costs with ordered releases and a matched booking test
 - How much can shorter recovery intervals save?
 - A denser five-factor screen passed four host panels
+- Two scratch slots passed the full-width host replay
 
 </details>
 
