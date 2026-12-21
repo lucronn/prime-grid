@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>426 entries</summary>
+<summary>431 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -435,6 +435,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A safe mixed reciprocal for all shifted octet fields
 - Optimizing the mix of two exact placements
 - Affine preconditioning of a cyclotomic family
+- Checking signed images and pricing matched complete slices
+- Common windows fitted to historical survivor ranks
+- Parity-assisted five-field carry and repeated bases
+- Nonlinear cyclotomic families with a free linear parameter
+- Universal polynomial splitting on the five-factor grid
 
 </details>
 
