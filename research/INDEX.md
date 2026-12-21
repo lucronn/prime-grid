@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>318 entries</summary>
+<summary>320 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -327,6 +327,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Shorter signed rounding seeds and the first combined GPU request
 - Full binary filters and the true cost of writing divisor pairs
 - Skipping 17 of 36 transform corrections with a parity lift
+- Mean of the exact two-square stream and a sparse joint support
+- Matched full intervals with exact digit conversion and parity restarts
 
 </details>
 

@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,273 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,275 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 18:15:43 UTC |
+| Pattern research ledger | 2026-12-21 18:23:55 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Matched full intervals with exact digit conversion and parity restarts | 1 | 3 | 1.87 / 66.80 |
+| 2026-12-21 | Mean of the exact two-square stream and a sparse joint support | 5 | 0 | — |
 | 2026-12-21 | Skipping 17 of 36 transform corrections with a parity lift | 1 | 0 | 27.91 / 30.05 |
 | 2026-12-21 | Full binary filters and the true cost of writing divisor pairs | 3 | 0 | — |
 | 2026-12-21 | Shorter signed rounding seeds and the first combined GPU request | 0 | 2 | 35.23 / 38.00 · 1.26 / 1.59 · 1.54 / 66.60 |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | Joint valuation pricing, alternating starts and signed alarm coverage | 1 | 3 | 7.77 / 8.70 |
 | 2026-12-21 | Distinct squarefree cutoff columns remain independent | 2 | 1 | — |
 | 2026-12-21 | Full prime powers cancel the simple-hit frequency cost | 2 | 1 | — |
-| 2026-12-21 | Twenty characters and the limit of precomputing every start | 5 | 0 | — |
-| 2026-12-21 | Exact interval labels with at most one balanced lift | 3 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 318 | 267 | 350 |
+| [2026-12-21](INDEX.md#2026-12-21) | 320 | 273 | 353 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
