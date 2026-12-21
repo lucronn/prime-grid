@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>365 entries</summary>
+<summary>368 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -374,6 +374,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Every zero sign on the generalized Fermat plain suffix
 - Direct signed products and revised middle transform
 - Limiting the cost of a quiet retry suffix
+- How much can two grid products actually share?
+- Two separately chosen intervals of shared powers
+- Packed columns and GPU timing sanity check
 
 </details>
 
