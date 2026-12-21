@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>62 entries</summary>
+<summary>63 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -71,6 +71,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - All small-prime-power characters on every GFN axis
 - Connected eleven-field CUDA arithmetic and device trial
 - Neighboring shifts on private GFN axes
+- Deterministic quartic panel and sparse local exclusions
 
 </details>
 
