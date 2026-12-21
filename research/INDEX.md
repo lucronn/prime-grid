@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>152 entries</summary>
+<summary>155 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -161,6 +161,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Sign support with millions of actual state bits fixed
 - Literal three and arbitrary mixed windows in the original power
 - Quartic characters of consecutive saved triples
+- Spacing of rotated quadratic matches with literal three
+- A trace criterion at one third of the exponent length
+- Complete rotation products of consecutive triples
 
 </details>
 
