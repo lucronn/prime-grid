@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>436 entries</summary>
+<summary>441 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -445,6 +445,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A quartic splitting test for both production grids
 - How much could perfect late screening information save?
 - Actual prime fractions on long finite cyclotomic lines
+- Compute consumed when the serial search stops at confirmation
+- Native parity comparison and the minimum 141-epoch schedule
+- Four signed sums of consecutive powers as early exits
+- Deep divisibility after a low-dimensional modular filter
+- Joint digits of two powers of a shared witness
 
 </details>
 
