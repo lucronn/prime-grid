@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>441 entries</summary>
+<summary>446 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -450,6 +450,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Four signed sums of consecutive powers as early exits
 - Deep divisibility after a low-dimensional modular filter
 - Joint digits of two powers of a shared witness
+- Quintic screen, reflection counterexample and cost audit
+- Uncorrected signed triples throughout the suffix
+- Quintic maps with alternating or symmetric monodromy
+- Real descent and three field tests for cyclic quintics
+- Distinct parity jobs and the real ten-plane obstruction
 
 </details>
 

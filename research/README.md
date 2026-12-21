@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,396 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,401 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 23:49:15 UTC |
+| Pattern research ledger | 2026-12-21 23:57:40 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Distinct parity jobs and the real ten-plane obstruction | 0 | 0 | — |
+| 2026-12-21 | Real descent and three field tests for cyclic quintics | 0 | 0 | — |
+| 2026-12-21 | Quintic maps with alternating or symmetric monodromy | 0 | 0 | — |
+| 2026-12-21 | Uncorrected signed triples throughout the suffix | 0 | 0 | — |
+| 2026-12-21 | Quintic screen, reflection counterexample and cost audit | 0 | 2 | — |
 | 2026-12-21 | Joint digits of two powers of a shared witness | 0 | 0 | — |
 | 2026-12-21 | Deep divisibility after a low-dimensional modular filter | 0 | 0 | — |
 | 2026-12-21 | Four signed sums of consecutive powers as early exits | 0 | 0 | — |
 | 2026-12-21 | Native parity comparison and the minimum 141-epoch schedule | 1 | 0 | — |
 | 2026-12-21 | Compute consumed when the serial search stops at confirmation | 0 | 0 | — |
-| 2026-12-21 | Actual prime fractions on long finite cyclotomic lines | 0 | 0 | — |
-| 2026-12-21 | How much could perfect late screening information save? | 0 | 0 | — |
-| 2026-12-21 | A quartic splitting test for both production grids | 0 | 0 | — |
-| 2026-12-21 | Joined parity carry, restart and cost sanity check | 0 | 0 | — |
-| 2026-12-21 | Weighting sign losses by survival and balancing three mass bounds | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 441 | 402 | 530 |
+| [2026-12-21](INDEX.md#2026-12-21) | 446 | 402 | 532 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
