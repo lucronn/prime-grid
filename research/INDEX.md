@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>274 entries</summary>
+<summary>277 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -283,6 +283,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Angular parity can detect every two-prime composite
 - Shared powers cut T4 screening time by 25.12%
 - An all-factor parity criterion for high shifts
+- Tighter cost bounds using the observed 46-bit pool
+- One square class determines a whole polynomial
+- Linear span of the selected 64-bit query
 
 </details>
 

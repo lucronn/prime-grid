@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,229 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,232 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-21 14:51:06 UTC |
+| Pattern research ledger | 2026-12-21 15:02:32 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Linear span of the selected 64-bit query | 0 | 1 | — |
+| 2026-12-21 | One square class determines a whole polynomial | 0 | 0 | 3.28 / 3.41 |
+| 2026-12-21 | Tighter cost bounds using the observed 46-bit pool | 1 | 1 | — |
 | 2026-12-21 | An all-factor parity criterion for high shifts | 0 | 0 | — |
 | 2026-12-21 | Shared powers cut T4 screening time by 25.12% | 1 | 0 | — |
 | 2026-12-21 | Angular parity can detect every two-prime composite | 0 | 0 | 10.83 / 11.15 |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | Matched prefixes and a single circle coefficient | 0 | 1 | — |
 | 2026-12-21 | Adaptive screening with noisy binary observations | 0 | 1 | — |
 | 2026-12-21 | One unweighted residue removes the prime-position filter | 0 | 0 | — |
-| 2026-12-21 | Reducing the coefficient rank while keeping the one-sided guarantee | 0 | 0 | — |
-| 2026-12-21 | A one-job screening target and compact masks for a global parity | 0 | 0 | — |
-| 2026-12-21 | Cache hints on the original ring fell short in a T4 pilot | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 274 | 203 | 307 |
+| [2026-12-21](INDEX.md#2026-12-21) | 277 | 204 | 309 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
