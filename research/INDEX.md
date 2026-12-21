@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>398 entries</summary>
+<summary>403 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -407,6 +407,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Fourteen physical exponent blocks and three signed path limits
 - Two-slot potentials remove the variable batch penalty
 - A smaller all-divisor sieve schedule
+- Small divisors of the base and its neighbors as predictors
+- Fourth powers and arbitrary mixtures of one and two bits
+- A seven-word carry and a verified change of scale
+- Six fewer corrections and a matched 50% price test
+- Checking discovery odds against 3,783 PrimeGrid reports
 
 </details>
 
