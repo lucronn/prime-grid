@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>186 entries</summary>
+<summary>189 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -195,6 +195,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A supply ceiling for all nontrivial odd power parameters
 - What a global ranking can hide in count moments
 - Eight-term GPU square and independent timing controls
+- Can the full visible record expose a ranking?
+- Matched cyclotomic alternatives and deterministic side checks
+- Reducing GFN mask operations before Euler tests
 
 </details>
 
