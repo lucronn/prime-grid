@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>320 entries</summary>
+<summary>324 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -329,6 +329,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Skipping 17 of 36 transform corrections with a parity lift
 - Mean of the exact two-square stream and a sparse joint support
 - Matched full intervals with exact digit conversion and parity restarts
+- One 32-bit predecessor passes the parity-assisted carry checks
+- A bound on surviving composites and the cost of one nomination
+- One ordinary circle with a five-bit terminal sum
+- Compact parity row passes native arithmetic and interval preflight
 
 </details>
 
