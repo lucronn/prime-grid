@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>277 entries</summary>
+<summary>280 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -286,6 +286,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Tighter cost bounds using the observed 46-bit pool
 - One square class determines a whole polynomial
 - Linear span of the selected 64-bit query
+- Split columns pass the longer T4 timing check
+- Validating the split schedule at full arithmetic width
+- Contracting the exact cost of the odd-square walk
 
 </details>
 
