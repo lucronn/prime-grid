@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>325 entries</summary>
+<summary>330 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -334,6 +334,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - One ordinary circle with a five-bit terminal sum
 - Compact parity row passes native arithmetic and interval preflight
 - A microsecond in mixed steps is worth 5.33 times as much
+- Signed coefficients and fourteen queries for one nomination
+- Recovering the coefficient in two final inverse roots
+- Two binary replies and the cost of the hidden coefficients
+- Removing 48 selections and checking the 50% estimate
+- Adaptive rank masks on merged Gaussian sections
 
 </details>
 
