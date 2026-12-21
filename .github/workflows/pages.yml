@@ -29,11 +29,19 @@ jobs:
           python3 -m playwright install --with-deps chromium --only-shell
       - name: Check the interactive grid and reproduce the sieve results
         run: python3 tests/check_dashboard.py
-      - name: Prepare the standalone viewer
+      - name: Prepare the grid and research timeline
         if: github.ref == 'refs/heads/main'
         run: |
-          mkdir _site
+          mkdir -p _site/milestones
           cp 'Explore Prime Grid.html' _site/index.html
+          cp milestones/{index.html,style.css,milestones.js} _site/milestones/
+          # Reuse the viewer's typefaces and license notices.
+          awk '
+            /^@font-face/ { print }
+            /^Copyright 2020 The Inter/ { print "/*"; license = 1 }
+            license && /^-->/ { print "*/"; exit }
+            license { print }
+          ' _site/index.html >> _site/milestones/style.css
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
 

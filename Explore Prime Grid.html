@@ -23,6 +23,9 @@ header{border-bottom:1px solid #203047;padding:23px 0;flex-wrap:wrap}
 .mark i:nth-child(4),.mark i:nth-child(7),.mark i:nth-child(10),.mark i:nth-child(13){background:var(--teal)}
 .mark i:nth-child(2),.mark i:nth-child(5),.mark i:nth-child(12),.mark i:nth-child(15){background:var(--gold)}
 h1{font-size:26px;letter-spacing:-.04em;line-height:1.15;margin:0;font-weight:600}
+.brand-title{display:flex;gap:12px;align-items:baseline;white-space:nowrap}
+.brand-title a{color:var(--teal);font-size:12px;text-underline-offset:3px}
+@media(max-width:575px){.brand-title{grid-column:1/-1;justify-content:space-between}}
 .count{color:var(--dim);font-size:12px;white-space:nowrap}
 #route{display:flex;align-items:center;gap:9px;margin-top:4px}
 #direction{width:auto;font-size:12px;appearance:auto;-webkit-appearance:menulist;color:#a3f5e5;background:var(--field);padding:2px 4px;border-radius:5px}
@@ -616,7 +619,10 @@ header #route{gap:7px}
   <div class="row">
     <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <div class="brand">
-      <h1>Prime patterns</h1>
+      <div class="brand-title">
+        <h1>Prime patterns</h1>
+        <a href="https://lucronn.github.io/prime-grid/milestones/" target="_blank" rel="noopener">Milestones ↗</a>
+      </div>
       <div id="route">
         <select id="direction" aria-label="Counting direction from the center">
           <option value="both">Both halves</option>

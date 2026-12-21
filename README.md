@@ -1,10 +1,16 @@
 # Prime Grid and the search for a 100-million-digit prime
 
-[Main search tracker](research/README.md) · [Live dashboard](https://lucronn.github.io/prime-grid/) · [Experiment log](PROGRESS.md) · [Commit history](https://github.com/lucronn/prime-grid/commits/main/) · [Dashboard checks](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
+[Search milestones](https://lucronn.github.io/prime-grid/milestones/) · [Main search tracker](research/README.md) · [Live dashboard](https://lucronn.github.io/prime-grid/) · [Experiment log](PROGRESS.md) · [Commit history](https://github.com/lucronn/prime-grid/commits/main/) · [Dashboard checks](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
-**Follow the research.** The tracker follows the Mersenne search report and the prime pattern research ledger. It records new topics, reported timings and conditional cost estimates. The experiment log explains specific results, including a prediction method that lost to a cheaper sieve. [Latest activity](research/README.md) · [Research index](research/INDEX.md) · [Results and assumptions](PROGRESS.md#prime-shortcut-research)
+## Main search milestones
+
+The timeline follows the initial Mersenne shortlist, tests of prediction models and GPU benchmarks at 100 million digits. Select a milestone to see the comparison and its assumptions. The daily activity chart reads the public ledger on page load. The timeline highlights selected results from both research journals. [Open the interactive timeline](https://lucronn.github.io/prime-grid/milestones/)
+
+[![Research timeline showing 288 GPU timing wins and a 10.04% reduction in projected work against a matched baseline.](docs/milestones.png)](https://lucronn.github.io/prime-grid/milestones/)
+
+In two trials on an NVIDIA T4, cooperative squaring used **15.44% and 10.38% less time** than the paired controls. At the same modeled chance of discovery and proof, that reduced the projected cost from 125,908 to 113,262 T4-years. The one-year goal remains open. [Timings and assumptions](PROGRESS.md#matched-search-cost) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
 
 ## Explore the grid
 
@@ -36,7 +42,7 @@ This scan finds **405 recurring prime sequences** across eight layouts. The long
 
 ## Run locally
 
-Download the [project archive](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip), extract it and open **Explore Prime Grid.html** in a browser. The file includes its scripts, fonts and overview image. The grid and both scanners run offline.
+Download the [project archive](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip), extract it and open **Explore Prime Grid.html** in a browser. The file includes its scripts, fonts and overview image. The grid and both scanners run offline. Open **milestones/index.html** for the timeline with a saved snapshot of ledger activity.
 
 The optional **Prime Grid with Astra.command** launcher uses Python 3 and a signed-in `codex-astra` CLI at `~/.local/bin/codex-astra` on macOS. It starts a local server. Clicking **Find with Astra** sends a small sample of grid coordinates and candidate patterns for analysis. The viewer verifies suggested shapes against the sieve.
 

@@ -4,7 +4,7 @@ import os
 import runpy
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +62,24 @@ def check_runs(result):
             assert second["y"] - first["y"] == run["dy"]
 
 
+def check_milestones(page):
+    """Check the matched projection, its timing evidence and mobile navigation."""
+    assert page.locator(".brand-title a").get_attribute("href").endswith("/prime-grid/milestones/")
+    page.goto((ROOT / "milestones" / "index.html").as_uri())
+    expect(page.locator("#kind")).to_have_text("Modeled")
+    expect(page.locator("#metric")).to_have_text("10.04%")
+    expect(page.locator("#chart b")).to_have_text(["125,908", "113,262"])
+    page.click("#related")
+    expect(page.locator("#metric")).to_have_text("288/288")
+    expect(page.locator("#kind")).to_have_text("Measured")
+    expect(page.locator("#chart b")).to_have_text(["15.44%", "10.38%"])
+    page.set_viewport_size({"width": 375, "height": 812})
+    page.select_option("#picker", "binary-ranking")
+    expect(page.locator("#metric")).to_have_text("104")
+    expect(page.locator("#chart b")).to_have_text(["213", "227", "317"])
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def main():
     # Importing the launcher validates its input contract without calling a model.
     valid_scan = runpy.run_path(str(LAUNCHER))["valid_scan"]
@@ -96,9 +114,10 @@ def main():
         page.click("#compare")
         page.click("#composite-lines")
         assert page.locator("#composite-lines").get_attribute("aria-pressed") == "false"
+        check_milestones(page)
         browser.close()
     assert not errors, errors
-    print(f"Verified eight widths, 405 shared runs and {len(result['checks'])} independent step checks.")
+    print(f"Verified eight widths, 405 shared runs, {len(result['checks'])} step checks and the milestone charts.")
 
 
 if __name__ == "__main__":

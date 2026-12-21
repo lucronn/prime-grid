@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1b">
+  <title>Search milestones · Prime Grid</title>
+  <meta name="description" content="Explore the experiments, GPU timings and cost estimates behind the search for a 100-million-digit prime.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="milestones.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Project">
+      <a class="brand" href="https://lucronn.github.io/prime-grid/">
+        <span class="mark" aria-hidden="true"></span>Prime Grid
+      </a>
+      <a href="https://lucronn.github.io/prime-grid/">Explore grid</a>
+      <a href="https://github.com/lucronn/prime-grid">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Search milestones</h1>
+      <p>Can one GPU find and prove a <strong>100-million-digit prime</strong> in a year?
+        The search targets a 50% chance on one NVIDIA T4.</p>
+    </div>
+    <section class="activity" aria-labelledby="activity-title">
+      <div>
+        <h2 id="activity-title">Ledger entries</h2>
+        <strong id="total"></strong>
+        <a id="journal" href="https://github.com/lucronn/prime-grid/tree/main/research">Open journal ↗</a>
+      </div>
+      <div id="days" aria-label="Entries by date"></div>
+    </section>
+    <div class="explorer">
+      <section class="timeline" aria-label="Milestones, newest first">
+        <div class="timeline-heading">
+          <h2>Timeline</h2>
+          <span id="range"></span>
+        </div>
+        <ol id="events"></ol>
+        <div class="key">
+          <span data-kind="Measured">Measured</span>
+          <span data-kind="Modeled">Modeled</span>
+          <span data-kind="Validation">Validation</span>
+        </div>
+      </section>
+      <article aria-labelledby="headline" id="result" tabindex="-1">
+        <div class="toolbar">
+          <span id="kind"></span>
+          <time id="date"></time>
+          <div class="stepper">
+            <button id="older" aria-label="Earlier milestone" title="Earlier milestone">←</button>
+            <button id="newer" aria-label="Later milestone" title="Later milestone">→</button>
+          </div>
+        </div>
+        <select id="picker" aria-label="Choose a milestone"></select>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="headline"></h2>
+          <div class="stat"><strong id="metric"></strong><span id="unit"></span></div>
+          <figure>
+            <figcaption id="chart-title"></figcaption>
+            <div id="chart"></div>
+          </figure>
+          <p id="finding"></p>
+          <p id="limit"></p>
+          <div class="sources">
+            <a id="related"></a>
+            <a id="source"></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <noscript>Read the <a href="https://github.com/lucronn/prime-grid/blob/main/PROGRESS.md">research results on GitHub</a>.</noscript>
+  </main>
+  <footer>
+    <span>Selected milestones from the Mersenne report and the pattern research ledger.</span>
+    <a href="https://github.com/lucronn/prime-grid/blob/main/research/INDEX.md">Full research index ↗</a>
+  </footer>
+</body>
+</html>
