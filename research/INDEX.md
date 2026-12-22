@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>475 entries</summary>
+<summary>477 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -484,6 +484,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Combining the smooth transform and its basis changes
 - Sanity check on field projections and scaled carries
 - Thirteen fields, shared DC and a weighted four-point exit
+- Sanity check on the thirteen-field saving and supply
+- Mirrored weights and the cost of the expanded central forms
 
 </details>
 
