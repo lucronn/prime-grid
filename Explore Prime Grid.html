@@ -473,17 +473,31 @@ footer .actions{gap:20px}
 #pattern-next{margin-left:auto}
 #pattern-reason{margin:0 0 7px;color:#d8c2ff}
 #pattern-rule{display:block;margin:3px 0 7px}
-#pattern-members{display:flex;flex-wrap:wrap;gap:4px}
+#pattern-members{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 #pattern-members button{background:#132539;color:#dbeaff;font:12px Plex,monospace;height:25px;padding:0 6px;border-radius:5px}
 #pattern-members button:hover{border-color:#ccadff}
+#pattern-members .target{border-color:var(--teal);color:var(--teal)}
+#pattern-members .miss{border-color:var(--composite);color:var(--composite)}
+#prediction{padding:10px 11px;background:#0e1b2c;border:1px solid var(--edge);border-radius:9px}
+#prediction strong{font-size:13px;color:var(--white)}
+#prediction-rate{color:var(--teal);font:600 15px Plex,monospace}
+#prediction-score{margin:3px 0 8px}
+#prediction-tests{display:flex;gap:3px}
+#prediction-tests button{flex:1;max-width:24px;min-width:0;padding:0;height:23px;border-radius:4px;
+  color:var(--teal);background:#123737;border-color:#215452;font-size:13px}
+#prediction-tests .miss{color:#ffa0bf;background:#351d32;border-color:#5a2d47}
+#prediction-tests button:hover,#prediction-tests [aria-pressed=true]{border-color:white}
+#prediction-result{margin:5px 0 0;color:#d7e5f7;font-size:11px;overflow-wrap:anywhere}
+#prediction summary{cursor:pointer;margin-top:6px;color:#b0c4df}
+#prediction details p{margin:6px 0 0}
 #pattern-count{margin-bottom:6px;font-weight:600;color:#cedbef}
 #pattern-list{display:grid;gap:3px}
-#pattern-list button{display:grid;grid-template-columns:29px 1fr auto;width:100%;height:auto;
+#pattern-list button{display:grid;grid-template-columns:29px minmax(0,1fr) auto;width:100%;height:auto;
   padding:8px;gap:8px;text-align:left;background:transparent;border:1px solid transparent;color:#e7effb}
 #pattern-list button:hover{background:#16263a}
 #pattern-list button[aria-pressed=true]{background:#211f3b;border-color:#624d91}
 #pattern-list .pattern-mini{height:23px;width:28px;color:#bb9ce9;stroke:currentColor;fill:none;stroke-width:1.6}
-#pattern-list small{display:block;color:var(--dim);font:11px/1.5 Plex,monospace}
+#pattern-list small{display:block;white-space:normal;color:var(--dim);font:11px/1.5 Plex,monospace}
 #pattern-list .pattern-total{font:12px Plex,monospace;color:var(--teal)}
 #pattern-empty{margin:4px 0 0}
 @media(min-width:801px) and (max-width:1310px){
@@ -680,7 +694,7 @@ header #route{gap:7px}
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.3 7L19 12l-6.7 2L10 21l-2.3-7L1 12l6.7-2ZM19 2v6m-3-3h6"/></svg>
     <span><span class="long-label">Scan with </span>Astra</span>
   </button>
-  <button id="patterns" aria-label="Find patterns" aria-expanded="false" aria-controls="patterns-panel" title="Find verified prime patterns in this view">
+  <button id="patterns" aria-label="Find patterns" aria-expanded="false" aria-controls="patterns-panel" title="Find repeating prime patterns and test their predictions on new numbers">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 10 8l5 6 5-10"/><circle cx="5" cy="15" r="2"/><circle cx="10" cy="8" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="20" cy="4" r="2"/></svg><span><span class="long-label">Find </span>patterns</span>
   </button>
   <button id="scan" aria-expanded="false" aria-controls="finder" title="Rank all pairs of bands between the purple lines">
@@ -852,15 +866,27 @@ header #route{gap:7px}
   </div>
   <div id="pattern-choices" role="group" aria-label="Pattern type">
     <button data-kind="all" aria-pressed="true">All</button>
-    <button data-kind="line" aria-pressed="false" title="Three or more primes with equal steps of up to 8 cells per axis">Lines</button>
+    <button data-kind="line" aria-pressed="false" title="Repeated runs of equally spaced primes">Lines</button>
     <button data-kind="twins" aria-pressed="false" title="Twin primes repeated at equal steps of up to 8 cells per axis">Twins</button>
-    <button data-kind="square" aria-pressed="false" title="Axis-aligned squares with four prime corners">Squares</button>
+    <button data-kind="square" aria-pressed="false" title="Repeated squares of the same size with four prime corners">Squares</button>
   </div>
   <div id="pattern-detail" hidden>
     <div class="pattern-line"><strong id="pattern-title"></strong><button id="pattern-next" hidden>Next copy</button><button id="pattern-fit">Fit pattern</button></div>
     <span id="pattern-rule"></span>
     <p id="pattern-reason" hidden></p>
-    <div id="pattern-members" aria-label="Jump to a prime"></div>
+    <div id="pattern-members" aria-label="Known primes followed by the predicted number"></div>
+  </div>
+  <div id="prediction" hidden>
+    <div class="pattern-line"><strong>Predictions on new numbers</strong><span id="prediction-rate"></span></div>
+    <div id="prediction-score"></div>
+    <div id="prediction-tests" role="group" aria-label="Inspect predictions in order"></div>
+    <p id="prediction-result" role="status"></p>
+    <details>
+      <summary>Consistency across four ranges</summary>
+      <p id="prediction-bands"></p>
+      <p id="prediction-filter"></p>
+      <p id="prediction-method"></p>
+    </details>
   </div>
   <div>
     <div id="pattern-count"></div>
@@ -4052,6 +4078,7 @@ const patternTabs=Array.from(document.querySelectorAll('#pattern-choices button'
 let patternScan=null, patternPending=false, patternKind='all', patternHit=null;
 let astraRequest=null;
 const patternLimit=10;
+const minimumCopies=3;
 
 function patternSnapshot(pin){
   if(!visible) return null;
@@ -4060,9 +4087,13 @@ function patternSnapshot(pin){
   const left=clamp(Math.floor(center.x-cols/2),visible.x,visible.x+visible.width-cols);
   const top=clamp(Math.floor(center.y-rows/2),visible.y,visible.y+visible.height-rows);
   const cells=new Array(cols*rows), primes=[];
+  let low=last,high=0;
   for(let y=0;y<rows;y++){
     for(let x=0;x<cols;x++){
       const point={x:x+left,y:y+top,n:numberAt(x+left,y+top)};
+      if(!point.n) continue;
+      low=Math.min(low,point.n);
+      high=Math.max(high,point.n);
       if(point.n<2 || !primeAt(point.x,point.y,point.n)) continue;
       point.lower=lowerAt(point);
       point.key=point.lower?-point.n:point.n;
@@ -4079,7 +4110,7 @@ function patternSnapshot(pin){
   }
   const cropped=cols<visible.width || rows<visible.height;
   const missingPin=pin && !primes.some(p=>p.key===pin);
-  return {stride:W,cols,rows,left,top,primes,offset,pin,missingPin,cropped,viewX:view.x,viewY:view.y,zoom:view.zoom,
+  return {stride:W,cols,rows,left,top,low,high,primes,offset,pin,missingPin,cropped,viewX:view.x,viewY:view.y,zoom:view.zoom,
           width,height,groups:{line:[],twins:[],square:[]},motifs:[],pick:null};
 }
 function patternKey(points){
@@ -4090,10 +4121,14 @@ function localPatterns(area,linesOnly=false){
   const seen=new Set();
   const cx=area.left+(cols-1)/2, cy=area.top+(rows-1)/2;
   function record(kind,points,dx,dy){
-    if(pin && !points.some(p=>p.key===pin)) return;
-    const signature=kind+patternKey(points);
-    if(seen.has(signature)) return;
-    seen.add(signature);
+    // Width comparisons use individual runs. The finder needs every copy,
+    // including those away from the pin, to measure repetition.
+    if(linesOnly){
+      if(pin && !points.some(p=>p.key===pin)) return;
+      const signature=patternKey(points);
+      if(seen.has(signature)) return;
+      seen.add(signature);
+    }
     const distance=points.reduce((sum,p)=>sum+(p.x-cx)**2+(p.y-cy)**2,0)/points.length;
     const step=Math.abs(dx+area.stride*dy);
     groups[kind].push({kind,points,dx,dy,distance,step});
@@ -4132,16 +4167,59 @@ function localPatterns(area,linesOnly=false){
       if(bottom && corner) record('square',[p,right,corner,bottom],side,side);
     }
   }
-  for(const hits of Object.values(groups)){
-    hits.sort((a,b)=>b.points.length-a.points.length || a.distance-b.distance);
-    if(!linesOnly) hits.splice(patternLimit);
+  if(linesOnly){
+    groups.line.sort((a,b)=>b.points.length-a.points.length || a.distance-b.distance);
+  }else{
+    for(const kind of Object.keys(groups)) groups[kind]=repeatedRules(area,groups[kind]);
   }
 }
 
-// Astra proposes relative shapes. Only translations found at least twice in
-// the actual sieve qualify, counting the two images of a prime set just once.
+function byRepetition(a,b){
+  return b.copies.length-a.copies.length || b.points.length-a.points.length || a.distance-b.distance;
+}
+function repeatedRules(area,hits){
+  const groups=new Map();
+  for(const hit of hits){
+    // Compare runs of equal length even when one extends farther. Twin
+    // ladders advance by a whole pair. Squares and motifs stay intact.
+    const unit=hit.kind==='line'?1:hit.kind==='twins'?2:hit.points.length;
+    const minimum=unit===1?3:unit===2?4:unit;
+    for(let size=minimum;size<=hit.points.length;size+=unit){
+      for(let start=0;start+size<=hit.points.length;start+=unit){
+        const points=hit.points.slice(start,start+size);
+        const ordered=points.slice().sort((a,b)=>b.n-a.n);
+        const target=ordered[0];
+        const gaps=ordered.map(p=>target.n-p.n);
+        const columns=ordered.map(p=>(p.x-target.x)*(target.lower?1:-1));
+        const key=gaps.join(',')+'/'+columns.join(',');
+        if(!groups.has(key)) groups.set(key,{...hit,gaps,examples:[]});
+        const pinned=area.pin && points.some(p=>p.key===area.pin);
+        groups.get(key).examples.push({points,pinned,distance:hit.distance});
+      }
+    }
+  }
+  const rules=[];
+  for(const {examples,...rule} of groups.values()){
+    if(examples.length<minimumCopies) continue;
+    examples.sort((a,b)=>b.pinned-a.pinned || a.distance-b.distance);
+    if(area.pin && !examples[0].pinned) continue;
+    // A mirror image or an overlapping piece of one long run cannot
+    // contribute another example using any of the same integers.
+    const used=new Set(), copies=[];
+    for(const {points} of examples){
+      if(points.some(p=>used.has(p.n))) continue;
+      copies.push(points);
+      for(const p of points) used.add(p.n);
+    }
+    if(copies.length<minimumCopies) continue;
+    rules.push({...rule,distance:examples[0].distance,points:copies[0],copies,index:0});
+  }
+  return rules.sort(byRepetition).slice(0,patternLimit);
+}
+
+// Proposals from Astra go through the same repetition test as local rules.
 function repeatedMotifs(area,shapes){
-  const matches=[], known=new Set();
+  const matches=[];
   for(const shape of shapes){
     if(!Array.isArray(shape) || shape.length<3 || shape.length>8) continue;
     if(!shape.every(p=>Array.isArray(p) && p.length===2 &&
@@ -4149,21 +4227,113 @@ function repeatedMotifs(area,shapes){
     if(new Set(shape.map(p=>p.join(','))).size!==shape.length) continue;
     const [x,y]=shape[0], [u,v]=shape[1];
     if(shape.every(([a,b])=>(a-x)*(v-y)===(b-y)*(u-x))) continue;
-    const images=new Map();
     for(const p of area.primes){
       const points=shape.map(([a,b])=>area.offset(p,a-x,b-y));
       if(!points.every(Boolean)) continue;
-      const key=patternKey(points);
-      if(!images.has(key) || points.some(q=>q.key===area.pin)) images.set(key,points);
+      const distance=(p.x-area.viewX)**2+(p.y-area.viewY)**2;
+      matches.push({kind:'motif',points,distance});
     }
-    const copies=Array.from(images.values());
-    if(copies.length<2) continue;
-    const points=copies.find(copy=>!area.pin || copy.some(p=>p.key===area.pin));
-    if(!points || known.has(patternKey(points))) continue;
-    known.add(patternKey(points));
-    matches.push({kind:'motif',points,copies,index:copies.indexOf(points)});
   }
-  return matches;
+  return repeatedRules(area,matches);
+}
+
+// Freeze the spacing before checking any targets. Count a prediction whenever
+// all smaller members are prime, including every composite completion.
+function checkPredictions(area,rule){
+  const bandSize=50000, size=4*bandSize;
+  const span=rule.gaps.at(-1);
+  // Keep the entire shape outside the scan, including its lowest member.
+  const high=last-size-span>=area.high?last:area.low-1;
+  const low=high-size+1;
+  const firstOdd=low%2===1?low:low+1;
+  const first=high-firstOdd;
+  const blocked=new Uint8Array(size), composite=new Uint8Array(size);
+  for(const gap of rule.gaps.slice(1)){
+    sieveRow(high-gap,size,composite);
+    for(let i=first;i>=0;i-=2) blocked[i]|=composite[i];
+  }
+  const sample=rule.copies[0];
+  const target=sample.reduce((a,b)=>a.n>b.n?a:b);
+  const bounds=patternBounds(sample);
+  const left=target.x-bounds.x, right=left+area.stride-bounds.w;
+  const trials=[], bands=Array.from({length:4},()=>({hits:0,total:0}));
+  const screen=new Uint8Array(size);
+  sieveRow(high,size,screen,997);
+  let hits=0,total=0,primes=0,eligible=0;
+  let screened=0,screenedTargets=0;
+  sieveRow(high,size,composite);
+  for(let i=first;i>=0;i-=2){
+    const n=high-i;
+    const x=Math.floor(at(n,target.lower).x);
+    if(x<left || x>=right) continue;
+    eligible++;
+    if(!screen[i]) screened++;
+    if(!composite[i]) primes++;
+    if(blocked[i]) continue;
+    total++;
+    const band=bands[Math.floor((n-low)/bandSize)];
+    band.total++;
+    if(!screen[i]) screenedTargets++;
+    if(!composite[i]){
+      hits++;
+      band.hits++;
+    }
+    if(trials.length<12) trials.push({n,prime:!composite[i]});
+  }
+  return {low,high,total,hits,eligible,primes,trials,bands,screened,screenedTargets};
+}
+function trialPoints(hit,trial){
+  const sample=hit.copies[0];
+  const largest=Math.max(...sample.map(p=>p.n));
+  return sample.map(p=>{
+    const n=trial.n-(largest-p.n);
+    const cell=at(n,p.lower);
+    return {n,lower:p.lower,x:Math.floor(cell.x),y:Math.floor(cell.y),miss:n===trial.n && !trial.prime};
+  });
+}
+function showPredictions(hit){
+  hit.check??=checkPredictions(patternScan,hit);
+  const {low,high,hits,total,primes,eligible,trials,bands,screened,screenedTargets}=hit.check;
+  const percent=(n,count)=>count?(100*n/count).toFixed(1)+'%':'—';
+  $('prediction-rate').textContent=percent(hits,total);
+  $('prediction-score').textContent=total?
+    format(hits)+'/'+format(total)+' hits · '+percent(primes,eligible)+' for odd numbers':
+    'No matching starts in the test range.';
+  $('prediction-bands').textContent='Hits in each block of 50,000 numbers were '+
+    bands.map(b=>b.total?format(b.hits)+'/'+format(b.total):'no tests').join(' · ')+'.';
+  $('prediction-filter').textContent=screenedTargets?
+    'After removing multiples of primes through 997, '+percent(hits,screenedTargets)+
+    ' of predictions and '+percent(primes,screened)+' of all remaining targets are prime.':
+    'No predictions survived the small-prime screen through 997.';
+  $('prediction-method').textContent='Predict the largest member when all the smaller ones are prime. '+
+    'Check every odd target from '+format(low)+' to '+format(high)+' where the shape fits. '+
+    'The baseline is the prime rate among all '+format(eligible)+' such odd numbers.';
+  $('prediction-tests').replaceChildren(...trials.map((trial,i)=>{
+    const button=document.createElement('button');
+    button.textContent=trial.prime?'✓':'×';
+    button.classList.toggle('miss',!trial.prime);
+    button.title='Test '+(i+1)+' · '+format(trial.n)+(trial.prime?' is prime':' is composite');
+    button.setAttribute('aria-label',button.title);
+    button.setAttribute('aria-pressed',String(i===hit.trial));
+    button.onclick=()=>{
+      hit.trial=i;
+      hit.points=trialPoints(hit,trial);
+      showPattern(hit);
+      fitPattern();
+      $('prediction-tests').children[i].focus({preventScroll:true});
+    };
+    return button;
+  }));
+  const trial=trials[hit.trial];
+  let result='';
+  if(trial){
+    const factor=smallFactor(trial.n);
+    result='Test '+(hit.trial+1)+' · '+format(trial.n)+(trial.prime?' is prime':
+      ' = '+format(factor)+' × '+format(trial.n/factor));
+  }else if(total){
+    result=(total>trials.length?'First '+trials.length+' predictions':'Select a prediction')+' · ✓ prime · × composite';
+  }
+  $('prediction-result').textContent=result;
 }
 function patternLabel(hit){
   const count=hit.points.length;
@@ -4173,11 +4343,12 @@ function patternLabel(hit){
   return count+' primes in line';
 }
 function patternRule(hit){
-  if(hit.kind==='motif') return 'Copy '+(hit.index+1)+' of '+hit.copies.length+' · same offsets, distinct prime sets';
+  if(hit.kind==='motif') return 'Same offsets in each copy';
   if(hit.kind==='square') return 'Four prime corners · side '+hit.dx+' cells';
   const delta=hit.points[hit.kind==='twins'?2:1].n-hit.points[0].n;
-  const step=(delta>0?'+':'−')+format(hit.step);
-  return (hit.kind==='twins'?'Pairs differ by 2 · shift ':'Step ')+step+' · grid ('+hit.dx+', '+hit.dy+')';
+  const step=(hit.copies || delta>0?'+':'−')+format(hit.step);
+  const direction=hit.copies && delta<0?-1:1;
+  return (hit.kind==='twins'?'Twins · shift ':'Step ')+step+' · grid ('+direction*hit.dx+', '+direction*hit.dy+')';
 }
 function patternPaths(hit){
   const points=hit.points;
@@ -4244,6 +4415,7 @@ function drawPattern(hit){
   pen.lineWidth=2.5;
   pen.stroke();
   pen.globalAlpha=1;
+  const target=hit.copies?Math.max(...hit.points.map(p=>p.n)):0;
   for(const p of hit.points){
     const {x,y}=center(p);
     const r=Math.max(4,z*.46);
@@ -4253,14 +4425,13 @@ function drawPattern(hit){
     pen.lineWidth=z>=20?6:4;
     pen.strokeStyle='#120a21';
     pen.stroke();
-    // Restore the prime color and number over the connecting lines.
-    pen.fillStyle=colors[p.n<=3?4:p.n%6===1?2:3];
+    pen.fillStyle=p.miss?'#482037':colors[p.n<=3?4:p.n%6===1?2:3];
     pen.fill();
-    pen.lineWidth=z>=20?3:1.5;
-    pen.strokeStyle='#edd6ff';
+    pen.lineWidth=z>=20 || p.n===target?3:1.5;
+    pen.strokeStyle=p.miss?compositeInk:p.n===target?'#44e8d0':'#edd6ff';
     pen.stroke();
     if(p.n<visible.labelLimit){
-      pen.fillStyle='#0b1b27';
+      pen.fillStyle=p.miss?'#ffd7e5':'#0b1b27';
       pen.fillText(p.n,x-1,y);
     }
   }
@@ -4283,22 +4454,32 @@ function fitPattern(hit=patternHit){
 function showPattern(hit,reveal=false){
   patternHit=hit;
   $('pattern-detail').hidden=!hit;
+  $('prediction').hidden=!hit;
   for(const button of $('pattern-list').children){
     button.setAttribute('aria-pressed',String(button.match===hit));
-    if(button.match===hit && hit.copies){
-      button.querySelector('small').textContent=format(hit.points[0].n)+' · '+hit.copies.length+' copies';
-    }
   }
   if(!hit) return;
-  $('pattern-title').textContent=patternLabel(hit);
-  $('pattern-rule').textContent=patternRule(hit);
-  $('pattern-reason').hidden=!hit.reason;
+  const testing=hit.trial!==undefined;
+  const labels={line:'Line test',twins:'Twin pair test',square:'Square test',motif:'Motif test'};
+  $('pattern-title').textContent=testing?labels[hit.kind]:patternLabel(hit);
+  const label=testing?'Test '+(hit.trial+1):'Copy '+(hit.index+1)+' of '+hit.copies.length;
+  $('pattern-rule').textContent=label+' · '+patternRule(hit);
+  $('pattern-reason').hidden=!hit.reason || testing || hit.index!==0;
   $('pattern-reason').textContent=hit.reason||'';
-  $('pattern-next').hidden=!hit.copies || !!patternScan.pin;
-  $('pattern-members').replaceChildren(...hit.points.map(p=>{
+  $('pattern-next').hidden=!testing && !!patternScan.pin;
+  $('pattern-next').textContent=testing?'Back to copy':'Next copy';
+  const ordered=hit.points.slice().sort((a,b)=>a.n-b.n);
+  const members=$('pattern-members');
+  members.replaceChildren();
+  for(const p of ordered){
     const button=document.createElement('button');
     button.textContent=format(p.n);
     button.title='Go to '+format(p.n);
+    if(p===ordered.at(-1)){
+      members.append('→');
+      button.className=p.miss?'miss':'target';
+      button.title='Prediction · '+button.title;
+    }
     button.onclick=()=>{
       const keepPin=patternScan.pin;
       go(p.n,104,p.lower);
@@ -4308,20 +4489,19 @@ function showPattern(hit,reveal=false){
         selectedLower=keepPin<0;
       }
     };
-    return button;
-  }));
+    members.append(button);
+  }
+  showPredictions(hit);
   if(reveal && hit.points.some(p=>{
     const pt=screen({x:p.x+.5,y:p.y+.5});
     return pt.x<0 || pt.y<0 || pt.x>width || pt.y>height;
   })) fitPattern();
 }
 function patternResults(kind){
-  const {line,twins,square}=patternScan.groups;
   if(kind!=='all') return patternScan.groups[kind];
-  const mixed=[];
-  for(let i=0;i<patternLimit;i++) mixed.push(line[i],twins[i],square[i]);
-  const ordered=[patternScan.pick,...patternScan.motifs,...mixed];
-  return Array.from(new Set(ordered.filter(Boolean)));
+  const rules=Object.values(patternScan.groups).flat().concat(patternScan.motifs).sort(byRepetition);
+  const pick=patternScan.pick;
+  return pick?[pick,...rules.filter(hit=>hit!==pick)]:rules;
 }
 function listPatterns(kind,reveal=false){
   patternKind=kind;
@@ -4333,27 +4513,29 @@ function listPatterns(kind,reveal=false){
     const label=document.createElement('span');
     label.textContent=patternLabel(hit);
     const subtitle=document.createElement('small');
-    const start=hit.points[0].n;
-    subtitle.textContent=format(start)+(hit.kind==='motif'?' · '+hit.copies.length+' copies':
-      hit.kind==='square'?' · four corners':' · Δ '+format(hit.step));
+    const start=Math.min(...hit.copies[0].map(p=>p.n));
+    subtitle.textContent=(hit===patternScan.pick?'Astra pick · ':'')+format(start)+(hit.kind==='motif'?' · Astra':
+      hit.kind==='square'?'':' · Δ '+format(hit.step));
     label.append(subtitle);
     const count=document.createElement('span');
     count.className='pattern-total';
-    count.textContent=hit===patternScan.pick?'Astra pick':hit.copies?'Astra':hit.points.length+' primes';
+    count.textContent=hit.copies.length+' copies';
     button.append(patternIcon(hit),label,count);
     button.onclick=()=>{
       showPattern(hit,true);
-      const detail=$('pattern-detail').getBoundingClientRect();
+      const detail=$('prediction').getBoundingClientRect();
       const panel=patternPanel.getBoundingClientRect();
       patternPanel.scrollTop=Math.max(0,patternPanel.scrollTop+detail.bottom-panel.bottom+12);
       refresh();
     };
     return button;
   }));
-  $('pattern-count').textContent=hits.length?'Top results · '+hits.length:'No matches';
+  $('pattern-count').textContent=hits.length?hits.length+' repeated '+(hits.length===1?'rule':'rules')+
+    ' · '+minimumCopies+'+ disjoint copies each':'No repeated rules';
   $('pattern-empty').hidden=hits.length>0;
   $('pattern-empty').textContent=patternScan.missingPin?'The pin is outside this scan. Pan back to it or clear Through pin.':
-    patternScan.pin?'Try another prime or clear Through pin.':'Zoom out or move the grid, then scan this view.';
+    'Each rule needs '+minimumCopies+' copies with no shared primes. '+
+    (patternScan.pin?'Try another prime or clear Through pin.':'Zoom out or move the grid and scan again.');
   showPattern(hits[0],reveal);
   refresh();
 }
@@ -4369,7 +4551,7 @@ function astraPayload(area,hits){
     size:[area.cols,area.rows],pin:area.pin,
     ...(area.stride===originalWidth?{}:{stride:area.stride}),
     sample:sample.map(p=>[p.x-area.left,p.y-area.top,p.key]),
-    hits:hits.map(h=>[h.kind,h.dx,h.dy,h.points.map(p=>p.n)])
+    hits:hits.map(h=>[h.kind,h.dx,h.dy,h.copies[0].map(p=>p.n)])
   };
 }
 function astraStatus(message,showLocal=false){
@@ -4415,7 +4597,12 @@ async function findWithAstra(area){
     }
     if(area.pick) delete area.pick.reason;
     area.pick=hits[data.pick]||null;
-    if(area.pick) area.pick.reason=data.reason;
+    if(area.pick){
+      area.pick.reason=data.reason;
+      area.pick.index=0;
+      area.pick.points=area.pick.copies[0];
+      delete area.pick.trial;
+    }
     area.motifs=repeatedMotifs(area,data.shapes.slice(0,5));
     const total=area.motifs.length;
     message=(area.pick?'Astra highlighted a match. ':'')+
@@ -4496,7 +4683,8 @@ $('pattern-rescan').onclick=pinOnly.onchange=()=>requestPatterns();
 $('pattern-fit').onclick=()=>fitPattern();
 $('pattern-next').onclick=()=>{
   const hit=patternHit;
-  hit.index=(hit.index+1)%hit.copies.length;
+  if(hit.trial!==undefined) delete hit.trial;
+  else hit.index=(hit.index+1)%hit.copies.length;
   hit.points=hit.copies[hit.index];
   showPattern(hit);
   fitPattern();

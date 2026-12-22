@@ -18,6 +18,10 @@ Select **100M digits** to explore the decimal expansion of the unverified Mersen
 
 ### Prime patterns
 
+**Find patterns** groups lines, twin pairs, squares and Astra suggestions by their exact spacing. Each rule needs at least three copies with disjoint prime values in the scan. **Next copy** visits the examples. With **Through pin** enabled, one example must contain the selected prime.
+
+For each rule, the finder uses the smaller primes to predict the largest member. It checks every matching start in a separate range of 200,000 target numbers and compares the hit rate with the prime rate among odd targets that fit the same grid shape. The results include misses. Select a test to see its numbers on the grid. The list ranks rules by copies in the original scan, so the test results stay separate from selection.
+
 What happens to a straight line of primes when a grid gets one column wider? In the example below, the line flips direction. The same six primes still appear in the same order.
 
 [![The dashboard traces six primes across a 32,767-column grid. The panel shows their common step and an independent check of the prime rate.](docs/grid.png)](https://lucronn.github.io/prime-grid/)

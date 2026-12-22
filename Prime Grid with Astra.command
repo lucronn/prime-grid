@@ -48,19 +48,21 @@ that half moving (dx,dy) adds dx + {stride}*dy to the prime magnitude. On the
 positive half the change is reversed. Never mix halves. The sample is a patch
 around the pin or center, not the whole scan. A pin of 0 means no constraint.
 
-Choose the most interesting verified entry in hits, indexed from zero. Each hit
-is [family,dx,dy,primes]. Lines have constant prime difference. Twins list pairs
+Choose a repeatable rule from hits, indexed from zero. Each hit shows one copy
+of a rule found in at least three disjoint prime sets with the same spacing.
+Each hit is [family,dx,dy,primes]. Lines have constant prime difference. Twins list pairs
 at each step. Squares traverse the four corners, with dx and dy the side lengths.
 Set pick to that index and reason to one short sentence (under 160 characters)
-explaining a concrete property of that entry. If hits is empty use -1 and "".
-Do not claim a prediction, discovery of a general rule or statistical significance.
+explaining how the spacing locates the largest member from the smaller primes.
+If hits is empty use -1 and "". The browser measures predictions separately.
+Do not claim that the rule guarantees primality or is statistically significant.
 
 Also search the sample for recurring non-collinear configurations, such as
 translated V shapes, staggered pairs, or bent chains. Return up to five in
 shapes, each a list of 3 to 8 distinct integer [dx,dy] offsets from [0,0],
 including [0,0]. Each coordinate must be between -60 and 60. Trace each shape
-in a visually clear order. Favor shapes with more points and two or more
-actual translations onto prime cells, beyond plain squares or twin ladders.
+in a visually clear order. Seek at least three copies with exactly the same
+spacing and no shared prime numbers, beyond plain squares or twin ladders.
 When pinned, one translation should contain the signed pin. Mirrored versions
 of the same prime set count only once. The viewer checks every proposed shape.
 Return just the requested JSON.

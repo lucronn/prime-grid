@@ -81,6 +81,76 @@ def check_milestones(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_repetitions(page):
+    # Two translations, even if proposed twice, cannot qualify an Astra shape.
+    assert page.evaluate("""() => {
+        const shape = [[0, 0], [6, 0], [0, 6]];
+        const [rule] = repeatedMotifs(patternScan, [shape]);
+        const starts = rule.copies.map(copy => copy[0]);
+        const test = count => repeatedMotifs(
+            {...patternScan, primes: starts.slice(0, count)}, [shape, shape]
+        );
+        return test(2).length === 0 && test(3)[0]?.copies.length === 3;
+    }""")
+    rules = page.evaluate("""patternResults('all').map(({copies, gaps}) => ({copies, gaps}))""")
+    assert rules
+    for rule in rules:
+        assert len(rule["copies"]) >= 3
+        used = set()
+        for copy in rule["copies"]:
+            values = [point["n"] for point in copy]
+            assert len({point["lower"] for point in copy}) == 1
+            assert all(is_prime(n) for n in values)
+            assert sorted(max(values) - n for n in values) == rule["gaps"]
+            assert used.isdisjoint(values)
+            used.update(values)
+
+    # Recreate every prediction independently with an ascending Python sieve.
+    width, scan_low, scan_high, result = page.evaluate(
+        "[W, patternScan.low, patternScan.high, patternHit.check]"
+    )
+    low, high = result["low"], result["high"]
+    size = high - low + 1
+    gaps = rules[0]["gaps"]
+    assert size == 200_000 and (high < scan_low or low - max(gaps) > scan_high)
+    factors = [p for p in range(2, math.isqrt(high) + 1) if is_prime(p)]
+    targets = sieve(low, size, factors)
+    screened = sieve(low, size, [p for p in factors if p <= 997])
+    inputs = [sieve(low - gap, size, factors) for gap in gaps[1:]]
+    copy = rules[0]["copies"][0]
+    target = max(copy, key=lambda p: p["n"])
+    moves = [p["x"] - target["x"] for p in copy]
+    sign = 1 if target["lower"] else -1
+    eligible, predicted = [], []
+    first_odd = low if low % 2 else low + 1
+    for n in range(first_odd, high + 1, 2):
+        col = (width // 2 + sign * (n - 1)) % width
+        if col + min(moves) < 0 or col + max(moves) >= width:
+            continue
+        index = n - low
+        eligible.append(index)
+        if all(mask[index] for mask in inputs):
+            predicted.append(index)
+    assert len(eligible) == result["eligible"]
+    assert sum(targets[i] for i in eligible) == result["primes"]
+    assert sum(screened[i] for i in eligible) == result["screened"]
+    assert sum(screened[i] for i in predicted) == result["screenedTargets"]
+    assert len(predicted) == result["total"]
+    assert sum(targets[i] for i in predicted) == result["hits"]
+    for part, band in enumerate(result["bands"]):
+        indices = [i for i in predicted if i // 50_000 == part]
+        assert band == {"hits": sum(targets[i] for i in indices), "total": len(indices)}
+    assert result["trials"] == [{"n": low + i, "prime": bool(targets[i])} for i in predicted[:12]]
+
+    page.click("#pattern-next")
+    assert page.evaluate("patternHit.index") == 1
+    page.locator("#prediction-tests button.miss").first.click()
+    assert page.evaluate("patternHit.points.some(p => p.miss && smallFactor(p.n))")
+    expect(page.locator("#pattern-members .miss")).to_be_visible()
+    page.click("#pattern-next")
+    assert page.evaluate("patternHit.points === patternHit.copies[1]")
+
+
 def check_astra(browser, valid_scan):
     """One hosted button press transfers the view and submits one local request."""
     hosted = "https://lucronn.github.io/prime-grid/"
@@ -149,6 +219,7 @@ def main():
             assert not page.evaluate("hasAstra")
         payload = page.evaluate("astraPayload(patternScan, patternScan.groups.line)")
         assert payload["stride"] == 32768 and valid_scan(payload)
+        check_repetitions(page)
         page.click("#pattern-close")
         page.click("#compare")
         page.click("#composite-lines")
@@ -157,7 +228,8 @@ def main():
         check_astra(browser, valid_scan)
         browser.close()
     assert not errors, errors
-    print(f"Verified eight widths, 405 shared runs, {len(result['checks'])} step checks and the milestone charts.")
+    print(f"Verified eight widths, 405 shared runs, {len(result['checks'])} step checks, "
+          "repeated patterns, predictions and milestone charts.")
 
 
 if __name__ == "__main__":
