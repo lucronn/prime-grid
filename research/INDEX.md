@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>452 entries</summary>
+<summary>456 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -461,6 +461,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Information required to choose a short list
 - Omitting axis keys from the existing screen
 - Full-length check of two nine-layer square schedules
+- Can quadratic signs remove enough native keys?
+- A shorter exponent and a faster full-power comparison
+- A ten-link cap with complete replay
+- Joint price of products and corrections in the parity transform
 
 </details>
 
