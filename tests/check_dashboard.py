@@ -1,7 +1,10 @@
 """Reproduce the worked example using the actual offline dashboard."""
+import json
 import math
 import os
 import runpy
+import tempfile
+import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -151,26 +154,35 @@ def check_repetitions(page):
     assert page.evaluate("patternHit.points === patternHit.copies[1]")
 
 
-def check_astra(browser, valid_scan):
-    """One hosted button press transfers the view and submits one local request."""
+def check_astra(browser, launcher):
+    """Use the real launcher and file store with a simulated model response."""
+    with tempfile.TemporaryDirectory() as folder, launcher["make_server"]() as server:
+        archive = Path(folder) / "Astra Scans"
+        calls = []
+        ready = threading.Event()
+
+        def analyze(scan, connection):
+            calls.append(scan)
+            ready.wait(timeout=5)
+            return {"pick": 0 if scan["hits"] else -1, "reason": "Verified test match",
+                    "shapes": [[[0, 0], [6, 0], [0, 6]]]}
+
+        launcher["Dashboard"].do_POST.__globals__.update(ARCHIVE=archive, analyze=analyze)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            check_history(browser, server, archive, calls, ready)
+        finally:
+            ready.set()
+            server.shutdown()
+            thread.join()
+
+
+def check_history(browser, server, archive, calls, ready):
     hosted = "https://lucronn.github.io/prime-grid/"
-    local = "http://127.0.0.1:49367/"
-    viewer = VIEWER.read_text(encoding="utf-8")
-    calls = []
-
-    def local_dashboard(route):
-        if route.request.url == local:
-            html = viewer.replace('name="prime-grid-astra" content="offline"',
-                                  'name="prime-grid-astra" content="local"')
-            return route.fulfill(body=html, content_type="text/html; charset=utf-8")
-        if route.request.url == local + "patterns" and route.request.method == "POST":
-            calls.append(route.request.post_data_json)
-            return route.fulfill(json={"pick": 0, "reason": "Verified test match", "shapes": []})
-        route.abort()
-
+    viewer = VIEWER.read_text(encoding="utf-8").replace("127.0.0.1:49367", server.host)
     context = browser.new_context(viewport={"width": 1280, "height": 800})
     context.route(hosted, lambda route: route.fulfill(body=viewer, content_type="text/html; charset=utf-8"))
-    context.route(local + "**", local_dashboard)
     page = context.new_page()
     page.goto(hosted)
     page.evaluate("manualWidth(32768); setDirection('down'); go(123456789, 8, true)")
@@ -178,19 +190,40 @@ def check_astra(browser, valid_scan):
     with page.expect_popup() as popup:
         page.get_by_role("button", name="Scan with Astra").click()
     grid = popup.value
+    expect(grid.locator("#astra-headline")).to_have_text("Scanning with Astra")
+    expect(grid.locator("#astra-time")).to_contain_text("elapsed")
+    expect(grid.locator("#pattern-detail")).to_be_hidden()
+    ready.set()
     expect(grid.locator("#pattern-reason")).to_have_text("Verified test match")
+    expect(grid.locator("#astra-save")).to_have_text("Saved · History")
+    expect(grid.locator("#astra-tag")).to_contain_text("Astra pick")
+    expect(page.locator("#astra-return")).to_contain_text("Astra finding")
     assert grid.evaluate("!window.opener && downward && patternScan.zoom === 8")
     assert grid.evaluate("[patternScan.viewX, patternScan.viewY]") == center
-    assert len(calls) == 1 and valid_scan(calls[0]) and calls[0]["stride"] == 32768
+    assert len(calls) == 1 and calls[0]["stride"] == 32768
+    saved, = archive.glob("*.json")
+    record = json.loads(saved.read_text())
+    assert record["finished"] >= record["started"]
+    assert record["findings"][0]["copies"][0] == grid.evaluate("patternHit.points.map(p=>p.key)")
+    assert record["finished"] == grid.locator("#astra-time").get_attribute("datetime")
+    prediction = grid.evaluate("patternHit.check")
     grid.reload()
     grid.wait_for_function("!!visible")
     assert len(calls) == 1 and grid.locator("#patterns-panel").is_hidden()
+    grid.set_viewport_size({"width": 390, "height": 844})
+    grid.click("#astra-history")
+    grid.click("#astra-list button")
+    expect(grid.locator("#pattern-heading-title")).to_have_text("Saved Astra scan")
+    assert grid.evaluate("patternHit.check") == prediction
+    assert grid.evaluate("patternScan.record") == record
+    assert grid.evaluate("W === 32768 && downward && patternKind === 'astra'")
+    assert grid.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert len(calls) == 1 and list(archive.glob("*.json")) == [saved]
     context.close()
 
 
 def main():
-    # Importing the launcher validates its input contract without calling a model.
-    valid_scan = runpy.run_path(str(LAUNCHER))["valid_scan"]
+    launcher = runpy.run_path(str(LAUNCHER))
     errors = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
@@ -218,14 +251,14 @@ def main():
         if not os.environ.get("GRID_URL"):
             assert not page.evaluate("hasAstra")
         payload = page.evaluate("astraPayload(patternScan, patternScan.groups.line)")
-        assert payload["stride"] == 32768 and valid_scan(payload)
+        assert payload["stride"] == 32768 and launcher["valid_scan"](payload)
         check_repetitions(page)
         page.click("#pattern-close")
         page.click("#compare")
         page.click("#composite-lines")
         assert page.locator("#composite-lines").get_attribute("aria-pressed") == "false"
         check_milestones(page)
-        check_astra(browser, valid_scan)
+        check_astra(browser, launcher)
         browser.close()
     assert not errors, errors
     print(f"Verified eight widths, 405 shared runs, {len(result['checks'])} step checks, "

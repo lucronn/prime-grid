@@ -453,9 +453,50 @@ footer .actions{gap:20px}
 #pattern-pin{display:flex;align-items:center;gap:4px;cursor:pointer}
 #pattern-pin input{margin:0;accent-color:#c7a4ff}
 #pattern-scope{display:block;margin-top:5px;font:11px/1.45 Plex,monospace;color:#abbdd6}
-#pattern-astrabox{padding:10px 12px;background:#18182e;border:1px solid #423560;border-radius:9px}
+#pattern-astrabox{padding:10px 12px;background:#18182e;border:1px solid #57477a;border-radius:9px}
 #pattern-astrabox strong{color:#e1d3ff;display:flex;align-items:center;gap:7px;font-size:13px}
-#pattern-astrabox .icon{color:#ceaaff}
+#pattern-astrabox[data-state=found]{background:#271f17;border-color:#9f753e}
+#pattern-astrabox[data-state=found] strong,#pattern-astrabox[data-state=found] #pattern-answer{color:#ffda94}
+#pattern-astrabox[data-state=error]{background:#321d30;border-color:#90445f}
+#pattern-astrabox[data-state=error] strong{color:#ffa0be}
+#pattern-astrabox[data-state=running] .icon{animation:astraPulse 1.3s ease-in-out infinite alternate}
+@keyframes astraPulse{to{opacity:.35;transform:scale(.74)}}
+@media(prefers-reduced-motion:reduce){#pattern-astrabox[data-state=running] .icon{animation:none}}
+#patterns-panel #astra-save,#patterns-panel #astra-cycle{font-size:12px;height:25px;padding:0 6px}
+#patterns-panel #astra-save{background:none;color:var(--teal);border-color:transparent}
+#patterns-panel #astra-save:hover{text-decoration:underline}
+#patterns-panel #astra-save.retry{color:#ffa0be;border-color:#90445f}
+#astra-time{display:block;font:11px/1.5 Plex,monospace;color:#c5cbda;margin-top:4px}
+#astra-cycle{margin-top:8px}
+#astra-tag{position:absolute;left:10px;top:10px;z-index:1;pointer-events:none;
+  background:#261d0ffa;color:#ffda94;padding:6px 10px;border:1px solid #ffc86f;
+  border-radius:6px;font-weight:600;font-size:12px;box-shadow:0 3px 12px #0007}
+#astra-notice{position:absolute;bottom:10px;right:10px;max-width:calc(100% - 20px);display:flex;
+  align-items:center;background:#201938;border:1px solid #a789dc;border-radius:9px;color:#f1eaff;
+  z-index:3;box-shadow:0 4px 15px #0009}
+#astra-notice[data-finished=true]{background:#271f17;color:#ffd998;border-color:#e5ae58}
+#astra-notice button{border:0;background:none;padding:0 10px;white-space:normal;font-size:12px}
+#astra-notice button:hover{background:#ffffff12}
+#astra-history{color:#d9c6fc;background:#211a35;border-color:#52406d;gap:5px;
+  font-size:12px;height:24px;border-radius:5px;padding:0 7px}
+#astra-history:hover{border-color:#bf92ff}
+#astra-history .icon{width:14px;height:14px}
+#astra-library{color:var(--white);background:#0d182a;width:min(490px,94vw);
+  padding:19px;border-radius:15px;border:1px solid #465573;box-shadow:0 20px 80px #0009}
+#astra-library::backdrop{background:#020611b8}
+#astra-library h2{font-size:19px;letter-spacing:-.03em;margin:0}
+#astra-library p{font-size:13px;color:#acbdd5;line-height:1.5;margin:8px 0 0}
+#astra-list{display:grid;gap:7px;max-height:55dvh;overflow:auto;margin:14px 0}
+#astra-list:empty{display:none}
+#astra-library-close{font-size:20px;width:30px;height:30px}
+#astra-list button{display:grid;grid-template-columns:1fr auto;gap:6px;white-space:normal;
+  text-align:left;height:auto;padding:12px;background:#15243a}
+#astra-list button:hover{border-color:#ffcf7a}
+#astra-list strong{font-size:14px;color:#ffda94}
+#astra-list small{font-size:12px;color:#c2cddd;font-weight:400}
+#astra-list time{font:11px Plex,monospace;color:#c9b4f0;grid-column:1/-1}
+#astra-list span{grid-column:2;grid-row:2/4;color:#deceff}
+#astra-list button.empty strong{color:var(--dim)}
 #pattern-ask{background:#d4baff;border:0;color:#26163b}
 #pattern-ask:hover{background:#e7d8ff}
 #pattern-ask[aria-busy=true]{background:#392b55;color:#e4cfff}
@@ -466,6 +507,12 @@ footer .actions{gap:20px}
 #pattern-choices button{flex:1;color:#a4b8d2;background:none;border:none;border-radius:5px;height:28px;padding:0 4px}
 #pattern-choices button:hover{background:#192940}
 #pattern-choices button[aria-pressed=true]{color:white;background:#284261}
+#pattern-choices #astra-tab[aria-pressed=true]{color:#271601;background:#ffcd79}
+#patterns-panel[data-astraview=true] #pattern-detail{border-left-color:#ffc86f}
+#patterns-panel[data-astraview=true] #pattern-title{color:#ffda94}
+#patterns-panel[data-astraview=true] #pattern-list button[aria-pressed=true]{background:#271f17;border-color:#9f753e}
+#patterns-panel[data-astraview=true] #pattern-reason{color:#ffdfad}
+#patterns-panel:has(#pattern-astrabox[data-state=running]) #pattern-astrabox~*{display:none}
 #pattern-detail{border-left:2px solid #c8a2ff;padding:0 0 0 11px}
 #pattern-detail strong{color:#f1ebff;font-size:14px}
 #patterns-panel #pattern-fit,#patterns-panel #pattern-next{border:0;background:transparent;color:#ceb1ff;height:24px;padding:0 2px}
@@ -662,6 +709,22 @@ header #route{gap:7px}
 @media(max-width:360px){
  header .search-buttons button{padding:0 3px}
 }
+@media(max-width:1470px){
+ #astra-history .history-prefix{display:none}
+ #astra-history{padding:0 5px}
+}
+@media(max-width:379px),(min-width:576px) and (max-width:1065px),(min-width:1311px) and (max-width:1360px){
+ #route .layout-label{display:none}
+ #route #layout-toggle .icon{display:block}
+ #route #layout-toggle,#route #astra-history{gap:3px;padding:0 4px}
+}
+@media(max-width:645px),(min-width:906px) and (max-width:960px){
+ #route #astra-history .icon{display:none}
+ #route{gap:4px}
+}
+@media(min-width:1571px) and (max-width:1690px){
+ header .count{display:none}
+}
 </style>
 </head>
 <body>
@@ -681,9 +744,13 @@ header #route{gap:7px}
           <option value="up">← Left &amp; up</option>
           <option value="down">→ Right &amp; down</option>
         </select>
-        <button id="layout-toggle" aria-expanded="false" aria-controls="layouts" title="Change the number of columns or scan grid widths">
+        <button id="layout-toggle" aria-label="Grid width" aria-expanded="false" aria-controls="layouts" title="Change the number of columns or scan grid widths">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16M3 12h18"/></svg>
-          Grid width <span id="layout-value">32,767</span>
+          <span class="layout-label">Grid width</span><span id="layout-value">32,767</span>
+        </button>
+        <button id="astra-history" aria-label="Scan history" title="Saved Astra scans" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2-5.7L3 9m0-6v6h6M12 7v5l4 2"/></svg>
+          <span><span class="history-prefix">Scan </span>History</span>
         </button>
         <span class="count">56,382,196 prime pixels</span>
       </div>
@@ -791,6 +858,11 @@ header #route{gap:7px}
 <div id="stage">
   <canvas id="grid" tabindex="0" aria-label="Prime grid. Hover to measure, click or tap to pin. X switches crosshairs. In Compare, drag a strip or use arrow keys to move the copy. Plus and minus zoom. Home returns to 1."></canvas>
   <canvas id="guides" aria-hidden="true"></canvas>
+  <div id="astra-tag" hidden></div>
+  <div id="astra-notice" hidden>
+    <button id="astra-return" title="Return to the local Astra tab"><span role="status"></span> ↗</button>
+    <button id="astra-dismiss" aria-label="Dismiss Astra update">×</button>
+  </div>
   <div id="cursor" hidden></div>
   <div id="feedback" role="status" hidden></div>
 </div>
@@ -851,20 +923,24 @@ header #route{gap:7px}
       </button>
     </div>
     <div id="pattern-tools">
-      <button id="pattern-rescan" title="Search up to 180 × 120 visible cells, centered on the view or pin"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7a9 9 0 1 0 .8 8M20 2v6h-6"/></svg>Scan this view</button>
+      <button id="pattern-rescan" title="Search up to 180 × 120 visible cells, centered on the view or pin"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7a9 9 0 1 0 .8 8M20 2v6h-6"/></svg><span>Scan this view</span></button>
       <label id="pattern-pin" title="Pin a prime on the grid to find patterns through it"><input id="pattern-only" type="checkbox" disabled>Through pin</label>
     </div>
     <span id="pattern-scope" role="status"></span>
   </div>
   <div id="pattern-astrabox" hidden>
     <div class="pattern-line">
-      <strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.3 7L19 12l-6.7 2L10 21l-2.3-7L1 12l6.7-2ZM19 2v6m-3-3h6"/></svg>Astra 6.3 · Max</strong>
+      <strong role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.3 7L19 12l-6.7 2L10 21l-2.3-7L1 12l6.7-2ZM19 2v6m-3-3h6"/></svg><span id="astra-headline"></span></strong>
       <button id="pattern-cancel">Cancel</button>
+      <button id="astra-save" hidden></button>
     </div>
+    <time id="astra-time" hidden></time>
     <p id="pattern-answer" role="status"></p>
+    <button id="astra-cycle" hidden>Next finding →</button>
     <a id="pattern-local" href="http://127.0.0.1:49367/" hidden>Open local dashboard ↗</a>
   </div>
   <div id="pattern-choices" role="group" aria-label="Pattern type">
+    <button id="astra-tab" data-kind="astra" aria-pressed="false" hidden>Astra</button>
     <button data-kind="all" aria-pressed="true">All</button>
     <button data-kind="line" aria-pressed="false" title="Repeated runs of equally spaced primes">Lines</button>
     <button data-kind="twins" aria-pressed="false" title="Twin primes repeated at equal steps of up to 8 cells per axis">Twins</button>
@@ -964,6 +1040,15 @@ header #route{gap:7px}
   </div>
 </div>
 </main>
+<dialog id="astra-library" aria-labelledby="astra-library-title">
+  <div class="pattern-line">
+    <h2 id="astra-library-title">Astra scan history</h2>
+    <button id="astra-library-close" aria-label="Close scan history" autofocus>×</button>
+  </div>
+  <p id="astra-history-status" role="status"></p>
+  <div id="astra-list"></div>
+  <p>Saved on this Mac in <strong>Prime Grid → Astra Scans</strong>. Open a scan to revisit its findings without running Astra again.</p>
+</dialog>
 <script type="text/plain" id="scan-worker">// This worker runs entirely inside the standalone viewer.
 'use strict';
 let search;
@@ -4033,6 +4118,7 @@ canvas.addEventListener('wheel',e=>{
   zoomBy(Math.exp(-delta),p.x,p.y);
 },{passive:false});
 window.onkeydown=e=>{
+  if($('astra-library').open) return;
   if(e.key==='Escape' && !layoutPanel.hidden) return closeLayouts();
   if(e.key==='Escape' && !patternPanel.hidden) return closePatterns();
   if(e.target.matches('input,select') || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -4077,15 +4163,17 @@ const localOrigin=$('pattern-local').origin;
 const patternTabs=Array.from(document.querySelectorAll('#pattern-choices button'));
 let patternScan=null, patternPending=false, patternKind='all', patternHit=null;
 let astraRequest=null;
+let astraTimer=0;
+let astraPort=null;
 const patternLimit=10;
 const minimumCopies=3;
 
-function patternSnapshot(pin){
-  if(!visible) return null;
-  const cols=Math.min(180,visible.width), rows=Math.min(120,visible.height);
+function patternSnapshot(pin,saved){
+  if(!visible && !saved) return null;
+  const cols=saved?.cols??Math.min(180,visible.width), rows=saved?.rows??Math.min(120,visible.height);
   const center=pin?at(selected,selectedLower):view;
-  const left=clamp(Math.floor(center.x-cols/2),visible.x,visible.x+visible.width-cols);
-  const top=clamp(Math.floor(center.y-rows/2),visible.y,visible.y+visible.height-rows);
+  const left=saved?.left??clamp(Math.floor(center.x-cols/2),visible.x,visible.x+visible.width-cols);
+  const top=saved?.top??clamp(Math.floor(center.y-rows/2),visible.y,visible.y+visible.height-rows);
   const cells=new Array(cols*rows), primes=[];
   let low=last,high=0;
   for(let y=0;y<rows;y++){
@@ -4108,7 +4196,7 @@ function patternSnapshot(pin){
     const q=cells[y*cols+x];
     if(q?.lower===p.lower) return q;
   }
-  const cropped=cols<visible.width || rows<visible.height;
+  const cropped=!saved && (cols<visible.width || rows<visible.height);
   const missingPin=pin && !primes.some(p=>p.key===pin);
   return {stride:W,cols,rows,left,top,low,high,primes,offset,pin,missingPin,cropped,viewX:view.x,viewY:view.y,zoom:view.zoom,
           width,height,groups:{line:[],twins:[],square:[]},motifs:[],pick:null};
@@ -4392,6 +4480,7 @@ function patternIcon(hit){
 }
 function drawPattern(hit){
   const z=view.zoom;
+  const featured=hit===patternScan?.pick || hit.kind==='motif';
   const center=p=>screen({x:p.x+.5,y:p.y+.5});
   pen.save();
   if(z>=20){
@@ -4407,12 +4496,12 @@ function drawPattern(hit){
       else pen.lineTo(pt.x,pt.y);
     }
   }
-  if(z>=26) pen.globalAlpha=.58;
+  if(z>=26 && !featured) pen.globalAlpha=.58;
   pen.strokeStyle='#120a21';
   pen.lineWidth=5;
   pen.stroke();
-  pen.strokeStyle='#debcff';
-  pen.lineWidth=2.5;
+  pen.strokeStyle=featured?'#ffca67':'#debcff';
+  pen.lineWidth=featured?3.5:2.5;
   pen.stroke();
   pen.globalAlpha=1;
   const target=hit.copies?Math.max(...hit.points.map(p=>p.n)):0;
@@ -4428,7 +4517,7 @@ function drawPattern(hit){
     pen.fillStyle=p.miss?'#482037':colors[p.n<=3?4:p.n%6===1?2:3];
     pen.fill();
     pen.lineWidth=z>=20 || p.n===target?3:1.5;
-    pen.strokeStyle=p.miss?compositeInk:p.n===target?'#44e8d0':'#edd6ff';
+    pen.strokeStyle=p.miss?compositeInk:featured?'#ffca67':p.n===target?'#44e8d0':'#edd6ff';
     pen.stroke();
     if(p.n<visible.labelLimit){
       pen.fillStyle=p.miss?'#ffd7e5':'#0b1b27';
@@ -4453,6 +4542,17 @@ function fitPattern(hit=patternHit){
 }
 function showPattern(hit,reveal=false){
   patternHit=hit;
+  const featured=hit && (hit===patternScan.pick || hit.kind==='motif');
+  patternPanel.dataset.astraview=String(!!featured);
+  $('astra-tag').hidden=!featured;
+  if(featured){
+    const source=hit===patternScan.pick?'Astra pick':'Verified Astra shape';
+    const detail=hit.trial===undefined?hit.copies.length+' copies':'Test '+(hit.trial+1);
+    $('astra-tag').textContent='✦ '+source+' · '+detail;
+    const findings=patternResults('astra');
+    const position=findings.length>1?(findings.indexOf(hit)+1)+' of '+findings.length+' · ':'';
+    $('pattern-answer').textContent=position+patternLabel(hit)+' · '+hit.copies.length+' copies';
+  }
   $('pattern-detail').hidden=!hit;
   $('prediction').hidden=!hit;
   for(const button of $('pattern-list').children){
@@ -4498,6 +4598,7 @@ function showPattern(hit,reveal=false){
   })) fitPattern();
 }
 function patternResults(kind){
+  if(kind==='astra') return [patternScan.pick,...patternScan.motifs].filter(Boolean);
   if(kind!=='all') return patternScan.groups[kind];
   const rules=Object.values(patternScan.groups).flat().concat(patternScan.motifs).sort(byRepetition);
   const pick=patternScan.pick;
@@ -4530,7 +4631,8 @@ function listPatterns(kind,reveal=false){
     };
     return button;
   }));
-  $('pattern-count').textContent=hits.length?hits.length+' repeated '+(hits.length===1?'rule':'rules')+
+  $('pattern-count').textContent=kind==='astra'?'Astra findings · '+hits.length:
+    hits.length?hits.length+' repeated '+(hits.length===1?'rule':'rules')+
     ' · '+minimumCopies+'+ disjoint copies each':'No repeated rules';
   $('pattern-empty').hidden=hits.length>0;
   $('pattern-empty').textContent=patternScan.missingPin?'The pin is outside this scan. Pan back to it or clear Through pin.':
@@ -4554,29 +4656,123 @@ function astraPayload(area,hits){
     hits:hits.map(h=>[h.kind,h.dx,h.dy,h.copies[0].map(p=>p.n)])
   };
 }
-function astraStatus(message,showLocal=false){
-  askAstra.setAttribute('aria-busy',String(!!astraRequest));
-  askAstra.disabled=!!astraRequest;
-  $('pattern-astrabox').hidden=!message;
-  $('pattern-cancel').hidden=!astraRequest;
-  $('pattern-local').hidden=!showLocal;
+function scanTime(iso){
+  return new Date(iso).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'medium'});
+}
+function reportAstra(message){
+  if(!astraPort) return;
+  astraPort.postMessage(message);
+  astraPort.close();
+  astraPort=null;
+}
+function astraStatus(message,state='error'){
+  clearInterval(astraTimer);
+  const running=state==='running';
+  const box=$('pattern-astrabox');
+  box.dataset.state=message?state:'';
+  box.hidden=!message;
+  $('pattern-heading-title').textContent=message?'Astra scanner':'Pattern finder';
+  $('pattern-rescan').lastElementChild.textContent=message?'Scan locally':'Scan this view';
+  $('pattern-rescan').disabled=running;
+  askAstra.setAttribute('aria-busy',String(running));
+  askAstra.disabled=running;
+  $('astra-history').disabled=running;
+  $('pattern-cancel').hidden=!running;
+  $('astra-save').hidden=$('astra-tab').hidden=$('astra-cycle').hidden=true;
+  $('astra-time').hidden=$('pattern-local').hidden=true;
   $('pattern-answer').textContent=message;
+  const headline={running:'Scanning with Astra',canceled:'Scan canceled',error:'Scan stopped',
+    found:'Astra complete',empty:'No verified findings'}[state];
+  if(message && (state==='error' || state==='canceled')) reportAstra('Astra · '+headline);
+  $('astra-headline').textContent=headline;
+  if(!scan) document.title=message?headline+' · Prime patterns':'Prime patterns';
+  if(running){
+    const started=astraRequest.started;
+    const tick=()=>{
+      const elapsed=Math.floor((Date.now()-Date.parse(started))/1000);
+      $('astra-time').textContent='Started '+new Date(started).toLocaleTimeString()+' · '+elapsed+'s elapsed';
+    };
+    $('astra-time').dateTime=started;
+    $('astra-time').hidden=false;
+    tick();
+    astraTimer=setInterval(tick,1000);
+  }
+}
+function scanRecord(area,started){
+  const finished=new Date().toISOString();
+  const {stride,cols,rows,left,top,viewX,viewY,zoom,pin}=area;
+  return {
+    version:1,id:'scan-'+finished.replaceAll(':','-')+'-'+crypto.randomUUID().slice(0,8),
+    started,finished,direction:$('direction').value,stride,cols,rows,left,top,viewX,viewY,zoom,pin,
+    findings:patternResults('astra').map(hit=>({
+      kind:hit.kind,label:patternLabel(hit),reason:hit.reason||'',dx:hit.dx,dy:hit.dy,step:hit.step,
+      // Signed integers recover both the value and the half of the grid.
+      copies:hit.copies.map(points=>points.map(p=>p.key))
+    }))
+  };
+}
+function saveStatus(area,state){
+  if(patternScan!==area) return;
+  const button=$('astra-save');
+  button.hidden=false;
+  button.disabled=state==='saving';
+  button.classList.toggle('retry',state==='failed');
+  button.textContent={saving:'Saving…',saved:'Saved · History',failed:'Save failed · Retry'}[state];
+  button.onclick=state==='failed'?()=>saveAstra(area):openHistory;
+}
+async function saveAstra(area){
+  saveStatus(area,'saving');
+  try{
+    const body=JSON.stringify(area.record);
+    const response=await fetch('/scans',{method:'POST',headers:{'Content-Type':'application/json'},
+      credentials:'omit',redirect:'error',body,keepalive:body.length<50000});
+    if(!response.ok || (await response.json()).id!==area.record.id) throw new Error();
+    saveStatus(area,'saved');
+  }catch{
+    saveStatus(area,'failed');
+  }
+}
+function showAstraResult(area,restored=false){
+  const {started,finished,findings}=area.record;
+  const count=findings.length;
+  const title=count+' Astra '+(count===1?'finding':'findings');
+  astraStatus(count?title:'No proposed shape passed the three-copy check in this view.',count?'found':'empty');
+  $('pattern-heading-title').textContent=restored?'Saved Astra scan':'Astra results';
+  if(count) $('astra-headline').textContent=title;
+  document.title=(count?'✦ '+title:'Astra · No findings')+' · Prime patterns';
+  $('astra-time').hidden=false;
+  $('astra-time').dateTime=finished;
+  $('astra-time').textContent='Finished '+scanTime(finished);
+  $('astra-time').title='Started '+scanTime(started)+' · Completed '+scanTime(finished);
+  if(!restored) reportAstra(title+' · '+new Date(finished).toLocaleTimeString());
+  $('astra-tab').hidden=!count;
+  $('astra-cycle').hidden=count<2;
+  listPatterns(count?'astra':'all');
+  if(count) fitPattern();
+  patternPanel.scrollTop=0;
+  if(restored) saveStatus(area,'saved');
+  else saveAstra(area);
 }
 function cancelAstra(message=''){
+  if(astraRequest) reportAstra('Astra · Scan canceled');
   astraRequest?.abort();
   astraRequest=null;
-  astraStatus(message);
+  astraStatus(message,'canceled');
 }
 async function findWithAstra(area){
   if(area.missingPin) return astraStatus('Move back to the pin or clear Through pin and scan again.');
   if(area.primes.length<3) return astraStatus('Zoom out to include at least three prime cells and scan again.');
   if(!hasAstra){
-    return astraStatus('Use the local dashboard to scan with Astra from this Mac.',true);
+    astraStatus('Use the local dashboard to scan with Astra from this Mac.');
+    $('pattern-local').hidden=false;
+    return;
   }
   const hits=Object.values(area.groups).flatMap(group=>group.slice(0,4));
   const request=new AbortController();
+  request.started=new Date().toISOString();
   astraRequest=request;
-  astraStatus('Reviewing this view and testing new shapes…');
+  showPattern(null);
+  astraStatus('Checking a sample of '+format(Math.min(180,area.primes.length))+' prime cells for repeated shapes…','running');
   let message='Could not reach Astra on this Mac. Start Prime Grid with Astra.command and try again.';
   try{
     const response=await fetch('/patterns',{
@@ -4595,37 +4791,31 @@ async function findWithAstra(area){
       message='Astra returned an incomplete result. Try again.';
       return;
     }
-    if(area.pick) delete area.pick.reason;
     area.pick=hits[data.pick]||null;
-    if(area.pick){
-      area.pick.reason=data.reason;
-      area.pick.index=0;
-      area.pick.points=area.pick.copies[0];
-      delete area.pick.trial;
-    }
+    if(area.pick) area.pick.reason=data.reason;
     area.motifs=repeatedMotifs(area,data.shapes.slice(0,5));
-    const total=area.motifs.length;
-    message=(area.pick?'Astra highlighted a match. ':'')+
-      (total?total+' repeating '+(total===1?'shape verified.':'shapes verified.'):'No new repeating shapes verified.');
-    listPatterns('all');
-    if(patternHit) fitPattern();
+    area.record=scanRecord(area,request.started);
+    showAstraResult(area);
+    astraRequest=null;
   }catch(error){
     if(error.name==='AbortError') return;
   }finally{
     if(astraRequest===request){
       astraRequest=null;
       astraStatus(message);
+      listPatterns('all');
     }
   }
 }
 function requestPatterns(mode='local'){
   cancelAstra();
+  if(patternKind==='astra') patternKind='all';
   patternPending=mode;
   refresh();
 }
 function renderPatterns(){
   const eligible=pinned && selected>=2 && !smallFactor(selected);
-  pinOnly.disabled=!eligible;
+  pinOnly.disabled=!eligible || !!astraRequest;
   if(!eligible) pinOnly.checked=false;
   const pin=pinOnly.checked?(selectedLower?-selected:selected):0;
   if(patternPending || pin!==patternScan?.pin){
@@ -4657,6 +4847,8 @@ function renderPatterns(){
 function closePatterns(){
   if(patternPanel.hidden) return;
   cancelAstra();
+  $('astra-tag').hidden=true;
+  delete patternPanel.dataset.astraview;
   patternPanel.hidden=true;
   patternPending=false;
   patternScan=patternHit=null;
@@ -4681,6 +4873,13 @@ $('patterns').onclick=()=>patternPanel.hidden?openPatterns('local'):closePattern
 $('pattern-close').onclick=closePatterns;
 $('pattern-rescan').onclick=pinOnly.onchange=()=>requestPatterns();
 $('pattern-fit').onclick=()=>fitPattern();
+$('astra-cycle').onclick=()=>{
+  const hits=patternResults('astra');
+  const next=(hits.indexOf(patternHit)+1)%hits.length;
+  if(patternKind!=='astra') listPatterns('astra');
+  showPattern(hits[next]);
+  fitPattern();
+};
 $('pattern-next').onclick=()=>{
   const hit=patternHit;
   if(hit.trial!==undefined) delete hit.trial;
@@ -4689,6 +4888,112 @@ $('pattern-next').onclick=()=>{
   showPattern(hit);
   fitPattern();
 };
+const library=$('astra-library');
+function restoreFinding(finding,pointsByKey){
+  const {kind,dx,dy,step,reason}=finding;
+  const copies=finding.copies.map(copy=>copy.map(key=>pointsByKey.get(key)));
+  const points=copies[0];
+  const gaps=points.map(p=>p.n).sort((a,b)=>b-a).map((n,i,values)=>values[0]-n);
+  return {kind,dx,dy,step,reason,points,copies,gaps,index:0};
+}
+function restoreAstra(record){
+  // Recreate the original scan rectangle, even after a resize or a width change.
+  const {stride,direction,viewX,viewY,zoom,cols,rows,left,top,pin,findings}=record;
+  if(!validWidth(stride) || !['both','up','down'].includes(direction) ||
+     ![cols,rows,left,top,pin].every(Number.isInteger) || ![viewX,viewY,zoom].every(Number.isFinite) ||
+     cols<1 || cols>180 || rows<1 || rows>120 || left<0 || left+cols>stride || top<0 ||
+     top+rows>(direction==='both'?layoutFor(stride).rows:layoutFor(stride).y+1)) throw new Error();
+  openPatterns('local');
+  setDirection(direction);
+  applyWidth(stride,{n:1,lower:downward});
+  Object.assign(view,{x:viewX,y:viewY,zoom:clamp(zoom,mapBounds().scale,maxZoom)});
+  constrain();
+  selected=Math.abs(pin);
+  selectedLower=pin<0;
+  pinned=pinOnly.checked=!!pin;
+  visible=null;
+  const area=patternSnapshot(pin,record);
+  localPatterns(area);
+  const points=new Map(area.primes.map(p=>[p.key,p]));
+  for(const finding of findings){
+    const hit=restoreFinding(finding,points);
+    if(hit.kind==='motif') area.motifs.push(hit);
+    else{
+      const group=area.groups[hit.kind];
+      const original=group.findIndex(rule=>patternKey(rule.points)===patternKey(hit.points));
+      if(original>=0) group[original]=hit;
+      area.pick=hit;
+    }
+  }
+  area.record=record;
+  patternPending=false;
+  patternScan=area;
+  showAstraResult(area,true);
+}
+async function openSavedScan(id){
+  const status=$('astra-history-status');
+  const list=$('astra-list');
+  list.inert=true;
+  try{
+    const response=await fetch('/scans/'+encodeURIComponent(id));
+    if(!response.ok) throw new Error();
+    const record=await response.json();
+    if(!library.open || record.id!==id) return;
+    restoreAstra(record);
+    library.close();
+  }catch{
+    status.textContent='Could not reopen this file. Try another saved scan.';
+  }finally{
+    list.inert=false;
+  }
+}
+async function openHistory(){
+  if(!hasAstra){
+    window.open(localOrigin+'/#history','_blank','noopener');
+    return;
+  }
+  const list=$('astra-list');
+  const status=$('astra-history-status');
+  list.replaceChildren();
+  status.textContent='Loading saved scans…';
+  library.showModal();
+  try{
+    const response=await fetch('/scans');
+    if(!response.ok) throw new Error();
+    const {records,skipped}=await response.json();
+    status.textContent=records.length?'Most recent first · '+format(records.length)+' saved':
+      'Your first completed Astra scan will appear here.';
+    if(skipped) status.textContent+=' · '+skipped+' unreadable';
+    for(const entry of records){
+      const button=document.createElement('button');
+      const date=document.createElement('time');
+      date.dateTime=entry.finished;
+      date.textContent=scanTime(entry.finished);
+      const label=document.createElement('strong');
+      label.textContent=entry.count?entry.label+' · '+entry.copies+' copies':'No verified findings';
+      button.classList.toggle('empty',!entry.count);
+      const detail=document.createElement('small');
+      detail.textContent=(entry.first?'From '+format(entry.first)+' · ':'')+format(entry.stride)+
+        ' columns · '+entry.count+(entry.count===1?' finding':' findings');
+      const action=document.createElement('span');
+      action.textContent='Open →';
+      button.append(date,label,detail,action);
+      button.onclick=()=>openSavedScan(entry.id);
+      list.append(button);
+    }
+  }catch{
+    status.textContent='Could not load scan history. Check the local Astra launcher and try again.';
+  }
+}
+$('astra-history').onclick=openHistory;
+$('astra-library-close').onclick=()=>library.close();
+function showLinkedHistory(){
+  if(!hasAstra || location.hash!=='#history') return;
+  history.replaceState(null,'','/');
+  if(!library.open && !astraRequest) openHistory();
+}
+window.addEventListener('hashchange',showLinkedHistory);
+$('astra-dismiss').onclick=()=>$('astra-notice').hidden=true;
 // The hosted page hands the camera to a local tab. Only that tab talks to
 // the same-origin analyzer, and only once for this explicit button press.
 function openAstraTab(){
@@ -4705,7 +5010,23 @@ function openAstraTab(){
   function ready(event){
     if(event.source!==tab || event.origin!==localOrigin || event.data!=='prime-grid-ready') return;
     finish();
-    tab.postMessage(state,localOrigin);
+    // Only the count and finish time travel back to the tab that launched the scan.
+    const channel=new MessageChannel();
+    const notice=$('astra-notice');
+    const label=$('astra-return').firstElementChild;
+    notice.hidden=false;
+    notice.dataset.finished='false';
+    label.textContent='Scanning in the Astra tab…';
+    const launch=()=>tab.closed?openHistory():tab.focus();
+    $('astra-return').onclick=launch;
+    channel.port1.onmessage=({data})=>{
+      channel.port1.close();
+      if($('astra-return').onclick!==launch) return;
+      notice.hidden=false;
+      notice.dataset.finished='true';
+      label.textContent=data;
+    };
+    tab.postMessage(state,localOrigin,[channel.port2]);
   }
   const timeout=setTimeout(()=>{
     finish();
@@ -4730,6 +5051,7 @@ function receiveAstraView(){
     selected=Math.abs(pin);
     selectedLower=pin<0;
     pinOnly.checked=!!through;
+    astraPort=event.ports[0];
     openPatterns('astra');
   }
   window.addEventListener('message',receive);
@@ -4739,7 +5061,10 @@ askAstra.onclick=()=>{
   if(!hasAstra && location.origin===pagesOrigin && window===window.top) return openAstraTab();
   openPatterns('astra');
 };
-$('pattern-cancel').onclick=()=>cancelAstra('Analysis canceled.');
+$('pattern-cancel').onclick=()=>{
+  cancelAstra('Run Scan with Astra to start again.');
+  listPatterns('all');
+};
 for(const tab of patternTabs) tab.onclick=()=>listPatterns(tab.dataset.kind,true);
 window.addEventListener('pagehide',()=>cancelAstra());
 
@@ -5104,7 +5429,8 @@ setDirection(options.get('direction'));
 setMode('axes');
 new ResizeObserver(resize).observe($('stage'));
 resize();
-if(hasAstra && location.hash==='#astra' && window.opener) receiveAstraView();
+if(hasAstra && location.hash==='#history') showLinkedHistory();
+else if(hasAstra && location.hash==='#astra' && window.opener) receiveAstraView();
 else restoreScan();
 const initialGridWidth=Number(options.get('gridWidth'));
 if(!scan && !comparing && validWidth(initialGridWidth)){

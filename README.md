@@ -59,7 +59,9 @@ cc -O2 -std=c11 digits/build.c -lgmp -o /tmp/prime-grid-tiles
 /tmp/prime-grid-tiles digits/tiles
 ```
 
-**Scan with Astra** opens the current view in a local tab and starts one review with Astra 6.3 Max. Further scans run in that tab. The viewer sends up to 180 prime coordinates and 12 candidate patterns, then checks suggested shapes against the sieve.
+**Scan with Astra** opens the current view in a local tab and starts one review with Astra 6.3 Max. Further scans run in that tab. The viewer sends up to 180 prime coordinates and 12 candidate patterns, then checks suggested shapes against the sieve. The **Astra** results show the completion time, the selected rule and any verified shapes. Choose a finding to highlight it in gold on the grid.
+
+**Scan history** reopens completed scans, including scans with zero findings, without another model call. The launcher saves a timestamped JSON file for each scan in **Astra Scans** beside the launcher. These files stay on your Mac. A finding records repeated spacing in the scanned area. The prediction panel measures how often that rule held in a separate range.
 
 On macOS, start **Prime Grid with Astra.command** with Python 3 and a signed-in `codex-astra` CLI at `~/.local/bin/codex-astra`. Keep the launcher running while using Astra. The GitHub Pages button connects to the local dashboard at `127.0.0.1:49367`. If the port is busy, use the tab opened by the launcher.
 

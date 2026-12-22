@@ -17,6 +17,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 VIEWER = Path(__file__).resolve().with_name("Explore Prime Grid.html")
+ARCHIVE = VIEWER.parent / "Astra Scans"
+SCAN_NAME = re.compile(r"scan-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}\.\d{3}Z-[0-9a-f]{8}")
+MAX_RECORD = 1024 * 1024
 CLI = Path.home() / ".local/bin/codex-astra"
 PAGES_PORT = 49367
 MAX_NUMBER = 536838145
@@ -174,6 +177,63 @@ def analyze(scan, connection):
         return checked_result(json.loads(output.read_bytes()), len(scan["hits"]))
 
 
+def scan_summary(record):
+    """Keep the history list small even when a scan has many copies."""
+    if not isinstance(record, dict) or record.get("version") != 1:
+        raise ValueError
+    if not SCAN_NAME.fullmatch(record["id"]) or not integer(record["stride"], 180, 1_000_000):
+        raise ValueError
+    if record["direction"] not in ("both", "up", "down") or not isinstance(record["finished"], str):
+        raise ValueError
+    if not integer(record["cols"], 1, 180) or not integer(record["rows"], 1, 120):
+        raise ValueError
+    if not integer(record["pin"], -MAX_NUMBER, MAX_NUMBER):
+        raise ValueError
+    findings = record["findings"]
+    if not isinstance(findings, list) or len(findings) > 11:
+        raise ValueError
+    for finding in findings:
+        if not isinstance(finding["label"], str) or not isinstance(finding["copies"], list):
+            raise ValueError
+        if finding["kind"] not in ("line", "twins", "square", "motif") or len(finding["copies"]) < 3:
+            raise ValueError
+        for copy in finding["copies"]:
+            if not isinstance(copy, list) or not 3 <= len(copy) <= 240:
+                raise ValueError
+            if not all(integer(n, -MAX_NUMBER, MAX_NUMBER) and abs(n) >= 2 for n in copy):
+                raise ValueError
+    return {
+        "id": record["id"], "finished": record["finished"], "stride": record["stride"],
+        "count": len(findings), "label": findings[0]["label"] if findings else "",
+        "copies": len(findings[0]["copies"]) if findings else 0,
+        "first": min(map(abs, findings[0]["copies"][0])) if findings else None,
+    }
+
+
+def save_scan(record):
+    summary = scan_summary(record)
+    ARCHIVE.mkdir(mode=0o700, exist_ok=True)
+    destination = ARCHIVE / (summary["id"] + ".json")
+    with tempfile.NamedTemporaryFile(dir=ARCHIVE, delete=False) as temp:
+        try:
+            temp.write(json.dumps(record, ensure_ascii=False, allow_nan=False).encode("utf-8"))
+            temp.flush()
+            os.fsync(temp.fileno())
+            os.replace(temp.name, destination)
+        finally:
+            Path(temp.name).unlink(missing_ok=True)
+    return summary
+
+
+def load_scan(path):
+    if not SCAN_NAME.fullmatch(path.stem) or path.is_symlink() or path.stat().st_size > MAX_RECORD:
+        raise ValueError
+    record = json.loads(path.read_bytes())
+    if record["id"] != path.stem:
+        raise ValueError
+    return record
+
+
 class Dashboard(BaseHTTPRequestHandler):
     timeout = 10
 
@@ -198,10 +258,38 @@ class Dashboard(BaseHTTPRequestHandler):
         body = json.dumps(result, allow_nan=False).encode()
         self.send_body(code, body, "application/json")
 
+    def history(self, path):
+        if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin"):
+            return self.send_error(403)
+        if path != "/scans":
+            name = path[len("/scans/"):]
+            if not SCAN_NAME.fullmatch(name):
+                return self.send_error(404)
+            try:
+                record = load_scan(ARCHIVE / (name + ".json"))
+                scan_summary(record)
+                return self.reply(200, record)
+            except (OSError, TypeError, KeyError, ValueError, RecursionError):
+                return self.reply(404, {"error": "Could not read the saved scan."})
+        records = []
+        skipped = 0
+        try:
+            paths = sorted(ARCHIVE.glob("scan-*.json"), reverse=True)
+        except OSError:
+            return self.reply(503, {"error": "Could not open the Astra Scans folder."})
+        for file in paths:
+            try:
+                records.append(scan_summary(load_scan(file)))
+            except (OSError, TypeError, KeyError, ValueError, RecursionError):
+                skipped += 1
+        return self.reply(200, {"records": records, "skipped": skipped})
+
     def do_GET(self):
         if self.headers.get("Host") != self.server.host:
             return self.send_error(404)
         path = urlsplit(self.path).path
+        if path == "/scans" or path.startswith("/scans/"):
+            return self.history(path)
         if re.fullmatch(r"/digits/(?:index\.html|viewer\.js|style\.css|tiles/(?:1|2|4|8|16)-\d-(?:\d|10)\.js)", path):
             asset = VIEWER.parent / path[1:]
             types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
@@ -222,18 +310,23 @@ class Dashboard(BaseHTTPRequestHandler):
         self.send_body(200, viewer, "text/html; charset=utf-8")
 
     def do_POST(self):
-        if (self.path != "/patterns" or self.headers.get("Host") != self.server.host
+        if (self.path not in ("/patterns", "/scans") or self.headers.get("Host") != self.server.host
                 or self.headers.get("Origin") != "http://" + self.server.host):
             return self.send_error(403)
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 24576 or self.headers.get_content_type() != "application/json":
+            limit = MAX_RECORD if self.path == "/scans" else 24576
+            if not 0 < size <= limit or self.headers.get_content_type() != "application/json":
                 raise ValueError
             data = json.loads(self.rfile.read(size))
+            if self.path == "/scans":
+                return self.reply(200, save_scan(data))
             if not valid_scan(data):
                 raise ValueError
-        except (ValueError, RecursionError, TimeoutError):
+        except (ValueError, TypeError, KeyError, RecursionError, TimeoutError):
             return self.reply(400, {"error": "Invalid scan. Scan this view again."})
+        except OSError:
+            return self.reply(503, {"error": "Could not save this scan on your Mac."})
         if not BUSY.acquire(blocking=False):
             return self.reply(429, {"error": "Astra is processing another scan. Try again shortly."})
         try:
