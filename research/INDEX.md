@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>448 entries</summary>
+<summary>452 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -457,6 +457,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Distinct parity jobs and the real ten-plane obstruction
 - The last quintic case on the main grid
 - Same-device parity benchmark and calibration correction
+- How many actual bases can a rational formula supply?
+- Information required to choose a short list
+- Omitting axis keys from the existing screen
+- Full-length check of two nine-layer square schedules
 
 </details>
 
