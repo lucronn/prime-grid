@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,442 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,444 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 05:24:50 UTC |
+| Pattern research ledger | 2026-12-22 05:36:31 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Sanity check of screening at 5,350 keys | 0 | 0 | — |
+| 2026-12-22 | Fewer full tests through shorter blocks and deeper screening | 0 | 0 | 8.63 / 8.74 |
 | 2026-12-22 | Signed forward splits and a partial inverse shortcut | 0 | 0 | — |
 | 2026-12-22 | Warm-start replication reduces the conditional T4 budget | 1 | 0 | — |
 | 2026-12-21 | Trinomial square classification and a new candidate panel | 0 | 0 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | Polynomial root collisions and the three dyadic generator families | 0 | 0 | — |
 | 2026-12-21 | Paired skipped-transform T4 result and delivery sanity check | 0 | 0 | — |
 | 2026-12-21 | Exact centered ranges and the partial transform comparison | 0 | 1 | — |
-| 2026-12-21 | Final split arithmetic and independent cost check | 0 | 0 | — |
-| 2026-12-21 | Shared central products and the cost of every reduction placement | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 2 | 1 | 0 |
+| [2026-12-22](INDEX.md#2026-12-22) | 4 | 1 | 0 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |

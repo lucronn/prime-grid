@@ -7,10 +7,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>2 entries</summary>
+<summary>4 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
+- Fewer full tests through shorter blocks and deeper screening
+- Sanity check of screening at 5,350 keys
 
 </details>
 
