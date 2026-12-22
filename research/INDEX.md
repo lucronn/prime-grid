@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>456 entries</summary>
+<summary>459 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -465,6 +465,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A shorter exponent and a faster full-power comparison
 - A ten-link cap with complete replay
 - Joint price of products and corrections in the parity transform
+- Charging a compact replay queue on the host
+- A signed permutation for odd transform lengths
+- Nonuniform corrections across all 18 transform layers
 
 </details>
 

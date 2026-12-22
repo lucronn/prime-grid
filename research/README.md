@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,411 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,414 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 00:29:15 UTC |
+| Pattern research ledger | 2026-12-22 00:37:08 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Nonuniform corrections across all 18 transform layers | 2 | 1 | — |
+| 2026-12-21 | A signed permutation for odd transform lengths | 1 | 0 | — |
+| 2026-12-21 | Charging a compact replay queue on the host | 0 | 0 | — |
 | 2026-12-21 | Joint price of products and corrections in the parity transform | 3 | 2 | — |
 | 2026-12-21 | A ten-link cap with complete replay | 0 | 0 | — |
 | 2026-12-21 | A shorter exponent and a faster full-power comparison | 1 | 0 | — |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | Full-length check of two nine-layer square schedules | 3 | 1 | — |
 | 2026-12-21 | Omitting axis keys from the existing screen | 0 | 0 | — |
 | 2026-12-21 | Information required to choose a short list | 0 | 0 | — |
-| 2026-12-21 | How many actual bases can a rational formula supply? | 0 | 0 | — |
-| 2026-12-21 | Same-device parity benchmark and calibration correction | 1 | 1 | — |
-| 2026-12-21 | The last quintic case on the main grid | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 456 | 410 | 536 |
+| [2026-12-21](INDEX.md#2026-12-21) | 459 | 413 | 537 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
