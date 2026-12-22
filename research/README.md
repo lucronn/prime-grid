@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,448 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,451 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 06:07:09 UTC |
+| Pattern research ledger | 2026-12-22 06:19:04 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Sanity check of the prime-rate transfer and GPU budget | 2 | 1 | — |
+| 2026-12-22 | Capping primary tests using the original prime calibration | 0 | 1 | — |
+| 2026-12-22 | Absolute prime rates at smaller powers and preserving the original test list | 0 | 0 | — |
 | 2026-12-22 | 42-bit census, failed ranking and an upper bound on reordering | 1 | 0 | — |
 | 2026-12-22 | Signed arithmetic on one T4 and independent cost check | 0 | 0 | — |
 | 2026-12-22 | Sanity check of the 82-bit screening budget | 0 | 1 | — |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | Sanity check of screening at 5,350 keys | 0 | 0 | — |
 | 2026-12-22 | Fewer full tests through shorter blocks and deeper screening | 0 | 0 | 8.63 / 8.74 |
 | 2026-12-22 | Signed forward splits and a partial inverse shortcut | 0 | 0 | — |
-| 2026-12-22 | Warm-start replication reduces the conditional T4 budget | 1 | 0 | — |
-| 2026-12-21 | Trinomial square classification and a new candidate panel | 0 | 0 | — |
-| 2026-12-21 | Joint bound for screening depth, test count and retries | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 8 | 2 | 1 |
+| [2026-12-22](INDEX.md#2026-12-22) | 11 | 4 | 3 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
