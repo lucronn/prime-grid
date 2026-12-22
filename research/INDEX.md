@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>40 entries</summary>
+<summary>42 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -49,6 +49,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Sanity check of ternary proof powers
 - Nonlinear candidate generation and 2,478,899 alternative bases
 - Sanity check of additional supply and shared screen hits
+- How many byte sums does one prime-test transform need?
+- Sanity check of the budget and full-length ternary powers
 
 </details>
 
