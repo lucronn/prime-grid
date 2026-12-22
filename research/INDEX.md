@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>46 entries</summary>
+<summary>47 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -55,6 +55,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Native sanity check of the preweighted carry
 - Limits of two-instruction transform products across 64 fields
 - How much of the saving depends on sustained speed?
+- Sharing multiplications across four transform outputs
 
 </details>
 
