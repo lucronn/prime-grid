@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>48 entries</summary>
+<summary>50 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -57,6 +57,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - How much of the saving depends on sustained speed?
 - Sharing multiplications across four transform outputs
 - Paired Montgomery reduction and campaign sanity check
+- Native test of paired Montgomery layers
+- The first line of thirteen primes at minimum spacing
 
 </details>
 
