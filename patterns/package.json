@@ -1,0 +1,13 @@
+{
+  "name": "prime-grid-patterns",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app.tsx --bundle --jsx=automatic --jsx-import-source=preact --alias:cursor/canvas=./canvas.tsx --target=es2020 --minify --outfile=app.js"
+  },
+  "dependencies": {
+    "preact": "10.29.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

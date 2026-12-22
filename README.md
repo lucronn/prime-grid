@@ -14,6 +14,8 @@ In two trials on an NVIDIA T4, cooperative squaring used **15.44% and 10.38% les
 
 ## Explore the grid
 
+Compare the **35-prime square** centered on 15,113,803 with the **40-prime square** centered on 440,177. The first has a complete column of 13 primes. The second leads all squares at width 30,030. Switch the sieve to 13 and mirror the comparison to align all 65 eligible positions. [Compare the squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [Explore 596 prime lines](https://lucronn.github.io/prime-grid/patterns/#lines) · [Mersenne pilot](https://lucronn.github.io/prime-grid/patterns/#mersenne) · [TSX sources](patterns/)
+
 Select **100M digits** to explore the decimal expansion of the unverified Mersenne candidate $2^{332268407}-1$. Its 100,022,758 digits run left to right in 10,000 columns. Scroll or pinch to zoom, drag to pan, and double-click to read a digit. **Fit all** shows the entire range. Below one device pixel per cell, the viewer samples the upper-left digit of each block. **Go to digit** uses positions starting at 1. [Full number](https://lucronn.github.io/prime-grid/digits/) · [Digit 100,000,000](https://lucronn.github.io/prime-grid/digits/?digit=100000000)
 
 ### Prime patterns
@@ -50,6 +52,13 @@ This scan finds **405 recurring prime sequences** across eight layouts. The long
 
 ## Run locally
 
+For the three interactive studies, install Node.js with npm and run the following from the project root. Open **patterns/index.html** after building. GitHub Pages builds the same TSX files and bundles the controls for browser use.
+
+```sh
+npm --prefix patterns ci
+npm --prefix patterns run build
+```
+
 Download the [project archive](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip), extract it and open **Explore Prime Grid.html** in a browser. The file includes its scripts and fonts. The grid and both scanners run offline. Open **milestones/index.html** for the timeline with a saved snapshot of ledger activity.
 
 GitHub Pages builds the decimal tiles with GMP at deployment. For offline access, run these commands from the project folder with a C compiler and the GMP development library installed, then open **digits/index.html**. On Apple Silicon with Homebrew, add `-I/opt/homebrew/include -L/opt/homebrew/lib` to the compiler flags.
@@ -72,6 +81,7 @@ python3 -m pip install playwright==1.59.0
 python3 -m playwright install chromium --only-shell
 python3 tests/check_dashboard.py
 python3 tests/check_digits.py
+python3 tests/check_patterns.py
 ```
 
 The embedded Inter and IBM Plex fonts include their SIL Open Font License notices in the viewer.

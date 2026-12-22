@@ -23,6 +23,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Build the interactive prime studies
+        working-directory: patterns
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
       - name: Install browser test dependencies
         run: |
           python3 -m pip install playwright==1.59.0
@@ -36,11 +41,14 @@ jobs:
         run: python3 tests/check_dashboard.py
       - name: Verify the candidate digits and zoom controls
         run: python3 tests/check_digits.py
+      - name: Verify the three prime studies
+        run: python3 tests/check_patterns.py
       - name: Prepare the grid and research timeline
         if: github.ref == 'refs/heads/main'
         run: |
-          mkdir -p _site/milestones _site/digits
+          mkdir -p _site/milestones _site/digits _site/patterns
           cp 'Explore Prime Grid.html' _site/index.html
+          cp patterns/{index.html,style.css,app.js} _site/patterns/
           cp digits/{index.html,viewer.js,style.css} _site/digits/
           mv digits/tiles _site/digits/
           cp milestones/{index.html,style.css,milestones.js} _site/milestones/
@@ -50,7 +58,7 @@ jobs:
             /^Copyright 2020 The Inter/ { print "/*"; license = 1 }
             license && /^-->/ { print "*/"; exit }
             license { print }
-          ' _site/index.html | tee -a _site/milestones/style.css >> _site/digits/style.css
+          ' _site/index.html | tee -a _site/milestones/style.css _site/patterns/style.css >> _site/digits/style.css
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
 

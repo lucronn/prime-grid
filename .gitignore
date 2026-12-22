@@ -9,6 +9,7 @@
 !/docs/
 !/digits/
 /digits/tiles/
+!/patterns/
 !/milestones/
 /milestones/*
 !/milestones/index.html
