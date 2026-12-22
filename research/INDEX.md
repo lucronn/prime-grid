@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>18 entries</summary>
+<summary>19 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -27,6 +27,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Timing sensitivity and a 12-warp carry schedule
 - Sanity check of four binary32 transforms and the carry
 - Packed mixed square and two independent carry streams
+- Packed transform sanity check and T4 instruction costs
 
 </details>
 
