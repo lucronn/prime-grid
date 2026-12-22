@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>35 entries</summary>
+<summary>36 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -44,6 +44,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A dense scaled restart and paired GPU protocol
 - Paired timing audit and matched screening allowances
 - Replacing 5,350 exact products with bounded screening comparisons
+- Checking the combined screen and its impact on the whole search
 
 </details>
 
