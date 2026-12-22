@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,478 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,480 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 09:38:36 UTC |
+| Pattern research ledger | 2026-12-22 09:51:34 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Sanity check of additional supply and shared screen hits | 0 | 3 | — |
+| 2026-12-22 | Nonlinear candidate generation and 2,478,899 alternative bases | 0 | 3 | — |
 | 2026-12-22 | Sanity check of ternary proof powers | 1 | 3 | — |
 | 2026-12-22 | Checking the fused terminal reduction and the 50% forecast | 1 | 3 | — |
 | 2026-12-22 | Checking the combined screen and its impact on the whole search | 0 | 3 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | A dense scaled restart and paired GPU protocol | 1 | 11 | — |
 | 2026-12-22 | Fourth-power timing sensitivity and a limit on shared candidate generation | 2 | 9 | — |
 | 2026-12-22 | Connected host squares and T4 cost check for the fourth-power grid | 0 | 11 | — |
-| 2026-12-22 | Sanity check of the current odds and a fourth-power carry | 5 | 5 | — |
-| 2026-12-22 | Two-base degree 2²⁴ supply, order checks and a shared decision bound | 2 | 3 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 38 | 21 | 105 |
+| [2026-12-22](INDEX.md#2026-12-22) | 40 | 21 | 111 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
