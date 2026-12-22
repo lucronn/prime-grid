@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>14 entries</summary>
+<summary>15 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -23,6 +23,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Eight-column carry and native spill audit
 - Matched T4 rejection and equal-odds check
 - Matched odds and two middle transforms for timing
+- Combined GPU benchmark and discovery cost sanity check
 
 </details>
 
