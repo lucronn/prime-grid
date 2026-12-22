@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,428 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,429 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 03:06:47 UTC |
+| Pattern research ledger | 2026-12-22 03:16:13 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Sanity check on field projections and scaled carries | 0 | 0 | — |
 | 2026-12-21 | Combining the smooth transform and its basis changes | 0 | 0 | — |
 | 2026-12-21 | Sanity check on mixed-prime transform lengths | 0 | 0 | — |
 | 2026-12-21 | Sanity check on screening depth at equal modeled odds | 0 | 0 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | 4,780 consecutive verified steps with live redraws | 0 | 0 | — |
 | 2026-12-21 | Sanity check and held-out family ranking | 0 | 0 | — |
 | 2026-12-21 | 915,727 new composite labels in the parity grid | 0 | 1 | — |
-| 2026-12-21 | Full-width checked checkpoints on both parity layouts | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 473 | 416 | 539 |
+| [2026-12-21](INDEX.md#2026-12-21) | 474 | 416 | 539 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |
