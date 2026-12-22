@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,416 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,417 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 00:56:36 UTC |
+| Pattern research ledger | 2026-12-22 01:25:03 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-21 | Replicated parity speedup on two free T4 assignments | 0 | 0 | — |
 | 2026-12-21 | Physical wrapping implementation and cost sanity check | 0 | 0 | — |
 | 2026-12-21 | Sanity check and a wrapping representation for the square | 3 | 1 | — |
 | 2026-12-21 | Nonuniform corrections across all 18 transform layers | 2 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-21 | A ten-link cap with complete replay | 0 | 0 | — |
 | 2026-12-21 | A shorter exponent and a faster full-power comparison | 1 | 0 | — |
 | 2026-12-21 | Can quadratic signs remove enough native keys? | 0 | 0 | — |
-| 2026-12-21 | Full-length check of two nine-layer square schedules | 3 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-21](INDEX.md#2026-12-21) | 461 | 416 | 538 |
+| [2026-12-21](INDEX.md#2026-12-21) | 462 | 416 | 538 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
 | [2026-12-18](INDEX.md#2026-12-18) | 109 | 193 | 216 |

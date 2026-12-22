@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>461 entries</summary>
+<summary>462 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -470,6 +470,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Nonuniform corrections across all 18 transform layers
 - Sanity check and a wrapping representation for the square
 - Physical wrapping implementation and cost sanity check
+- Replicated parity speedup on two free T4 assignments
 
 </details>
 
