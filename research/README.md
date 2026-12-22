@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,468 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,470 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 08:18:33 UTC |
+| Pattern research ledger | 2026-12-22 08:29:06 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Sanity check of the current odds and a fourth-power carry | 5 | 5 | — |
+| 2026-12-22 | Two-base degree 2²⁴ supply, order checks and a shared decision bound | 2 | 3 | — |
 | 2026-12-22 | How much measured time would offset a prime-yield error? | 1 | 6 | — |
 | 2026-12-22 | Matched single-dot T4 pilot including both scale changes | 1 | 7 | — |
 | 2026-12-22 | Sanity check with matched values across different scales | 0 | 4 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | Quarter-power quotient signs and adaptive early stopping | 1 | 1 | — |
 | 2026-12-22 | Sanity check of shared prime-rate errors and two early exits | 3 | 2 | — |
 | 2026-12-22 | Multipliers on unseen groups and joint discovery odds | 3 | 3 | — |
-| 2026-12-22 | Folded carry, mixed T4 build and discovery cost check | 1 | 8 | — |
-| 2026-12-22 | Packed transform sanity check and T4 instruction costs | 0 | 8 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 28 | 13 | 55 |
+| [2026-12-22](INDEX.md#2026-12-22) | 30 | 19 | 62 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
