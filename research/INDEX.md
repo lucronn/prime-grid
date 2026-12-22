@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>446 entries</summary>
+<summary>448 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -455,6 +455,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Quintic maps with alternating or symmetric monodromy
 - Real descent and three field tests for cyclic quintics
 - Distinct parity jobs and the real ten-plane obstruction
+- The last quintic case on the main grid
+- Same-device parity benchmark and calibration correction
 
 </details>
 
