@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>471 entries</summary>
+<summary>473 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -480,6 +480,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Sanity check across 122 plans and four linked binaries
 - Sign-matched 189-term grid and the cost of shared products
 - Sanity check on screening depth at equal modeled odds
+- Sanity check on mixed-prime transform lengths
+- Combining the smooth transform and its basis changes
 
 </details>
 
