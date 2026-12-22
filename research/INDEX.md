@@ -4,6 +4,15 @@
 
 Entries use the dates recorded in the research ledger. Expand a day to browse its headings in journal order.
 
+## 2026-12-22
+
+<details>
+<summary>1 entries</summary>
+
+- Warm-start replication reduces the conditional T4 budget
+
+</details>
+
 ## 2026-12-21
 
 <details>
