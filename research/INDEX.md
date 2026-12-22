@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>26 entries</summary>
+<summary>28 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -35,6 +35,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Removing the parity tag from both carry conversions
 - One residual dot for the parity carry
 - Sanity check with matched values across different scales
+- Matched single-dot T4 pilot including both scale changes
+- How much measured time would offset a prime-yield error?
 
 </details>
 
