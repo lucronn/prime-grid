@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,452 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,453 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 06:33:07 UTC |
+| Pattern research ledger | 2026-12-22 06:49:42 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Matched T4 rejection and equal-odds check | 1 | 0 | — |
 | 2026-12-22 | Eight-column carry and native spill audit | 1 | 0 | — |
 | 2026-12-22 | Sanity check of the prime-rate transfer and GPU budget | 2 | 1 | — |
 | 2026-12-22 | Capping primary tests using the original prime calibration | 0 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | Sanity check of the 82-bit screening budget | 0 | 1 | — |
 | 2026-12-22 | Replicated T4 pair reuse and 26,996 fewer primary tests | 0 | 0 | — |
 | 2026-12-22 | Sanity check of screening at 5,350 keys | 0 | 0 | — |
-| 2026-12-22 | Fewer full tests through shorter blocks and deeper screening | 0 | 0 | 8.63 / 8.74 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 12 | 5 | 3 |
+| [2026-12-22](INDEX.md#2026-12-22) | 13 | 6 | 3 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
