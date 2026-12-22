@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>474 entries</summary>
+<summary>475 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -483,6 +483,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Sanity check on mixed-prime transform lengths
 - Combining the smooth transform and its basis changes
 - Sanity check on field projections and scaled carries
+- Thirteen fields, shared DC and a weighted four-point exit
 
 </details>
 
