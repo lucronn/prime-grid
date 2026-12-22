@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>53 entries</summary>
+<summary>54 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -62,6 +62,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - How unusual is the thirteen-prime line?
 - The 35-prime square and the unrestricted 40-prime record
 - Shared instructions across the 13-member families
+- Combining adjacent verification scans within one candidate
 
 </details>
 
