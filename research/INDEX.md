@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-21
 
 <details>
-<summary>480 entries</summary>
+<summary>481 entries</summary>
 
 - One displacement covers every odd GFN base
 - Wide GFN screening on the T4
@@ -489,6 +489,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Shared central products and the cost of every reduction placement
 - Final split arithmetic and independent cost check
 - Exact centered ranges and the partial transform comparison
+- Paired skipped-transform T4 result and delivery sanity check
 
 </details>
 
