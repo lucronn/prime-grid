@@ -19,6 +19,16 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "prime-paths", date: "2026-12-23", kind: "Validation",
+    label: "13 primes, four sums", value: "79 paths",
+    headline: "Can you recover the 13 primes?",
+    metric: "2/4", unit: "sums match the original line",
+    chart: "Pick a column or tap the grid",
+    finding: "Column A holds the original primes, spaced 30,030 apart. Every other column changes all 13 primes while matching their sum, sum of squares and sum of cubes. Among all sets of 13 distinct primes anywhere, only A matches all four sums.",
+    limit: "Of 302,875,106,592,253 paths through this board, 79 match the first two sums. Adding cubes leaves exactly the 13 straight columns. Open Fourth powers. Only column A leaves remainder 5 when you divide that total by 7.",
+    evidence: "four-sums-of-thirteen-primes", related: "thirteen-primes", link: "Inspect the original line",
+  },
+  {
     id: "prime-mirrors", date: "2026-12-23", kind: "Validation",
     label: "Mirrored prime lines", value: "3 grids",
     headline: "Where three prime squares overlap",
@@ -656,11 +666,163 @@ function drawPrimeSquare(chart, item) {
   if (item.mirrors) drawMirrors(chart, item, square, key, others);
 }
 
+function drawPrimePaths(chart) {
+  // Each row lists the prime in the original progression followed by
+  // twelve other primes less than half a step away.
+  const grid = [
+    [14933623, 14933773, 14937379, 14936569, 14938303, 14934973, 14944879, 14936059, 14941183, 14941483, 14938489, 14943763, 14940787],
+    [14963653, 14965087, 14954503, 14970139, 14955439, 14967133, 14951197, 14974117, 14973373, 14963953, 14965507, 14955043, 14965417],
+    [14993683, 14984509, 14999917, 14982259, 15005689, 15004903, 14984227, 14984353, 14980453, 14995273, 14981077, 14993113, 14986507],
+    [15023713, 15033247, 15027457, 15024847, 15018187, 15012103, 15032623, 15020077, 15020443, 15011803, 15023227, 15030973, 15015349],
+    [15053743, 15054619, 15044149, 15057079, 15045889, 15043603, 15060343, 15053287, 15041713, 15044443, 15067609, 15047443, 15063757],
+    [15083773, 15084109, 15090787, 15075397, 15085453, 15071593, 15086737, 15070999, 15082363, 15090073, 15076363, 15069493, 15074443],
+    [15113803, 15115447, 15120187, 15111913, 15117457, 15121003, 15110437, 15117247, 15121903, 15111763, 15114523, 15111643, 15109099],
+    [15143833, 15143497, 15136819, 15152209, 15137869, 15156013, 15140869, 15150703, 15136423, 15137533, 15150379, 15158113, 15158443],
+    [15173863, 15169699, 15174109, 15170527, 15182347, 15184003, 15174193, 15176779, 15185893, 15187243, 15159997, 15180163, 15163849],
+    [15203893, 15196003, 15200149, 15206413, 15209419, 15195703, 15191419, 15207529, 15207883, 15213763, 15204523, 15196633, 15212257],
+    [15233923, 15243097, 15230653, 15243583, 15221917, 15235303, 15243379, 15243253, 15247153, 15232333, 15246529, 15240163, 15240523],
+    [15263953, 15262519, 15273103, 15257467, 15272167, 15260473, 15276409, 15253489, 15254233, 15263653, 15262099, 15269053, 15262189],
+    [15293983, 15293833, 15290227, 15291037, 15289303, 15292633, 15282727, 15291547, 15286423, 15286123, 15289117, 15283843, 15286819],
+  ];
+  const letters = "ABCDEFGHIJKLM";
+  const columns = [...letters].map(letter => letter.repeat(13));
+  const mixed = [
+    "ABFFIJEBDMFLL", "AGCEACGMFDJIJ", "AHHHBDBKHEAMK", "AKADLCCIKDDCL", "AMALIILHAMEEK", "BALFGEKHGIAFE",
+    "BBDKHCGLCHMHM", "BEEKECBICMJBH", "BFHLHGHIDBICG", "BGFKACBJJLELA", "CDBALAFILCKIA", "CFKEDCBCHJLKG",
+    "CIDHBGMBDAKDA", "CJHFKJIIBCIBJ", "CMAECJEKKELKD", "DBCKEHEKBDJEE", "DHBIEGHDKABKF", "DJJGCMDDBBGCJ",
+    "DKMBHMLKMHHMD", "DLEMMIHCKKBEM", "DMCHIDMMCMKHI", "EBBCHCDCMHIBC", "ECFILKAAJJFIE", "EEEFAAMDGAMJM",
+    "EIHMLAADAHMKM", "ELGBHDFHIKADI", "FAAIAMKFLACAE", "FBBDLCCDBHEGL", "FFAHHKLBEDHDE", "FFKBHILFKIMDB",
+    "FIHLJFAHIAJFF", "GADAGFIJBHLMA", "GAMMJCBDCLBKC", "GBBKHHCABHBFF", "GCFFFBJHBJGML", "GECMICGKFGBFH",
+    "GEDCLGBHCMBHJ", "GHKKICMJHGBGE", "GJBKCJGDKMMMD", "GKKEBFEDICDDM", "GKMCEHFGDHDJD", "GLEMCLKFLKDML",
+    "HLEMAALEJJCMI", "HMMAACBCMMKMJ", "IADLALKLHGKAM", "ICALFKFLGBJJB", "IECKCCECBCMLD", "IEJIBHFKFLMBI",
+    "IIJFFMJAJDAJF", "IJILCIFKCBGME", "IJJIIKFAILACJ", "JEBAKFFKGBIBL", "JEJLBHKEGHDJE", "JGCKJGIJEFIAL",
+    "JHMJFKCFEFFEL", "KAFFGFJGCFGGJ", "KBLBCHMKDMALK", "KEMHMEJKECLMG", "KFBKHGBJHFKBH", "LAGGJMGHELBAK",
+    "LEMKBEHELHBHD", "LGCILGBJIFDLG", "LMMJHIIBGICLK", "MBLDFLBAIMFJJ", "MFIGICAJDMMDB", "MKKCGDLJLIDIB",
+  ];
+  const controls = add(chart, "div", undefined, "path-controls");
+  const select = add(controls, "select");
+  select.setAttribute("aria-label", "Choose a matching path");
+  mixed.forEach((path, i) => {
+    add(select, "option", "Mixed path " + (i + 1) + " of " + mixed.length).value = path;
+  });
+  columns.forEach((path, i) => {
+    const label = i === 0 ? "Column A · original" : "Column " + letters[i];
+    add(select, "option", label).value = path;
+  });
+  const manual = add(select, "option", "Custom path");
+  manual.value = "";
+  manual.disabled = true;
+  const board = add(chart, "div", undefined, "path-board");
+  const header = add(board, "div", undefined, "path-letters");
+  const path = [...mixed[0]];
+  const totals = add(chart, "div", undefined, "power-totals");
+  const labels = ["Sum", "Squares", "Cubes", "Fourth powers"];
+  const details = labels.map(label => {
+    const row = add(totals, "details");
+    const summary = add(row, "summary", label);
+    const verdict = add(summary, "span");
+    const values = add(row, "dl");
+    add(values, "dt", "Original");
+    const target = add(values, "dd");
+    add(values, "dt", "Your path");
+    const chosen = add(values, "dd");
+    return { verdict, target, chosen };
+  });
+  const remainder = add(totals.lastElementChild, "p", undefined, "path-remainder");
+
+  function choose(value) {
+    path.splice(0, path.length, ...value);
+    update();
+  }
+  function step(direction) {
+    const count = select.options.length - 1;
+    const index = select.value ? select.selectedIndex : (direction > 0 ? -1 : 0);
+    choose(select.options[(index + direction + count) % count].value);
+  }
+  select.onchange = () => choose(select.value);
+  for (const [name, arrow, direction] of [["Previous path", "←", -1], ["Next path", "→", 1]]) {
+    const button = add(controls, "button", arrow);
+    button.setAttribute("aria-label", name);
+    button.onclick = () => step(direction);
+  }
+  columns.forEach((column, i) => {
+    const button = add(header, "button", letters[i]);
+    button.setAttribute("aria-label", i ? "Choose column " + letters[i] : "Choose original column A");
+    button.onclick = () => choose(column);
+  });
+  add(header, "span", "Prime");
+  const rows = grid.map((values, r) => {
+    const row = add(board, "div", undefined, "path-row");
+    row.setAttribute("role", "radiogroup");
+    row.setAttribute("aria-label", "Row " + (r + 1));
+    const buttons = values.map((prime, c) => {
+      const button = add(row, "button");
+      button.type = "button";
+      button.title = letters[c] + (r + 1) + " · " + number(prime);
+      button.setAttribute("role", "radio");
+      button.setAttribute("aria-label", button.title);
+      button.onclick = () => {
+        path[r] = letters[c];
+        update();
+      };
+      button.onkeydown = event => {
+        const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[event.key];
+        if (!offset) return;
+        event.preventDefault();
+        const next = buttons[(c + offset + 13) % 13];
+        next.click();
+        next.focus();
+      };
+      return button;
+    });
+    return { buttons, label: add(row, "span") };
+  });
+  function powers(values) {
+    return labels.map((_, i) =>
+      values.reduce((sum, prime) => sum + BigInt(prime) ** BigInt(i + 1), 0n)
+    );
+  }
+  const original = powers(grid.map(row => row[0]));
+  function update() {
+    const code = path.join("");
+    select.value = columns.includes(code) || mixed.includes(code) ? code : "";
+    const values = rows.map(({ buttons, label }, r) => {
+      const col = letters.indexOf(path[r]);
+      buttons.forEach((button, i) => {
+        button.setAttribute("aria-checked", i === col);
+        button.tabIndex = i === col ? 0 : -1;
+        button.textContent = i === col ? path[r] : "";
+      });
+      label.textContent = number(grid[r][col]);
+      return grid[r][col];
+    });
+    const sums = powers(values);
+    remainder.textContent = "Remainders after division by 7 · Original " + original[3] % 7n +
+      " · Your path " + sums[3] % 7n;
+    let matches = 0;
+    details.forEach(({ verdict, target, chosen }, i) => {
+      const same = original[i] === sums[i];
+      matches += Number(same);
+      verdict.textContent = same ? "Equal" : "Different";
+      verdict.classList.toggle("equal", same);
+      target.textContent = number(original[i]);
+      chosen.textContent = number(sums[i]);
+    });
+    byId("metric").textContent = matches + "/4";
+    byId("unit").textContent = matches === 1 ? "sum matches the original line" : "sums match the original line";
+  }
+  update();
+}
+
 function drawChart(item) {
   byId("chart-title").textContent = item.chart;
   const chart = byId("chart");
   chart.replaceChildren();
   byId("square-choices").hidden = !item.center;
+  if (item.id === "prime-paths") {
+    drawPrimePaths(chart);
+    return;
+  }
   if (item.center) {
     drawPrimeSquare(chart, item);
     return;

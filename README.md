@@ -14,6 +14,8 @@ Switch between the **13-prime line** and the **40-prime record**. The counts bel
 
 The December 23 model projects **93,491 T4-years** for a 50% chance of finding and proving a 100-million-digit prime. Sharing a final check across four spans could save **288.85 T4-years**. All 171 interrupted CPU tests recovered. The projected saving still needs a GPU trial. [Current estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost) · [Shared checks](https://lucronn.github.io/prime-grid/milestones/#shared-check) · [Recovery tests](https://lucronn.github.io/prime-grid/milestones/#recovery-check) · [GPU trials](https://lucronn.github.io/prime-grid/milestones/#middle-transform) · [Timings and assumptions](PROGRESS.md#current-search-estimate) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
 
+Change all 13 primes while keeping the sum, sum of squares and sum of cubes. Compare 13 straight columns with 66 mixed paths on a board of 169 distinct primes. Open any total to see where the digits differ. [Try the four sums](https://lucronn.github.io/prime-grid/milestones/#prime-paths) · [Construction and counts](PROGRESS.md#four-sums-of-thirteen-primes)
+
 ## Explore the grid
 
 Each heptagon represents one integer. Clicking a gap selects the nearest cell. Alternate columns sit half a cell apart vertically, so a step down a column still adds or subtracts the grid width. Pick **Full grid** to see the seven-sided overview, then click a sample to zoom to its number.

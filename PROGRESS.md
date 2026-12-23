@@ -306,6 +306,54 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### Four sums of thirteen primes
+
+**December 23, 2026.** You can change every one of the 13 primes and keep the same sum, sum of squares and sum of cubes. On the board below we did that twelve times, using a fresh set of primes each time. All 169 primes are distinct. Column A starts at 14,933,623 and advances by 30,030. Each replacement stays within 14,610 of the original prime in its row. [Try the 79 matching paths](https://lucronn.github.io/prime-grid/milestones/#prime-paths)
+
+Choose one prime in each row. Every number in the second column of the table counts paths satisfying that condition and all the ones above it.
+
+| Condition | Paths remaining |
+| --- | ---: |
+| One choice per row | 302,875,106,592,253 |
+| Sum of primes = 196,479,439 | 30,092,973,427 |
+| Sum of squares = 2,969,715,662,360,317 | 79 |
+| Sum of cubes = 44,888,658,676,306,153,618,351 | 13 |
+| Sum of fourth powers = 678,550,821,526,548,913,068,213,241,453 | 1 |
+
+The 79 paths are 66 that mix columns and 13 straight columns. Each mixed path uses at least six columns. The cube sum rules out all 66. The fourth sum selects column A. The viewer recalculates the four totals with exact integers whenever you change a prime. Expand a sum to compare the last digits.
+
+**A three-bit check.** Among the 13 columns, divide the sum of fourth powers by seven. From A to M the remainders are **5, 6, 6, 3, 3, 6, 6, 6, 3, 6, 2, 3, 6**. Only A gives 5. Every smaller modulus has a collision. If you start from all 79 paths and skip cubes, the smallest modulus for the fourth sum is 61, with remainder 19. These short checks depend on the board.
+
+**Construction.** Start at 15,113,803 and add six times each of the following offsets to get column B.
+
+~~~text
+−13,426   −9,864   274   9,316   13,700
+±4,949    ±21,549    ±24,786    ±30,005
+~~~
+
+The first five offsets add to zero and their cubes add to zero. Opposite pairs cancel in both odd powers. All thirteen squared offsets add to 182 × 5,005², exactly as in A. Expanding the powers after adding the center proves the three equalities. Each new column uses a different set of five and four pairs.
+
+**Checks.** We combined choices in the first six rows with choices in the other seven by matching the missing sum and square sum. Splitting by alternating rows and changing the origin gave the same 79 paths. We checked their remaining totals using the prime values themselves. Also, among all 78 pairs of columns, no proper nonempty subsets of equal size have the same first three totals. The spacing study concerns these ordinary primes. The prize search still needs a way to select likely primes at 100 million digits.
+
+**What if every prime is hidden?** For this particular progression, the four exact totals identify the original set among all sets of thirteen distinct primes anywhere. The order of the primes is free. The board proves that even replacing every prime can preserve the first three totals.
+
+The unrestricted test uses the mean 15,113,803. A bound from the first four centered sums and residue checks at 2, 3, 5 and 7 restrict every prime to a position 15,113,803 + 210y with |y| ≤ 1,011. There are 543 such primes. Earlier enumerations excluded any different set retaining two or more original primes. They also showed that any other solution has at most four positions of a given remainder modulo 11 in y, and at most two modulo 13.
+
+Two programs checked the remaining cases by grouping whole remainder classes at 11 and at 13 respectively. The original y values are multiples of 143. After removing shared primes, the sum of the kth powers of the new y values must be divisible by 143 to the kth power, for k from 1 through 4. Both programs found identical lists of remaining choices.
+
+| Originals shared | New sets before these divisibility checks | Passed all four checks | Can match the exact sum | Also squares | Also cubes |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 895,717,133,457,632 | 107 | 37 | 0 | 0 |
+| 0 | 21,865,255,121,868,567 | 2,504 | 57 | 1 | 0 |
+
+The sole disjoint list reaching the square sum is below. Its cube sum exceeds the required total by 974,918,916,972,000. Using the tenth original prime, 15,203,893, as the origin gives a further equality. The fourth powers of the distances to that prime add up to 12,549,181,484,668,939,110,000 for both lists.
+
+~~~text
+14,936,563   14,960,293   14,985,283   15,029,383   15,078,313
+15,090,073   15,098,263   15,137,533   15,165,043   15,204,523
+15,230,353   15,250,933   15,312,883
+~~~
+
 ### Mirrored prime lines
 
 **December 23, 2026.** Two more 13-prime lines have the mirror image of the original square’s five eligible columns. Each step is divisible by 30,030, so the primes 2, 3, 5, 7, 11 and 13 rule out entire columns. Reversing left and right on the two new squares aligns their five remaining columns with the original offsets −6, −2, 0, +4 and +6. [Flip the grids](https://lucronn.github.io/prime-grid/milestones/#prime-mirrors)

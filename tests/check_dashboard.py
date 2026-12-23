@@ -180,6 +180,59 @@ def check_ledger_refresh(page):
         expect(page.locator("#activity-title")).to_have_text(label)
 
 
+def check_prime_paths(page):
+    page.click('.intro a[href="#prime-paths"]')
+    expect(page.locator("#metric")).to_have_text("2/4")
+    cells = page.locator(".path-row button").evaluate_all(
+        "buttons => buttons.map(button => button.title.split(' · ')[1])")
+    values = [int(x.replace(",", "")) for x in cells]
+    assert len(set(values)) == len(values) == 169
+    assert all(is_prime(n) for n in values)
+    assert values[::13] == THIRTEEN
+    assert all(abs(n - THIRTEEN[i//13]) < 15015 for i, n in enumerate(values))
+
+    # Exercise every saved path, including the exact decimal totals shown on demand.
+    records = page.locator(".path-controls select").evaluate("""select =>
+        [...select.options].filter(o => o.value).map(option => {
+            select.value = option.value;
+            select.dispatchEvent(new Event('change'));
+            const text = css => Array.from(document.querySelectorAll(css), e => e.textContent);
+            return [option.value, text('.path-row span'), text('.power-totals dd'), text('#metric')[0]];
+        })""")
+    assert len(records) == len({path for path, *_ in records}) == 79
+    counts = [0]*5
+    for path, primes, totals, metric in records:
+        selected = [values[13*r + ord(code)-65] for r, code in enumerate(path)]
+        assert [f"{x:,}" for x in selected] == primes
+        matches = []
+        for degree in range(1, 5):
+            pair = [sum(x**degree for x in line) for line in (THIRTEEN, selected)]
+            assert totals[2*degree-2:2*degree] == [f"{n:,}" for n in pair]
+            matches.append(pair[0] == pair[1])
+        assert matches[:2] == [True, True]
+        assert matches[2] == (len(set(path)) == 1)
+        assert matches[3] == (selected == THIRTEEN)
+        assert metric == f"{sum(matches)}/4"
+        counts[sum(matches)] += 1
+    assert counts == [0, 0, 66, 12, 1]
+    assert [sum(x**4 for x in values[c::13]) % 7 for c in range(13)] == [
+        5, 6, 6, 3, 3, 6, 6, 6, 3, 6, 2, 3, 6]
+    page.get_by_role("button", name="Next path").click()
+    expect(page.locator("#metric")).to_have_text("2/4")
+    page.get_by_role("button", name="Choose original column A").click()
+    expect(page.locator("#metric")).to_have_text("4/4")
+    page.locator(".path-row").first.get_by_role("radio").first.press("ArrowRight")
+    expect(page.locator("#metric")).to_have_text("0/4")
+    expect(page.locator(".path-controls select")).to_have_value("")
+    page.locator(".path-row").first.get_by_role("radio").first.click()
+    expect(page.locator("#metric")).to_have_text("4/4")
+    page.locator(".power-totals summary").last.click()
+    expect(page.locator(".power-totals dd").last).to_be_visible()
+    expect(page.locator(".path-remainder")).to_contain_text("Original 5 · Your path 5")
+    page.get_by_role("button", name="Choose column B", exact=True).click()
+    expect(page.locator(".path-remainder")).to_contain_text("Original 5 · Your path 6")
+
+
 def check_milestones(page):
     """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
@@ -191,6 +244,7 @@ def check_milestones(page):
     expect(page.locator("#metric")).to_have_text("93,491")
     expect(page.locator("#chart b")).to_have_text(
         ["1,378.99", "386.2", "258.53", "109.27", "79.96", "25.27", "21.55"])
+    check_prime_paths(page)
     page.click('#events a[href="#shared-check"]')
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("288.85")
