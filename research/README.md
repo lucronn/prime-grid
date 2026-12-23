@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,512 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,513 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 01:14:27 UTC |
+| Pattern research ledger | 2026-12-23 01:21:29 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Independent row scheduling still loses to the integer T4 control | 1 | 2 | — |
 | 2026-12-22 | Two integer rows and one floating-point row per block | 1 | 2 | — |
 | 2026-12-22 | Serial integer rows lose on the T4 | 1 | 2 | — |
 | 2026-12-22 | Reduce order sensitivity at equal measurement cost | 1 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | Retire the 130-epoch boundary after matched T4 timing | 0 | 1 | — |
 | 2026-12-22 | Every strict triple in the mixed prime test | 1 | 1 | — |
 | 2026-12-22 | A 130-epoch parity square reaches the schedule bound | 1 | 5 | — |
-| 2026-12-22 | When an endpoint disagreement can end a primary | 1 | 3 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 72 | 33 | 164 |
+| [2026-12-22](INDEX.md#2026-12-22) | 73 | 34 | 166 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
