@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>137 entries</summary>
+<summary>138 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -146,6 +146,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Minimum products for terminal squares in a batch
 - Exact sparse product count across the last split
 - Can the 13-prime pattern put a discovery first?
+- Full Mersenne coverage and oracle limits on 13-row ranking
 
 </details>
 
