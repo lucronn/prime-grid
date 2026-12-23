@@ -107526,3 +107526,38 @@ The one-square saving is about 0.000000299% of the standard
 step count. Keep 93,490.705158 conditional T4-years as the
 working reference pending a measured campaign improvement.
 No target verdict, GPU work or new candidate labels.
+
+## 2026-12-23 · Can signed rotations shorten the Miller exponent?
+
+[Screen, proof and work bounds](mersenne_miller_rotations.md)
+· [Replay](mersenne_miller_rotations.py)
+· [GRH comparison](mersenne_miller_depth.md)
+
+For M = 2^p − 1 and odd prime p, divide the odd Miller exponent
+by p and require the resulting residue to be a signed power
+of two. When p² does not divide (M−1)/2, the fraction of
+ordinary Miller passes retained on uniform units is p^(1−k)
+for k distinct prime divisors of M. At M = 2047 the passes
+fall from 242 to 22. Across 17,140 prime-base checks the only
+extra rejection was p = 11 at base 11. Base 3 had already
+caught it. The first witness never changed.
+
+At p = 334,424,399 this quotient saves at most 29 of
+334,424,398 shifted squares. A signed binary loop needs at
+least 111,474,799 additional base operations. Two cosets
+of remainders have the same circular nonadjacent weight.
+A positive addition chain needs at least 334,424,395 total
+products and a signed chain at least 334,424,381 operations.
+The latter bounds concern total work on formal exponents.
+
+All 16,368 short path distances and 1,715 carry comparisons
+agreed. Independent FLINT and GMP calculations reproduced
+the base comparison and binary weight. The runs used
+0.61 CPU / 0.63 wall seconds and 0.25 CPU / 0.30 wall seconds
+on one M4 thread. No GPU time or target primality verdict.
+
+Retire the common exponent rotation test for speed. Keep
+93,490.705158 conditional T4-years for the generalized
+Fermat campaign. The next test should look for a way to
+save work inside each step, such as eliminating a conversion
+between residue fields in the ternary carry.
