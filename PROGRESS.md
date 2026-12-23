@@ -25,6 +25,25 @@ Two T4 trials compared a screen using six products with the previous cached calc
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
 
+### Shared checks
+
+**December 23, 2026.** Each span covers 1,048,576 steps. Four spans can share the most expensive part of their final check while keeping an individual check at each boundary. Saving progress less often then becomes cheaper. We compared 6,592 spacings for each group size from three to twelve. [Compare the proposals](https://lucronn.github.io/prime-grid/milestones/#shared-check)
+
+| Final check | Steps between saves | Projected T4-years saved against the current estimate |
+| --- | ---: | ---: |
+| Separate | 2,442 | 109.35 |
+| Shared across four spans | 1,584 | 109.79 |
+| Shared across four spans | 2,442 | 268.60 |
+| Shared across four spans | 3,102 | 288.85 |
+
+Each row compares a complete proposal with the same baseline. At 3,102 steps the model projects **93,201.855 T4-years** for a 50.00891% chance of discovery and proof, including 1,582,593 primary tests and 3,189,459 retry grants. A slowdown of 0.352% in the affected arithmetic would consume the entire projected saving of **0.309%**. The current estimate stays at **93,490.705 T4-years** pending GPU timing, memory and recovery tests. [Current estimate](#current-search-estimate) · [December 23 research index](research/INDEX.md#2026-12-23)
+
+### Interrupted checks
+
+**December 23, 2026.** At the new spacing the scan began at bit 438 and skipped a required term at bit 3,030. In 112 tests with zero correction, 64 answers matched direct arithmetic. Starting at the highest required bit brought that count to **112 of 112**. The revised calculation passed all 560 comparisons across seven small moduli. [Compare the results](https://lucronn.github.io/prime-grid/milestones/#recovery-check)
+
+A CPU replay interrupted each of 19 cases at nine points. All **171 restarts** produced the expected result. A separate check recovered from 16 cases with two injected faults each. These trials used small numbers or tracked the powers symbolically. Full-size GPU recovery is still untested. [December 23 research index](research/INDEX.md#2026-12-23)
+
 ### Checkpoint spacing
 
 **December 23, 2026.** Between saved states, the GPU can run more steps at the cost of a longer verification. Of 3,464 spacings evaluated, **2,442 steps** gave the lowest combined cost. The model changes the first 298 fully mixed spans of each primary test. Each span covers 1,048,576 steps. [Compare the three schedules](https://lucronn.github.io/prime-grid/milestones/#checkpoint-spacing)
@@ -289,7 +308,7 @@ The December 18–19 entries draw on saved figures and the original dashboard.
 
 ### The 13-prime square
 
-**December 22, 2026.** The saved line runs from **14,933,623** to **15,293,983** in twelve equal steps of **30,030**. It is the first run of 13 primes at the smallest possible spacing. A 13 × 13 square centered on **15,113,803** contains the entire line and 22 other primes. The scan found 494 runs of at least 13 primes. Counting every 13-term window in longer runs gives 596 centered squares. [Trace the 13 primes](https://lucronn.github.io/prime-grid/?example=thirteen) · [See the square](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
+**December 22, 2026.** The saved line runs from **14,933,623** to **15,293,983** in twelve equal steps of **30,030**. It is the only run of 13 primes at the smallest possible spacing through 536,838,145. A 13 × 13 square centered on **15,113,803** contains the entire line and 22 other primes. Across all positive spacings, the scan found 494 runs of at least 13 primes. Counting every 13-term window in longer runs gives 596 centered squares. [Trace the 13 primes](https://lucronn.github.io/prime-grid/?example=thirteen) · [See the square](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
 
 | Which 13 × 13 squares qualify? | Cases checked | Highest prime count | Next highest |
 | --- | ---: | ---: | ---: |

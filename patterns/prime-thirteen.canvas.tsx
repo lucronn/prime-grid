@@ -589,7 +589,7 @@ export default function PrimeThirteen() {
   ]
   return <Stack gap={14}>
     <H1>Thirteen primes in a line</H1>
-    <Text tone="secondary">The saved square contains 35 primes. It leads all 596 windows with a complete column of 13 primes at the center through 536,838,145. The next highest count is 32.</Text>
+    <Text tone="secondary">Only one line of 13 primes has step 30,030 through 536,838,145. Its square contains 35 primes, the most among all 596 squares with a full prime center column across all spacings. The runner-up has 32.</Text>
     <Row wrap gap={6}>
       <Button onClick={()=>{choose(0);setWide(false)}}>Saved square</Button>
       <Button onClick={()=>{choose(1);setWide(false)}}>Best overlap</Button>

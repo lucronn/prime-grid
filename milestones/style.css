@@ -189,6 +189,14 @@ article {
   background: var(--panel);
 }
 article:focus { outline: none }
+@media (min-width: 836px) {
+  article {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #526b86 var(--panel);
+  }
+}
 .toolbar { gap: 15px; color: var(--muted); font: 13px var(--mono) }
 #kind { color: var(--accent); display: inline-flex; align-items: center; gap: 10px }
 .stepper { margin-left: auto; gap: 7px }
@@ -230,7 +238,7 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
   width: min(100%, 390px);
   margin-inline: auto;
 }
-.prime-row {
+.prime-row, .column-counts {
   display: grid;
   grid-template-columns: repeat(13, minmax(0,1fr)) 101px;
   align-items: center;
@@ -247,6 +255,15 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
 .prime-row:nth-child(7), .prime-row:hover { color: var(--mint) }
 .prime-row:hover { background: #25435b }
 .prime-row i:hover { outline: 2px solid var(--ink); z-index: 1 }
+.column-counts {
+  border-top: 1px solid #344961;
+  margin-top: 5px;
+  padding-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.column-counts b { text-align: center; color: #80bdff }
+.column-counts b:nth-child(7) { color: var(--mint) }
 .prime-key { display: flex; justify-content: center; gap: 18px; font-size: 12px; color: var(--muted) }
 .prime-key span::before {
   content: "";
@@ -317,7 +334,8 @@ footer a { color: var(--ink) }
   nav > a:nth-child(2) { display: none }
   .square-choices:not([hidden]) { font-size: 12px }
   .square-choices a { padding-inline: 10px }
-  .prime-row { font-size: 12px; grid-template-columns: repeat(13, minmax(0,1fr)) 82px }
+  .prime-row, .column-counts { font-size: 12px; grid-template-columns: repeat(13, minmax(0,1fr)) 82px }
+  .column-counts { font-size: 11px }
   .prime-key { gap: 10px; font-size: 11px }
   .event { grid-template-columns: 40px 10px minmax(0,1fr) auto; gap: 8px }
   .event time, .event b { font-size: 11px }
@@ -331,6 +349,7 @@ footer a { color: var(--ink) }
   #days span { font-size: 11px }
 }
 @media (max-width: 370px) {
+  .column-counts { font-size: 10px }
   nav { gap: 10px; font-size: 12px }
   .brand { font-size: 16px }
   article { padding-inline: 14px }

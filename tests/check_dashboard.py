@@ -106,6 +106,8 @@ def check_square(page, centers, total, middle):
     )
     assert cells == [is_prime(n + offset) for n in centers for offset in range(-6, 7)]
     assert sum(cells) == total and sum(cells[6::13]) == middle
+    counts = [sum(cells[column::13]) for column in range(13)]
+    expect(page.locator(".column-counts b")).to_have_text([str(count or "·") for count in counts])
     expect(page.locator(".prime-row.gap span")).to_have_text(
         [f"{n:,}" for n in centers if not is_prime(n)]
     )
@@ -139,6 +141,18 @@ def check_milestones(page):
     expect(page.locator("#metric")).to_have_text("93,491")
     expect(page.locator("#chart b")).to_have_text(
         ["1,378.99", "386.2", "258.53", "109.27", "79.96", "25.27", "21.55"])
+    page.click('#events a[href="#shared-check"]')
+    expect(page.locator("#kind")).to_have_text("Modeled")
+    expect(page.locator("#metric")).to_have_text("288.85")
+    expect(page.locator("#chart b")).to_have_text(["109.35", "109.79", "268.60", "288.85"])
+    expect(page.locator("#limit")).to_contain_text("pending GPU timing")
+    page.click("#related")
+    expect(page.locator("#picker")).to_have_value("recovery-check")
+    expect(page.locator("#kind")).to_have_text("Validation")
+    expect(page.locator("#metric")).to_have_text("171/171")
+    expect(page.locator("#chart b")).to_have_text(["64", "112"])
+    page.click("#related")
+    expect(page.locator("#picker")).to_have_value("shared-check")
     page.click('#events a[href="#checkpoint-spacing"]')
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("7.32 s")
@@ -196,8 +210,15 @@ def check_milestones(page):
     expect(page.locator("#squares")).to_have_attribute("href", "../patterns/index.html#squares")
     expect(page.locator("#trace-grid")).to_have_attribute(
         "href", "https://lucronn.github.io/prime-grid/?example=thirteen")
+    # On short desktop screens the links should be reachable beside the same timeline entries.
+    page.locator("#result").evaluate("el => el.scrollIntoView({block: 'start'})")
+    scroll_y = page.evaluate("scrollY")
+    page.locator("#result").evaluate("el => el.scrollTop = el.scrollHeight")
+    expect(page.locator("#related")).to_be_in_viewport(ratio=1)
+    assert page.evaluate("scrollY") == scroll_y
     page.click('.square-choices a[href="#square-record"]')
     check_square(page, [440_177 + row * 30_030 for row in range(-6, 7)], 40, 10)
+    expect(page.locator("#headline")).to_be_in_viewport(ratio=1)
     expect(page.locator("#related")).to_have_attribute("href", "../patterns/index.html#squares")
     expect(page.locator("#trace-grid")).to_be_hidden()
     page.click('#events a[href="#short-trial"]')

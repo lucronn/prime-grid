@@ -19,6 +19,30 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "shared-check", date: "2026-12-23", kind: "Modeled",
+    label: "Shared checks", value: "0.309%",
+    headline: "One final check for four spans",
+    metric: "288.85", unit: "T4-years of potential savings",
+    chart: "Projected savings by checkpoint spacing · T4-years",
+    rows: [["Separate checks · 2,442 steps", 109.345539], ["Shared · 1,584 steps", 109.787102],
+           ["Shared · 2,442 steps", 268.596304], ["Shared · 3,102 steps", 288.850271, true]],
+    precision: 2,
+    finding: "Saving progress less often cuts transfers but makes each check more expensive. Sharing the final calculation across four spans moves the best spacing from 2,442 to 3,102 steps. The model falls from 93,491 to 93,202 T4-years at the same 50% odds.",
+    limit: "A 0.352% slowdown in the affected GPU work would erase the saving. The current estimate stays at 93,491 T4-years pending GPU timing and recovery tests.",
+    evidence: "shared-checks", related: "recovery-check", link: "See the recovery tests",
+  },
+  {
+    id: "recovery-check", date: "2026-12-23", kind: "Validation",
+    label: "Interrupted checks", value: "171/171",
+    headline: "Every interrupted check recovered",
+    metric: "171/171", unit: "successful restarts in CPU tests",
+    chart: "Correct results in 112 tests with a zero correction",
+    rows: [["Original starting bit", 64], ["Corrected starting bit", 112, true]],
+    finding: "At the new spacing, the original scan skipped a term and returned 48 wrong results. Starting at the highest required bit passed all 560 arithmetic tests, including the 112 shown here.",
+    limit: "A separate CPU test interrupted each of 19 cases at nine points. All restarts matched the expected result. Recovery on a GPU still needs testing.",
+    evidence: "interrupted-checks", related: "shared-check", link: "See the proposed savings",
+  },
+  {
     id: "checkpoint-spacing", date: "2026-12-23", kind: "Modeled",
     label: "Checkpoint spacing", value: "2,442 steps",
     headline: "How often should we save progress?",
@@ -104,8 +128,8 @@ const milestones = [
     headline: "13 primes down the middle",
     metric: "35", unit: "primes in the 13 × 13 square",
     chart: "Add 30,030 per row", center: 15113803,
-    finding: "From 14,933,623 to 15,293,983, every step of 30,030 lands on a prime. This is the first run of 13 at the smallest possible spacing. The scan found 494 runs through 536,838,145, giving 596 squares with a full prime center column.",
-    limit: "The square centered on 15,113,803 led those 596 with 35 primes. The runner-up had 32. Allowing a full prime line in any column gave 7,748 placements and the same winner. Without the line requirement, the record was 40.",
+    finding: "From 14,933,623 to 15,293,983, every step of 30,030 lands on a prime. This was the only 13-prime line at that minimum spacing through 536,838,145. Across all spacings, 494 runs yielded 596 windows of 13 primes.",
+    limit: "This square led all 596 with a full prime center column. The runner-up had 32 primes. Allowing the line in any column gave 7,748 placements and the same winner. At width 30,030 the unrestricted record was 40.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
   },
   {
@@ -114,7 +138,7 @@ const milestones = [
     headline: "The record at width 30,030",
     metric: "40", unit: "primes in the 13 × 13 square",
     chart: "Add 30,030 per row", center: 440177,
-    finding: "The square centered on 440,177 has 10 primes down the middle and 30 in the other columns. Of 536,281,258 distinct squares at this width, 34 beat the saved square and 35 tied it.",
+    finding: "The square centered on 440,177 has 10 primes down the middle and 30 in the other columns. Of 536,281,258 distinct squares at this width, 34 beat the saved square. Exactly 35 squares, including the saved one, had 35 primes.",
     limit: "Of those 69 squares, 32 have primes in the same five columns as the 13-prime line. The other 37, including this record, use the mirror image. The small prime factors of 30,030 explain the spacing.",
     evidence: "the-13-prime-square", study: "squares", link: "Compare all 69 squares",
   },
@@ -478,8 +502,7 @@ function drawPrimeSquare(chart, item) {
     else choice.removeAttribute("aria-current");
   }
   const square = add(chart, "div", undefined, "prime-square");
-  let middle = 0;
-  let others = 0;
+  const counts = Array(13).fill(0);
   for (let row = -6; row <= 6; row++) {
     const center = item.center + row * 30030;
     const line = add(square, "div", undefined, "prime-row");
@@ -488,6 +511,7 @@ function drawPrimeSquare(chart, item) {
       let factor = 2;
       while (factor * factor <= value && value % factor !== 0) factor++;
       const prime = factor * factor > value;
+      if (prime) counts[offset + 6]++;
       const cell = add(line, "i", undefined, prime ? "prime" : "composite");
       cell.title = number(value) + (prime ? " · prime" : " · divisible by " + factor);
       cell.setAttribute("aria-hidden", "true");
@@ -495,13 +519,17 @@ function drawPrimeSquare(chart, item) {
         line.classList.toggle("gap", !prime);
         line.setAttribute("role", "img");
         line.setAttribute("aria-label", "Center " + cell.title);
-        if (prime) middle++;
-      } else if (prime) {
-        others++;
       }
     }
     add(line, "span", number(center));
   }
+  const totals = add(square, "div", undefined, "column-counts");
+  totals.setAttribute("role", "img");
+  totals.setAttribute("aria-label", "Primes per column from left to right: " + counts.join(", "));
+  for (const count of counts) add(totals, "b", count || "·");
+  add(totals, "span", "Per column");
+  const middle = counts[6];
+  const others = counts.reduce((sum, count) => sum + count, 0) - middle;
   const key = add(chart, "div", undefined, "prime-key");
   add(key, "span", middle + " in the center");
   add(key, "span", others + " other primes");
@@ -549,6 +577,7 @@ function render() {
   byId("trace-grid").hidden = item.study !== "lines";
   byId("squares").hidden = item.study !== "lines";
   byId("related").textContent = item.link + " →";
+  byId("result").scrollTop = 0;
   document.title = item.label + " · Search milestones · Prime Grid";
 }
 
@@ -591,12 +620,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,552. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,554. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 8 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 10 },
 ];
 drawActivity(activitySnapshot, true);
 
