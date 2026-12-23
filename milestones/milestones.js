@@ -9,14 +9,14 @@ const resultsUrl = repository + "/blob/main/PROGRESS.md";
 const milestones = [
   {
     id: "current-cost", date: "2026-12-22", kind: "Modeled",
-    label: "Current estimate", value: "95,412 yr",
+    label: "Current estimate", value: "94,033 yr",
     headline: "A 50% chance of discovery and proof",
-    metric: "95,412", unit: "years on one NVIDIA T4",
+    metric: "94,033", unit: "years on one NVIDIA T4",
     chart: "Where the projected savings come from · T4-years",
-    rows: [["Faster screening", 258.53, true], ["Screening more deeply", 79.96]],
-    finding: "Faster screening lets us check a wider range of factors in the generalized Fermat search. The model projects 8,756 fewer full tests, cutting the estimate from 95,750 to 95,412 T4-years, a 0.35% reduction.",
+    rows: [["Shared memory", 1378.99, true], ["Faster screening", 258.53], ["Deeper screening", 79.96]],
+    finding: "Faster screening reduced the projected cost from 95,750 to 95,412 T4-years. Two longer GPU trials support a further 1.45% reduction to 94,033 T4-years, including checkpoint and recovery costs.",
     limit: "The model includes 1,582,313 primary tests, retries, recovery and independent verification. It assumes enough candidates survive, the estimated prime rate holds and the GPU sustains its speed.",
-    evidence: "current-search-estimate", related: "screening", link: "See the screening trials",
+    evidence: "current-search-estimate", related: "sustained", link: "See the longer trials",
   },
   {
     id: "thirteen-primes", date: "2026-12-22", kind: "Validation",
@@ -24,9 +24,21 @@ const milestones = [
     headline: "Thirteen primes down the middle",
     metric: "35", unit: "primes in the 13 × 13 square",
     chart: "Center column · add 30,030 each row",
-    finding: "Scanning all spacings among numbers up to 536,838,145 revealed 596 squares with 13 primes down the middle. The square centered on 15,113,803 led with 35 primes. The runner-up had 32.",
+    finding: "Up to 536,838,145, we found 494 runs of at least 13 equally spaced primes. They form 596 squares with a full prime column down the middle. The square centered on 15,113,803 led with 35 primes. The runner-up had 32.",
     limit: "When we include every square at width 30,030, the record is 40 primes around 440,177. The 13-prime line hasn’t shown a reliable advantage for predicting primes.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
+  },
+  {
+    id: "sustained", date: "2026-12-22", kind: "Measured",
+    label: "Sustained GPU trials", value: "12/12",
+    headline: "Shared memory held its lead after restarts",
+    metric: "12/12", unit: "timing pairs won across two T4 runs",
+    chart: "GPU time saved on mixed steps",
+    rows: [["First run", 1.947237, true], ["Reversed order", 2.198683, true]],
+    suffix: "%", precision: 2,
+    finding: "Both methods reached step 6,364 on the same known composite. Each run included three restarts. The second run reversed the timing order and matched all 18 saved states against the first run’s verified results.",
+    limit: "Including checkpoint work, elapsed time fell 1.92% and 2.16%. The projection assumes the improvement carries over to other inputs and much longer runs.",
+    evidence: "sustained-gpu-trials", related: "current-cost", link: "See the current estimate",
   },
   {
     id: "shared-memory", date: "2026-12-22", kind: "Measured",
@@ -37,8 +49,8 @@ const milestones = [
     rows: [["Squaring with occasional ×3", 5.027967, true], ["Plain squaring", 4.554479, true]],
     suffix: "%", precision: 2,
     finding: "After correcting the table layout, we reproduced the original control and repeated the test on another T4. Shared memory saved 159 microseconds per mixed step and 144 per plain square. All 36 output checks passed.",
-    limit: "These were short runs on a known composite. The search estimate excludes the savings until longer runs confirm them with checkpoint recovery.",
-    evidence: "testing-shared-memory", related: "current-cost", link: "See the current estimate",
+    limit: "These short trials led to two longer comparisons with checkpoint recovery. The model uses the smaller savings from those longer runs.",
+    evidence: "testing-shared-memory", related: "sustained", link: "See the longer trials",
   },
   {
     id: "screening", date: "2026-12-22", kind: "Measured",
@@ -371,12 +383,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the public index through entry 1,530. Each day links to the journal.
+// Offline fallback from the public index through entry 1,532. Each day links to the journal.
 drawActivity([
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 90 },
+  { date: "2026-12-22", count: 92 },
 ], true);
 
 async function refreshActivity() {

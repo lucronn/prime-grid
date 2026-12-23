@@ -6,17 +6,17 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,531 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,532 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 02:42:19 UTC |
+| Pattern research ledger | 2026-12-23 03:25:41 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
 
 - **Direct Mersenne search** · 165,480 T4 GPU-years across 2,032,622 tests for a modeled 50% discovery chance before confirmation. The report extrapolates a measured step rate.
-- **Generalized Fermat search** · The 2026-12-22 model projects 95,411.991247 T4 GPU-years for a 50.00891% chance of discovery and proof with 1,582,313 primary tests. [Screening and verification costs](../PROGRESS.md#current-search-estimate)
+- **Generalized Fermat search** · The 2026-12-22 model projects 94,033.004503 T4 GPU-years for a 50.00891% chance of discovery and proof with 1,582,313 primary tests. [Screening and verification costs](../PROGRESS.md#current-search-estimate)
 
 These models use different assumptions and accounting for proof and verification. A T4 GPU-year represents one NVIDIA T4 working continuously for a year.
 
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Shared memory wins both sustained trials and saves 1,379 projected T4-years | 0 | 6 | 1.87 / 1.97 |
 | 2026-12-22 | Offline checks for the sustained shared memory comparison | 0 | 3 | 3.51 / 4.41 |
 | 2026-12-22 | Fixed K control and two typed loads pass a second short test | 0 | 1 | — |
 | 2026-12-22 | Resident column roots pass short timing thresholds, fail native checks | 0 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | Follow-up before testing the 13-lane interpolation | 0 | 0 | — |
 | 2026-12-22 | Single-dot carry failed independent T4 replication | 0 | 2 | — |
 | 2026-12-22 | Are five common residue planes enough? | 0 | 0 | — |
-| 2026-12-22 | Six consecutive shared transitions at most on a passing lane | 1 | 2 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 91 | 40 | 187 |
+| [2026-12-22](INDEX.md#2026-12-22) | 92 | 40 | 193 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |

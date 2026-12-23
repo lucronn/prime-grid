@@ -8,17 +8,31 @@ The search aims to find and prove a prime with at least 100 million decimal digi
 
 ### Current search estimate
 
-**December 22, 2026.** The generalized Fermat search now projects **95,412 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance.
+**December 22, 2026.** The generalized Fermat search now projects **94,033 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
 
 Two T4 trials compared a screen using six products with the previous cached calculation across 32 synthetic windows of 4,194,304 positions each. The new screen won all 64 paired timings. Total screening time fell from 4.8873 to 3.9612 seconds, **18.95%**. Both methods found all 6,482 known hits in the control.
 
-| Screening plan | Primary tests | Projected T4-years |
+| Search plan | Primary tests | Projected T4-years |
 | --- | ---: | ---: |
 | Previous estimate | 1,591,069 | 95,750.485 |
 | Faster screen at the same depth | 1,591,069 | 95,491.952 |
 | Faster screen at 82.6875 bits | 1,582,313 | 95,411.991 |
+| Same screen with shared memory for arithmetic | 1,582,313 | 94,033.005 |
 
-The deeper screen trades extra checks for **8,756 fewer full tests**. At matched odds the two changes together save **338.494 T4-years**, or **0.354%** of the projected total. [December 22 research index](research/INDEX.md#2026-12-22)
+The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
+
+### Sustained GPU trials
+
+**December 22, 2026.** Keeping arithmetic tables in shared memory won **12 of 12** paired timings on two NVIDIA T4s. Both runs tested the same known composite through step 6,364 with three cold restarts each. Each method completed 9,504 timed steps per run, including repeated intervals. The second run reversed the order of each pair and matched all 18 saved states against the first run’s independently checked results.
+
+| Trial | Control GPU seconds | Shared memory GPU seconds | GPU time saved | Elapsed time saved with checkpoints and recovery |
+| --- | ---: | ---: | ---: | ---: |
+| First | 36.203 | 35.498 | 1.95% | 1.92% |
+| Reversed order | 30.246 | 29.581 | 2.20% | 2.16% |
+
+The two compiled files initially had different checksums. Rebuilding in each original directory reproduced both files exactly. Only eight bytes in a compiler-generated file label differed. All instructions and constants matched.
+
+The model uses the smallest improvement across groups of timings and the highest setup and recovery costs. Those costs add 67.108 T4-years, bringing the previous 95,411.991 estimate to 95,479.099 before the arithmetic saving. Applying the improvement to 312,013,152 steps per primary test gives **94,033.005 T4-years**, a **1.45%** reduction from the previous estimate. If the improvement disappears on longer tests or other inputs, the model gives 95,479.099 T4-years. [Compare the trials](https://lucronn.github.io/prime-grid/milestones/#sustained)
 
 ### Testing shared memory
 
@@ -29,7 +43,7 @@ The deeper screen trades extra checks for **8,756 fewer full tests**. At matched
 | Squaring with occasional multiplication by three | 3,171.445 | 3,011.986 | 5.03% | 12/12 |
 | Plain squaring | 3,157.727 | 3,013.909 | 4.55% | 12/12 |
 
-The first pilot won 23 of 24 comparisons, saving 4.37% and 4.93% respectively. The compiler reversed two tables and emitted 16 extra byte loads. Fixing the table order restored the original control byte for byte. Two typed loads replaced the extra instructions. The search estimate excludes these short-run savings pending longer trials with checkpoint recovery. [See the repeat](https://lucronn.github.io/prime-grid/milestones/#shared-memory) · [December 22 research index](research/INDEX.md#2026-12-22)
+The first pilot won 23 of 24 comparisons, saving 4.37% and 4.93% respectively. The compiler reversed two tables and emitted 16 extra byte loads. Fixing the table order restored the original control byte for byte. Two typed loads replaced the extra instructions. The search estimate uses the smaller gains from the sustained trials. [See the repeat](https://lucronn.github.io/prime-grid/milestones/#shared-memory) · [December 22 research index](research/INDEX.md#2026-12-22)
 
 ### Full-width parity checks
 
@@ -110,7 +124,7 @@ The December 18–19 entries draw on saved figures and the original dashboard.
 
 ### The 13-prime square
 
-**December 22, 2026.** The saved line runs from **14,933,623** to **15,293,983** in twelve equal steps of **30,030**. It is the first run of 13 primes at the smallest possible spacing. A 13 × 13 square centered on **15,113,803** contains the entire line and 22 other primes.
+**December 22, 2026.** The saved line runs from **14,933,623** to **15,293,983** in twelve equal steps of **30,030**. It is the first run of 13 primes at the smallest possible spacing. A 13 × 13 square centered on **15,113,803** contains the entire line and 22 other primes. The scan found 494 runs of at least 13 primes. Counting every 13-term window in longer runs gives 596 centered squares. [Trace the 13 primes](https://lucronn.github.io/prime-grid/?example=thirteen) · [See the square](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
 
 | Which 13 × 13 squares qualify? | Cases checked | Highest prime count | Next highest |
 | --- | ---: | ---: | ---: |
