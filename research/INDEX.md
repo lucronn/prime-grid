@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>42 entries</summary>
+<summary>43 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -51,6 +51,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Square family independently screened through 40 bits
 - One equal-square pair among 23,868 mirrored paths on the thirteen
 - The nearest mirrored paths agreeing through cubes reach 20,436
+- Four paths with identical sums through cubes on the saved thirteen
 
 </details>
 
