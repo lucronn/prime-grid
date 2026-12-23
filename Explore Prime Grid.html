@@ -60,7 +60,7 @@ form button{color:var(--teal);background:#153138}
 .bar{padding:16px 0;flex-wrap:wrap}
 .legend{gap:23px}
 .key{gap:9px;font:14px Plex,monospace}
-.key:before{content:"";height:11px;width:12px;background:var(--ink);display:inline-block;clip-path:polygon(0 50%,25% 0,75% 0,100% 50%,75% 100%,25% 100%)}
+.key:before{content:"";height:12px;width:12px;background:var(--ink);display:inline-block;clip-path:polygon(50% 0,90.1% 19.8%,100% 64.3%,72.25% 100%,27.75% 100%,0 64.3%,9.9% 19.8%)}
 #composite-lines{height:30px;padding:0 9px;font-size:12px;gap:7px;color:var(--dim)}
 #composite-lines::before{content:"";width:2px;height:16px;background:linear-gradient(currentColor 38%,transparent 38% 60%,currentColor 60%)}
 #composite-lines[aria-pressed=true]{background:#301c30;border-color:#69354f;color:#ffadc9}
@@ -801,7 +801,7 @@ header #route{gap:7px}
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>Origin
     </button>
     <button id="full" title="View all 32,767 × 32,767 pixels">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 7 3.34h10L22 12l-5 8.66H7Z"/></svg>Full grid
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 19.82 6.27 21.75 14.73 16.34 21.51 7.66 21.51 2.25 14.73 4.18 6.27Z"/></svg>Full grid
     </button>
   </div>
 </header>
@@ -876,7 +876,7 @@ header #route{gap:7px}
 <div id="plot">
 <div id="band-rail" role="group" aria-label="Select a band between purple lines"></div>
 <div id="stage">
-  <canvas id="grid" tabindex="0" aria-label="Hexagonal prime grid. Hover to measure, click or tap to pin. X switches crosshairs. In Compare, drag a strip or use arrow keys to move the copy. Plus and minus zoom. Home returns to 1."></canvas>
+  <canvas id="grid" tabindex="0" aria-label="Heptagonal prime grid. Hover to measure, click or tap to pin. X switches crosshairs. In Compare, drag a strip or use arrow keys to move the copy. Plus and minus zoom. Home returns to 1."></canvas>
   <canvas id="guides" aria-hidden="true"></canvas>
   <div id="astra-tag" hidden></div>
   <div id="astra-notice" hidden>
@@ -1493,39 +1493,47 @@ function valueAt(x,y){
   return Math.max(0,numberAt(Math.floor(x),Math.floor(y)));
 }
 // Keep the sieve, stored scans and band indices in integer row/column space.
-// Flat-topped hexagons keep the vertical composite runs in straight columns.
-const hexPitch=Math.sqrt(3)/2;
+// Staggered centers are one cell diameter apart. Regular heptagons fit
+// inside those circles, with small gaps around their sloping sides.
+const columnPitch=Math.sqrt(3)/2;
+const corners=Array.from({length:7},(_,i)=>{
+  const angle=2*Math.PI*i/7;
+  return {x:Math.sin(angle),y:-Math.cos(angle)};
+});
+const polygonHeight=1+corners[3].y;
+const mapAspect=2*corners[2].x/polygonHeight;
+// The right-hand vertices give the relative width at each bend of the map.
+const profile=corners.slice(0,4).map(p=>({width:p.x/corners[2].x,level:(1+p.y)/polygonHeight}));
 const rasterLimit=5;
 function stagger(col){
   return (col&1) ? .25 : -.25;
 }
-function hexagon(path,x,y,size){
-  const r=size/Math.sqrt(3), h=size/2;
-  path.moveTo(x+r,y);
-  path.lineTo(x+r/2,y+h);
-  path.lineTo(x-r/2,y+h);
-  path.lineTo(x-r,y);
-  path.lineTo(x-r/2,y-h);
-  path.lineTo(x+r/2,y-h);
+function heptagon(path,x,y,size){
+  const r=size/2;
+  path.moveTo(x,y-r);
+  for(let i=1;i<corners.length;i++){
+    const vertex=corners[i];
+    path.lineTo(x+r*vertex.x,y+r*vertex.y);
+  }
   path.closePath();
 }
 function screen(p){
   const z=view.zoom;
   if(z<=rasterLimit || overview || scan?.fit) return project(plotBounds(),p.x,p.y);
-  return {x:width/2+(p.x-view.x)*z*hexPitch,
+  return {x:width/2+(p.x-view.x)*z*columnPitch,
           y:height/2+(p.y+stagger(Math.floor(p.x))-view.y)*z};
 }
 function cellAt(x,y){
   const p=unproject(plotBounds(),x,y);
   if(view.zoom<=rasterLimit || overview || scan?.fit) return p;
   // The closest center is in one of the two columns flanking the pointer.
-  // Compare both so the sloped edges belong to the correct hexagon.
+  // Give the space between heptagons to the nearest center too.
   const left=Math.floor(p.x-.5);
   let best, distance=Infinity;
   for(let i=left;i<=left+1;i++){
     const offset=stagger(i);
     const row=Math.floor(p.y-offset);
-    const d=((i+.5-p.x)*hexPitch)**2+(row+.5+offset-p.y)**2;
+    const d=((i+.5-p.x)*columnPitch)**2+(row+.5+offset-p.y)**2;
     if(d<distance){
       best={x:i+.5,y:row+.5};
       distance=d;
@@ -1831,8 +1839,8 @@ function showDistances(n,x,y){
 }
 function cellPath(ctx,x,y,z,inset=0){
   ctx.beginPath();
-  if(z>rasterLimit) hexagon(ctx,x,y,z-(z>20?2:1)-2*inset);
-  else ctx.rect(x-z*hexPitch/2+inset,y-z/2+inset,z*hexPitch-2*inset,z-2*inset);
+  if(z>rasterLimit) heptagon(ctx,x,y,z-(z>20?2:1)-2*inset);
+  else ctx.rect(x-z*columnPitch/2+inset,y-z/2+inset,z*columnPitch-2*inset,z-2*inset);
 }
 function lightCell({x,y},z,prime){
   cellPath(guide,x,y,z);
@@ -1869,7 +1877,7 @@ function markGap(a,b,dx,dy,cell,origin,z){
     guide.restore();
     return;
   }
-  if((steps-1)*z*(dy===0?hexPitch:1)<(dy===0?w:h)+3) return;
+  if((steps-1)*z*(dy===0?columnPitch:1)<(dy===0?w:h)+3) return;
   if(visible.labelLimit && steps%2===0){
     // Move the gap above the cell number only when that number is visible.
     const mid=cellAt(cx,cy);
@@ -1903,8 +1911,8 @@ function drawCrosshairs(n,cell,origin){
     guide.beginPath();
     for(const [,dx,dy] of active){
       guide.moveTo(origin.x,origin.y);
-      const length=Math.max(width,height)/hexPitch;
-      guide.lineTo(origin.x+dx*hexPitch*length,origin.y+dy*length);
+      const length=Math.max(width,height)/columnPitch;
+      guide.lineTo(origin.x+dx*columnPitch*length,origin.y+dy*length);
     }
     guide.lineWidth=1;
     guide.strokeStyle='#b8d5ff8c';
@@ -1917,7 +1925,7 @@ function drawCrosshairs(n,cell,origin){
   const middleIsPrime=primeAt(x,y,n);
   for(let i=0;i<active.length;i+=2){
     const [,dx,dy]=active[i+1];
-    const limit=Math.ceil((dx?width/hexPitch:height)/z)+1;
+    const limit=Math.ceil((dx?width/columnPitch:height)/z)+1;
     let previous;
     for(let j=-limit;j<=limit;j++){
       const col=x+dx*j, row=y+dy*j;
@@ -1970,7 +1978,7 @@ function updateGuides(force=false){
   if(tracking) drawCrosshairs(n,cell,center);
   if(!overlay.hidden){
     guide.beginPath();
-    hexagon(guide,center.x,center.y,Math.max(z,7));
+    heptagon(guide,center.x,center.y,Math.max(z,7));
     guide.strokeStyle='#061423';
     guide.lineWidth=4;
     guide.stroke();
@@ -2122,7 +2130,7 @@ function stripStart(index,lower=railLower()){
 function renderBandHandles(){
   rail.hidden=!divisor || (comparing && !align.checked);
   if(rail.hidden) return;
-  const z=view.zoom*hexPitch;
+  const z=view.zoom*columnPitch;
   // Keep the canvas origin fixed when bands become too small to select.
   rail.style.visibility=overview || scan?.fit || z<=.75?'hidden':'';
   rail.style.opacity=z<1?clamp((z-.75)*4,0,1):'';
@@ -2181,7 +2189,7 @@ rail.onpointerdown=e=>{
 rail.onpointermove=e=>{
   if(handleDrag){
     if(e.pointerId!==handleDrag.id || !strip) return;
-    const delta=Math.round((e.clientX-handleDrag.x)/(view.zoom*hexPitch));
+    const delta=Math.round((e.clientX-handleDrag.x)/(view.zoom*columnPitch));
     if(delta || handleDrag.moved){
       handleDrag.moved=true;
       moveCopy(handleDrag.start+delta);
@@ -2328,7 +2336,7 @@ function stripPaths(first){
       for(let col=Math.max(visible.x,left);col<limit;col++){
         if(!numberAt(col,row)) continue;
         const {x,y}=screen({x:col+.5,y:row+.5});
-        hexagon(path,x,y,z);
+        heptagon(path,x,y,z);
       }
       paths.push(path);
     }
@@ -2459,19 +2467,35 @@ function paintCopy(){
   return shown;
 }
 function fitScale(){
-  return Math.min(Math.max(1,width-38)*hexPitch/W,Math.max(1,height-38)/gridRows);
+  return Math.min(Math.max(1,width-38)/(W*mapAspect),Math.max(1,height-38)/gridRows);
 }
-// The full map tapers from the middle to half-width at the top and bottom.
-// Project every row, including the corners. Ease back to a uniform pitch
-// over the first octave of zoom so the map and the detail view join smoothly.
+// Rescale each sampled row to the heptagon, then ease back to equal
+// column spacing over the first octave of zoom.
 function projection(scale){
   const t=clamp(2-scale/fitScale(),0,1);
-  const blend=t*t*(3-2*t);
-  const pitch=scale*(hexPitch+blend*(1/hexPitch-hexPitch));
-  return {scale,pitch,taper:blend/gridRows,middle:(downward?0:C)+.5};
+  const taper=t*t*(3-2*t);
+  const pitch=scale*(columnPitch+taper*(mapAspect-columnPitch));
+  return {scale,pitch,taper,middle:(downward?0:C)+.5};
 }
 function rowPitch(map,row){
-  return map.pitch*(1-map.taper*Math.abs(clamp(row,0,rowCount)-map.middle));
+  if(!map.taper) return map.pitch;
+  const level=clamp((row+(downward?C:0))/gridRows,0,1);
+  const i=level<profile[1].level?0:level<profile[2].level?1:2;
+  const a=profile[i], b=profile[i+1];
+  const fraction=(level-a.level)/(b.level-a.level);
+  const span=a.width+fraction*(b.width-a.width);
+  return map.pitch*(1-map.taper+map.taper*span);
+}
+function mapRows(map){
+  const rows=[0];
+  if(map.taper){
+    for(const {level} of profile.slice(1,3)){
+      const row=level*gridRows-(downward?C:0);
+      if(row>0 && row<rowCount) rows.push(row);
+    }
+  }
+  rows.push(rowCount);
+  return rows;
 }
 function plotBounds(){
   const fit=overview || scan?.fit;
@@ -2486,17 +2510,20 @@ function project(map,x,y){
 }
 function unproject(map,x,y){
   const row=(y-map.top)/map.scale;
-  return {x:W/2+(x-map.centerX)/rowPitch(map,row),y:row};
+  // Only the very tip has zero width. Keep zoom anchors finite above it.
+  const pitch=rowPitch(map,row);
+  if(!pitch) return {x:x===map.centerX?W/2:-1,y:row};
+  return {x:W/2+(x-map.centerX)/pitch,y:row};
 }
 function positionView(anchor,x,y){
   const map=projection(view.zoom);
   view.y=anchor.y-(y-height/2)/map.scale;
   const dx=(anchor.x-W/2)*rowPitch(map,anchor.y)-(x-width/2);
-  view.x=W/2+dx/rowPitch(map,view.y);
+  view.x=W/2+dx/rowPitch(map,clamp(view.y,.5,rowCount-.5));
 }
 function mapPath(map){
   const path=new Path2D();
-  const rows=both?[0,map.middle,rowCount]:[0,rowCount];
+  const rows=mapRows(map);
   for(const row of rows){
     const p=project(map,0,row);
     path.lineTo(p.x,p.y);
@@ -2517,15 +2544,20 @@ function drawScanMap(first){
   let shown=0;
   guide.save();
   guide.clip(mapPath(map));
+  const stops=column?mapRows(map):[0,W];
+  const segments=map.taper && diagonalAxis?32:1;
+  const positions=[];
+  for(let i=1;i<stops.length;i++){
+    const start=stops[i-1], length=stops[i]-start;
+    for(let j=0;j<segments;j++) positions.push(start+length*j/segments);
+  }
+  positions.push(stops.at(-1));
   function bandPath(first){
     const path=new Path2D();
-    const end=(column?rowCount:W)-.5;
     const left=first-.5, right=left+span;
-    const segments=map.taper && column ? (diagonalAxis?64:2) : 1;
     for(const side of [left,right]){
-      for(let j=0;j<=segments;j++){
-        const fraction=(side===left?j:segments-j)/segments;
-        const cell=lineCenter(side,(end+.5)*fraction-.5);
+      for(const pos of side===left?positions:positions.slice().reverse()){
+        const cell=lineCenter(side,pos-.5);
         const pt=project(map,cell.x,cell.y);
         path.lineTo(pt.x,pt.y);
       }
@@ -2768,7 +2800,7 @@ function nudge(amount){
   moveCopy(strip.to+amount);
   const z=view.zoom;
   const axis=column?'x':'y';
-  const extent=(column?width/hexPitch:height)/z;
+  const extent=(column?width/columnPitch:height)/z;
   const center=lineX(strip.to,Math.floor(view.y))+(span>extent?strip.offset+.5:span/2);
   const margin=Math.max(0,(extent-span)/2-1);
   const next=clamp(view[axis],center-margin,center+margin);
@@ -2945,11 +2977,11 @@ function showHit(hit){
   }
   // Keep a wide view around the densest part of the copy. A diagonal
   // needs room both for its width and for its horizontal travel.
-  const across=column?width/hexPitch:height;
-  const alongPixels=column?height:width/hexPitch;
+  const across=column?width/columnPitch:height;
+  const alongPixels=column?height:width/columnPitch;
   view.zoom=scan.zoom??clamp(Math.floor(across/(span+48)),1,4);
   const linesVisible=Math.floor(alongPixels/view.zoom);
-  const diagonalRoom=Math.floor(width/(view.zoom*hexPitch))-span;
+  const diagonalRoom=Math.floor(width/(view.zoom*columnPitch))-span;
   const length=Math.max(1,(diagonalAxis?Math.min(linesVisible,diagonalRoom):linesVisible)-3);
   let start=0, bestStart=0, bestEnd=0;
   const along=i=>Math.floor(strip.matches[i]/span);
@@ -3482,8 +3514,8 @@ function drawCells(){
   if(x1<=x0 || y1<=y0) return;
   const gap = z>20?2:1;
   const size = z-gap;
-  const fontSize = Math.min(18,Math.max(10,Math.floor((z-8)/5.5)));
-  const digitsThatFit=Math.floor((size*2/Math.sqrt(3)-fontSize/Math.sqrt(3)-6)/(fontSize*.61));
+  const fontSize = Math.min(18,Math.max(10,Math.floor((z-8)/6.2)));
+  const digitsThatFit=Math.floor((size*corners[3].y-7)/(fontSize*.61));
   visible.labelLimit=z>=26 ? 10**digitsThatFit : 0;
   pen.font=fontSize+'px Plex,monospace';
   pen.textAlign='center';
@@ -3522,7 +3554,7 @@ function drawCells(){
 }
 function paintCells(x0,y0,nx,ny){
   const z=view.zoom, size=z-(z>20?2:1);
-  const left=width/2+(x0+.5-view.x)*z*hexPitch;
+  const left=width/2+(x0+.5-view.x)*z*columnPitch;
   const top=height/2+(y0+.5-view.y)*z;
   const prime=new Uint8Array(nx*ny);
   const composite=new Uint8Array(nx);
@@ -3542,10 +3574,10 @@ function paintCells(x0,y0,nx,ny){
       const isComposite=middle?centerComposite[X+1-n]:composite[i];
       const color=cellColor(n,isComposite);
       prime[row*nx+col]=1-isComposite;
-      const px=left+col*z*hexPitch, py=top+(row+stagger(x0+col))*z;
+      const px=left+col*z*columnPitch, py=top+(row+stagger(x0+col))*z;
       pen.fillStyle=colors[color];
       pen.beginPath();
-      hexagon(pen,px,py,size);
+      heptagon(pen,px,py,size);
       pen.fill();
       if(n<visible.labelLimit){
         pen.fillStyle=isComposite?'#baccdf':'#0b1b27';
@@ -3581,6 +3613,7 @@ function drawCompositeLines(){
   const stroke=Math.max(1,Math.round(Math.min(z/9,2)*ratio));
   const inset=map.pitch/2;
   const pad=clamp((z-4)/6,0,2);
+  const baseGap=z>rasterLimit?(z-gap)*(1-corners[3].y)/2:0;
   const first=(y-cells.y)*cells.width+x-cells.x;
   pen.save();
   pen.resetTransform();
@@ -3619,7 +3652,7 @@ function drawCompositeLines(){
       }
       if(start===null) continue;
       const top=Math.round(start*ratio);
-      const bottom=Math.round((columnTop+row*z-gap/2-pad)*ratio);
+      const bottom=Math.round((columnTop+row*z-gap/2-baseGap-pad)*ratio);
       pen.fillRect(left,top,stroke,bottom-top);
       start=null;
     }
@@ -3640,7 +3673,7 @@ function drawRuns(top,bottom,lower){
     pen.beginPath();
     for(let j=0;j<4;j++){
       const p=screen(at(n+j*step,lower));
-      hexagon(pen,p.x,p.y,z);
+      heptagon(pen,p.x,p.y,z);
     }
     pen.stroke();
   }
@@ -3651,7 +3684,7 @@ function outline(n,color){
   pen.strokeStyle=color;
   pen.lineWidth=z<16?1:2;
   pen.beginPath();
-  hexagon(pen,a.x,a.y,Math.max(7,z-pen.lineWidth));
+  heptagon(pen,a.x,a.y,Math.max(7,z-pen.lineWidth));
   pen.stroke();
 }
 function render(time){
@@ -3865,7 +3898,7 @@ function go(n,z=104,lower=lowerAt(view),keepRun=false){
   selected=n;
   selectedLower=lower;
   const a=at(n,lower);
-  const pitch=z*hexPitch;
+  const pitch=z*columnPitch;
   const marginX=Math.min(width*.38,1.5*pitch)/pitch, marginY=Math.min(height*.38,1.5*z)/z;
   view.zoom=z;
   view.x=width>=W*pitch?W/2:clamp(a.x,width/(2*pitch)-marginX,W-width/(2*pitch)+marginX);
@@ -4623,8 +4656,8 @@ function patternIcon(hit){
   svg.setAttribute('viewBox','0 0 28 24');
   svg.setAttribute('aria-hidden','true');
   const {x,y,w,h}=patternBounds(hit.points);
-  const z=Math.min(22/(w*hexPitch||1),18/(h+.5));
-  const cx=p=>14+(p.x-x-w/2)*z*hexPitch;
+  const z=Math.min(22/(w*columnPitch||1),18/(h+.5));
+  const cx=p=>14+(p.x-x-w/2)*z*columnPitch;
   const cy=p=>12+(p.y-y-h/2+stagger(p.x))*z;
   for(const path of patternPaths(hit)){
     const line=document.createElementNS(ns,'polyline');
@@ -4671,7 +4704,7 @@ function drawPattern(hit){
   for(const p of hit.points){
     const {x,y}=center(p);
     pen.beginPath();
-    hexagon(pen,x,y,Math.max(8,z*.94));
+    heptagon(pen,x,y,Math.max(8,z*.94));
     pen.lineWidth=z>=20?6:4;
     pen.strokeStyle='#120a21';
     pen.stroke();
@@ -4693,7 +4726,7 @@ function fitPattern(hit=patternHit){
   zoomMotion=null;
   overview=false;
   const {x,y,w,h}=patternBounds(hit.points);
-  view.zoom=clamp(Math.floor(Math.min(width/((w+3)*hexPitch),height/(h+3))),1,104);
+  view.zoom=clamp(Math.floor(Math.min(width/((w+3)*columnPitch),height/(h+3))),1,104);
   view.x=x+(w+1)/2;
   view.y=y+(h+1)/2;
   homeView=trace=false;

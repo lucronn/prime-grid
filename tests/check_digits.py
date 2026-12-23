@@ -76,9 +76,9 @@ def check_browser(leading, trailing):
         page.click("#full")
         page.wait_for_function("overview && !frame && !rasterBusy && !rasterTarget")
         assert page.evaluate("""() => {
-            // Use the interior of the top edge, clear of the sloped sides.
-            const {centerX, top} = plotBounds();
-            const rgb = pen.getImageData(Math.round(centerX)-60, Math.ceil(top)+15, 120, 120);
+            // Stay below the heptagon's upper corners and left of the center label.
+            const {centerX, top, scale} = plotBounds();
+            const rgb = pen.getImageData(Math.round(centerX)-134, Math.ceil(top+gridRows*scale*.25), 120, 120);
             const values = new Set(new Uint32Array(rgb.data.buffer));
             return !pen.imageSmoothingEnabled && values.size >= 3 &&
                    [...values].every(color => rgba.includes(color));

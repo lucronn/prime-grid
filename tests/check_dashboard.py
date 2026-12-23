@@ -66,17 +66,27 @@ def check_runs(result):
             assert second["y"] - first["y"] == run["dy"]
 
 
-def check_hex_grid(page):
-    """Click the tips and sloping edges, then check the sampled hexagonal map."""
+def check_heptagon_grid(page):
+    """Check all seven vertices, clicks between cells and the sampled map."""
     page.fill("#number", "1")
     page.press("#number", "Enter")
     page.wait_for_function("selected === 1 && !frame")
     grid = page.locator("#grid")
     width, height, zoom = page.evaluate("[width, height, view.zoom]")
-    # All four clicks are inside the old square for 1. The sloping sides
-    # distinguish 1 from both mirrored copies of 2 and the row below.
+    # At 95% of the radius, the vertices extend beyond the middle of each edge.
+    assert page.evaluate("""() => {
+        cellPath(pen,width/2,height/2,view.zoom);
+        const radius=(view.zoom-2)*.475;
+        for(let i=0;i<14;i++){
+            const angle=i*Math.PI/7;
+            const x=width/2+radius*Math.sin(angle), y=height/2-radius*Math.cos(angle);
+            if(pen.isPointInPath(x*ratio,y*ratio)!==(i%2===0)) return false;
+        }
+        return true;
+    }""")
+    # Distinguish 1 from both mirrored copies of 2 and the row below.
     for dx, dy, expected in [
-        (.46, -.04, [1, False]),
+        (.44, .09, [1, False]),
         (.46, -.37, [2, True]),
         (.46, .37, [32_769, True]),
         (-.46, -.37, [2, False]),
@@ -88,11 +98,12 @@ def check_hex_grid(page):
     page.wait_for_function("overview && !rasterBusy && !frame")
     x, y, expected = page.evaluate("""() => {
         const rect=canvas.getBoundingClientRect();
-        const radius=Math.min((height-38)/Math.sqrt(3),(width-38)/2);
-        const clientX=Math.round(rect.left+width/2+.82*radius);
-        const clientY=Math.round(rect.top+height/2-.15*radius);
+        const {centerX,top,scale}=plotBounds();
+        const h=gridRows*scale;
+        const clientX=Math.round(rect.left+centerX+.43*h);
+        const clientY=Math.round(rect.top+top+.60*h);
         const {x,y}=pointer({clientX,clientY});
-        const outside=height/2-.65*radius;
+        const outside=top+.15*h;
         const pixel=(x,y)=>new Uint32Array(pen.getImageData(x*ratio,y*ratio,1,1).data.buffer)[0];
         if(pixel(x,y)===rgba[0] || pixel(x,outside)!==rgba[0]) throw Error('Map outline');
         const cell=sampleAt(x,y);
@@ -101,7 +112,7 @@ def check_hex_grid(page):
         return [clientX,clientY,n];
     }""")
     page.mouse.click(x, y)
-    assert page.evaluate("[selected, selectedLower, overview]") == [expected, False, False]
+    assert page.evaluate("[selected, selectedLower, overview]") == [expected, True, False]
     page.click("#origin")
 
 
@@ -494,7 +505,7 @@ def main():
         page.set_default_timeout(20_000)
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(os.environ.get("GRID_URL", VIEWER.as_uri()))
-        check_hex_grid(page)
+        check_heptagon_grid(page)
         page.click("#layout-toggle")
         page.fill("#number", "332268407")
         page.press("#number", "Enter")
