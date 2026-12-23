@@ -306,6 +306,27 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### Nine prime pairs
+
+**December 23, 2026.** We checked every start from 1 through one trillion at the 13-prime line’s spacing of 30,030. Among pairs of columns up to 12 places apart, a single run reached eight rows. It continued to **nine**. Start with **713,747,849,123 and 713,747,849,131**. Add 30,030 to both eight times. These 18 primes are the only primes in the 13 × 13 square centered on 713,747,969,247. The left column breaks immediately above and below at multiples of 17 and 29. [Explore the nine pairs](https://lucronn.github.io/prime-grid/milestones/#nine-pairs)
+
+The seven-row and nine-row examples both start at **1,583 modulo 2,730**. That remainder gives 8 modulo 105. From the left prime, offsets +2, +4 and +6 must be divisible by 5, 3 and 7 respectively. All four odd offsets give even numbers. Since 30,030 is a multiple of 2,730, the same argument proves the two primes are consecutive in every row of both runs.
+
+[![Seven pairs and nine pairs eight apart. Every intervening number has a divisor shown in its cell.](docs/nine-pairs.png)](docs/nine-pairs.png)
+
+| Gap | Runs of at least seven rows | Seven-row windows | Longest run |
+| ---: | ---: | ---: | ---: |
+| 2 | 2 | 2 | 7 |
+| 4 | 3 | 3 | 7 |
+| 6 | 1 | 1 | 7 |
+| 8 | 7 | 9 | 9 |
+| 10 | 3 | 3 | 7 |
+| 12 | 3 | 3 | 7 |
+
+Two sieves checked all six even gaps independently. One eliminated small divisors over repeated blocks of starts. The other built single columns first, matched them horizontally and sieved the remaining row indices. They agreed on all 21 seven-row windows. The nine-row run contributes three of those windows. Direct trial division verified every prime in the 19 runs. The first start in each window determines whether it falls within the trillion-start limit.
+
+At this same spacing we found **11 single columns of 13** through one trillion starts, counting overlapping windows. The original 35-prime square still leads. The ten other centered squares contained 15 to 20 primes. The published minimum-spacing examples extend to 16 primes, the limit imposed by 17. We verified all 58 terms in the four examples of lengths 13 through 16. [Published starts](https://oeis.org/A033189) · [Minimum steps](https://oeis.org/A033188)
+
 ### Seven prime pairs
 
 **December 23, 2026.** A full prime center column at spacing 30,030 rules out a second full column in the same 13 × 13 square. There are only six positions on either side of the center, and two full columns would have to be eight or ten places apart. The row divisible by 17 in a column starting at a has zero-based index 2a modulo 17. For 13 primes this index must be 13, 14, 15 or 16. Only gaps eight and ten among the six even choices shift that index by at most three places around the cycle. The exceptional start 17 fails at its fifth term, 120,137 = 19 × 6,323. [See the four forced breaks](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
@@ -345,6 +366,8 @@ The prediction weights each gap by how many starting residues avoid small prime 
 | A full prime line in any column | 7,748 | 35 | 34 |
 
 The saved square alone reached 35 in both comparisons through 536,838,145. At width 30,030, the scan of 536,281,258 distinct squares found 34 with more than 35 primes and 35 with exactly 35. The leader contains **40 primes** around **440,177**, with ten primes in the center column. [View the record](https://lucronn.github.io/prime-grid/milestones/#square-record) · [Explore the 13 primes](https://lucronn.github.io/prime-grid/patterns/#lines)
+
+**How unusual was 35?** Holding all 6,524 known line primes fixed, we screened the surrounding cells for divisors through 719. We then modeled a shuffle of the remaining prime labels within each range between consecutive powers of two. The model ranked the saved square first with 31.79 expected primes, followed by 30.42 for the square that actually scored 32. Allowing for overlapping squares, the chance that at least one of the 596 would reach 35 was about **14%** under this model. We chose the crop and threshold after seeing the line, so this is a retrospective comparison.
 
 Every row adds 30,030, the product of 2, 3, 5, 7, 11 and 13. Each of those primes divides either every number in a column or none of them. In the saved square, only columns at offsets **−6, −2, 0, +4 and +6** survive these six divisors. Trial division of all 169 cells in each of the 69 squares with at least 35 primes found **32 with that arrangement** and **37 with its mirror**, including the record. [Compare all 69 squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [December 22 research index](research/INDEX.md#2026-12-22)
 

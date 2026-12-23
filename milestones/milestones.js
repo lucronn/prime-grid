@@ -19,6 +19,17 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "nine-pairs", date: "2026-12-23", kind: "Validation",
+    label: "Nine prime pairs", value: "9 × 2",
+    headline: "The same gap holds for nine rows",
+    metric: "18", unit: "primes in nine consecutive pairs",
+    chart: "Left value + 8 · add 30,030 per row",
+    center: 713747849123 + 4 * 30030 + 4, columns: [-4, 4], rowRadius: 4,
+    finding: "Start at 713,747,849,123 and 713,747,849,131. As in the seven-row run, every left prime leaves remainder 1,583 when divided by 2,730. The numbers at +2, +4 and +6 have factors 5, 3 and 7. Every other number between the primes is even.",
+    limit: "Two sieves checked a trillion starts for each even gap from 2 to 12. Of 19 runs reaching seven rows, only this one continued to eight and then nine. Multiples of 17 and 29 break the left column immediately above and below.",
+    evidence: "nine-prime-pairs", related: "seven-pairs", link: "Compare the seven pairs",
+  },
+  {
     id: "seven-pairs", date: "2026-12-23", kind: "Validation",
     label: "Seven prime pairs", value: "7 × 2",
     headline: "Two columns stay prime for seven rows",
@@ -151,7 +162,7 @@ const milestones = [
     metric: "35", unit: "primes in the 13 × 13 square",
     chart: "Add 30,030 per row", center: 15113803,
     finding: "From 14,933,623 to 15,293,983, each step of 30,030 lands on a prime. The gold crosses mark multiples of 17. One breaks each of the four neighboring columns that contain primes.",
-    limit: "This was the only line of 13 at that minimum spacing through 536,838,145. Across all spacings, 494 runs yielded 596 windows. This square led all 596 centered on a full prime column and all 7,748 placements with the line in any column.",
+    limit: "Through 536,838,145 this square led all 596 centered on a full prime column and all 7,748 placements with the line in any column. At spacing 30,030, a trillion starts gave 11 full lines of 13. The other ten squares held at most 20 primes each.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
   },
   {
@@ -524,6 +535,7 @@ function drawPrimeSquare(chart, item) {
     else choice.removeAttribute("aria-current");
   }
   const square = add(chart, "div", undefined, "prime-square");
+  square.classList.toggle("long-values", item.center >= 1e9);
   const counts = Array(13).fill(0);
   const columns = item.columns ?? [0];
   const paired = columns.length === 2;
@@ -571,7 +583,7 @@ function drawPrimeSquare(chart, item) {
   const others = counts.reduce((sum, count) => sum + count, 0) - marked;
   const key = add(chart, "div", undefined, "prime-key");
   add(key, "span", marked + (paired ? " in pairs" : " in the center"));
-  add(key, "span", others + " other primes");
+  if (others) add(key, "span", others + " other primes");
 }
 
 function drawChart(item) {
@@ -659,12 +671,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,555. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,556. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 11 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 12 },
 ];
 drawActivity(activitySnapshot, true);
 
