@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>118 entries</summary>
+<summary>120 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -127,6 +127,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A second uncorrected split and two paired shared ports
 - The 13-prime line's diagonal pairs recur 57 times
 - Reusing unfinished matrix sums in the prime-test columns
+- Thirteen covers of the thirteen center primes
+- Five neighbors keep two 13-prime squares apart
 
 </details>
 

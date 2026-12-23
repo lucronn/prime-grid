@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,662 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,664 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 17:15:38 UTC |
+| Pattern research ledger | 2026-12-23 17:24:31 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Five neighbors keep two 13-prime squares apart | 1 | 5 | — |
+| 2026-12-23 | Thirteen covers of the thirteen center primes | 1 | 5 | — |
 | 2026-12-23 | Reusing unfinished matrix sums in the prime-test columns | 1 | 7 | — |
 | 2026-12-23 | The 13-prime line's diagonal pairs recur 57 times | 1 | 6 | — |
 | 2026-12-23 | A second uncorrected split and two paired shared ports | 1 | 2 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Seven, thirteen and nineteen pairs identify the original square | 2 | 10 | — |
 | 2026-12-23 | Two byte conversions removed, but 16 columns still fall short | 3 | 5 | — |
 | 2026-12-23 | The 13-prime crossing repeats four integers apart | 0 | 3 | — |
-| 2026-12-23 | Four forward outputs need nine sums even across two lanes | 1 | 7 | — |
-| 2026-12-23 | All seven shift-two crossings belong to the original | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 118 | 112 | 346 |
+| [2026-12-23](INDEX.md#2026-12-23) | 120 | 114 | 356 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
