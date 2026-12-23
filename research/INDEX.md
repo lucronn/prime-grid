@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>106 entries</summary>
+<summary>109 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -115,6 +115,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Five product tests reach the next matching line of thirteen primes
 - Compiled five-field exchange loses against the best control
 - Three rows determine two prime lists meeting at 15,113,803
+- Second center at 232,600,229 with two moves of 38
+- Four sums cannot serve two staged transform outputs
+- All seven shift-two crossings belong to the original
 
 </details>
 
