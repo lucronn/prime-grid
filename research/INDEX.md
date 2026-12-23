@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>14 entries</summary>
+<summary>15 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -23,6 +23,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - The 13-prime square leads through a trillion starts and two columns reach nine pairs
 - Four launches for a twelve-field square pass full-length host checks
 - Three 13-prime squares share three neighboring prime positions after reflection
+- Four neighboring primes limit the 13-prime line and ten locate it
 
 </details>
 
