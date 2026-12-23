@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>37 entries</summary>
+<summary>38 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -46,6 +46,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Linked comparison of fourth-power arithmetic
 - Recovering the 13-prime line from diagonal spacings
 - Five sums identify the original 13 primes and collide on 21 other windows
+- Two aligned fields for squares and twice squares
 
 </details>
 
