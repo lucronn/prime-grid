@@ -21,12 +21,44 @@ const milestones = [
   {
     id: "thirteen-primes", date: "2026-12-22", kind: "Validation",
     label: "13 primes in a line", value: "35 in 169",
-    headline: "Thirteen primes down the middle",
+    headline: "13 primes down the middle",
     metric: "35", unit: "primes in the 13 × 13 square",
-    chart: "Center column · add 30,030 each row",
-    finding: "Up to 536,838,145, we found 494 runs of at least 13 equally spaced primes. They form 596 squares with a full prime column down the middle. The square centered on 15,113,803 led with 35 primes. The runner-up had 32.",
-    limit: "When we include every square at width 30,030, the record is 40 primes around 440,177. The 13-prime line hasn’t shown a reliable advantage for predicting primes.",
+    chart: "Add 30,030 per row", center: 15113803,
+    finding: "From 14,933,623 to 15,293,983, every step of 30,030 lands on a prime. The square centered on 15,113,803 led all 596 squares with 13 primes down the middle. The runner-up had 32 primes.",
+    limit: "We found 494 runs of at least 13 equally spaced primes through 536,838,145. Longer runs contain several 13-prime windows. The saved square also led all 7,748 placements with a full prime line in any column.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
+  },
+  {
+    id: "square-record", date: "2026-12-22", kind: "Validation",
+    label: "Densest square", value: "40 in 169",
+    headline: "The record at width 30,030",
+    metric: "40", unit: "primes in the 13 × 13 square",
+    chart: "Add 30,030 per row", center: 440177,
+    finding: "The square centered on 440,177 has 10 primes down the middle and 30 in the other columns. Of 536,281,258 distinct squares at this width, 34 beat the saved square and 35 tied it.",
+    limit: "All 69 squares with at least 35 primes share the same five columns or their mirror. The spacing follows from the small prime factors of 30,030. It hasn’t reliably predicted which individual numbers are prime.",
+    evidence: "the-13-prime-square", study: "squares", link: "Compare all 69 squares",
+  },
+  {
+    id: "wide-layout", date: "2026-12-22", kind: "Validation",
+    label: "Wider rows", value: "1 vs 2 lines",
+    headline: "One memory line per column access",
+    metric: "1", unit: "128-byte line per group of 32 threads",
+    chart: "128-byte lines touched per square · column operations",
+    rows: [["512 × 4,096", 5767168], ["256 × 8,192", 2883584, true]],
+    finding: "In an offline check, widening the rows lets 32 GPU threads read adjacent values in one line. Both layouts still touch 11,534,336 smaller 32-byte sectors per square.",
+    limit: "The wider layout needs more temporary storage, rising from 2.78 to 3.56 MiB. Its arithmetic and GPU speed still need testing. The search estimate gives it zero time savings.",
+    evidence: "wider-rows", related: "paired-access", link: "See the preceding GPU test",
+  },
+  {
+    id: "paired-access", date: "2026-12-22", kind: "Measured",
+    label: "Paired memory access", value: "8/12",
+    headline: "Reading two values at once missed the target",
+    metric: "8/12", unit: "timing pairs won in each phase",
+    chart: "Wins in 12 paired T4 timings", scale: 12,
+    rows: [["Squaring with occasional ×3", 8, true], ["Plain squaring", 8, true], ["Required in each phase", 9]],
+    finding: "Reading two values together cut average GPU time by 0.72% on mixed steps and 0.69% on plain squares. All 36 checks on the known composite passed.",
+    limit: "Running the original method first nearly erased the advantage. Both phases fell short of the nine wins required to count a saving. The estimate still uses the earlier timings.",
+    evidence: "paired-memory-access", related: "sustained", link: "See the sustained trials",
   },
   {
     id: "coverage", date: "2026-12-22", kind: "Modeled",
@@ -291,10 +323,16 @@ const links = milestones.map(item => {
 });
 byId("range").textContent = dateLabel(milestones.at(-1).date) + " – " + dateLabel(milestones[0].date, true);
 
-function drawPrimeSquare(chart) {
+function drawPrimeSquare(chart, item) {
+  for (const choice of byId("square-choices").children) {
+    if (choice.hash === "#" + item.id) choice.setAttribute("aria-current", "true");
+    else choice.removeAttribute("aria-current");
+  }
   const square = add(chart, "div", undefined, "prime-square");
+  let middle = 0;
+  let others = 0;
   for (let row = -6; row <= 6; row++) {
-    const center = 15113803 + row * 30030;
+    const center = item.center + row * 30030;
     const line = add(square, "div", undefined, "prime-row");
     for (let offset = -6; offset <= 6; offset++) {
       const value = center + offset;
@@ -304,20 +342,29 @@ function drawPrimeSquare(chart) {
       const cell = add(line, "i", undefined, prime ? "prime" : "composite");
       cell.title = number(value) + (prime ? " · prime" : " · divisible by " + factor);
       cell.setAttribute("aria-hidden", "true");
+      if (offset === 0) {
+        line.classList.toggle("gap", !prime);
+        line.setAttribute("role", "img");
+        line.setAttribute("aria-label", "Center " + cell.title);
+        if (prime) middle++;
+      } else if (prime) {
+        others++;
+      }
     }
     add(line, "span", number(center));
   }
   const key = add(chart, "div", undefined, "prime-key");
-  add(key, "span", "13 in the center");
-  add(key, "span", "22 other primes");
+  add(key, "span", middle + " in the center");
+  add(key, "span", others + " other primes");
 }
 
 function drawChart(item) {
   byId("chart-title").textContent = item.chart;
   const chart = byId("chart");
   chart.replaceChildren();
-  if (item.study === "lines") {
-    drawPrimeSquare(chart);
+  byId("square-choices").hidden = !item.center;
+  if (item.center) {
+    drawPrimeSquare(chart, item);
     return;
   }
   const max = item.scale || Math.max(...item.rows.map(row => row[1]));
@@ -394,12 +441,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the public index through entry 1,533. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,535. Each day links to the journal.
 drawActivity([
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 93 },
+  { date: "2026-12-22", count: 95 },
 ], true);
 
 async function refreshActivity() {

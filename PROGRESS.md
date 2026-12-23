@@ -22,6 +22,28 @@ Two T4 trials compared a screen using six products with the previous cached calc
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
 
+### Wider rows
+
+**December 22, 2026.** An offline replay compared two layouts for the same 2,097,152 values. For each read or write in a column, a group of 32 GPU threads accessed two 128-byte lines in the original layout and one in the wider layout. The counts below include repeated accesses to the same line. [Compare the layouts](https://lucronn.github.io/prime-grid/milestones/#wide-layout)
+
+| Rows × columns | 128-byte line touches per square | 32-byte sector touches per square | Peak storage for intermediate values |
+| --- | ---: | ---: | ---: |
+| 512 × 4,096 | 5,767,168 | 11,534,336 | 2.78125 MiB |
+| 256 × 8,192 | 2,883,584 | 11,534,336 | 3.5625 MiB |
+
+The wider layout fits the existing 142 rounds. With at most L live buffers, the first and last four rounds each hold at most L + 22 jobs. The other 134 rounds hold at most 40 each. Scheduling all 5,632 jobs therefore needs at least **114 buffers** of 32 KiB. The replay attained that bound. The GPU still has to perform the moved arithmetic, and the number of bytes fetched from device memory depends on caching. The search model credits zero time savings pending arithmetic checks and GPU timings.
+
+### Paired memory access
+
+**December 22, 2026.** Reading two values per access reduced the instruction count. A short NVIDIA T4 trial on the same known composite compared it with the existing shared-memory method. All 36 state comparisons passed. [See the timing criterion](https://lucronn.github.io/prime-grid/milestones/#paired-access)
+
+| Operation | Existing GPU µs/step | Paired GPU µs/step | Mean saving | Paired wins |
+| --- | ---: | ---: | ---: | ---: |
+| Squaring with occasional multiplication by three | 3,505.076 | 3,479.914 | 0.72% | 8/12 |
+| Plain squaring | 3,511.555 | 3,487.204 | 0.69% | 8/12 |
+
+Both phases fell short of the required **9 wins in 12 pairs**. When the existing method ran first, the savings fell to 1.826 and −0.062 microseconds per step respectively. The estimate uses the earlier sustained results. [December 22 research index](research/INDEX.md#2026-12-22)
+
 ### Faster arithmetic in more blocks
 
 **December 22, 2026.** Each test divides the work into blocks of up to 1,048,576 steps. Some steps square a number and may multiply it by three. Later steps only square it. The earlier schedule counted the minimum number of blocks for each phase separately. Those minima occur on different candidates. Checking the phase lengths of all **3,603,715** candidates showed that the two phases together always support at least **315 blocks** of faster intervals, up from 299.
@@ -140,7 +162,9 @@ The December 18–19 entries draw on saved figures and the original dashboard.
 | A full prime line in the center column | 596 | 35 | 32 |
 | A full prime line in any column | 7,748 | 35 | 34 |
 
-The saved square alone reached 35 in both comparisons through 536,838,145. Allowing any square at width 30,030 changes the record. Of 536,281,258 distinct squares, 34 beat the saved square. The leader contains **40 primes** around **440,177**, with ten primes in the center column. [Explore the 13 primes](https://lucronn.github.io/prime-grid/patterns/#lines) · [Compare the squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [December 22 research index](research/INDEX.md#2026-12-22)
+The saved square alone reached 35 in both comparisons through 536,838,145. At width 30,030, the scan of 536,281,258 distinct squares found 34 with more than 35 primes and 35 with exactly 35. The leader contains **40 primes** around **440,177**, with ten primes in the center column. [View the record](https://lucronn.github.io/prime-grid/milestones/#square-record) · [Explore the 13 primes](https://lucronn.github.io/prime-grid/patterns/#lines)
+
+Every row adds 30,030, the product of 2, 3, 5, 7, 11 and 13. Each of those primes divides either every number in a column or none of them. In the saved square, only columns at offsets **−6, −2, 0, +4 and +6** survive these six divisors. The record has exactly the mirror arrangement. All 69 squares with 35 or more primes follow one of those two patterns. [Compare all 69 squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [December 22 research index](research/INDEX.md#2026-12-22)
 
 ## December 20, 2026 · A reproducible width scan
 

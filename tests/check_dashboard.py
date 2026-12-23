@@ -83,6 +83,22 @@ def check_thirteen(page):
         expect(page.locator("#layout-members button")).to_have_text([f"{n:,}" for n in expected])
 
 
+def check_square(page, centers, total, middle):
+    expect(page.locator("#metric")).to_have_text(str(total))
+    expect(page.locator(".prime-row span")).to_have_text([f"{n:,}" for n in centers])
+    cells = page.locator(".prime-row i").evaluate_all(
+        "cells => cells.map(cell => cell.classList.contains('prime'))"
+    )
+    assert cells == [is_prime(n + offset) for n in centers for offset in range(-6, 7)]
+    assert sum(cells) == total and sum(cells[6::13]) == middle
+    expect(page.locator(".prime-row.gap span")).to_have_text(
+        [f"{n:,}" for n in centers if not is_prime(n)]
+    )
+    expect(page.locator(".prime-key span")).to_have_text(
+        [f"{middle} in the center", f"{total-middle} other primes"]
+    )
+
+
 def check_milestones(page):
     """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
@@ -107,17 +123,22 @@ def check_milestones(page):
     expect(page.locator("#kind")).to_have_text("Measured")
     expect(page.locator("#metric")).to_have_text("18.95%")
     page.click('.intro a[href="#thirteen-primes"]')
-    expect(page.locator("#metric")).to_have_text("35")
-    expect(page.locator(".prime-row span")).to_have_text([f"{n:,}" for n in THIRTEEN])
-    cells = page.locator(".prime-row i").evaluate_all(
-        "cells => cells.map(cell => cell.classList.contains('prime'))"
-    )
-    assert cells == [is_prime(n + offset) for n in THIRTEEN for offset in range(-6, 7)]
-    assert sum(cells) == 35 and all(cells[6::13])
+    check_square(page, THIRTEEN, 35, 13)
     expect(page.locator("#related")).to_have_attribute("href", "../patterns/index.html#lines")
     expect(page.locator("#squares")).to_have_attribute("href", "../patterns/index.html#squares")
     expect(page.locator("#trace-grid")).to_have_attribute(
         "href", "https://lucronn.github.io/prime-grid/?example=thirteen")
+    page.click('.square-choices a[href="#square-record"]')
+    check_square(page, [440_177 + row * 30_030 for row in range(-6, 7)], 40, 10)
+    expect(page.locator("#related")).to_have_attribute("href", "../patterns/index.html#squares")
+    expect(page.locator("#trace-grid")).to_be_hidden()
+    page.click('#events a[href="#wide-layout"]')
+    expect(page.locator("#kind")).to_have_text("Validation")
+    expect(page.locator("#chart b")).to_have_text(["5,767,168", "2,883,584"])
+    page.click("#related")
+    expect(page.locator("#kind")).to_have_text("Measured")
+    expect(page.locator("#metric")).to_have_text("8/12")
+    expect(page.locator("#chart b")).to_have_text(["8", "8", "9"])
     page.click('#events a[href="#search-cost"]')
     expect(page.locator("#trace-grid")).to_be_hidden()
     expect(page.locator("#metric")).to_have_text("10.04%")
@@ -127,7 +148,9 @@ def check_milestones(page):
     expect(page.locator("#kind")).to_have_text("Measured")
     expect(page.locator("#chart b")).to_have_text(["15.44%", "10.38%"])
     page.set_viewport_size({"width": 375, "height": 812})
-    page.select_option("#picker", "thirteen-primes")
+    page.select_option("#picker", "square-record")
+    page.click('.square-choices a[href="#thirteen-primes"]')
+    expect(page.locator("#picker")).to_have_value("thirteen-primes")
     expect(page.locator(".prime-square")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.select_option("#picker", "binary-ranking")

@@ -8,7 +8,9 @@ Can we identify promising prime candidates cheaply enough to save more computati
 
 The timeline follows the initial Mersenne shortlist, tests of prediction models and GPU benchmarks at 100 million digits. Select a milestone to see the comparison and its assumptions. The daily activity chart reads the public ledger on page load. The timeline highlights selected results from both research journals. [Open the interactive timeline](https://lucronn.github.io/prime-grid/milestones/)
 
-[![Search timeline and the 13 × 13 square with 13 primes down the middle and 22 more on either side.](docs/milestones.png)](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
+[![Search timeline and the 13 × 13 square with 13 primes down the middle and 22 more in the other columns.](docs/milestones.png)](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
+
+Switch between the **13-prime line** and the **40-prime record** to see how the five columns mirror each other. The first square wins among all 596 with a full prime center column. The second wins across all 536,281,258 distinct squares at width 30,030. [View both squares](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
 
 The December 22 model projects **93,924 T4-years** for a 50% chance of finding and proving a 100-million-digit prime. Shared memory won **12 of 12** longer timing comparisons on a known composite, saving 1.95% and 2.20% on two T4 runs. Applying the measured rates to more steps per test brings the projection down another **109 T4-years**. [Timings and assumptions](PROGRESS.md#current-search-estimate) · [Revised schedule](https://lucronn.github.io/prime-grid/milestones/#coverage) · [Sustained trials](https://lucronn.github.io/prime-grid/milestones/#sustained) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
 
@@ -16,7 +18,7 @@ The December 22 model projects **93,924 T4-years** for a 50% chance of finding a
 
 Open **Grid width** and select **Trace 13 primes** to highlight the line from 14,933,623 to 15,293,983. Each row adds 30,030. Click any prime in the list to zoom in, then choose **Fit run** to see all thirteen. [Trace the line on the grid](https://lucronn.github.io/prime-grid/?example=thirteen)
 
-Compare the **35-prime square** centered on 15,113,803 with the **40-prime square** centered on 440,177. The first has a complete column of 13 primes. The second leads all squares at width 30,030. Switch the sieve to 13 and mirror the comparison to align all 65 eligible positions. [Compare the squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [Explore 596 prime lines](https://lucronn.github.io/prime-grid/patterns/#lines) · [Mersenne pilot](https://lucronn.github.io/prime-grid/patterns/#mersenne) · [TSX sources](patterns/)
+Compare the **35-prime square** centered on 15,113,803 with the **40-prime square** centered on 440,177. Switch the sieve to 13 and mirror the comparison to align all 65 eligible positions. [Compare the squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [Explore 596 prime lines](https://lucronn.github.io/prime-grid/patterns/#lines) · [Mersenne pilot](https://lucronn.github.io/prime-grid/patterns/#mersenne) · [TSX sources](patterns/)
 
 Select **100M digits** to explore the decimal expansion of the unverified Mersenne candidate $2^{332268407}-1$. Its 100,022,758 digits run left to right in 10,000 columns. Scroll or pinch to zoom, drag to pan, and double-click to read a digit. **Fit all** shows the entire range. Below one device pixel per cell, the viewer samples the upper-left digit of each block. **Go to digit** uses positions starting at 1. [Full number](https://lucronn.github.io/prime-grid/digits/) · [Digit 100,000,000](https://lucronn.github.io/prime-grid/digits/?digit=100000000)
 
