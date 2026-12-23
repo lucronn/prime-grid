@@ -6,7 +6,9 @@ Can we identify promising prime candidates cheaply enough to save more computati
 
 ## Full research project
 
-[Download the project ZIP](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip) to keep the dashboard, code, journals and experiment data together. Extract the entire archive so the relative links and shared source files work.
+[Download the complete project · primetime-patterns.zip](https://github.com/lucronn/prime-grid/releases/download/primetime-patterns-2026-12-23/primetime-patterns.zip) (758 MB). The December 23, 2026 release contains 14,058 files, including both research projects, the offline viewers, the 13-prime study, maps, journals and experiment data. Extract the entire archive so the relative links and shared source files work.
+
+[Browse the matching snapshot](https://github.com/lucronn/prime-grid/tree/38cee3c2ad74e7f5323088d204809c2b9f848d83) · [Release notes and SHA-256 checksum](https://github.com/lucronn/prime-grid/releases/tag/primetime-patterns-2026-12-23) · [Download the latest work on main](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip)
 
 | Start here | Contents |
 | --- | --- |
@@ -79,7 +81,7 @@ This scan finds **405 recurring prime sequences** across eight layouts. The long
 
 ## Run locally
 
-Extract the [project ZIP](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip) and open any of these files directly in a browser. The ZIP includes the compiled studies and all 154 decimal tiles.
+Extract the [full research project](#full-research-project) and open any of these files directly in a browser. The ZIP includes the compiled studies and all 154 decimal tiles.
 
 | File | Offline view |
 | --- | --- |
