@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>78 entries</summary>
+<summary>81 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -87,6 +87,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Reopening the single-dot carry when free hardware returned
 - Folding the high word of 23 reductions in a digit
 - Research note
+- A first full-width T4 result for the 15-bit single-dot carry
+- Independent restarts for a connected carry test
+- Can three family members share late states after rotations?
 
 </details>
 
