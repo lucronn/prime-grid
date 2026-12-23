@@ -19,6 +19,28 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "seven-pairs", date: "2026-12-23", kind: "Validation",
+    label: "Seven prime pairs", value: "7 × 2",
+    headline: "Two columns stay prime for seven rows",
+    metric: "14", unit: "primes in the highlighted pairs",
+    chart: "Left value + 8 · add 30,030 per row",
+    center: 13154727, columns: [-4, 4], rowRadius: 3,
+    finding: "Start with 13,064,633 and 13,064,641. Add 30,030 to both numbers six times. In every row the two primes are consecutive because 2, 3, 5 or 7 divides every number between them.",
+    limit: "Two independent scans found just one seven-row block through 536,838,145 at this row spacing, allowing any pair of columns up to 12 places apart. Three of the four blue primes extend the left run to ten.",
+    evidence: "seven-prime-pairs", related: "pair-gaps", link: "Test the gaps on fresh numbers",
+  },
+  {
+    id: "pair-gaps", date: "2026-12-23", kind: "Validation",
+    label: "Prime pair gaps", value: "3,484",
+    headline: "Which gaps repeat across four rows?",
+    metric: "647", unit: "four-row blocks with gap eight",
+    chart: "Blocks at a row spacing of 30,030 · two new ranges",
+    rows: [["Gap 2", 351], ["Gap 4", 341], ["Gap 6", 745], ["Gap 8", 647, true], ["Gap 10", 736], ["Gap 12", 664]],
+    finding: "Gap eight occurred 11.4% more often than the six-gap average. Counting how often small divisors rule out the same starting positions predicted gap six would lead. It finished nine blocks ahead of gap ten.",
+    limit: "These counts cover 3,484 four-row blocks. Only one block reached seven rows in the new sample, with gap ten. The sample is too small to rank gaps for seven rows.",
+    evidence: "seven-prime-pairs", related: "seven-pairs", link: "View the seven pairs",
+  },
+  {
     id: "shared-check", date: "2026-12-23", kind: "Modeled",
     label: "Shared checks", value: "0.309%",
     headline: "One final check for four spans",
@@ -128,8 +150,8 @@ const milestones = [
     headline: "13 primes down the middle",
     metric: "35", unit: "primes in the 13 × 13 square",
     chart: "Add 30,030 per row", center: 15113803,
-    finding: "From 14,933,623 to 15,293,983, every step of 30,030 lands on a prime. This was the only 13-prime line at that minimum spacing through 536,838,145. Across all spacings, 494 runs yielded 596 windows of 13 primes.",
-    limit: "This square led all 596 with a full prime center column. The runner-up had 32 primes. Allowing the line in any column gave 7,748 placements and the same winner. At width 30,030 the unrestricted record was 40.",
+    finding: "From 14,933,623 to 15,293,983, each step of 30,030 lands on a prime. The gold crosses mark multiples of 17. One breaks each of the four neighboring columns that contain primes.",
+    limit: "This was the only line of 13 at that minimum spacing through 536,838,145. Across all spacings, 494 runs yielded 596 windows. This square led all 596 centered on a full prime column and all 7,748 placements with the line in any column.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
   },
   {
@@ -503,9 +525,14 @@ function drawPrimeSquare(chart, item) {
   }
   const square = add(chart, "div", undefined, "prime-square");
   const counts = Array(13).fill(0);
+  const columns = item.columns ?? [0];
+  const paired = columns.length === 2;
+  let marked = 0;
   for (let row = -6; row <= 6; row++) {
     const center = item.center + row * 30030;
     const line = add(square, "div", undefined, "prime-row");
+    const inRun = Math.abs(row) <= (item.rowRadius ?? 6);
+    const labels = [];
     for (let offset = -6; offset <= 6; offset++) {
       const value = center + offset;
       let factor = 2;
@@ -515,23 +542,35 @@ function drawPrimeSquare(chart, item) {
       const cell = add(line, "i", undefined, prime ? "prime" : "composite");
       cell.title = number(value) + (prime ? " · prime" : " · divisible by " + factor);
       cell.setAttribute("aria-hidden", "true");
-      if (offset === 0) {
-        line.classList.toggle("gap", !prime);
-        line.setAttribute("role", "img");
-        line.setAttribute("aria-label", "Center " + cell.title);
+      if (inRun && columns.includes(offset)) {
+        cell.classList.add("marked");
+        if (prime) marked++;
+        else line.classList.add("gap");
+      }
+      if (columns.includes(offset)) {
+        if (paired) labels.push((offset < 0 ? "Left " : "Right ") + cell.title);
+        else labels.unshift("Center " + cell.title);
+      }
+      if (item.study === "lines" && value % 17 === 0 && [-6, -2, 4, 6].includes(offset)) {
+        cell.classList.add("strike");
+        labels.push(number(value) + " is a multiple of 17");
       }
     }
-    add(line, "span", number(center));
+    line.setAttribute("role", "img");
+    line.setAttribute("aria-label", labels.join(", "));
+    add(line, "span", number(center + columns[0]));
   }
   const totals = add(square, "div", undefined, "column-counts");
   totals.setAttribute("role", "img");
   totals.setAttribute("aria-label", "Primes per column from left to right: " + counts.join(", "));
-  for (const count of counts) add(totals, "b", count || "·");
+  counts.forEach((count, index) => {
+    const label = add(totals, "b", count || "·");
+    if (columns.includes(index - 6)) label.classList.add("marked");
+  });
   add(totals, "span", "Per column");
-  const middle = counts[6];
-  const others = counts.reduce((sum, count) => sum + count, 0) - middle;
+  const others = counts.reduce((sum, count) => sum + count, 0) - marked;
   const key = add(chart, "div", undefined, "prime-key");
-  add(key, "span", middle + " in the center");
+  add(key, "span", marked + (paired ? " in pairs" : " in the center"));
   add(key, "span", others + " other primes");
 }
 
@@ -620,12 +659,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,554. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,555. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 10 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 11 },
 ];
 drawActivity(activitySnapshot, true);
 

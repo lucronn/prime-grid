@@ -245,6 +245,10 @@ def check_milestones(page):
     expect(page.locator("#metric")).to_have_text("18.95%")
     page.click('.intro a[href="#thirteen-primes"]')
     check_square(page, THIRTEEN, 35, 13)
+    strikes = page.locator(".strike").evaluate_all("cells => cells.map(cell => cell.title)")
+    breaks = [14_993_677, 15_083_777, 15_203_899, 15_233_921]
+    assert [int(label.split()[0].replace(",", "")) for label in strikes] == breaks
+    assert all(n % 17 == 0 for n in breaks)
     expect(page.locator("#related")).to_have_attribute("href", "../patterns/index.html#lines")
     expect(page.locator("#squares")).to_have_attribute("href", "../patterns/index.html#squares")
     expect(page.locator("#trace-grid")).to_have_attribute(
@@ -255,6 +259,25 @@ def check_milestones(page):
     page.locator("#result").evaluate("el => el.scrollTop = el.scrollHeight")
     expect(page.locator("#related")).to_be_in_viewport(ratio=1)
     assert page.evaluate("scrollY") == scroll_y
+    page.click('.square-choices a[href="#seven-pairs"]')
+    expect(page.locator("#metric")).to_have_text("14")
+    lefts = [13_064_633 + i * 30_030 for i in range(-3, 10)]
+    expect(page.locator(".prime-row span")).to_have_text([f"{n:,}" for n in lefts])
+    cells = page.locator(".prime-row i").evaluate_all(
+        "cells => cells.map(cell => cell.classList.contains('prime'))"
+    )
+    assert cells == [is_prime(n + x) for n in lefts for x in range(-2, 11)]
+    pairs = [n + x for n in lefts[3:10] for x in (0, 8)]
+    expect(page.locator(".prime-row .marked")).to_have_count(14)
+    assert page.locator(".prime-row .marked").evaluate_all(
+        "cells => cells.map(cell => cell.title)"
+    ) == [f"{n:,} · prime" for n in pairs]
+    assert all(not is_prime(n + x) for n in lefts[3:10] for x in range(1, 8))
+    expect(page.locator(".prime-key span")).to_have_text(["14 in pairs", "4 other primes"])
+    page.click("#related")
+    expect(page.locator("#chart b")).to_have_text(["351", "341", "745", "647", "736", "664"])
+    page.click("#related")
+    expect(page.locator("#picker")).to_have_value("seven-pairs")
     page.click('.square-choices a[href="#square-record"]')
     check_square(page, [440_177 + row * 30_030 for row in range(-6, 7)], 40, 10)
     expect(page.locator("#headline")).to_be_in_viewport(ratio=1)

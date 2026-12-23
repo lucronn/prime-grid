@@ -306,6 +306,35 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### Seven prime pairs
+
+**December 23, 2026.** A full prime center column at spacing 30,030 rules out a second full column in the same 13 × 13 square. There are only six positions on either side of the center, and two full columns would have to be eight or ten places apart. The row divisible by 17 in a column starting at a has zero-based index 2a modulo 17. For 13 primes this index must be 13, 14, 15 or 16. Only gaps eight and ten among the six even choices shift that index by at most three places around the cycle. The exceptional start 17 fails at its fifth term, 120,137 = 19 × 6,323. [See the four forced breaks](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
+
+Across 1 through 536,838,145 the longest pair of columns at step 30,030 lasts **seven rows**. It occurs once, starting at 13,064,633 and 13,064,641. Every row adds 30,030 to both numbers. The primes in each pair are consecutive. Offsets +2, +4 and +6 from the left prime are divisible by 5, 3 and 7 respectively. Every other intervening number is even. [See all seven pairs](https://lucronn.github.io/prime-grid/milestones/#seven-pairs)
+
+| Fixed prime positions within 13 columns | Longest run in rows | Occurrences at that height | Earliest start | Offsets |
+| ---: | ---: | ---: | ---: | --- |
+| 1 | 13 | 1 | 14,933,623 | 0 |
+| 2 | 7 | 1 | 13,064,633 | 0, 8 |
+| 3 | 4 | 13 | 264,881 | 0, 8, 12 |
+| 4 | 3 | 2 | 8,096,107 | 0, 6, 10, 12 |
+| 5 | 2 | 7 | 165,701 | 0, 2, 6, 8, 12 |
+
+Two independent sieves checked all 28 possible patterns, combining columns first in one scan and rows first in the other. Each occurrence is identified by its smallest prime and its horizontal offsets. This counts arithmetic progressions even if they wrap on a particular display.
+
+In two new ranges from 1,610,514,436 through 2,684,190,725 the scans found **3,484 four-row blocks**. Each range used 32 blocks of nearly equal length. All gaps used the same starts, with room for seven rows and twelve extra positions in each block. [Compare the gaps](https://lucronn.github.io/prime-grid/milestones/#pair-gaps)
+
+| Horizontal gap | Predicted share of four-row blocks | First range | Second range |
+| ---: | ---: | ---: | ---: |
+| 2 | 10.41% | 192 | 159 |
+| 4 | 10.39% | 180 | 161 |
+| 6 | 21.81% | 405 | 340 |
+| 8 | 17.56% | 334 | 313 |
+| 10 | 19.85% | 384 | 352 |
+| 12 | 19.98% | 368 | 296 |
+
+The prediction weights each gap by how many starting residues avoid small prime divisors at every position. At gap eight the eight sites occupy just five different residues modulo 17. Gap eight took 18.57% of occurrences, 1.90 percentage points above an equal share. Resampling the blocks 10,000 times gave a 95% interval of +0.59 to +3.21 points. Gap six led the combined sample. Only one block reached seven rows, at 2,476,305,439 with gap ten. These frequencies describe groups of ordinary primes. The search cost estimate uses the existing single-candidate odds. [December 23 research index](research/INDEX.md#2026-12-23)
+
 ### The 13-prime square
 
 **December 22, 2026.** The saved line runs from **14,933,623** to **15,293,983** in twelve equal steps of **30,030**. It is the only run of 13 primes at the smallest possible spacing through 536,838,145. A 13 × 13 square centered on **15,113,803** contains the entire line and 22 other primes. Across all positive spacings, the scan found 494 runs of at least 13 primes. Counting every 13-term window in longer runs gives 596 centered squares. [Trace the 13 primes](https://lucronn.github.io/prime-grid/?example=thirteen) · [See the square](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
