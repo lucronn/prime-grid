@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>73 entries</summary>
+<summary>76 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -82,6 +82,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Serial integer rows lose on the T4
 - Two integer rows and one floating-point row per block
 - Independent row scheduling still loses to the integer T4 control
+- Replicated screening gain and 8,756 fewer full tests at matched odds
+- The scaled prefix failed the paired T4 timing test
+- Reopening the single-dot carry when free hardware returned
 
 </details>
 
