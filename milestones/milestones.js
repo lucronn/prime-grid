@@ -9,14 +9,25 @@ const resultsUrl = repository + "/blob/main/PROGRESS.md";
 const milestones = [
   {
     id: "current-cost", date: "2026-12-23", kind: "Modeled",
-    label: "Current estimate", value: "93,538 yr",
+    label: "Current estimate", value: "93,512 yr",
     headline: "A 50% chance of discovery and proof",
-    metric: "93,538", unit: "years on one NVIDIA T4",
-    chart: "Where the projected savings come from · T4-years",
-    rows: [["Shared memory", 1378.99], ["Faster middle transform", 386.2, true], ["Faster screening", 258.53], ["More accelerated steps", 109.27], ["Deeper screening", 79.96]],
-    finding: "The new routine saved 1.13% of GPU time across two trials. The model uses the weakest group result, a 0.466% gain on eligible steps. That saves about 386 T4-years across the search.",
+    metric: "93,512", unit: "years on one NVIDIA T4",
+    chart: "Reductions in the estimate · T4-years",
+    rows: [["Shared memory", 1378.99], ["Faster middle transform", 386.2], ["Faster screening", 258.53], ["More accelerated steps", 109.27], ["Deeper screening", 79.96], ["Lower reserve", 25.27, true]],
+    finding: "The faster transform saved 1.13% of GPU time across two trials. Counting each candidate once in the search budget removed another 25.27 T4-years of excess reserve.",
     limit: "The model includes 1,582,313 primary tests, retries, recovery and independent verification. It assumes enough candidates survive, the estimated prime rate holds and the GPU sustains its speed.",
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
+  },
+  {
+    id: "search-reserve", date: "2026-12-23", kind: "Modeled",
+    label: "Search reserve", value: "−25.27 yr",
+    headline: "One primary test per candidate",
+    metric: "25.27", unit: "T4-years removed from the reserve",
+    chart: "Extra T4-years above the revised estimate · separate scenarios",
+    rows: [["Previous reserve", 25.27, true], ["Earlier routine for d = 512", 9.12], ["Screening at 82.625 bits", 0.71]],
+    finding: "The earlier budget repeatedly charged the most expensive eligible test. Each of the 1,582,313 primary tests uses a different candidate. The model budgets separately for 3,152,037 retries.",
+    limit: "The adjustment saves zero GPU time on the same tests. Of 14 screening depths, 82.6875 bits still costs the least. The runner-up needs 1,197 extra tests.",
+    evidence: "search-reserve", related: "current-cost", link: "See the revised estimate",
   },
   {
     id: "middle-transform", date: "2026-12-23", kind: "Measured",
@@ -523,12 +534,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,545. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,547. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 1 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 3 },
 ];
 drawActivity(activitySnapshot, true);
 

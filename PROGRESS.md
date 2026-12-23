@@ -8,7 +8,7 @@ The search aims to find and prove a prime with at least 100 million decimal digi
 
 ### Current search estimate
 
-**December 23, 2026.** The generalized Fermat search now projects **93,538 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
+**December 23, 2026.** The generalized Fermat search now projects **93,512 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
 
 Two T4 trials compared a screen using six products with the previous cached calculation across 32 synthetic windows of 4,194,304 positions each. The new screen won all 64 paired timings. Total screening time fell from 4.8873 to 3.9612 seconds, **18.95%**. Both methods found all 6,482 known hits in the control.
 
@@ -20,8 +20,15 @@ Two T4 trials compared a screen using six products with the previous cached calc
 | Same screen with shared memory for arithmetic | 1,582,313 | 94,033.005 |
 | Faster arithmetic in more blocks | 1,582,313 | 93,923.732 |
 | Reuse roots in the middle transform | 1,582,313 | 93,537.531 |
+| Count each primary candidate once | 1,582,313 | 93,512.260 |
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
+
+### Search reserve
+
+**December 23, 2026.** The earlier budget repeatedly charged the most expensive eligible candidate in each block. Each primary test uses a distinct candidate. Applying that rule to both recovery scenarios reduced the budget from 93,537.531109 to **93,512.259829 T4-years**. The difference of **25.271280 T4-years (0.027%)** comes entirely from the reserve. Running the same tests saves zero GPU time. The estimate includes 1,582,313 primary tests, 3,152,037 retry grants and 442,688,211,600 screening windows. [Compare the scenarios](https://lucronn.github.io/prime-grid/milestones/#search-reserve)
+
+Two independent calculations agreed across all 14 screening depths and two lower prime rates. Screening to 82.6875 bits costs the least at the assumed prime rate. The runner-up at 82.625 bits requires 1,197 additional tests and costs 0.707365 T4-years more. In a separate check, reverting to the earlier routine for the 37,368 eligible candidates with multiplier d = 512 adds 9.122681 T4-years. [December 23 research index](research/INDEX.md#2026-12-23)
 
 ### Middle transform trials
 
@@ -33,7 +40,7 @@ The deeper screen trades extra checks for **8,756 fewer full tests**. The two sc
 | Reversed | 30.5865 s | 30.0633 s | 1.7105% | 1.6977% |
 | Combined | 66.4310 s | 65.6795 s | 1.1313% | 1.1201% |
 
-The weakest timing group saved 0.46565%. Applying that gain only to eligible mixed steps and charging the higher setup cost saves **386.201 T4-years (0.411%)** at the same modeled odds. The estimate assumes the gain extends to other inputs and full runs. Screening to 82.6875 bits still costs the least among 14 tested depths. Each Colab session closed with zero billed units. [December 23 research index](research/INDEX.md#2026-12-23)
+The weakest timing group saved 0.46565%. Applying that gain only to eligible mixed steps and charging the higher setup cost reduced the original benchmark by **386.201 T4-years (0.411%)**. Counting each candidate once on both sides puts the same improvement at **401.620 T4-years**, from 93,913.880 to 93,512.260. Both comparisons assume the gain extends to other inputs and full runs. Each Colab session closed with zero billed units. [December 23 research index](research/INDEX.md#2026-12-23)
 
 ### Longer trial of the 130-round schedule
 
