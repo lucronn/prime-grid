@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>181 entries</summary>
+<summary>183 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -190,6 +190,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Removing a uniform load from the fourth-power prime test
 - Counting shorter survivors at 49 prime search depths
 - Does field GRH save full primality tests?
+- Sharing 96 power chains across the fourth-power prime screen
+- How much faster must screening get to skip full prime tests?
 
 </details>
 

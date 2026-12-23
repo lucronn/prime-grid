@@ -107384,3 +107384,62 @@ cutoffs. The extended M4 run used 28.40 CPU / 29.18 wall seconds.
 Keep 93,490.705158 conditional T4-years as the reference. No
 new device timing or candidate outcomes. The next decisive
 checks remain matched GPU timing and terminal-yield evidence.
+
+## 2026-12-23 · Sharing 96 power chains across the fourth-power prime screen
+
+[Protocol and proof](gfn_family_four_roots.md)
+· [Grouped roots](gfn_family_four_roots.cuh)
+· [Replay](gfn_family_four_roots.py)
+· [Matched timer](gfn_family_four_roots_time.cpp)
+
+The [Miller comparison](mersenne_miller_depth.md) still needs
+334,424,398 dependent squares for the ordinary shifted base-3
+check at the selected exponent. A new replay again matched
+17,140 small checks. Try sharing powers in the screening stage.
+
+For the two 2,675-element axes, integer row span rules out a
+nontrivial common rescaling by seed weights. Recover the 77
+inverse powers using 82 forward powers, 13 odd product inverses
+and a separate inverse of two. The direct low-bit quotient
+uses 13,882 small entries. The first mutation test exposed
+12 unused products. Removing them leaves 200 operations in
+three stages. Per position this cuts 159 ladders to 96 and
+3,411 seed squares to 1,956. The longest ladder remains 23
+squares. Budget three additional barriers and 30,072 more
+bytes of plan data.
+
+An independent integer replay agreed on 442 group starts
+including 104 above q. The integrated replay reproduced all
+1,505,438 public 40-bit hits and 219,350 synthetic keys.
+The serialized CUDA screen saved 23.9208% of CPU time and
+24.0678% elapsed on 64 paired windows, winning all 64.
+One M4 thread, 11.25 CPU / 11.67 wall seconds for the full
+comparison including build and checks. A repeat from the public
+checkout saved 23.1731% CPU and 23.1490% elapsed, again winning
+all 64 windows, in 11.03 CPU / 11.68 wall seconds. No device execution.
+
+## 2026-12-23 · How much faster must screening get to skip full prime tests?
+
+[Depth results](gfn_family_four_roots.md)
+· [Price replay](gfn_family_four_roots_price.py)
+
+At 84.375 bits the timed late screen costs 1,475.350246 of
+92,111.947095 conditional T4-years at nominal terminal yield.
+Holding setup fixed, the first deeper cutoff at 84.4375
+becomes cheaper when that timed portion falls by 2.288936%.
+At .99 yield the first tie is at 1.211781%.
+
+If the entire CPU ratio transferred at all widths, the model
+would select 84.75 bits, saving 6,868 tests and 398.851762
+T4-years, or 0.433008% at nominal yield. At .99 yield the same
+change would save 6,938 tests and 0.433163%. Two independent
+prices agreed on 490 cases including the free timed-work
+endpoint. Even that endpoint saves at most 2.282% of the
+fourth-power scenario through 85 bits at these yields.
+
+The replay on the public inventory took 10.19 CPU / 10.26 wall seconds.
+The public checkout matched all 29 output lines on the frozen
+timings in 10.22 CPU / 10.34 wall seconds.
+Keep 93,490.705158 conditional T4-years as the reference.
+The current evidence covers host timings. Matched device
+throughput and terminal yield still need measurement.
