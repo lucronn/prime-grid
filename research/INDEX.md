@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>140 entries</summary>
+<summary>143 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -149,6 +149,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Full Mersenne coverage and oracle limits on 13-row ranking
 - Full 35-pixel prediction and transfer from prior discoveries
 - One terminal root with a signed-range repair
+- Compiled one-root middle loses on all three work measures
+- Test the 13-prime prediction at every possible row
+- What a partial line around the Mersenne value predicts
 
 </details>
 
