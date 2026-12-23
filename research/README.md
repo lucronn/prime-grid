@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,672 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,673 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 18:11:04 UTC |
+| Pattern research ledger | 2026-12-23 18:18:54 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Prime spacing around the base and 65 prize-sized candidates | 1 | 0 | — |
 | 2026-12-23 | Matched Mersenne screen for the 13-prime lines | 0 | 2 | — |
 | 2026-12-23 | Independent test of the 13 rows around the output | 0 | 0 | — |
 | 2026-12-23 | Perfect 13-prime lines can select composite Mersenne numbers | 0 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Testing the five neighbors as a prize predictor | 1 | 3 | — |
 | 2026-12-23 | Four possible overlap areas at every row step | 1 | 2 | — |
 | 2026-12-23 | Five neighbors keep two 13-prime squares apart | 1 | 5 | — |
-| 2026-12-23 | Thirteen covers of the thirteen center primes | 1 | 5 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 128 | 118 | 370 |
+| [2026-12-23](INDEX.md#2026-12-23) | 129 | 119 | 370 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
