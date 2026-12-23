@@ -19,6 +19,18 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "prime-mirrors", date: "2026-12-23", kind: "Validation",
+    label: "Mirrored prime lines", value: "3 grids",
+    headline: "Where three prime squares overlap",
+    metric: "3", unit: "side positions prime in all three squares",
+    chart: "Original square · flip both comparison grids",
+    center: 15113803,
+    mirrors: [{ start: 2829529607, step: 19549530 }, { start: 3231516647, step: 28828800 }],
+    finding: "The original square has 35 primes. The densest squares in two new samples have 30 and 27. Flip their columns to align all five columns that survive division by primes through 13.",
+    limit: "With only the columns flipped, ten side positions survive small divisors through 719 in all three squares. Shuffling the remaining prime labels predicts 3.02 matches on average. We found three.",
+    evidence: "mirrored-prime-lines", related: "thirteen-primes", link: "Inspect the original line",
+  },
+  {
     id: "nine-pairs", date: "2026-12-23", kind: "Validation",
     label: "Nine prime pairs", value: "9 × 2",
     headline: "The same gap holds for nine rows",
@@ -529,6 +541,64 @@ const links = milestones.map(item => {
 byId("timeline-title").textContent = milestones.length + " milestones";
 byId("range").textContent = dateLabel(milestones.at(-1).date) + " – " + dateLabel(milestones[0].date, true);
 
+function leastFactor(value) {
+  for (let factor = 2; factor * factor <= value; factor++) {
+    if (value % factor === 0) return factor;
+  }
+  return value;
+}
+
+function drawMirrors(chart, item, square, key, sideCount) {
+  const controls = add(chart, "div", undefined, "mirror-controls");
+  chart.insertBefore(controls, square);
+  const [flipColumns, flipRows] = ["Flip columns", "Flip rows"].map((name, index) => {
+    const label = add(controls, "label");
+    const box = add(label, "input");
+    box.type = "checkbox";
+    box.checked = index === 0;
+    label.append(name);
+    return box;
+  });
+  const matchLabel = add(key, "span", undefined, "match");
+  const cells = [...square.querySelectorAll(".prime-row i")];
+  const table = add(chart, "table", undefined, "mirror-values");
+  table.setAttribute("aria-label", "Primes at each shared side position");
+  const headers = table.createTHead().insertRow();
+  for (const name of ["Original", "First panel", "Second panel"]) add(headers, "th", name);
+  const body = table.createTBody();
+  function update() {
+    body.replaceChildren();
+    cells.forEach((cell, index) => {
+      const row = Math.floor(index / 13);
+      const offset = index % 13 - 6;
+      if (!offset || !cell.classList.contains("prime")) return;
+      const original = item.center + (row - 6) * 30030 + offset;
+      const sourceRow = flipRows.checked ? 12 - row : row;
+      const sourceOffset = flipColumns.checked ? -offset : offset;
+      const values = [original, ...item.mirrors.map(({ start, step }) => start + sourceRow * step + sourceOffset)];
+      const factors = values.map(leastFactor);
+      const match = values.every((value, i) => factors[i] === value);
+      cell.classList.toggle("match", match);
+      cell.title = values.map((value, i) => {
+        const factor = factors[i];
+        return number(value) + (factor === value ? " · prime" : " · divisible by " + factor);
+      }).join("\n");
+      if (match) {
+        const line = body.insertRow();
+        for (const value of values) line.insertCell().textContent = number(value);
+      }
+    });
+    const count = body.rows.length;
+    table.hidden = !count;
+    byId("metric").textContent = count;
+    byId("unit").textContent = count === 1 ? "side position prime in all three squares" : item.unit;
+    key.children[1].textContent = (sideCount - count) + " other primes";
+    matchLabel.textContent = count + (count === 1 ? " match" : " matches");
+  }
+  controls.onchange = update;
+  update();
+}
+
 function drawPrimeSquare(chart, item) {
   for (const choice of byId("square-choices").children) {
     if (choice.hash === "#" + item.id) choice.setAttribute("aria-current", "true");
@@ -547,9 +617,8 @@ function drawPrimeSquare(chart, item) {
     const labels = [];
     for (let offset = -6; offset <= 6; offset++) {
       const value = center + offset;
-      let factor = 2;
-      while (factor * factor <= value && value % factor !== 0) factor++;
-      const prime = factor * factor > value;
+      const factor = leastFactor(value);
+      const prime = factor === value;
       if (prime) counts[offset + 6]++;
       const cell = add(line, "i", undefined, prime ? "prime" : "composite");
       cell.title = number(value) + (prime ? " · prime" : " · divisible by " + factor);
@@ -584,6 +653,7 @@ function drawPrimeSquare(chart, item) {
   const key = add(chart, "div", undefined, "prime-key");
   add(key, "span", marked + (paired ? " in pairs" : " in the center"));
   if (others) add(key, "span", others + " other primes");
+  if (item.mirrors) drawMirrors(chart, item, square, key, others);
 }
 
 function drawChart(item) {
@@ -671,12 +741,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,556. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,558. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 12 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 14 },
 ];
 drawActivity(activitySnapshot, true);
 

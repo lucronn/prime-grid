@@ -270,6 +270,22 @@ def check_milestones(page):
     page.locator("#result").evaluate("el => el.scrollTop = el.scrollHeight")
     expect(page.locator("#related")).to_be_in_viewport(ratio=1)
     assert page.evaluate("scrollY") == scroll_y
+    page.click('.square-choices a[href="#prime-mirrors"]')
+    # The middle column is guaranteed. Only the other primes count as matches.
+    for flip, reverse in ((True, False), (True, True), (False, True), (False, False)):
+        page.get_by_label("Flip columns").set_checked(flip)
+        page.get_by_label("Flip rows").set_checked(reverse)
+        values = []
+        for i, center in enumerate(THIRTEEN):
+            for offset in (-6, -4, -2, 2, 4, 6):
+                row = 12-i if reverse else i
+                x = -offset if flip else offset
+                triple = (center+offset, 2_829_529_607+row*19_549_530+x, 3_231_516_647+row*28_828_800+x)
+                if all(map(is_prime, triple)):
+                    values.extend(f"{n:,}" for n in triple)
+        expect(page.locator(".mirror-values td")).to_have_text(values)
+        expect(page.locator(".prime-row .match")).to_have_count(len(values)//3)
+        expect(page.locator("#metric")).to_have_text(str(len(values)//3))
     page.click('.square-choices a[href="#seven-pairs"]')
     expect(page.locator("#metric")).to_have_text("14")
     lefts = [13_064_633 + i * 30_030 for i in range(-3, 10)]

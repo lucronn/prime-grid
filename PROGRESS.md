@@ -306,6 +306,24 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### Mirrored prime lines
+
+**December 23, 2026.** Two more 13-prime lines have the mirror image of the original square’s five eligible columns. Each step is divisible by 30,030, so the primes 2, 3, 5, 7, 11 and 13 rule out entire columns. Reversing left and right on the two new squares aligns their five remaining columns with the original offsets −6, −2, 0, +4 and +6. [Flip the grids](https://lucronn.github.io/prime-grid/milestones/#prime-mirrors)
+
+[![Three 13-prime lines and their overlays. Gold marks matching prime positions outside the center column.](docs/prime-mirrors.png)](docs/prime-mirrors.png)
+
+| Sample leader | First center prime | Step down | Primes | Side sites left after screening through 719 |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 14,933,623 | 30,030 | 35 | 26 |
+| First panel | 2,829,529,607 | 19,549,530 | 30 | 29 |
+| Second panel | 3,231,516,647 | 28,828,800 | 27 | 23 |
+
+In the original coordinates the three common side positions are **row 7 at +4, row 8 at −6 and row 11 at −6**, counting from one. Ten side positions survive division through 719 in all three squares. Shuffling the prime labels among the surviving cells in each square gives 10 × (22/26) × (17/29) × (14/23) = **3.02 expected overlaps**. The exact chance of at least three is 65.09% under this model. We chose the squares for their density.
+
+The two panels covered 2,684,190,726 through 3,221,028,870 and 3,221,028,871 through 3,757,867,015. Two traversals found 121 and 102 complete 13-term windows across all possible steps. We chose center columns coprime to 30,030 in increasing order, at least seven positions apart, then kept the earliest line per column. The resulting 47 and 39 squares had disjoint cells. Both the 23 and 719 divisor cutoffs ranked the densest retained square first in each panel.
+
+Among squares tied on the number of surviving neighboring cells at 23, the deeper cutoff predicted the denser square 49 times and missed nine times in the first panel. It got 13 right and 16 wrong in the second. The remaining 46 comparisons tied. On a separate sample above 70 trillion the deeper ranking found 103 neighboring primes versus 93, with 308 versus 280 cells to check. The results give no consistent gain per primality test.
+
 ### Nine prime pairs
 
 **December 23, 2026.** We checked every start from 1 through one trillion at the 13-prime line’s spacing of 30,030. Among pairs of columns up to 12 places apart, a single run reached eight rows. It continued to **nine**. Start with **713,747,849,123 and 713,747,849,131**. Add 30,030 to both eight times. These 18 primes are the only primes in the 13 × 13 square centered on 713,747,969,247. The left column breaks immediately above and below at multiples of 17 and 29. [Explore the nine pairs](https://lucronn.github.io/prime-grid/milestones/#nine-pairs)
