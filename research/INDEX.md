@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>75 entries</summary>
+<summary>77 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -84,6 +84,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - 123,283 prime tables with two fixed column averages
 - Physical 40-bit inventory and dispatch by price
 - Thirteen more lines and the last bit
+- Retry correction and a 0.185% yield margin
+- The two half scans cancel exactly in the linked count
 
 </details>
 

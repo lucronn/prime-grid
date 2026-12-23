@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,619 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,621 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 12:43:14 UTC |
+| Pattern research ledger | 2026-12-23 12:50:05 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | The two half scans cancel exactly in the linked count | 1 | 3 | — |
+| 2026-12-23 | Retry correction and a 0.185% yield margin | 1 | 2 | — |
 | 2026-12-23 | Thirteen more lines and the last bit | 1 | 3 | — |
 | 2026-12-23 | Physical 40-bit inventory and dispatch by price | 1 | 4 | — |
 | 2026-12-23 | 123,283 prime tables with two fixed column averages | 1 | 1 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Forty prime curves, a shared ninth row and an eighteen-term run | 1 | 0 | — |
 | 2026-12-23 | Exact cube-ending counts at every width from 25 onward | 0 | 2 | — |
 | 2026-12-23 | Fourth-power twist clears stock, loses under combined price checks | 1 | 4 | — |
-| 2026-12-23 | Six digits is optimal across all lines of thirteen primes | 1 | 4 | — |
-| 2026-12-23 | Six cube digits reveal the middle prime on 196 of 596 lines | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 75 | 69 | 206 |
+| [2026-12-23](INDEX.md#2026-12-23) | 77 | 71 | 211 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
