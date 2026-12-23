@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>124 entries</summary>
+<summary>126 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -133,6 +133,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Testing the five neighbors as a prize predictor
 - Two complete resident byte replays and SM75 comparison
 - The original 13 rows as a predictor
+- NVCC comparison failed at step 3,196
+- Perfect 13-prime lines can select composite Mersenne numbers
 
 </details>
 
