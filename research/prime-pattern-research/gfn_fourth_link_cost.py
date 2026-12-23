@@ -114,7 +114,12 @@ def preload(code, timing, active):
     branches = [6, 17, 21, 29, 31, 33, 36, 39, 42]
     assert [i for i, s in enumerate(code[:61]) if opcode(s) == "BRA"] == branches
     assert [target(code[i]) for i in branches] == [52, 52, 43, 40, 37, 52, 52, 52, 52]
-    assert [code[i].split(", ")[-2] for i in (5, 16, 20, 23, 30, 32)] == [
+    # NVCC can interchange the independent uniform move and lane test.
+    lane_test = 23
+    if code[23] == "UMOV UR4, URZ":
+        assert code[24] == "ISETP.GE.AND P0, PT, R6, 0x33, PT"
+        lane_test = 24
+    assert [code[i].split(", ")[-2] for i in (5, 16, 20, lane_test, 30, 32)] == [
         "0x280", "0xf", "0x23", "0x33", "0x3b", "0xed"]
     assert code[25].endswith(", -0x40, RZ") and code[52] == "BSYNC B0"
 

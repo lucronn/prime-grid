@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>175 entries</summary>
+<summary>177 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -184,6 +184,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - When mixing the two groups beats trying the top ranks first
 - Does GRH shorten the Mersenne primality test?
 - Which repeated GPU root loads can a square avoid?
+- Can two prime-test outputs share a reduction?
+- Does predicting the Miller sign remove the power calculation?
 
 </details>
 

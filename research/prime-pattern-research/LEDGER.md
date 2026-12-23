@@ -107199,3 +107199,60 @@ conditional T4-years at modeled delivery .500089126765061.
 Next target the lifetime of the stored inverse roots during
 the dot products and try to remove a repeated arithmetic
 operation along the same dependency paths.
+
+## 2026-12-23 · Can two prime-test outputs share a reduction?
+
+[Proof, linked intervals and replay](gfn_family_join_residue.md)
+
+The [shared correction](gfn_family_join_residue.py) uses the low
+word of the sum to recover the difference, removing eight extended
+adds. The [signed check](gfn_family_join_residue.cpp) matched
+134,250,496 words on all 64 fields. On B, pairing the roots
+cleared spills but lost on spacing or waits. The previous chain
+with paired roots won 400 of 400 delay trials. The [continuous
+certificate](gfn_family_join_delay.py) found a reversal at root,
+data, shared and release delays (32,128,40,16).
+
+Among 16 [carry choices](gfn_family_four_linear.py), direct five-
+and six-term dots together had the best qualifying spacing.
+The [native audit](gfn_family_join_residue_audit.py) and
+[interval counts](gfn_fourth_link_cost.py) covered 48 builds.
+Combining these dots with the chained finish or with shared
+correction and restored roots reduced visits, spacing and wait
+sites against the previous fourth-power path at four radices.
+Restoration incurred one extra uniform load per middle warp.
+The chained combination passed the memory check. Both passed
+two full-size host squares each on the 100,042,392-digit
+composite, cold restores, fault injections and recorded launches.
+
+The [sensitivity replay](gfn_family_join_price.py) at nominal
+yield and the costlier screen would save 0.486370% or 1.120318%
+if elapsed arithmetic scaled with spacing. At 1% lower yield the chained version
+costs more than B. Keep 93,490.705158 conditional T4-years at
+modeled delivery .500089126765061. GPU savings unmeasured.
+One Linux core used 201.80 child CPU seconds. M4 connected
+checks used 31.50 CPU / 33.46 wall seconds and the final
+native audit used 6.02 CPU / 6.28 wall seconds. No new search,
+GPU or paid compute. Next remove the added uniform load and
+time qualifying versions on matched inputs with free hardware.
+
+## 2026-12-23 · Does predicting the Miller sign remove the power calculation?
+
+[Jacobi argument and counterexample](mersenne_miller_depth.md)
+
+For N = 2^p − 1 and odd prime p, any passing coprime base a
+must give its Jacobi symbol when raised to (N−1)/2 modulo N.
+This follows from the odd exponent and the opposite Jacobi
+symbols of the two possible answers. At base 3 the sign is
+always negative. The [replay](mersenne_miller_depth.py)
+checked 17,140 pairs. Ten zero symbols found ordinary divisors
+in nine composites. The signs alone caught zero more. Actual
+powers rejected 12,151 coprime pairs. Independent GMP checks
+agreed after accounting for nonunits. At N = 2,047, base 89
+shows why multiplying the test by the base requires a gcd
+check. The shifted congruence passes despite 89 dividing N.
+
+Combined M4 cost 0.52 CPU / 0.53 wall seconds. Even granting
+GRH, the ordinary base-3 power for p = 334,424,399 still needs
+334,424,398 consecutive squares. Lucas–Lehmer gives a definitive
+result in 334,424,397 steps. Retire this sign-only shortcut.

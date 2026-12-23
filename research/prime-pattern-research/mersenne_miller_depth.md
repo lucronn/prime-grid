@@ -98,3 +98,55 @@ that mathematical criterion, including while GRH is unresolved.
 Keep the existing independent replay and discovery budget. The
 measured quantity here is arithmetic depth, with no GPU time
 saving credited. [EFF rules](https://www.eff.org/awards/coop/rules)
+
+## Follow-up · Can the sign of a passing base screen candidates?
+
+For the same 30 exponents and prime bases, predict the sign of a
+passing unit using only quadratic reciprocity and powers modulo the
+small base. Check the prediction against the actual residue, then
+repeat with a separate Jacobi implementation. Count nonunits,
+positive and negative predictions, failures despite a valid sign,
+and any composite that the sign calculation alone can reject.
+Distinguish a forced target residue from a test that the actual
+residue meets it. Include the base 3 result for the large exponent
+using only its residue class.
+
+For an odd prime exponent, $N\equiv7\pmod{12}$ and
+$N\equiv7\pmod 8$. Write $\chi(a)=(a/N)$ for the Jacobi symbol.
+Because $d$ is odd and $\chi(-1)=-1$, a unit satisfying
+$a^d\equiv\pm1$ must satisfy $a^d\equiv\chi(a)$. This holds even
+for composite $N$. Consequently a unit passes precisely when
+
+$$
+a^{2^{p-1}}\equiv a\chi(a)\pmod N.
+$$
+
+For an odd prime base $a$, reciprocity gives
+$\chi(a)=(-1)^{(a-1)/2}(N/a)$, and $N\bmod a$ is inexpensive to
+compute. In particular $N\equiv1\pmod3$ gives $\chi(3)=-1$.
+The target for base 3 is always $-3$. The sign calculation
+returns the same answer on $M_{11}$ and $M_{31}$. The first
+fails the power check, the second passes.
+
+| Predicted sign | Miller pass | Miller failure |
+| --- | ---: | ---: |
+| +1 | 2,521 | 6,062 |
+| −1 | 2,458 | 6,089 |
+| 0 | 0 | 10 |
+
+The ten zero symbols detect ordinary divisors in nine composites.
+Among the 17,130 coprime pairs both signs are possible on a prime.
+The sign alone eliminated zero additional candidates. Computing
+the residue exposed 12,151 failed checks among those pairs.
+This rules out a saving from the single forced sign condition.
+
+An independent GMP replay exposed a trap in the shifted formula.
+Omitting the coprimality check gave a false pass at $p=11,a=89$.
+Here $89^{1024}\equiv1958\equiv-89\pmod{2047}$ and $89\mid2047$.
+The original replay checks the gcd before shifting. With this
+condition both calculations agreed throughout. The replay now
+includes that counterexample. On the M4 the sign comparison took
+0.42 CPU / 0.43 wall seconds, and the independent check with
+GMP Jacobi symbols and shifted powers took 0.10 CPU / 0.10 wall
+seconds. The large input required only logarithms and reduction
+modulo 3.

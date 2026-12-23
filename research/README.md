@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,719 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,721 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 22:56:32 UTC |
+| Pattern research ledger | 2026-12-23 23:12:54 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Does predicting the Miller sign remove the power calculation? | 1 | 1 | 0.52 / 0.53 |
+| 2026-12-23 | Can two prime-test outputs share a reduction? | 1 | 7 | 31.50 / 33.46 · 6.02 / 6.28 |
 | 2026-12-23 | Which repeated GPU root loads can a square avoid? | 1 | 4 | 4.60 / 4.77 |
 | 2026-12-23 | Does GRH shorten the Mersenne primality test? | 1 | 1 | 0.52 / 0.66 |
 | 2026-12-23 | When mixing the two groups beats trying the top ranks first | 1 | 3 | 20.32 / 21.76 |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Can more power residues replace full primality tests? | 1 | 4 | — |
 | 2026-12-23 | Pricing both searches by width and transferring the price order | 1 | 2 | — |
 | 2026-12-23 | How many full tests can deeper screening avoid? | 1 | 2 | — |
-| 2026-12-23 | Testing one 16-word square against two 8-word squares | 2 | 3 | — |
-| 2026-12-23 | Limits on merging the middle and reordering the carry | 1 | 5 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 175 | 159 | 473 |
+| [2026-12-23](INDEX.md#2026-12-23) | 177 | 160 | 479 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

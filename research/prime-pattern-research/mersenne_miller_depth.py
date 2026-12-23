@@ -27,8 +27,23 @@ def shifted_miller(base, p, n):
     return value in (base, n - base), p - 1
 
 
+def expected_sign(base, p):
+    """Evaluate the Jacobi symbol (base / M_p) for a prime base and odd p >= 3."""
+    if base == 2:
+        return 1  # M_p is 7 modulo 8.
+    residue = (pow(2, p, base) - 1) % base
+    if residue == 0:
+        return 0
+    legendre = pow(residue, (base - 1) // 2, base)
+    assert legendre in (1, base - 1)
+    sign = 1 if legendre == 1 else -1
+    return sign if base % 4 == 1 else -sign
+
+
 def check_small():
     first_witnesses = Counter()
+    signs = Counter()
+    nonunit_cases = set()
     total_checks = 0
     print("p  LL_steps  Miller_steps_per_unit  prime_bases  first_witness")
     for p in primes_through(127):
@@ -45,6 +60,14 @@ def check_small():
             passed, steps = shifted_miller(base, p, n)
             direct = pow(base, d, n)
             assert passed == (direct in (1, n - 1))
+            sign = expected_sign(base, p)
+            assert (sign == 0) == (steps == 0)
+            assert passed == (sign != 0 and direct == sign % n)
+            signs[sign, passed] += 1
+            if sign == 0:
+                nonunit_cases.add(p)
+            if base == 3:
+                assert sign == -1
             if steps:
                 assert steps == p - 1
             if not passed and first is None:
@@ -55,6 +78,9 @@ def check_small():
         if p == 11:
             assert n == 23 * 89 and residue == 1736 and first == 3
             assert pow(3, d, n) == 1565
+            # Multiplication by a nonunit can mask a failed Miller test.
+            assert pow(89, d + 1, n) == n - 89
+            assert shifted_miller(89, p, n) == (False, 0)
         if p == 31:
             assert residue == 0 and first is None
         print(p, p - 2, p - 1, count, first)
@@ -62,10 +88,13 @@ def check_small():
         total_checks += count
     print("Checked", total_checks, "base/exponent pairs")
     print("First witnesses (None for primes)", dict(first_witnesses))
+    print("Jacobi sign and Miller verdict", dict(signs))
+    print("Exponents with nonunit bases in range", sorted(nonunit_cases))
 
 
 def target_counts():
     p = 334_424_399
+    assert expected_sign(3, p) == -1
     with localcontext() as context:
         context.prec = 60
         log_ten = Decimal(10).ln()
