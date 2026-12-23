@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,507 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,508 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 00:50:54 UTC |
+| Pattern research ledger | 2026-12-23 00:57:10 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Limit on savings from scheduling the 42-bit inventory | 1 | 1 | — |
 | 2026-12-22 | Two compact middle transforms fit four T4 blocks | 1 | 3 | — |
 | 2026-12-22 | Retire the 130-epoch boundary after matched T4 timing | 0 | 1 | — |
 | 2026-12-22 | Every strict triple in the mixed prime test | 1 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | One fresh search on each flag and a reserve per fault | 1 | 1 | — |
 | 2026-12-22 | Limiting the number of paid survivors at the original prime rate | 0 | 2 | — |
 | 2026-12-22 | Can any ranking by the 61 multipliers beat the direct screen? | 0 | 1 | — |
-| 2026-12-22 | Another supervised fingerprint timing request | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 67 | 29 | 157 |
+| [2026-12-22](INDEX.md#2026-12-22) | 68 | 30 | 158 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
