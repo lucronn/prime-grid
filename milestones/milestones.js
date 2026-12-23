@@ -19,6 +19,16 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "square-clues", date: "2026-12-23", kind: "Validation",
+    label: "Find the 13 primes", value: "18 clues",
+    headline: "How few clues pinpoint the 13 primes?",
+    metric: "18", unit: "square comparisons identify one line",
+    chart: "Select a mint square to hide a clue",
+    finding: "A dot means the column number has a square root modulo the row number. Of 87 dots on the original line, 18 identify it among all 536,477,785 starts on the grid. Every choice of 17 admits a rival.",
+    limit: "The first set of 18 repeats at 670,239,727. Moving five clues pushes the first repeat to 935,483,407, the farthest any 18 can reach. That rival begins with seven straight primes. Positions 8, 9 and 11 are composite.",
+    evidence: "eighteen-square-clues", related: "thirteen-primes", link: "See the original primes",
+  },
+  {
     id: "center-prime", date: "2026-12-23", kind: "Validation",
     label: "Find the center prime", value: "6 digits",
     headline: "Which prime can six digits reveal?",
@@ -740,6 +750,164 @@ function powerComparison(chart, length, label) {
 
 const savedLine = Array.from({ length: 13 }, (_, i) => 14933623 + 30030 * i);
 
+// All compared lines are coprime to the step. A square root exists precisely
+// when every distinct prime divisor of the row passes Euler's criterion.
+function squareObstruction(value, modulus) {
+  let remaining = modulus;
+  while (remaining > 1) {
+    const prime = leastFactor(remaining);
+    const p = BigInt(prime);
+    let power = BigInt(value) % p;
+    let result = 1n;
+    for (let k = (prime - 1) / 2; k; k = Math.floor(k / 2)) {
+      if (k % 2) result = result * power % p;
+      power = power * power % p;
+    }
+    if (result !== 1n) return prime;
+    do { remaining /= prime; } while (remaining % prime === 0);
+  }
+  return null;
+}
+
+function drawSquareClues(chart) {
+  const original = savedLine[0];
+  const earlier = 670239727;
+  const repeat = 935483407;
+  const term = (i, start = original) => savedLine[i - 1] + start - original;
+  // Row, column, a square root on the original line, rival if hidden.
+  const clues = [
+    [1, 12, 12651719, 718903],
+    [2, 9, 10503084, 139300327],
+    [3, 1, 13494939, 1721383],
+    [3, 10, 14630338, 330223],
+    [4, 1, 9707553, 258943],
+    [4, 5, 505181, 15652927],
+    [5, 10, 13288309, 18066247],
+    [6, 13, 2733858, 499183],
+    [7, 2, 1893416, 10947583],
+    [7, 4, 13886525, 27600247],
+    [8, 9, 879498, 4339663],
+    [9, 12, 1336655, 5275087],
+    [10, 3, 1206680, 65802103],
+    [10, 4, 7342151, 8236567],
+    [11, 12, 6746650, 79687],
+    [12, 13, 12015531, 2539183],
+    [13, 5, 1457861, 10804447],
+    [13, 6, 6448898, 765007],
+  ];
+  const study = add(chart, "div", undefined, "clue-study");
+  const controls = add(study, "div", undefined, "clue-controls");
+  const reset = add(controls, "button", "Original");
+  const compare = add(controls, "button", "670M rival");
+  const extend = add(controls, "button", "935M rival");
+  const board = add(study, "div", undefined, "clue-board");
+  board.setAttribute("role", "group");
+  board.setAttribute("aria-label", "Square comparisons between the 13 positions");
+  const summary = add(study, "p", undefined, "clue-summary");
+  const detail = add(study, "p", undefined, "clue-detail");
+  const values = [];
+  const tiles = [];
+  let hidden = null;
+
+  function track(pair) {
+    for (const tile of board.children) {
+      const on = pair && (Number(tile.dataset.row) === pair[0] || Number(tile.dataset.col) === pair[1]);
+      tile.classList.toggle("tracked", Boolean(on));
+    }
+  }
+
+  for (let row = 0; row <= 13; row++) {
+    for (let col = 0; col <= 13; col++) {
+      const clue = clues.find(([r, c]) => r === row && c === col);
+      const tile = add(board, clue ? "button" : "span");
+      tile.dataset.row = row;
+      tile.dataset.col = col;
+      if (!row || !col) {
+        tile.className = "clue-axis";
+        tile.textContent = row || col || "";
+        continue;
+      }
+      tile.className = "clue-cell";
+      if (row === col) {
+        tile.classList.add("diagonal");
+        continue;
+      }
+      tile.onmouseenter = () => track([row, col]);
+      if (squareObstruction(term(col), term(row))) continue;
+      tile.classList.add("positive");
+      tiles.push({ tile, row, col, clue });
+      if (clue) {
+        tile.setAttribute("aria-label", "Hide clue at row " + row + ", column " + col);
+        tile.onclick = () => show(hidden === clue ? null : clue);
+        tile.onfocus = () => track(clue);
+        tile.onblur = () => track(hidden);
+      }
+    }
+    const value = add(board, "span", undefined, "clue-value");
+    value.dataset.row = row;
+    values.push(value);
+  }
+  board.onmouseleave = () => track(hidden);
+
+  function show(clue, start = clue ? clue[3] : original) {
+    hidden = clue;
+    reset.setAttribute("aria-pressed", start === original);
+    compare.setAttribute("aria-pressed", start === earlier);
+    extend.setAttribute("aria-pressed", start === repeat);
+    values[0].textContent = start === original ? "Original" : "Rival";
+    let primes = 0;
+    for (let i = 1; i <= 13; i++) {
+      const value = term(i, start);
+      const divisor = leastFactor(value);
+      const prime = divisor === value;
+      if (prime) primes++;
+      values[i].textContent = number(value);
+      values[i].classList.toggle("composite", !prime);
+      values[i].title = prime ? "Prime" : "Divisible by " + number(divisor);
+    }
+    let misses = 0;
+    let matched = 0;
+    for (const entry of tiles) {
+      const { tile, row, col } = entry;
+      const factor = squareObstruction(term(col, start), term(row, start));
+      if (factor) misses++;
+      tile.classList.toggle("miss", Boolean(factor));
+      tile.title = "Row " + row + ", column " + col +
+        (factor ? " · No square root modulo " + number(factor) : " · Square");
+      if (entry.clue) {
+        tile.setAttribute("aria-pressed", entry.clue === hidden);
+        if (!factor && entry.clue !== hidden) matched++;
+      }
+    }
+    byId("metric").textContent = String(matched);
+    byId("unit").textContent = start === original
+      ? "square comparisons identify one line"
+      : "selected comparisons match both lines";
+    summary.textContent = "Start " + number(start) + " · " + primes + " primes · " +
+      (tiles.length - misses) + " of " + tiles.length + " dots match";
+    if (clue) {
+      const [r, c, root] = clue;
+      const divisor = squareObstruction(term(c, start), term(r, start));
+      detail.textContent = "Row " + r + ", column " + c + " · " + number(root) + "² ≡ " +
+        number(term(c)) + " (mod " + number(term(r)) + "). On the rival, " + number(divisor) +
+        " divides " + number(term(r, start)) + " and the column has no square root modulo " +
+        number(divisor) + ". Select the same cell to restore it.";
+    } else if (start === earlier) {
+      detail.textContent = "This line passed the first list. Two of the five new clues rule it out. Look for the gold squares in column 1, rows 3 and 4.";
+    } else if (start === repeat) {
+      detail.textContent = "The first rival matches all 18 clues. Gold crosses mark the other " +
+        misses + " square comparisons it fails.";
+    } else {
+      detail.textContent = "Each row adds 30,030. Try row 2, column 9. Hiding it admits a line that matches all 86 other dots.";
+    }
+    track(clue);
+  }
+  reset.onclick = () => show(null);
+  compare.onclick = () => show(null, earlier);
+  extend.onclick = () => show(null, repeat);
+  show(null);
+}
+
 function drawCenterPrime(chart) {
   const sums = [0n];
   const byDigits = { 5: new Map(), 6: new Map() };
@@ -1268,6 +1436,10 @@ function drawChart(item) {
   const chart = byId("chart");
   chart.replaceChildren();
   byId("square-choices").hidden = !item.center;
+  if (item.id === "square-clues") {
+    drawSquareClues(chart);
+    return;
+  }
   if (item.id === "center-prime") {
     drawCenterPrime(chart);
     return;

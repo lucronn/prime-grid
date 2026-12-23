@@ -306,6 +306,34 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### Eighteen square clues
+
+**December 23, 2026.** Hide the starting number of the thirteen primes and keep the step of 30,030. At row i and column j, ask whether the column number is a square modulo the row number. The original line gives 87 positive answers off the diagonal. **Just 18 single out the line starting at 14,933,623 among 536,477,785 possible starts.** Every choice of 17 leaves another line. [Hide one clue](https://lucronn.github.io/prime-grid/milestones/#square-clues)
+
+Row 2, column 9 is compulsory. A line starting at **139,300,327** passes the other 86. Its second term is 139,330,357, divisible by 83. Its ninth term leaves remainder 54 modulo 83, which no square can produce. Both prime divisors of the second term reject that column, so testing the combined Jacobi sign alone would miss the discrepancy.
+
+Write the terms as A + 30,030(i − 1). The jth value reduces to 30,030(j − i) modulo the ith. For starts coprime to 30,030, stripping square factors from these signed gaps leaves 66 different tests. A root must exist at every prime divisor of the row. The gaps are units, so roots lift through prime powers. The displayed clues restrict the Jacobi signs to 180 residue classes modulo 120,120. Of 803,912 starts in those classes, only the original passes all 18 comparisons.
+
+For a start divisible by a prime q in the step, one row class modulo q is divisible by q². The displayed clues include a comparison from every such class to a column divisible by q exactly once. This rules out all starts sharing a factor with the step. Two exhaustive searches checked that every shorter choice misses some rival even within the 180 classes.
+
+**How far do the same 18 clues work?** The first list admitted a rival at 670,239,727. Five changes postpone that to **935,483,407**, covering 265,243,680 additional starts, a 39.57% increase. The two lists share 13 clues. Read each entry as a row and a column.
+
+| Kept in both lists | Removed | Added |
+| --- | --- | --- |
+| (1,12), (2,9), (3,10) | (1,4) | (3,1) |
+| (4,5), (6,13), (7,2) | (4,6) | (4,1) |
+| (8,9), (9,12) | (5,8) | (5,10) |
+| (10,4), (11,12), (12,13) | (7,8) | (7,4) |
+| (13,5), (13,6) | (10,5) | (10,3) |
+
+Every list that lasts at least as far as the first must exclude 1,004,355 other starts in the 180 classes. Two searches found the same 119 choices after merging square multiples. A further 33 fail on starts outside those classes. The remaining **86 choices expand to 1,723 lists**. Every one requires (2,9) and (13,6). All alternatives to the original choice change at least five merged tests. Only one merged choice reaches 935,483,407. The runner-up reaches 881,394,583.
+
+For the full count, the row coverage check leaves five possible common divisors g of the start and the step, namely 5, 7, 11, 35 and 77. Divide the start and step by g and enumerate the reduced starts modulo 120,120 coprime to the reduced step. Wherever a reduced row is coprime to g, require a positive Jacobi sign for the original signed difference modulo that reduced row. Else each prime shared with g must divide the gap between row and column. These necessary conditions exclude every remaining case with a common divisor.
+
+There are **12 equally good lists**. In row 4, column 5 can be replaced by 8 or 13. In row 8, column 9 can become 12. In row 13, column 5 can become 11. All 3 × 2 × 2 choices exclude the other residue classes and starts sharing a factor with the step.
+
+The rival at 935,483,407 has ten primes. The first seven are consecutive terms of the progression. Rows 8, 9 and 11 have divisors 17, 19 and 67 respectively. The rival passes 75 of the 87 comparisons, including all 18 selected ones. This identifies a particular line on a finite grid. The tests give no time saving on the 100-million-digit search. [Research index](research/INDEX.md#2026-12-23)
+
 ### Six digits reveal the center
 
 **December 23, 2026.** Pick any subset of the original thirteen, starting at 14,933,623 with step 30,030. Add the cubes of the chosen primes. The last six digits always tell you whether the set contains **15,113,803**. Every other prime can be hidden by a switch that keeps even the full cube total. This concerns subsets of these thirteen known primes. [Try the six-digit test](https://lucronn.github.io/prime-grid/milestones/#center-prime)

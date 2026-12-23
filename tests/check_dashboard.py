@@ -476,6 +476,72 @@ def check_center_prime(page):
     page.set_viewport_size({"width": 1440, "height": 850})
 
 
+def check_square_clues(page):
+    page.click('.intro a[href="#square-clues"]')
+    board = page.locator(".clue-board")
+    clues = board.locator("button")
+    expect(clues).to_have_count(18)
+    expect(board.locator(".positive")).to_have_count(87)
+    original = {(i+1, j+1) for i, p in enumerate(THIRTEEN) for j, q in enumerate(THIRTEEN)
+                if pow(q, p//2, p) == 1}
+
+    def cells(selector):
+        coordinates = board.locator(selector).evaluate_all(
+            "tiles => tiles.map(t => [+t.dataset.row, +t.dataset.col])")
+        return set(map(tuple, coordinates))
+
+    def failures():
+        values = [int(n.replace(",", "")) for n in board.locator(".clue-value").all_text_contents()[1:]]
+        assert values == [values[0] + 30_030*i for i in range(13)]
+        lost = set()
+        for row, n in enumerate(values, start=1):
+            assert math.gcd(n, 30_030) == 1
+            divisors = set()
+            for p in range(17, math.isqrt(n) + 1, 2):
+                if n % p == 0:
+                    divisors.add(p)
+                    while n % p == 0:
+                        n //= p
+            if n > 1:
+                divisors.add(n)
+            lost.update((r, c) for r, c in original if r == row and
+                        any(pow(values[c-1], p//2, p) != 1 for p in divisors))
+        assert lost == cells(".miss")
+        return values[0], lost
+
+    assert cells(".positive") == original
+    selected = cells("button")
+    for index in range(18):
+        button = clues.nth(index)
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#metric")).to_have_text("17")
+        start, lost = failures()
+        assert 1 <= start <= 536_477_785
+        assert lost & selected == cells('button[aria-pressed="true"]')
+        row, column = next(iter(lost & selected))
+        proof = page.locator(".clue-detail").inner_text()
+        root = int(proof.split(" · ")[1].split("²")[0].replace(",", ""))
+        assert (root**2 - THIRTEEN[column-1]) % THIRTEEN[row-1] == 0
+        if (2, 9) in lost:
+            assert start == 139_300_327 and lost == {(2, 9)}
+    clues.last.press("Enter")
+    expect(board.locator(".miss")).to_have_count(0)
+    expect(page.locator("#metric")).to_have_text("18")
+    page.get_by_role("button", name="670M rival").click()
+    start, lost = failures()
+    assert start == 670_239_727 and len(lost) == 31 and selected & lost == {(3, 1), (4, 1)}
+    expect(page.locator("#metric")).to_have_text("16")
+    page.get_by_role("button", name="935M rival").click()
+    start, lost = failures()
+    assert start == 935_483_407 and len(lost) == 12 and not selected & lost
+    assert board.locator(".composite").all_text_contents() == [
+        f"{start + i*30_030:,}" for i in [7, 8, 10]]
+    expect(page.locator(".clue-summary")).to_contain_text("10 primes")
+    page.get_by_role("button", name="Original", exact=True).click()
+    assert failures() == (THIRTEEN[0], set())
+
+
 def check_milestones(page):
     """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
@@ -492,6 +558,7 @@ def check_milestones(page):
     check_four_sum_swaps(page)
     check_three_sum_swaps(page)
     check_center_prime(page)
+    check_square_clues(page)
     page.click('#events a[href="#shared-check"]')
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("288.85")
@@ -660,6 +727,10 @@ def check_milestones(page):
     expect(page.locator("#kind")).to_have_text("Measured")
     expect(page.locator("#chart b")).to_have_text(["15.44%", "10.38%"])
     page.set_viewport_size({"width": 375, "height": 812})
+    page.select_option("#picker", "square-clues")
+    page.get_by_role("button", name="Hide clue at row 2, column 9", exact=True).click()
+    expect(page.locator(".clue-summary")).to_contain_text("139,300,327")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.select_option("#picker", "search-reserve")
     expect(page.locator("#metric")).to_have_text("25.27")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

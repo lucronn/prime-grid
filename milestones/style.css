@@ -344,6 +344,75 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
 .swap-table input:not(:checked) + span { color: var(--gold) }
 .swap-table input:checked ~ span:last-child { color: var(--mint) }
 .swap-table .composite { text-decoration: line-through; color: #ffab99 }
+.clue-study { container-type: inline-size; min-width: 0 }
+.clue-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
+.clue-controls button {
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: #17273b;
+  border: 1px solid #344961;
+}
+.clue-controls button[aria-pressed=true] { color: var(--mint); border-color: currentColor }
+.clue-board {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr)) 110px;
+  align-items: center;
+  gap: 2px;
+  max-width: 510px;
+  margin: 12px auto;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.clue-axis, .clue-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+.clue-value { text-align: right; color: var(--ink) }
+.clue-value[data-row="0"] { color: var(--muted) }
+.clue-value.composite { color: var(--gold) }
+.clue-cell {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: #1b2d45;
+  border-radius: 3px;
+}
+.clue-cell.diagonal { background: transparent }
+.clue-cell.positive::after {
+  content: "";
+  border-radius: 50%;
+  width: 28%;
+  aspect-ratio: 1;
+  background: var(--blue);
+}
+button.clue-cell { background: var(--mint) }
+button.clue-cell.positive::after { background: var(--bg); width: 35% }
+.clue-cell.miss::after {
+  content: "×";
+  font: bold 16px/1 Inter, system-ui, sans-serif;
+  color: var(--gold);
+  width: auto;
+  aspect-ratio: auto;
+  background: none;
+}
+button.clue-cell.miss { background: var(--gold) }
+button.clue-cell.miss::after { width: auto; color: var(--bg); background: none }
+.clue-board .tracked { color: var(--mint) }
+.clue-cell.tracked { box-shadow: inset 0 0 0 1px #8eacca }
+button.clue-cell:focus-visible { outline-offset: 0; z-index: 1 }
+.clue-summary, .clue-detail { text-align: center; text-wrap: balance }
+.clue-summary { font-weight: 600; font-size: 14px }
+.clue-detail { color: var(--muted); margin-top: 4px; font-size: 13px }
+@container (max-width: 460px) {
+  .clue-controls { gap: 4px }
+  .clue-controls button { padding: 8px 6px; font-size: 12px }
+  .clue-board { grid-template-columns: repeat(14, minmax(0, 1fr)); font-size: 11px }
+  .clue-value { display: none }
+  .clue-cell.miss::after { font-size: 13px }
+}
 .center-study { width: min(100%, 410px); min-width: 0; margin: auto }
 .center-entry, .center-examples { display: flex; align-items: center; gap: 6px; justify-content: center }
 .center-examples button, .center-entry select, .center-entry input {
