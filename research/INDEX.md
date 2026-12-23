@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>95 entries</summary>
+<summary>97 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -104,6 +104,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - More full intervals per test save 109 projected T4-years
 - Two words per column access miss the T4 repeat threshold
 - Wider rows halve column line touches at a higher memory cost
+- Moving a layer preserves all signed words but spills on the T4
+- Eliminating 48 column selects raises compiled instruction counts
 
 </details>
 
