@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>67 entries</summary>
+<summary>70 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -76,6 +76,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Six digits identify the center prime and thirteen minimum swaps preserve three totals
 - Six cube digits reveal the middle prime on 196 of 596 lines
 - Six digits is optimal across all lines of thirteen primes
+- Fourth-power twist clears stock, loses under combined price checks
+- Exact cube-ending counts at every width from 25 onward
+- Forty prime curves, a shared ninth row and an eighteen-term run
 
 </details>
 
