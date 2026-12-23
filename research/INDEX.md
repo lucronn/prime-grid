@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>8 entries</summary>
+<summary>10 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -17,6 +17,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Packing four GPU jobs costs 45 memory requests instead of 32
 - Counting checkpoints by candidate removes 21.55 T4-years of excess reserve
 - Wider checkpoints cut 232 transfers per mixed span in a host replay
+- One shared final check for four spans at 3,102 steps
+- Correcting a skipped leading term and testing 171 interrupted scans
 
 </details>
 

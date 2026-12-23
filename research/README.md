@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,552 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,554 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 05:45:08 UTC |
+| Pattern research ledger | 2026-12-23 05:55:41 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Correcting a skipped leading term and testing 171 interrupted scans | 0 | 4 | 1.87 / 2.25 · 5.31 / 6.92 |
+| 2026-12-23 | One shared final check for four spans at 3,102 steps | 1 | 4 | 21.25 / 22.44 · 40.72 / 42.62 |
 | 2026-12-23 | Wider checkpoints cut 232 transfers per mixed span in a host replay | 1 | 3 | 2.03 / 2.44 · 5.69 / 6.32 · 2.27 / 3.42 |
 | 2026-12-23 | Counting checkpoints by candidate removes 21.55 T4-years of excess reserve | 1 | 1 | 11.89 / 12.58 |
 | 2026-12-23 | Packing four GPU jobs costs 45 memory requests instead of 32 | 1 | 1 | 0.75 / 0.85 |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Two global coefficient tests and a false prime pattern across 4,041 positions | 1 | 2 | — |
 | 2026-12-23 | Distinct primary jobs at both recovery tariffs | 1 | 1 | — |
 | 2026-12-23 | Reusing middle transform roots wins 12 of 12 sustained T4 comparisons | 1 | 5 | — |
-| 2026-12-22 | Short polynomial folds cannot certify failure of a central coefficient | 1 | 1 | — |
-| 2026-12-22 | The 130-round schedule loses all six sustained T4 comparisons | 1 | 4 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 8 | 7 | 15 |
+| [2026-12-23](INDEX.md#2026-12-23) | 10 | 8 | 22 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
