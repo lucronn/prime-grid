@@ -286,6 +286,57 @@ def check_prime_swaps(page):
     page.set_viewport_size({"width": 1440, "height": 850})
 
 
+def check_four_sum_swaps(page):
+    page.click('.intro a[href="#four-sum-swaps"]')
+    expect(page.locator("#metric")).to_have_text("2")
+    cases = [
+        (466_787_267, 247_206_960, 4),
+        (359_459_591, 260_660_400, 0),
+        (14_933_623, 30_030, 2),
+    ]
+    for start, step, shift in cases:
+        expect(page.locator(".path-controls select")).to_have_value(str(start))
+        line = [start + i*step for i in range(13)]
+        expect(page.locator(".swap-info")).to_have_text(f"Step {step:,} · Last {line[-1]:,}")
+        cells = page.locator(".swap-table label span span").all_text_contents()
+        numbers = [int(x.replace(",", "")) for x in cells]
+        old = [x for i,x in enumerate(numbers) if i%4 < 2]
+        new = [x for i,x in enumerate(numbers) if i%4 >= 2]
+        assert sorted(old) == [line[shift+i] for i in (0,1,4,6,7,8)]
+        assert sorted(new) == [line[shift] + i*(step//7) for i in (2,4,33,36,52,55)]
+        assert all(sum(old[i:i+2]) == sum(new[i:i+2]) for i in (0,2,4))
+        bad = [x for x in line + new if not is_prime(x)]
+        assert bad == ([15_135_253] if start == THIRTEEN[0] else [])
+        expect(page.locator(".swap-table .composite")).to_have_count(len(bad))
+        boxes = page.locator(".swap-table input")
+        for mask in range(7,-1,-1):
+            changed = set(line)
+            for i in range(3):
+                active = bool(mask & (1 << i))
+                boxes.nth(i).set_checked(active)
+                if active:
+                    changed.difference_update(old[2*i:2*i+2])
+                    changed.update(new[2*i:2*i+2])
+            assert len(changed) == 13
+            count = 13 - len(set(bad) & changed)
+            expect(page.locator(".swap-status")).to_contain_text(f"{2*mask.bit_count()} changed · {count} primes")
+            tracks = page.locator(".swap-positions div").evaluate_all(
+                "rows => rows.map(row => Array.from(row.children, x => Number(x.style.gridColumnStart)))")
+            assert tracks == [[1+(x-start)//(step//7) for x in sorted(row)] for row in (line, changed)]
+            totals = page.locator(".power-totals dd").all_text_contents()
+            for k in range(1,7):
+                before, after = [sum(x**k for x in row) for row in (line, changed)]
+                assert totals[2*k-2:2*k] == [f"{before:,}", f"{after:,}"]
+                if mask == 7:
+                    assert (before == after) == (k <= 4)
+        page.get_by_role("button", name="Next line", exact=True).click()
+    page.set_viewport_size({"width": 320, "height": 760})
+    page.locator(".power-totals summary").nth(4).click()
+    expect(page.locator(".power-totals dd").nth(9)).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1440, "height": 850})
+
+
 def check_milestones(page):
     """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
@@ -299,6 +350,7 @@ def check_milestones(page):
         ["1,378.99", "386.2", "258.53", "109.27", "79.96", "25.27", "21.55"])
     check_prime_paths(page)
     check_prime_swaps(page)
+    check_four_sum_swaps(page)
     page.click('#events a[href="#shared-check"]')
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("288.85")

@@ -19,6 +19,16 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "four-sum-swaps", date: "2026-12-23", kind: "Validation",
+    label: "Six primes, four sums", value: "2 lines",
+    headline: "The fifth sum reveals the swap",
+    metric: "2", unit: "lines where all six replacements are prime",
+    chart: "Toggle the three pairs to compare the spacing",
+    finding: "Each pair keeps its sum. Swap all three and the squares, cubes and fourth powers also match. The first line ends at 3,433,270,787. Six is the fewest entries you can change on either line and still match those four totals.",
+    limit: "We checked every placement of this pattern on 13-prime lines ending by 4,294,967,296. On the original line, the closest of 122 possible swaps includes one composite, 15,135,253.",
+    evidence: "the-first-four-sum-swaps", related: "prime-swaps", link: "Try keeping five sums",
+  },
+  {
     id: "prime-swaps", date: "2026-12-23", kind: "Validation",
     label: "Six-prime swaps", value: "21 lines",
     headline: "Swap six primes and keep five sums",
@@ -708,7 +718,7 @@ function powerComparison(chart, length, label) {
   return { totals, compare };
 }
 
-function drawPrimeSwaps(chart) {
+function fiveSumSwaps() {
   // Start, step, zero-based pivot, old distances in steps, new distances in integers.
   // In each triple the largest distance equals the sum of the smaller two.
   const lines = [
@@ -735,35 +745,85 @@ function drawPrimeSwaps(chart) {
     [201410707, 12942930, 5, 1, 4, 24890250, 42811230],
     [262165417, 16786770, 9, 1, 2, 5795790, 41231190],
   ];
+  return lines.map(([first, step, pivot, a, b, u, v]) => {
+    const center = first + pivot * step;
+    const distances = [u, v, u + v];
+    const swaps = [a, b, a + b].map((offset, i) => ({
+      indexes: [pivot - offset, pivot + offset],
+      values: [center - distances[i], center + distances[i]],
+    }));
+    return { first, step, center, swaps };
+  });
+}
+
+function fourSumSwaps() {
+  // One unit is a seventh of a step. Each old and new pair has the same sum.
+  const pattern = [
+    [[0, 8], [4, 52]],
+    [[1, 4], [2, 33]],
+    [[6, 7], [36, 55]],
+  ];
+  return [
+    [466787267, 247206960, 4],
+    [359459591, 260660400, 0],
+    [14933623, 30030, 2],
+  ].map(([first, step, shift]) => {
+    const base = first + shift * step;
+    const swaps = pattern.map(([rows, positions]) => ({
+      indexes: rows.map(row => shift + row),
+      values: positions.map(position => base + position * (step / 7)),
+    }));
+    return { first, step, swaps };
+  });
+}
+
+function drawSwapPositions(plot, line, changed, unit) {
+  plot.replaceChildren();
+  for (const [label, entries, other] of [["Original", line, changed], ["Selected", changed, line]]) {
+    add(plot, "span", label);
+    const track = add(plot, "div");
+    track.setAttribute("role", "img");
+    const ordered = entries.slice().sort((a, b) => a - b);
+    track.setAttribute("aria-label", label + " positions: " + ordered.join(", "));
+    for (const value of ordered) {
+      const tick = add(track, "i");
+      tick.style.gridColumn = 1 + (value - line[0]) / unit;
+      tick.title = number(value);
+      if (!other.includes(value)) tick.classList.add("moved");
+      if (leastFactor(value) !== value) tick.classList.add("composite");
+    }
+  }
+}
+
+function drawPrimeSwaps(chart, fourSums) {
+  const lines = fourSums ? fourSumSwaps() : fiveSumSwaps();
   const controls = add(chart, "div", undefined, "path-controls");
   const select = add(controls, "select");
   select.setAttribute("aria-label", "Line starting at");
-  for (const [first] of lines) {
+  for (const { first } of lines) {
     const label = first === 14933623 ? "Original · " : "Start · ";
     add(select, "option", label + number(first)).value = first;
   }
   const info = add(chart, "p", undefined, "swap-info");
+  const plot = fourSums && add(chart, "div", undefined, "swap-positions");
   const table = add(chart, "div", undefined, "swap-table");
   const status = add(chart, "p", undefined, "swap-status");
   const { compare } = powerComparison(chart, 6, "With selected swaps");
   function choose() {
-    const [first, step, pivot, a, b, u, v] = lines[select.selectedIndex];
+    const { first, step, center, swaps } = lines[select.selectedIndex];
     const line = Array.from({ length: 13 }, (_, i) => first + i * step);
-    const center = line[pivot];
     const original = powerSums(line, 6);
-    info.textContent = "Step " + number(step) + " · Mirror point " + number(center);
+    info.textContent = "Step " + number(step) + (fourSums
+      ? " · Last " + number(line[12]) : " · Mirror point " + number(center));
     table.replaceChildren();
     const header = add(table, "div", undefined, "swap-head");
     for (const name of ["Swap", "Original pair", "New pair"]) add(header, "span", name);
-    const distances = [u, v, u + v];
-    const pairs = [a, b, a + b].map((offset, i) => {
+    const pairs = swaps.map(({ indexes, values }, i) => {
       const row = add(table, "label");
       const box = add(row, "input");
       box.type = "checkbox";
       box.checked = true;
       box.setAttribute("aria-label", "Swap pair " + (i + 1));
-      const indexes = [pivot - offset, pivot + offset];
-      const values = [center - distances[i], center + distances[i]];
       const before = add(row, "span");
       const after = add(row, "span");
       for (const j of indexes) add(before, "span", number(line[j]));
@@ -785,8 +845,10 @@ function drawPrimeSwaps(chart) {
       }
       const count = changed.filter(x => leastFactor(x) === x).length;
       const moved = changed.filter((x, i) => x !== line[i]).length;
+      if (plot) drawSwapPositions(plot, line, changed, step / 7);
+      const divisor = fourSums ? "7 and 17" : "17";
       status.textContent = moved + " changed · " + count + " primes" +
-        (table.querySelector(".composite") ? " · Crossed out = divisible by 17" : "");
+        (table.querySelector(".composite") ? " · Crossed out = divisible by " + divisor : "");
       compare(original, powerSums(changed, 6));
     }
     update();
@@ -932,8 +994,8 @@ function drawChart(item) {
   const chart = byId("chart");
   chart.replaceChildren();
   byId("square-choices").hidden = !item.center;
-  if (item.id === "prime-swaps") {
-    drawPrimeSwaps(chart);
+  if (item.id === "prime-swaps" || item.id === "four-sum-swaps") {
+    drawPrimeSwaps(chart, item.id === "four-sum-swaps");
     return;
   }
   if (item.id === "prime-paths") {
@@ -1020,12 +1082,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,558. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,604. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 14 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 60 },
 ];
 drawActivity(activitySnapshot, true);
 

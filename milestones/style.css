@@ -286,7 +286,7 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
 }
 .prime-key span + span::before { background: #80bdff; border-radius: 50% }
 .prime-row .prime.match, .prime-key .match::before { background: var(--gold); border-radius: 2px }
-.path-controls, .path-board, .power-totals, .swap-table, .swap-info, .swap-status {
+.path-controls, .path-board, .power-totals, .swap-table, .swap-info, .swap-status, .swap-positions {
   width: min(100%, 432px);
   margin-inline: auto;
   min-width: 0;
@@ -304,6 +304,25 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
 .swap-info, .swap-status, .swap-head { font-size: 13px; color: var(--muted) }
 .swap-info, .swap-status { text-align: center; text-wrap: balance }
 .swap-status { color: var(--ink) }
+.swap-positions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.swap-positions div {
+  display: grid;
+  grid-template-columns: repeat(85, minmax(0, 1fr));
+  align-items: center;
+  height: 18px;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+.swap-positions i { background: var(--muted); height: 9px }
+.swap-positions .moved { background: var(--gold); height: 17px }
+.swap-positions div:last-child .moved { background: var(--mint) }
+.swap-positions div:last-child .composite { background: #ffab99 }
 .swap-head, .swap-table label {
   display: grid;
   grid-template-columns: 44px 1fr 1fr;

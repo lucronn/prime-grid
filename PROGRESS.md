@@ -306,6 +306,34 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### The first four-sum swaps
+
+**December 23, 2026.** Two lines of 13 primes let us replace three pairs, keep each pair's sum, and match the totals of squares, cubes and fourth powers while changing the fifth powers. The first line by final term ends at **3,433,270,787**. On both lines six is the minimum number of changes needed to match four totals, even allowing arbitrary integer replacements. [Toggle the pairs and see their spacing](https://lucronn.github.io/prime-grid/milestones/#four-sum-swaps)
+
+| First prime | Step | Last prime | Start the swap at row | Result |
+| ---: | ---: | ---: | ---: | --- |
+| 466,787,267 | 247,206,960 | 3,433,270,787 | 5 | All six prime |
+| 359,459,591 | 260,660,400 | 3,487,384,391 | 1 | All six prime |
+| 14,933,623 | 30,030 | 15,293,983 | 3 | Five prime |
+
+Count rows from 1. From the indicated row, measure each offset in **sevenths of a step**. The first pair loses 416 in the sum of squares. The others add 260 and 156. All three changes cancel through fourth powers.
+
+| Original offsets | New offsets | Change in squares | Change in cubes | Change in fourth powers |
+| --- | --- | ---: | ---: | ---: |
+| 0, 56 | 4, 52 | −416 | −34,944 | −2,522,624 |
+| 7, 28 | 2, 33 | +260 | +13,650 | +568,880 |
+| 42, 49 | 36, 55 | +156 | +21,294 | +1,953,744 |
+
+The fifth total rises by **1,965,600** in these units. By the binomial theorem the difference on the actual primes is 1,965,600 times the fifth power of the unit. Translation leaves the difference intact. Reflection reverses its sign.
+
+**Why ten placements suffice.** Split the six original rows into three pairs. In doubled units write them as c ± d, so c is fixed by each pair's sum. The changes in the three squared distances must sum to zero and their dot product with the three centers must vanish. If all centers agree the fifth powers also match. If just two agree the third pair stays fixed. With three distinct centers the changes must be proportional to (c₂−c₃, c₃−c₁, c₁−c₂). Substitution in the fourth sum determines the only possible nonzero multiplier. Checking for three rational square roots across all 25,740 pairings leaves the pattern above, in five translations and their reflections.
+
+**Range and verification.** These new offsets cover all six nonzero residues modulo seven. If the step has only one factor of seven, one new value is a multiple of seven larger than seven. We checked every 13-prime line with step divisible by 49 and last term at most 4,294,967,296. A forward sieve in columns of width 30,030 and a backward scan grouped by residues modulo 98 agreed on 1,444 lines. Both checked the exceptional start 13 separately. Of 14,440 placements, 46 gave five new primes and two gave six. Trial division verified all 19 primes for each success. This first occurrence is for three pairs keeping their individual sums.
+
+With four or fewer changes, Newton's identities recover the entries from the four totals. For five changes the two monic polynomials differ by a constant. All new row positions then have the same reduced denominator, whose prime factors must be 1 modulo 5. The largest possible denominator on the 1,444 lines is 16,291. Counting roots of the polynomial modulo small primes forces a divisor of the scaled constant times the denominator larger than its possible magnitude on all 255 row shapes. Two independent checks cover denominators through 16,387.
+
+**The original line.** Exactly 122 six-entry replacements by distinct integers preserve four sums. Only one gives five new primes. Its sixth entry is 15,135,253 = 7 × 17 × 193 × 659. The 112 replacements keeping five sums and ten keeping just four exhaust this line. The least common denominator divides 30,030, and the four sums rule out factors 2, 3 and 5. Testing every divisor of 1,001 leaves 39 swaps at denominator 7, 35 at 13 and 48 at 91.
+
 ### Six-prime swaps
 
 **December 23, 2026.** Exactly 21 of the 596 lines let you replace six primes, keep seven, and preserve the sums of powers one through five. Every successful swap moves three pairs around one prime. Two overlapping lines share a swap, giving 20 distinct sets of six new primes. The census includes every increasing 13-term prime progression ending by 536,838,145. The replacement primes can lie anywhere. [Try all 21 swaps](https://lucronn.github.io/prime-grid/milestones/#prime-swaps)
@@ -326,7 +354,7 @@ Translation and reflection reduce the 1,716 ways to choose six rows to 416 shape
 
 For the 40 symmetric shapes the roots come in opposite pairs. The product (a+b+c)(−a+b+c)(a−b+c)(a+b−c) is fixed by the square and fourth sums of the distances. When this product is nonzero, take each prime power dividing the denominator in turn. Its fourth power must divide a single factor after scaling to integers. Two searches excluded all 34 shapes with nonzero product. The other six have a+b=c. Enumerating their equal-Q distances and checking the actual primes gives the 21 swaps above.
 
-**If only four totals must match**, changing five entries is impossible on every one of the 596 lines, even with integer replacements. For six changes we found 4,590 rational swaps with prime denominator through 1,489. Just ten change the fifth total, all translations or reflections of one pattern. In units of one seventh of a step it replaces 0, 7, 14, 28, 49 and 56 with 1, 4, 20, 23, 52 and 54. In all 5,960 placements on the recorded lines, at least one inserted number was composite. The general four-total question for six changes with composite denominator remains open.
+**If only four totals must match**, changing five entries is impossible on every one of the 596 lines, even with integer replacements. For six changes we found 7,507 rational swaps with any least common denominator through 1,489. Just ten change the fifth total, all translations or reflections of one pattern. Every one of the 5,960 placements on the recorded lines inserts at least one composite. Testing the higher prime powers allowed by the grid added 64 swaps, all keeping five totals. Larger denominators with several different prime factors remain open in general. [See the two successes beyond the grid](#the-first-four-sum-swaps)
 
 ### Four sums of thirteen primes
 

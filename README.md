@@ -16,6 +16,8 @@ The December 23 model projects **93,491 T4-years** for a 50% chance of finding a
 
 Change all 13 primes while keeping the sum, sum of squares and sum of cubes. Compare 13 straight columns with 66 mixed paths on a board of 169 distinct primes. Open any total to see where the digits differ. [Try the four sums](https://lucronn.github.io/prime-grid/milestones/#prime-paths) · [Construction and counts](PROGRESS.md#four-sums-of-thirteen-primes)
 
+Two larger lines let you replace six primes while keeping the first four power sums. Toggle the three pairs and watch the spacing change. On the original line the closest swap misses by one composite, 15,135,253. [Try both lines](https://lucronn.github.io/prime-grid/milestones/#four-sum-swaps) · [Proof and census](PROGRESS.md#the-first-four-sum-swaps)
+
 ## Explore the grid
 
 Each heptagon represents one integer. Clicking a gap selects the nearest cell. Alternate columns sit half a cell apart vertically, so a step down a column still adds or subtracts the grid width. Pick **Full grid** to see the seven-sided overview, then click a sample to zoom to its number.
