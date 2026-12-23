@@ -35,7 +35,7 @@ const milestones = [
     metric: "40", unit: "primes in the 13 × 13 square",
     chart: "Add 30,030 per row", center: 440177,
     finding: "The square centered on 440,177 has 10 primes down the middle and 30 in the other columns. Of 536,281,258 distinct squares at this width, 34 beat the saved square and 35 tied it.",
-    limit: "All 69 squares with at least 35 primes share the same five columns or their mirror. The spacing follows from the small prime factors of 30,030. It hasn’t reliably predicted which individual numbers are prime.",
+    limit: "Of those 69 squares, 32 have primes in the same five columns as the 13-prime line. The other 37, including this record, use the mirror image. The small prime factors of 30,030 explain the spacing.",
     evidence: "the-13-prime-square", study: "squares", link: "Compare all 69 squares",
   },
   {
@@ -423,12 +423,13 @@ byId("newer").onclick = () => { location.hash = milestones[picker.selectedIndex 
 picker.onchange = () => { location.hash = picker.value; };
 render();
 
+const entryCount = records => records.reduce((sum, record) => sum + record.count, 0);
+
 function drawActivity(records, snapshot) {
   const days = byId("days");
   const recent = records.slice(-6);
   const max = Math.max(...recent.map(record => record.count));
-  const total = records.reduce((sum, record) => sum + record.count, 0);
-  byId("total").textContent = number(total);
+  byId("total").textContent = number(entryCount(records));
   byId("activity-title").textContent = snapshot ? "Ledger snapshot" : "Ledger entries";
   days.replaceChildren();
   for (const { date, count } of recent) {
@@ -442,12 +443,13 @@ function drawActivity(records, snapshot) {
 }
 
 // Offline fallback from the ledger through entry 1,535. Each day links to the journal.
-drawActivity([
+const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
   { date: "2026-12-22", count: 95 },
-], true);
+];
+drawActivity(activitySnapshot, true);
 
 async function refreshActivity() {
   const response = await fetch("https://raw.githubusercontent.com/lucronn/prime-grid/main/research/README.md");
@@ -458,9 +460,10 @@ async function refreshActivity() {
     date: match[1], count: Number(match[2].replaceAll(",", "")),
   })).reverse();
   const total = text.match(/\*\*([\d,]+) dated entries\*\*/);
-  if (total && records.length && records.reduce((sum, day) => sum + day.count, 0) === Number(total[1].replaceAll(",", ""))) {
-    drawActivity(records, false);
-  }
+  // GitHub can cache an older journal for several minutes after a deployment.
+  const count = entryCount(records);
+  if (!total || count !== Number(total[1].replaceAll(",", ""))) return;
+  if (count >= entryCount(activitySnapshot)) drawActivity(records, false);
 }
 
 if (location.protocol === "https:" || location.protocol === "http:") {

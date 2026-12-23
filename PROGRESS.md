@@ -164,7 +164,7 @@ The December 18–19 entries draw on saved figures and the original dashboard.
 
 The saved square alone reached 35 in both comparisons through 536,838,145. At width 30,030, the scan of 536,281,258 distinct squares found 34 with more than 35 primes and 35 with exactly 35. The leader contains **40 primes** around **440,177**, with ten primes in the center column. [View the record](https://lucronn.github.io/prime-grid/milestones/#square-record) · [Explore the 13 primes](https://lucronn.github.io/prime-grid/patterns/#lines)
 
-Every row adds 30,030, the product of 2, 3, 5, 7, 11 and 13. Each of those primes divides either every number in a column or none of them. In the saved square, only columns at offsets **−6, −2, 0, +4 and +6** survive these six divisors. The record has exactly the mirror arrangement. All 69 squares with 35 or more primes follow one of those two patterns. [Compare all 69 squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [December 22 research index](research/INDEX.md#2026-12-22)
+Every row adds 30,030, the product of 2, 3, 5, 7, 11 and 13. Each of those primes divides either every number in a column or none of them. In the saved square, only columns at offsets **−6, −2, 0, +4 and +6** survive these six divisors. Trial division of all 169 cells in each of the 69 squares with at least 35 primes found **32 with that arrangement** and **37 with its mirror**, including the record. [Compare all 69 squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [December 22 research index](research/INDEX.md#2026-12-22)
 
 ## December 20, 2026 · A reproducible width scan
 

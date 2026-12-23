@@ -99,6 +99,20 @@ def check_square(page, centers, total, middle):
     )
 
 
+def check_ledger_refresh(page):
+    snapshot = int(page.locator("#total").inner_text().replace(",", ""))
+    url = "https://raw.githubusercontent.com/lucronn/prime-grid/main/research/README.md"
+    for count in (snapshot - 2, snapshot + 1):
+        journal = (f"**{count:,} dated entries**\n"
+                   f"| [2026-12-22](INDEX.md#2026-12-22) | {count:,} | 0 | 0 |")
+        page.route(url, lambda route: route.fulfill(
+            body=journal, headers={"Access-Control-Allow-Origin": "*"}), times=1)
+        page.evaluate("refreshActivity()")
+        expect(page.locator("#total")).to_have_text(f"{max(snapshot, count):,}")
+        label = "Ledger snapshot" if count < snapshot else "Ledger entries"
+        expect(page.locator("#activity-title")).to_have_text(label)
+
+
 def check_milestones(page):
     """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
@@ -157,6 +171,7 @@ def check_milestones(page):
     expect(page.locator("#metric")).to_have_text("104")
     expect(page.locator("#chart b")).to_have_text(["213", "227", "317"])
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    check_ledger_refresh(page)
 
 
 def check_repetitions(page):
