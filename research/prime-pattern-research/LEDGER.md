@@ -107156,3 +107156,46 @@ Retire the claimed depth reduction. Keep 93,490.705158
 conditional T4-years at modeled delivery .500089126765061.
 The next arithmetic test concerns repeated loads in the
 measured middle transform.
+
+## 2026-12-23 · Which repeated GPU root loads can a square avoid?
+
+[Proof, delay threshold, results and replay](gfn_family_middle_pairs.md)
+
+The [paired layouts](gfn_family_middle_pairs.py) share depth-zero
+and depth-two roots and recover the low word of the deepest
+weight from an already loaded high word. The nearest and floor
+rules both decode correctly over the full signed input range.
+The [host check](gfn_family_middle_pairs.cpp) tested each on
+all 64 fields, 16,711,680 shallow roots, 8,388,608 deep
+selectors and 134,217,728 signed split outputs. Both rejected
+448 faults. A geometric-series oracle checked 46,137,344
+full-width coefficients on each of three layouts.
+
+The [native comparison](gfn_family_middle_pairs_audit.py)
+built B and 19 challengers for each of two plans. Combining
+all four changes cuts root sectors from 42 to 33 but adds
+88 MiB of local spill traffic per square. The best spill-free
+count is 36 sectors. No arm improved sectors, visits and
+spacing together without additional wait sites. Both
+disassemblers and an independent binary inspection agreed.
+
+The [dependency model](gfn_family_middle_pairs_waits.py)
+explains why the depth-zero pair still merits study. It
+reduces instructions from 1,286 to 1,279 and root sectors
+to 40, with 62 wait sites against 55. Six extra sites only
+cover shared memory. With root and data delays in [0,512],
+shared reads in [0,64] and source release and moves in
+[0,8], the modeled single-warp path saves at least nine
+units. Independent forward and backward calculations proved
+the uniform non-loss limit at 592 for both global delay caps.
+At (593,32,8,1) the new path loses one. The historical
+ordering of K, N and B allows both outcomes.
+
+Linked builds used 122.55 child CPU seconds on one temporary
+Linux core. Final native and dependency audits used 4.60 CPU
+/ 4.77 wall seconds on M4. The guest was removed. No GPU or
+paid compute and no new candidate tests. Retain 93,490.705158
+conditional T4-years at modeled delivery .500089126765061.
+Next target the lifetime of the stored inverse roots during
+the dot products and try to remove a repeated arithmetic
+operation along the same dependency paths.
