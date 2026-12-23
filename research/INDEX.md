@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>61 entries</summary>
+<summary>64 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -70,6 +70,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Four power sums identify the thirteen primes with every entry hidden
 - Exactly 21 lines let six primes change while keeping five sums
 - The original thirteen require 7, 13 and 53 in every minimum divisor test
+- The first two 13-prime lines that keep four totals and three pair sums but change the fifth
+- A wrapped 32-bit carry projection passes seven host fixtures
+- The simpler 15-bit controls beat the three wrapped carries
 
 </details>
 
