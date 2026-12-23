@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>111 entries</summary>
+<summary>112 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -120,6 +120,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - All seven shift-two crossings belong to the original
 - Four forward outputs need nine sums even across two lanes
 - The 13-prime crossing repeats four integers apart
+- Two byte conversions removed, but 16 columns still fall short
 
 </details>
 

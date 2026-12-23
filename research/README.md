@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,655 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,656 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 16:19:00 UTC |
+| Pattern research ledger | 2026-12-23 16:27:20 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Two byte conversions removed, but 16 columns still fall short | 3 | 5 | — |
 | 2026-12-23 | The 13-prime crossing repeats four integers apart | 0 | 3 | — |
 | 2026-12-23 | Four forward outputs need nine sums even across two lanes | 1 | 7 | — |
 | 2026-12-23 | All seven shift-two crossings belong to the original | 0 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Compiled five-field exchange loses against the best control | 1 | 3 | — |
 | 2026-12-23 | Five product tests reach the next matching line of thirteen primes | 1 | 3 | — |
 | 2026-12-23 | The 13 primes stay unique through 90,900,316,782 starts | 1 | 2 | — |
-| 2026-12-23 | Six fewer reductions in one proof square | 1 | 4 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 111 | 102 | 305 |
+| [2026-12-23](INDEX.md#2026-12-23) | 112 | 105 | 310 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
