@@ -306,6 +306,45 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### Six digits reveal the center
+
+**December 23, 2026.** Pick any subset of the original thirteen, starting at 14,933,623 with step 30,030. Add the cubes of the chosen primes. The last six digits always tell you whether the set contains **15,113,803**. Every other prime can be hidden by a switch that keeps even the full cube total. This concerns subsets of these thirteen known primes. [Try the six-digit test](https://lucronn.github.io/prime-grid/milestones/#center-prime)
+
+| Last six digits | One group of rows | Another with the same cube total |
+| --- | --- | --- |
+| 653488 | 1, 5, 8, 12 | 2, 3, 10, 11 |
+| 396728 | 2, 6, 9, 13 | 3, 4, 11, 12 |
+
+The first pair is symmetric about row 6½. In half steps the distances are 11 and 3 on one side of the equality, 9 and 7 on the other. Both squared sums are 130. Reflection cancels the odd powers around the midpoint, so the actual primes match in sums, squares and cubes. Moving both groups down one row gives the second pair. Together these switches touch every row except the seventh.
+
+The two patterns are exhaustive. For each one you can add any subset of the five unused rows to both sides. This gives **64 pairs**. The other **8,064 subsets** each have their own six-digit ending. With five digits, 408 endings admit sets both with and without row 7. For example, rows 2, 3, 7, 9 give 268338 and rows 1, 4, 5, 11 give 468338. Both end in 68338.
+
+**Why only those two patterns?** Number the positions 0 through 12. For two equal-sized selections with matching sums through cubes, put +1 on the first selection, −1 on the second and cancel common entries. Use these signs as coefficients of a polynomial P in position order. Matching powers gives a factor (1−X)⁴. Consequently P(−1) is divisible by 16 and has magnitude at most 13, so it vanishes. At a primitive cube root of unity, (1−X)⁴ is 9 times a unit. The three coefficient totals by residue modulo 3 must be congruent modulo 9. Their sum is zero and their absolute bounds are 5, 4 and 4, so each vanishes.
+
+Modulo 5 the five coefficient totals by residue are equal modulo 5. Indeed the first four moment equations on residues 0 through 4 have rank four, and the constant vector solves them. The absolute bounds are 3, 3, 3, 2 and 2. Any nonzero solution summing to zero must, up to sign, have two totals of 3 and three of −2. Each full positive class contributes at least 50 in squares about position 6. The two short negative classes contribute 26 combined, and the other negative class contributes at most 53. This rules out equality.
+
+Hence P is divisible by (1−X)(1−X²)(1−X³)(1−X⁵). This degree-eleven product has coefficients 1, −1, −1, 0, 1, 0, 0, 1, 0, −1, −1, 1. The quotient is at most linear, with both coefficients in {−1,0,1}. If both were nonzero their product with the polynomial would have a coefficient of magnitude two. That leaves precisely the two placements above, up to exchanging sides.
+
+**Six-digit check.** We computed the cube ending of every subset including the empty set. All 8,128 distinct triples of totals have different endings. A separate calculation covered every signed difference of two subsets. The least modulus of the cube total that determines center membership is 23,035. Recovering the three totals requires at least 91,653, which also works. Both tasks take 19 low binary digits. The six-digit and modulus thresholds depend on these specific primes. The two quartet identities apply to every nonconstant arithmetic progression of length thirteen when comparing equal-sized subsets.
+
+### Pin the thirteen primes
+
+**December 23, 2026.** Allow any set of thirteen distinct primes with the original sum, sum of squares and sum of cubes. **Six changes are necessary and sufficient.** Exactly 13 sets change six primes, including four that break the mirror symmetry. Another 23 change seven. [Pin primes and inspect each move](https://lucronn.github.io/prime-grid/milestones/#three-sum-swaps)
+
+| Original primes specified | Choices identifying the line | One alternative | Two alternatives |
+| ---: | ---: | ---: | ---: |
+| 6 | 1,608 | 102 | 6 |
+| 7 | 1,703 | 13 | 0 |
+| 8 | 1,287 | 0 | 0 |
+
+Fix the first three and last three primes. Two alternatives remain. Add the center prime to leave just one. Add row 8 and the original is the only possible answer. The pins specify membership anywhere in the set. Two pairs of seven-change solutions reuse the same seven new primes by switching exactly the quartets above.
+
+**Spacing.** Match removed and inserted primes in sorted order. The smallest possible largest move for six changes is 15,750, exceeding half a row by 735. For seven changes the minimum drops to 10,290. Exactly three seven-change swaps stay inside every original row. They all move rows 1, 5 and 7 and keep rows 10 and 13.
+
+**Verification.** Subtract the middle prime from every number. If the largest absolute offset is B, the other offsets must cancel a cube of magnitude B³ and each has magnitude at most B. Their squares therefore sum to at least B². This gives B² ≤ 91 × 30,030² without assuming any interval. With at most seven replacements, the new offsets must be multiples of 210. To check this for p = 2, 3, 5, 7, normalize offsets by the inverse of the center modulo p. Residue −1 is forbidden. List the multisets with zero first three moments modulo p. At 3 any nonzero class would give three or six copies of 1, impossible for cubes modulo 9. At 5 and 7 the only nonzero pattern consists of p copies of one residue a, with the rest zero. Summing 3ax²−2x³ gives pa³ modulo p², contradicting the square and cube sums.
+
+The bounds leave 724 new prime positions. One enumeration split the choices at residue classes modulo 11 and matched partial sums modulo 143, 143² and 143³. A second enumerated joint classes at 11 and 13 and solved the final pair using squares and cubes modulo 143². Both lists agreed exactly, and trial division verified the primes. These counts describe the original thirteen. They give no measured change in the cost of finding a 100-million-digit prime.
+
 ### The first four-sum swaps
 
 **December 23, 2026.** Two lines of 13 primes let us replace three pairs, keep each pair's sum, and match the totals of squares, cubes and fourth powers while changing the fifth powers. The first line by final term ends at **3,433,270,787**. On both lines six is the minimum number of changes needed to match four totals, even allowing arbitrary integer replacements. [Toggle the pairs and see their spacing](https://lucronn.github.io/prime-grid/milestones/#four-sum-swaps)

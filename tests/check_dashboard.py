@@ -337,6 +337,145 @@ def check_four_sum_swaps(page):
     page.set_viewport_size({"width": 1440, "height": 850})
 
 
+def check_three_sum_swaps(page):
+    page.click('.intro a[href="#three-sum-swaps"]')
+    expect(page.locator("#metric")).to_have_text("13")
+    pins = page.locator('.pin-board input[type="checkbox"]')
+    select = page.locator(".path-controls select")
+    status = page.locator(".swap-status")
+    same_row = page.get_by_role("checkbox", name="Same row")
+    clear = page.get_by_role("button", name="Clear pins")
+    original = set(THIRTEEN)
+
+    def checked_rows():
+        states = pins.evaluate_all("boxes => boxes.map(box => box.checked)")
+        return {i for i, checked in enumerate(states, 1) if checked}
+
+    def displayed():
+        cells = page.locator(".pin-board .replacement").all_text_contents()
+        values = [int(cell.replace(",", "")) for cell in cells]
+        assert cells == [f"{n:,}" for n in values]
+        line = frozenset(values)
+        assert len(values) == len(line) == 13
+        totals = page.locator(".power-totals dd").all_text_contents()
+        assert len(totals) == 8
+        for k in range(1, 5):
+            before, after = [sum(n**k for n in row) for row in (original, line)]
+            assert (before == after) == (k <= 3 or line == original)
+            assert totals[2*k-2:2*k] == [f"{before:,}", f"{after:,}"]
+        return line
+
+    def alternatives(count):
+        expect(select).to_be_enabled()
+        expect(select.locator("option")).to_have_count(count)
+        index = select.evaluate("el => el.selectedIndex")
+        current = displayed()
+        choices = []
+        for i in range(count):
+            select.select_option(index=i)
+            choices.append(displayed())
+        assert 0 <= index < count and current == choices[index]
+        assert len(set(choices)) == count
+        return set(choices)
+
+    expect(pins).to_have_count(13)
+    assert not checked_rows()
+    expect(same_row).not_to_be_checked()
+    expect(page.locator(".pin-board .original")).to_have_text([f"{n:,}" for n in THIRTEEN])
+    assert select.evaluate("el => el.selectedIndex") == 0
+    swaps = alternatives(36)
+    assert all(is_prime(n) for n in original.union(*swaps))
+    assert sorted(len(original - line) for line in swaps) == [6]*13 + [7]*23
+    expect(page.locator(".power-totals summary span")).to_have_text(
+        ["Equal", "Equal", "Equal", "Different"])
+
+    # A pinned prime means membership, regardless of the displayed row order.
+    pins.first.check()
+    assert alternatives(24) == {line for line in swaps if THIRTEEN[0] in line}
+    clear.click()
+    same_row.check()
+    nearby = {line for line in swaps
+              if all(abs(a-b) < 15_015 for a, b in zip(THIRTEEN, sorted(line), strict=True))}
+    assert alternatives(3) == nearby and all(len(original - line) == 7 for line in nearby)
+    pins.nth(2).check()
+    assert alternatives(2) == {line for line in nearby if THIRTEEN[2] in line}
+    clear.click()
+    expect(same_row).to_be_checked()
+    assert not checked_rows() and alternatives(3) == nearby
+
+    page.set_viewport_size({"width": 320, "height": 760})
+    page.get_by_role("button", name="Try six pins").click()
+    expect(same_row).not_to_be_checked()
+    assert checked_rows() == {1, 2, 3, 11, 12, 13}
+    keep = set(THIRTEEN[:3] + THIRTEEN[-3:])
+    expect(status).to_contain_text("6 pin")
+    expect(status).to_contain_text("2 alternatives")
+    assert alternatives(2) == {line for line in swaps if keep <= line}
+    page.locator(".power-totals summary").last.click()
+    expect(page.locator(".power-totals dd").last).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    pins.nth(6).check()
+    expect(status).to_contain_text("7 pin")
+    expect(status).to_contain_text("1 alternative")
+    assert alternatives(1) == {line for line in swaps if keep | {THIRTEEN[6]} <= line}
+    pins.nth(7).check()
+    expect(status).to_contain_text("8 pin")
+    expect(status).to_contain_text("Only the original")
+    expect(select).to_be_disabled()
+    assert displayed() == original
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    clear.click()
+    assert not checked_rows() and displayed() in swaps
+    expect(select).to_be_enabled()
+    expect(select.locator("option")).to_have_count(36)
+    page.set_viewport_size({"width": 1440, "height": 850})
+
+
+def check_center_prime(page):
+    page.click('.intro a[href="#center-prime"]')
+    expect(page.locator("#metric")).to_have_text("Row 7")
+    boxes = page.locator(".center-board input")
+    expect(boxes).to_have_count(13)
+    sums = {(): 0}
+    for i, prime in enumerate(THIRTEEN, 1):
+        sums.update({rows + (i,): total + prime**3 for rows, total in sums.items()})
+
+    def check(ending, verdict, selected=None):
+        expect(page.locator("#digits")).to_have_value(str(len(ending)))
+        expect(page.locator("#ending")).to_have_value(ending)
+        expect(page.locator(".center-verdict")).to_contain_text(verdict)
+        matches = [rows for rows, total in sums.items() if total % 10**len(ending) == int(ending)]
+        if selected is not None:
+            states = boxes.evaluate_all("boxes => boxes.map(box => box.checked)")
+            assert tuple(i for i, on in enumerate(states, 1) if on) == selected
+            assert selected in matches
+        bits = page.locator(".center-board label").evaluate_all("""labels => labels.map(label =>
+            Array.from(label.querySelectorAll('.match-bit'), bit => bit.dataset.state))""")
+        assert len(bits) == 13 and all(bit in ("on", "off") for row in bits for bit in row)
+        shown = [tuple(i for i, bit in enumerate(column, 1) if bit == "on")
+                 for column in zip(*bits, strict=True)]
+        assert sorted(shown) == sorted(matches)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    page.set_viewport_size({"width": 320, "height": 760})
+    check("653488", "Center absent", (1, 5, 8, 12))
+    boxes.nth(6).check()
+    check("686115", "Center present", (1, 5, 7, 8, 12))
+    page.get_by_role("button", name="Shift one row").click()
+    check("396728", "Center absent", (2, 6, 9, 13))
+    page.get_by_role("button", name="Five-digit tie").click()
+    check("68338", "Center undecided", (2, 3, 7, 9))
+    page.select_option("#digits", "6")
+    check("268338", "Center present", (2, 3, 7, 9))
+    page.fill("#ending", "468338")
+    check("468338", "Center absent", (1, 4, 5, 11))
+    page.fill("#ending", "000000")
+    check("000000", "Center absent", ())
+    page.fill("#ending", "000001")
+    check("000001", "No subset")
+    page.set_viewport_size({"width": 1440, "height": 850})
+
+
 def check_milestones(page):
     """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
@@ -351,6 +490,8 @@ def check_milestones(page):
     check_prime_paths(page)
     check_prime_swaps(page)
     check_four_sum_swaps(page)
+    check_three_sum_swaps(page)
+    check_center_prime(page)
     page.click('#events a[href="#shared-check"]')
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("288.85")

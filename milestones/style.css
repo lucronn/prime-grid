@@ -286,7 +286,8 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
 }
 .prime-key span + span::before { background: #80bdff; border-radius: 50% }
 .prime-row .prime.match, .prime-key .match::before { background: var(--gold); border-radius: 2px }
-.path-controls, .path-board, .power-totals, .swap-table, .swap-info, .swap-status, .swap-positions {
+.path-controls, .path-board, .power-totals, .swap-table, .swap-info, .swap-status, .swap-positions,
+.pin-board, .pin-filters {
   width: min(100%, 432px);
   margin-inline: auto;
   min-width: 0;
@@ -343,6 +344,106 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
 .swap-table input:not(:checked) + span { color: var(--gold) }
 .swap-table input:checked ~ span:last-child { color: var(--mint) }
 .swap-table .composite { text-decoration: line-through; color: #ffab99 }
+.center-study { width: min(100%, 410px); min-width: 0; margin: auto }
+.center-entry, .center-examples { display: flex; align-items: center; gap: 6px; justify-content: center }
+.center-examples button, .center-entry select, .center-entry input {
+  color: var(--ink);
+  background: #17273b;
+  border: 1px solid #425771;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.center-examples button:hover { border-color: var(--mint) }
+.center-entry { margin: 14px 0 7px }
+.center-entry input {
+  width: 8.5ch;
+  font: 600 22px var(--mono);
+  text-align: center;
+  letter-spacing: .08em;
+  padding: 5px 0 5px .08em;
+  color: var(--gold);
+  background: var(--bg);
+}
+.center-verdict { text-align: center; font-weight: 600; margin-bottom: 10px }
+.center-board label, .center-head {
+  display: grid;
+  grid-template-columns: 32px 36px 11ch 1fr;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font: 14px/1 var(--mono);
+  min-height: 27px;
+}
+.center-head { color: var(--muted) }
+.center-head span { font: 12px Inter, system-ui, sans-serif }
+.center-board label { cursor: pointer; color: var(--muted) }
+.center-board label:has(input:checked) { color: var(--ink) }
+.center-board label:hover { background: #1b2d45 }
+.center-board .middle { background: #22314b; box-shadow: inset 2px 0 var(--gold) }
+.center-board input { width: 17px; height: 17px; margin: auto; accent-color: var(--mint) }
+.match-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px }
+.match-bit { background: #182942; color: #8299b5; line-height: 24px }
+.match-bit[data-state=on] { background: var(--mint); color: var(--panel) }
+.match-bit:nth-child(even)[data-state=on] { background: var(--blue) }
+.match-bit.shared[data-state=on] { background: var(--gold) }
+.center-total {
+  margin: 14px 0 8px;
+  font: 13px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+@media (max-width: 435px) {
+  .center-examples { gap: 4px; flex-wrap: wrap }
+  .center-examples button { font-size: 12px; padding-inline: 5px }
+  .center-board label, .center-head {
+    grid-template-columns: 27px 27px 10ch 1fr;
+    font-size: 12px;
+    min-height: 30px;
+  }
+  .match-bit { line-height: 27px }
+  .center-total { font-size: 12px }
+}
+.pin-filters, .pin-filters label { display: flex; align-items: center; gap: 6px }
+.pin-filters { justify-content: space-between; font-size: 13px; flex-wrap: wrap }
+.pin-filters label { cursor: pointer; min-height: 32px; margin-right: auto }
+.pin-filters button {
+  background: transparent;
+  padding: 5px 8px;
+  border: 1px solid #425771;
+  border-radius: 6px;
+}
+.pin-filters button:hover:enabled { color: var(--mint); border-color: currentColor }
+.pin-board { font: 13px var(--mono); color: var(--muted) }
+.pin-board label, .pin-head {
+  display: grid;
+  grid-template-columns: 25px 10ch minmax(7ch, 1fr) 10ch;
+  align-items: center;
+  text-align: right;
+  column-gap: 10px;
+  min-height: 27px;
+}
+.pin-head span { font: 13px Inter, system-ui, sans-serif }
+.pin-head span:first-child, .pin-head span:nth-child(3) { text-align: center }
+.pin-board label { cursor: pointer; --move: var(--mint) }
+.pin-board label:hover { background: #1b2d45 }
+.pin-board label:has(:checked) { background: #203956; color: var(--ink) }
+.pin-board input, .pin-filters input { accent-color: var(--mint); width: 17px; height: 17px; margin: auto }
+.pin-board .crosses { --move: var(--gold) }
+.pin-board .changed .original { color: var(--ink) }
+.pin-board .changed .replacement, .pin-board .changed .pin-move { color: var(--move) }
+.pin-move { position: relative; text-align: center; padding-block: 2px 5px }
+.pin-move::before, .pin-move::after { content: ""; position: absolute; bottom: 1px; height: 3px }
+.pin-move::before { left: 50%; width: 1px; background: #7490aa }
+.pin-move::after { left: var(--start); width: var(--width); background: currentColor }
+@media (max-width: 435px) {
+  .path-controls:has([aria-label="Prime swap"]) select { font-size: 12px; padding-inline: 4px }
+  .pin-board { font-size: 11px }
+  .pin-board label, .pin-head { column-gap: 4px; min-height: 31px }
+  .pin-head span { font-size: 11px }
+  .pin-filters { font-size: 12px; gap: 4px }
+  .pin-filters button { padding-inline: 5px }
+}
 .path-board { font: 13px/1 var(--mono); text-align: right }
 .path-row, .path-letters {
   display: grid;

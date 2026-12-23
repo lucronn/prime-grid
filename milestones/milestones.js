@@ -19,6 +19,26 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "center-prime", date: "2026-12-23", kind: "Validation",
+    label: "Find the center prime", value: "6 digits",
+    headline: "Which prime can six digits reveal?",
+    metric: "Row 7", unit: "15,113,803 is the only prime you can always track",
+    chart: "Pick any primes or enter the end of their cube sum",
+    finding: "Among all 8,192 subsets of this line, the last six digits of the sum of cubes always tell you whether the middle prime is present. They identify 8,064 subsets outright. The remaining 128 form 64 pairs.",
+    limit: "Every pair swaps the same four rows or that pattern shifted down once. Both versions skip row 7. Try the five-digit tie. Two groups end in 68338 and only one includes the center.",
+    evidence: "six-digits-reveal-the-center", related: "three-sum-swaps", link: "Try replacing six primes",
+  },
+  {
+    id: "three-sum-swaps", date: "2026-12-23", kind: "Validation",
+    label: "Pin the 13 primes", value: "13 swaps",
+    headline: "The smallest swap that keeps three sums",
+    metric: "13", unit: "ways to replace exactly six of the original primes",
+    chart: "Pin the primes you want to keep",
+    finding: "Six is the fewest changes that preserve the sum, squares and cubes. Even the closest six-prime swap crosses a row boundary by 735. Allow seven changes and three swaps fit within the original rows.",
+    limit: "The list covers all swaps of six or seven primes, even beyond the original endpoints. With any eight primes pinned, the three totals identify the whole line. Try pinning the first and last three, then add the middle prime.",
+    evidence: "pin-the-thirteen-primes", related: "prime-paths", link: "Change all 13 primes",
+  },
+  {
     id: "four-sum-swaps", date: "2026-12-23", kind: "Validation",
     label: "Six primes, four sums", value: "2 lines",
     headline: "The fifth sum reveals the swap",
@@ -718,6 +738,260 @@ function powerComparison(chart, length, label) {
   return { totals, compare };
 }
 
+const savedLine = Array.from({ length: 13 }, (_, i) => 14933623 + 30030 * i);
+
+function drawCenterPrime(chart) {
+  const sums = [0n];
+  const byDigits = { 5: new Map(), 6: new Map() };
+  for (const prime of savedLine) {
+    const cube = BigInt(prime) ** 3n;
+    const size = sums.length;
+    for (let i = 0; i < size; i++) sums.push(sums[i] + cube);
+  }
+  function suffix(mask, length) {
+    return sums[mask].toString().padStart(length, "0").slice(-length);
+  }
+  sums.forEach((_, mask) => {
+    for (const length of [5, 6]) {
+      const key = suffix(mask, length);
+      const table = byDigits[length];
+      if (!table.has(key)) table.set(key, []);
+      table.get(key).push(mask);
+    }
+  });
+
+  const panel = add(chart, "div", undefined, "center-study");
+  const examples = add(panel, "div", undefined, "center-examples");
+  const entry = add(panel, "div", undefined, "center-entry");
+  const digits = add(entry, "select");
+  digits.id = "digits";
+  digits.setAttribute("aria-label", "Digits to match");
+  for (const n of [6, 5]) add(digits, "option", "Last " + n + " digits").value = n;
+  const ending = add(entry, "input");
+  ending.id = "ending";
+  ending.inputMode = "numeric";
+  ending.autocomplete = "off";
+  ending.setAttribute("aria-label", "Ending of the sum of cubes");
+  const verdict = add(panel, "p", undefined, "center-verdict");
+  const board = add(panel, "div", undefined, "center-board");
+  const head = add(board, "div", undefined, "center-head");
+  add(head, "span", "Pick");
+  add(head, "span", "Row");
+  add(head, "span", "Prime");
+  const columns = add(head, "span", undefined, "match-strip");
+  const rows = savedLine.map((prime, i) => {
+    const row = add(board, "label", undefined, i === 6 ? "middle" : "");
+    const pick = add(row, "input");
+    pick.type = "checkbox";
+    pick.setAttribute("aria-label", "Row " + (i + 1) + ", " + number(prime));
+    pick.onchange = () => showSelection(selected());
+    add(row, "span", i + 1);
+    add(row, "span", number(prime));
+    const strip = add(row, "span", undefined, "match-strip");
+    return { pick, strip };
+  });
+  const total = add(panel, "p", undefined, "center-total");
+  add(panel, "p", "Each column shows a matching subset. Gold marks the primes shared across columns.", "swap-info");
+
+  function selected() {
+    return rows.reduce((mask, { pick }, i) => pick.checked ? mask | (1 << i) : mask, 0);
+  }
+  function showMatches(mask) {
+    const matches = byDigits[digits.value].get(ending.value) || [];
+    const present = matches.filter(m => m & (1 << 6)).length;
+    const complete = ending.value.length === Number(digits.value);
+    let message = complete ? "No subset ends in these digits" : "Enter " + digits.value + " digits";
+    if (matches.length) {
+      if (present === 0) message = "Center absent";
+      else if (present === matches.length) message = "Center present";
+      else message = "Center undecided";
+      message += matches.length === 1 ? " · 1 match" : " · " + matches.length + " matches";
+    }
+    verdict.textContent = message;
+    columns.replaceChildren();
+    const ordered = matches.includes(mask) ? [mask, ...matches.filter(m => m !== mask)] : matches;
+    const chosen = ordered[0] ?? 0;
+    ordered.forEach((_, j) => add(columns, "span", "ABCD"[j]));
+    rows.forEach(({ pick, strip }, i) => {
+      const bit = 1 << i;
+      pick.checked = Boolean(chosen & bit);
+      strip.replaceChildren();
+      const shared = ordered.length > 1 && ordered.every(m => m & bit);
+      ordered.forEach((m, j) => {
+        const on = Boolean(m & bit);
+        const mark = add(strip, "span", on ? "●" : "·", "match-bit");
+        mark.dataset.state = on ? "on" : "off";
+        mark.classList.toggle("shared", shared);
+        mark.setAttribute("aria-label", "ABCD"[j] + (on ? " present" : " absent"));
+      });
+    });
+    total.textContent = matches.length ? "Cube sum of A  " + number(sums[chosen]) : "";
+  }
+  function showSelection(mask) {
+    ending.maxLength = Number(digits.value);
+    ending.value = suffix(mask, ending.maxLength);
+    showMatches(mask);
+  }
+  function example(length, indices) {
+    digits.value = length;
+    showSelection(indices.reduce((mask, i) => mask | (1 << (i - 1)), 0));
+  }
+  const first = () => example(6, [1, 5, 8, 12]);
+  add(examples, "button", "First split").onclick = first;
+  add(examples, "button", "Shift one row").onclick = () => example(6, [2, 6, 9, 13]);
+  add(examples, "button", "Five-digit tie").onclick = () => example(5, [2, 3, 7, 9]);
+  ending.oninput = () => {
+    ending.value = ending.value.replace(/[^0-9]/g, "");
+    showMatches(selected());
+  };
+  digits.onchange = () => showSelection(selected());
+  first();
+}
+
+// Each record gives the one-based rows removed and the sorted primes
+// inserted. Match the two sorted lists to minimize the largest move.
+const threeSumSwaps = [
+  [[4, 5, 6, 8, 9, 10], [15020143, 15069493, 15070333, 15157273, 15158113, 15207463]],
+  [[5, 6, 7, 10, 11, 12], [15040303, 15100993, 15122623, 15195073, 15216703, 15277393]],
+  [[1, 2, 3, 4, 5, 6], [14930893, 14980453, 14980663, 15015523, 15072223, 15072433]],
+  [[2, 3, 5, 10, 12, 13], [14968273, 14979823, 15072223, 15185413, 15277813, 15289363]],
+  [[2, 4, 5, 8, 9, 10], [14968273, 15007543, 15072223, 15129973, 15185413, 15199273]],
+  [[4, 5, 6, 7, 8, 9], [15016363, 15074953, 15075793, 15121783, 15122623, 15181213]],
+  [[2, 4, 6, 7, 9, 11], [14980033, 14999143, 15077893, 15132283, 15174493, 15228883]],
+  [[5, 7, 8, 9, 10, 12], [15075163, 15081043, 15143203, 15174493, 15236653, 15242533]],
+  [[4, 5, 6, 9, 10, 11], [15001873, 15091543, 15094063, 15163573, 15166093, 15255763]],
+  [[1, 2, 5, 6, 9, 10], [14917873, 15010273, 15010903, 15126613, 15127243, 15219643]],
+  [[3, 4, 5, 9, 10, 11], [14991793, 15007963, 15105823, 15121783, 15219643, 15235813]],
+  [[2, 4, 5, 11, 12, 13], [14967223, 14982553, 15149503, 15181213, 15219643, 15332833]],
+  [[1, 2, 3, 11, 12, 13], [14874403, 15003973, 15105823, 15121783, 15223633, 15353203]],
+  [[1, 3, 5, 7, 9, 11, 12], [14930263, 14998303, 15059203, 15103723, 15181843, 15223633, 15269623]],
+  [[1, 2, 4, 5, 6, 7, 8], [14936563, 14957353, 15034633, 15051853, 15072223, 15122623, 15140893]],
+  [[1, 2, 4, 5, 7, 8, 11], [14930263, 14965543, 15029383, 15051853, 15122623, 15129973, 15236653]],
+  [[5, 6, 7, 9, 10, 11, 12], [15040303, 15098053, 15129973, 15165673, 15196543, 15219643, 15276763]],
+  [[2, 3, 5, 10, 11, 12, 13], [14969323, 14989063, 15051013, 15195073, 15252823, 15272773, 15276763]],
+  [[2, 3, 4, 7, 10, 11, 12], [14979823, 14994313, 14999143, 15118633, 15217753, 15230353, 15256603]],
+  [[2, 5, 8, 9, 10, 11, 13], [14957353, 15081043, 15118633, 15177223, 15190033, 15253243, 15289363]],
+  [[2, 6, 7, 8, 9, 10, 13], [14974783, 15051853, 15124093, 15155383, 15157273, 15236653, 15276763]],
+  [[3, 4, 5, 8, 9, 12, 13], [14985283, 15016363, 15083983, 15132283, 15185413, 15230353, 15313093]],
+  [[1, 3, 6, 8, 10, 11, 13], [14943703, 14971213, 15100153, 15181843, 15185413, 15196543, 15307843]],
+  [[2, 3, 5, 6, 7, 8, 11], [14954833, 15010903, 15072223, 15074953, 15075793, 15168823, 15228883]],
+  [[1, 6, 7, 8, 9, 11, 12], [14943703, 15048073, 15105823, 15186883, 15199273, 15207253, 15255763]],
+  [[1, 4, 5, 8, 9, 12, 13], [14918083, 15051013, 15083983, 15099943, 15185413, 15230353, 15317923]],
+  [[3, 4, 7, 8, 10, 11, 12], [14974783, 15051853, 15124093, 15155383, 15157273, 15236653, 15276763]],
+  [[4, 5, 6, 8, 9, 12, 13], [15010903, 15051013, 15130393, 15132283, 15163573, 15235813, 15312883]],
+  [[1, 2, 3, 8, 10, 11, 12], [14931523, 14944753, 15040933, 15099943, 15222373, 15244003, 15253033]],
+  [[3, 6, 9, 10, 11, 12, 13], [14978563, 15136063, 15177013, 15177223, 15223633, 15231613, 15322963]],
+  [[2, 5, 6, 8, 9, 11, 12], [14996203, 14998303, 15100993, 15132913, 15215023, 15222373, 15250933]],
+  [[2, 3, 7, 8, 10, 11, 12], [14948113, 15046813, 15051853, 15180163, 15207883, 15212713, 15269203]],
+  [[2, 3, 4, 9, 10, 11, 13], [14918083, 15051013, 15083983, 15099943, 15185413, 15230353, 15317923]],
+  [[1, 2, 3, 6, 9, 12, 13], [14876503, 15014473, 15060043, 15093643, 15130393, 15184993, 15346483]],
+  [[1, 4, 5, 6, 11, 12, 13], [14966383, 14979823, 15020143, 15163573, 15195073, 15256603, 15305113]],
+  [[2, 3, 4, 10, 11, 12, 13], [14920603, 15006283, 15135853, 15152233, 15199273, 15216493, 15346063]],
+];
+
+function drawThreeSumSwaps(chart) {
+  const line = savedLine;
+  const step = line[1] - line[0];
+  const original = powerSums(line, 4);
+  const swaps = threeSumSwaps.map(([removed, inserted], index) => {
+    const values = line.slice();
+    removed.forEach((row, i) => { values[row - 1] = inserted[i]; });
+    const maxMove = Math.max(...values.map((x, i) => Math.abs(x - line[i])));
+    return { index, values, maxMove, size: removed.length };
+  });
+  const controls = add(chart, "div", undefined, "path-controls");
+  const select = add(controls, "select");
+  select.setAttribute("aria-label", "Prime swap");
+  const previous = add(controls, "button", "←");
+  const next = add(controls, "button", "→");
+  previous.setAttribute("aria-label", "Previous swap");
+  next.setAttribute("aria-label", "Next swap");
+  const filters = add(chart, "div", undefined, "pin-filters");
+  const label = add(filters, "label");
+  const sameRow = add(label, "input");
+  sameRow.type = "checkbox";
+  label.append("Same row");
+  label.title = "Keep each move below 15,015, half the distance between rows";
+  const preset = add(filters, "button", "Try six pins");
+  const clear = add(filters, "button", "Clear pins");
+  const status = add(chart, "p", undefined, "swap-status");
+  const board = add(chart, "div", undefined, "pin-board");
+  const header = add(board, "div", undefined, "pin-head");
+  for (const text of ["Pin", "Original", "Move", "New set"]) add(header, "span", text);
+  const rows = line.map((x, i) => {
+    const row = add(board, "label");
+    const pin = add(row, "input");
+    pin.type = "checkbox";
+    pin.setAttribute("aria-label", "Keep row " + (i + 1) + ", " + number(x));
+    pin.onchange = filter;
+    add(row, "span", number(x), "original");
+    const move = add(row, "span", undefined, "pin-move");
+    const replacement = add(row, "span", undefined, "replacement");
+    return { row, pin, move, replacement };
+  });
+  add(chart, "p", "Gold moves cross the 15,015 half-step. Mint moves stay in the same row.", "swap-info");
+  const { compare } = powerComparison(chart, 4, "Selected set");
+
+  function show() {
+    const swap = swaps[select.value];
+    const values = swap ? swap.values : line;
+    const scale = Math.max(step / 2, swap?.maxMove || 0);
+    rows.forEach(({ row, move, replacement }, i) => {
+      const delta = values[i] - line[i];
+      replacement.textContent = number(values[i]);
+      row.classList.toggle("changed", delta !== 0);
+      row.classList.toggle("crosses", Math.abs(delta) >= step / 2);
+      move.textContent = delta ? (delta > 0 ? "+" : "−") + number(Math.abs(delta)) : "·";
+      move.style.setProperty("--width", (50 * Math.abs(delta) / scale) + "%");
+      move.style.setProperty("--start", (50 + 50 * Math.min(0, delta) / scale) + "%");
+    });
+    compare(original, powerSums(values, 4));
+  }
+
+  function filter() {
+    const current = select.value;
+    const count = rows.filter(({ pin }) => pin.checked).length;
+    const matches = swaps.filter(({ values, maxMove }) =>
+      (!sameRow.checked || maxMove < step / 2) &&
+      rows.every(({ pin }, i) => !pin.checked || values[i] === line[i]));
+    select.replaceChildren();
+    for (const { index, size, maxMove } of matches) {
+      const text = (index + 1) + ". Move " + size + " · ≤" + number(maxMove);
+      add(select, "option", text).value = index;
+    }
+    if (matches.some(s => String(s.index) === current)) select.value = current;
+    if (!matches.length) add(select, "option", "Original line").value = "";
+    select.disabled = !matches.length;
+    previous.disabled = next.disabled = matches.length < 2;
+    clear.disabled = !count;
+    const result = matches.length === 1 ? "1 alternative" : matches.length + " alternatives";
+    const message = matches.length ? result : (count >= 6 ? "Only the original" : "No matching swaps");
+    status.textContent = count + " pinned · " + message +
+      (count < 6 ? " with 6 or 7 changes" : "") + (sameRow.checked ? " within rows" : "");
+    show();
+  }
+
+  function cycle(direction) {
+    const count = select.options.length;
+    select.selectedIndex = (select.selectedIndex + direction + count) % count;
+    show();
+  }
+  previous.onclick = () => cycle(-1);
+  next.onclick = () => cycle(1);
+  select.onchange = show;
+  sameRow.onchange = filter;
+  preset.onclick = () => {
+    sameRow.checked = false;
+    rows.forEach(({ pin }, i) => { pin.checked = i < 3 || i >= 10; });
+    filter();
+  };
+  clear.onclick = () => {
+    rows.forEach(({ pin }) => { pin.checked = false; });
+    filter();
+  };
+  filter();
+}
+
 function fiveSumSwaps() {
   // Start, step, zero-based pivot, old distances in steps, new distances in integers.
   // In each triple the largest distance equals the sum of the smaller two.
@@ -994,6 +1268,14 @@ function drawChart(item) {
   const chart = byId("chart");
   chart.replaceChildren();
   byId("square-choices").hidden = !item.center;
+  if (item.id === "center-prime") {
+    drawCenterPrime(chart);
+    return;
+  }
+  if (item.id === "three-sum-swaps") {
+    drawThreeSumSwaps(chart);
+    return;
+  }
   if (item.id === "prime-swaps" || item.id === "four-sum-swaps") {
     drawPrimeSwaps(chart, item.id === "four-sum-swaps");
     return;
