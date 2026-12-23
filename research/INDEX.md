@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>54 entries</summary>
+<summary>56 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -63,6 +63,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Research note
 - Any 21 identify the orientation, one moved dot can hide all 13
 - Any two original primes, thirteen matching lines
+- Four intermediate image transfers removed in the host replay
+- All thirteen original primes on 178 magic squares
 
 </details>
 
