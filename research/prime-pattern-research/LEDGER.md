@@ -107128,3 +107128,31 @@ Next test whether one can eliminate a repeated load or
 arithmetic operation across whole layers of the measured
 middle transform. Compare against its physical instruction
 and sector counts before considering a device run.
+
+## 2026-12-23 · Does GRH shorten the Mersenne primality test?
+
+[Derivation, sources and replay](mersenne_miller_depth.md)
+
+Grant GRH for Dirichlet L-functions. The classical cutoff
+2(ln N)² bounds a witness base. For N = 2^p − 1 with odd
+prime p, a coprime base passes exactly when raising it to
+2^(p−1) gives the original base up to sign modulo N. This
+takes p−1 squarings. An ordinary multiplication chain needs
+at least this depth since the largest possible exponent
+doubles in each layer. At p = 334,424,399 the cutoff is
+107,467,421,362,718,841. One shifted Miller power takes
+334,424,398 squares. Lucas–Lehmer gives an unconditional
+verdict in 334,424,397 square-minus-two steps.
+
+The [small replay](mersenne_miller_depth.py) checked 17,140
+base and exponent pairs across all 30 odd prime exponents
+through 127. Base 2 always passes by Fermat's little theorem
+applied to p. Base 3 caught all 19 composites in this sample.
+Independent FLINT and Arb checks agreed on the outcomes
+and cutoff. Combined cost 0.52 CPU / 0.66 wall seconds on
+an Apple M4. No target test, GPU work or paid compute.
+
+Retire the claimed depth reduction. Keep 93,490.705158
+conditional T4-years at modeled delivery .500089126765061.
+The next arithmetic test concerns repeated loads in the
+measured middle transform.
