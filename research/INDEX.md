@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>95 entries</summary>
+<summary>96 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -104,6 +104,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Seven visible primes can recover all 156 square answers
 - A range failure for the sixteen-field ternary power
 - Two composites reproduce every product answer of the thirteen primes
+- Tighter cubic range and a one-word correction on the prize grid
 
 </details>
 
