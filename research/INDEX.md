@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>78 entries</summary>
+<summary>80 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -87,6 +87,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Retry correction and a 0.185% yield margin
 - The two half scans cancel exactly in the linked count
 - Three primes left, three right, and twelve reused
+- Which reflections can remove a prize-grid lookup?
+- Three steps are necessary to share more than nine
 
 </details>
 
