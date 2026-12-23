@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>109 entries</summary>
+<summary>110 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -118,6 +118,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Second center at 232,600,229 with two moves of 38
 - Four sums cannot serve two staged transform outputs
 - All seven shift-two crossings belong to the original
+- Four forward outputs need nine sums even across two lanes
 
 </details>
 
