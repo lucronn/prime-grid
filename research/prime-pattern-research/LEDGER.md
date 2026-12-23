@@ -107052,3 +107052,38 @@ and all deeper target outcomes sealed. Next derive the retention
 fraction that minimizes the independent evidence needed for a
 useful campaign saving, including the cost of buying lower-ranked
 survivors when the selected group is too small.
+
+## 2026-12-23 · How many prime reports would justify a cheaper search?
+
+[Protocol, proof, estimates and replay](gfn_discovery_history_retention.md)
+
+The [prospective design](gfn_discovery_history_retention.py)
+bounds delivery from a conditional share of total discovery
+probability in the highest ranked fraction, with random order
+inside both groups. The actual integer group size incurs no
+additional rounding charge under this assumption. For a score
+with two constant rank densities, simulation from their
+intersection bounds randomized power at every fraction.
+Exponential spacings reduce each deterministic sample size
+to two adjacent cutoffs for continuous choice of fraction.
+
+For a hypothetical top density 1.10 and tail density .50,
+supporting the 5% budget requires 20,040 independent positive
+reports at the old 80% quota, or 1,266 hits in 1,390 reports
+at a prespecified fraction .83331003. The study needs 14.42
+times fewer reports. Mixing 10% uniform draws into that
+alternative raises the minimum to 3,707 and makes the 80%
+quota insufficient. Power .80, one-sided size below .025.
+
+The [independent replay](gfn_discovery_history_retention_check.py)
+checked 10,142 heterogeneous prefixes, 3,120 random-pool cases,
+2,130 small cutoffs, 21 minima and 11 infeasible scenarios.
+Design used 5.71 CPU / 5.86 wall seconds and replay used
+2.51 CPU / 2.59 wall seconds on M4. No paid compute, GPU
+work or new full tests. Reserved outcomes stayed sealed.
+
+No score has demonstrated the assumed yield on the target
+pool. Keep 93,490.705158 conditional T4-years at modeled
+delivery .500089126765061. Next quantify tolerance to
+variation in the selected share across survivor pools and
+unequal reporting of retained versus omitted primes.
