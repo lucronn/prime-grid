@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,592 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,594 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 09:45:00 UTC |
+| Pattern research ledger | 2026-12-23 10:01:17 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Linked 116-cut screen and the three rotated fields | 1 | 1 | — |
+| 2026-12-23 | Fifty diagonal counts recover the square, row step and orientation | 1 | 4 | — |
 | 2026-12-23 | Three starting primes rebuild the entire 35-prime square | 1 | 6 | — |
 | 2026-12-23 | A ten-barrier kernel for the 116-cut square grid | 1 | 5 | — |
 | 2026-12-23 | Two primes generate exactly the original thirteen | 1 | 6 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Four paths with identical sums through cubes on the saved thirteen | 1 | 4 | — |
 | 2026-12-23 | The nearest mirrored paths agreeing through cubes reach 20,436 | 1 | 2 | — |
 | 2026-12-23 | One equal-square pair among 23,868 mirrored paths on the thirteen | 1 | 4 | — |
-| 2026-12-23 | Square family independently screened through 40 bits | 2 | 0 | — |
-| 2026-12-23 | Any three of the thirteen primes make the fourth sum decisive | 1 | 4 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 48 | 47 | 134 |
+| [2026-12-23](INDEX.md#2026-12-23) | 50 | 49 | 139 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
