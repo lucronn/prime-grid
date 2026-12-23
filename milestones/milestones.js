@@ -19,6 +19,16 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "prime-swaps", date: "2026-12-23", kind: "Validation",
+    label: "Six-prime swaps", value: "21 lines",
+    headline: "Swap six primes and keep five sums",
+    metric: "21/596", unit: "prime lines allow this swap",
+    chart: "Choose a line and toggle its mirrored pairs",
+    finding: "All 21 swaps move three pairs around a shared prime. Each pair keeps its sum. Together the three pairs also keep the sums of squares, cubes, fourth powers and fifth powers. The sixth sum changes.",
+    limit: "The scan covers every 13-term prime progression ending by 536,838,145. On the original line starting at 14,933,623, the same move as in the first example gives two multiples of 17.",
+    evidence: "six-prime-swaps", related: "prime-paths", link: "Try the original four sums",
+  },
+  {
     id: "prime-paths", date: "2026-12-23", kind: "Validation",
     label: "13 primes, four sums", value: "79 paths",
     headline: "Can you recover the 13 primes?",
@@ -666,6 +676,133 @@ function drawPrimeSquare(chart, item) {
   if (item.mirrors) drawMirrors(chart, item, square, key, others);
 }
 
+function powerSums(values, length) {
+  return Array.from({ length }, (_, i) =>
+    values.reduce((sum, value) => sum + BigInt(value) ** BigInt(i + 1), 0n)
+  );
+}
+
+function powerComparison(chart, length, label) {
+  const totals = add(chart, "div", undefined, "power-totals");
+  const labels = ["Sum", "Squares", "Cubes", "Fourth powers", "Fifth powers", "Sixth powers"];
+  const rows = labels.slice(0, length).map(name => {
+    const row = add(totals, "details");
+    const summary = add(row, "summary", name);
+    const verdict = add(summary, "span");
+    const values = add(row, "dl");
+    add(values, "dt", "Original");
+    const target = add(values, "dd");
+    add(values, "dt", label);
+    const chosen = add(values, "dd");
+    return { verdict, target, chosen };
+  });
+  function compare(original, sums) {
+    rows.forEach(({ verdict, target, chosen }, i) => {
+      const same = original[i] === sums[i];
+      verdict.textContent = same ? "Equal" : "Different";
+      verdict.classList.toggle("equal", same);
+      target.textContent = number(original[i]);
+      chosen.textContent = number(sums[i]);
+    });
+  }
+  return { totals, compare };
+}
+
+function drawPrimeSwaps(chart) {
+  // Start, step, zero-based pivot, old distances in steps, new distances in integers.
+  // In each triple the largest distance equals the sum of the smaller two.
+  const lines = [
+    [17746277, 6726720, 9, 1, 2, 3104640, 16040640],
+    [14933623, 30030, 9, 1, 2, 13860, 71610],
+    [4907417, 36156120, 5, 1, 2, 16687440, 86218440],
+    [13613893, 5045040, 8, 1, 2, 7595280, 7817040],
+    [14489177, 7777770, 7, 1, 2, 1519980, 19775910],
+    [17727559, 12102090, 9, 1, 2, 14751660, 21984270],
+    [19442993, 33213180, 5, 1, 4, 14391300, 144495120],
+    [29655217, 34204170, 5, 1, 4, 52621800, 123661230],
+    [52553287, 570570, 6, 1, 3, 1081080, 1291290],
+    [60913409, 16126110, 4, 1, 2, 11164230, 35973630],
+    [68861381, 6516510, 7, 1, 4, 16606590, 17867850],
+    [82567777, 35375340, 6, 1, 4, 66449460, 118327440],
+    [104785423, 28888860, 5, 1, 4, 15638700, 123871440],
+    [117815669, 24174150, 5, 2, 3, 27361950, 88992750],
+    [119180561, 27447420, 3, 1, 2, 20060040, 60480420],
+    [139756879, 17927910, 5, 1, 2, 963270, 46943820],
+    [166284761, 21681660, 7, 1, 2, 30810780, 35375340],
+    [168458803, 15975960, 6, 1, 4, 3363360, 71471400],
+    [173191091, 22912890, 5, 1, 3, 4834830, 80090010],
+    [184434763, 15975960, 5, 1, 4, 3363360, 71471400],
+    [201410707, 12942930, 5, 1, 4, 24890250, 42811230],
+    [262165417, 16786770, 9, 1, 2, 5795790, 41231190],
+  ];
+  const controls = add(chart, "div", undefined, "path-controls");
+  const select = add(controls, "select");
+  select.setAttribute("aria-label", "Line starting at");
+  for (const [first] of lines) {
+    const label = first === 14933623 ? "Original · " : "Start · ";
+    add(select, "option", label + number(first)).value = first;
+  }
+  const info = add(chart, "p", undefined, "swap-info");
+  const table = add(chart, "div", undefined, "swap-table");
+  const status = add(chart, "p", undefined, "swap-status");
+  const { compare } = powerComparison(chart, 6, "With selected swaps");
+  function choose() {
+    const [first, step, pivot, a, b, u, v] = lines[select.selectedIndex];
+    const line = Array.from({ length: 13 }, (_, i) => first + i * step);
+    const center = line[pivot];
+    const original = powerSums(line, 6);
+    info.textContent = "Step " + number(step) + " · Mirror point " + number(center);
+    table.replaceChildren();
+    const header = add(table, "div", undefined, "swap-head");
+    for (const name of ["Swap", "Original pair", "New pair"]) add(header, "span", name);
+    const distances = [u, v, u + v];
+    const pairs = [a, b, a + b].map((offset, i) => {
+      const row = add(table, "label");
+      const box = add(row, "input");
+      box.type = "checkbox";
+      box.checked = true;
+      box.setAttribute("aria-label", "Swap pair " + (i + 1));
+      const indexes = [pivot - offset, pivot + offset];
+      const values = [center - distances[i], center + distances[i]];
+      const before = add(row, "span");
+      const after = add(row, "span");
+      for (const j of indexes) add(before, "span", number(line[j]));
+      for (const value of values) {
+        const cell = add(after, "span", number(value));
+        const factor = leastFactor(value);
+        if (factor !== value) {
+          cell.className = "composite";
+          cell.title = number(value) + " = " + factor + " × " + number(value / factor);
+        }
+      }
+      box.onchange = update;
+      return { box, indexes, values };
+    });
+    function update() {
+      const changed = line.slice();
+      for (const { box, indexes, values } of pairs) {
+        if (box.checked) indexes.forEach((index, i) => { changed[index] = values[i]; });
+      }
+      const count = changed.filter(x => leastFactor(x) === x).length;
+      const moved = changed.filter((x, i) => x !== line[i]).length;
+      status.textContent = moved + " changed · " + count + " primes" +
+        (table.querySelector(".composite") ? " · Crossed out = divisible by 17" : "");
+      compare(original, powerSums(changed, 6));
+    }
+    update();
+  }
+  select.onchange = choose;
+  for (const [name, arrow, direction] of [["Previous line", "←", -1], ["Next line", "→", 1]]) {
+    const button = add(controls, "button", arrow);
+    button.setAttribute("aria-label", name);
+    button.onclick = () => {
+      select.selectedIndex = (select.selectedIndex + direction + lines.length) % lines.length;
+      choose();
+    };
+  }
+  choose();
+}
+
 function drawPrimePaths(chart) {
   // Each row lists the prime in the original progression followed by
   // twelve other primes less than half a step away.
@@ -715,19 +852,7 @@ function drawPrimePaths(chart) {
   const board = add(chart, "div", undefined, "path-board");
   const header = add(board, "div", undefined, "path-letters");
   const path = [...mixed[0]];
-  const totals = add(chart, "div", undefined, "power-totals");
-  const labels = ["Sum", "Squares", "Cubes", "Fourth powers"];
-  const details = labels.map(label => {
-    const row = add(totals, "details");
-    const summary = add(row, "summary", label);
-    const verdict = add(summary, "span");
-    const values = add(row, "dl");
-    add(values, "dt", "Original");
-    const target = add(values, "dd");
-    add(values, "dt", "Your path");
-    const chosen = add(values, "dd");
-    return { verdict, target, chosen };
-  });
+  const { totals, compare } = powerComparison(chart, 4, "Your path");
   const remainder = add(totals.lastElementChild, "p", undefined, "path-remainder");
 
   function choose(value) {
@@ -777,12 +902,7 @@ function drawPrimePaths(chart) {
     });
     return { buttons, label: add(row, "span") };
   });
-  function powers(values) {
-    return labels.map((_, i) =>
-      values.reduce((sum, prime) => sum + BigInt(prime) ** BigInt(i + 1), 0n)
-    );
-  }
-  const original = powers(grid.map(row => row[0]));
+  const original = powerSums(grid.map(row => row[0]), 4);
   function update() {
     const code = path.join("");
     select.value = columns.includes(code) || mixed.includes(code) ? code : "";
@@ -796,18 +916,11 @@ function drawPrimePaths(chart) {
       label.textContent = number(grid[r][col]);
       return grid[r][col];
     });
-    const sums = powers(values);
+    const sums = powerSums(values, 4);
     remainder.textContent = "Remainders after division by 7 · Original " + original[3] % 7n +
       " · Your path " + sums[3] % 7n;
-    let matches = 0;
-    details.forEach(({ verdict, target, chosen }, i) => {
-      const same = original[i] === sums[i];
-      matches += Number(same);
-      verdict.textContent = same ? "Equal" : "Different";
-      verdict.classList.toggle("equal", same);
-      target.textContent = number(original[i]);
-      chosen.textContent = number(sums[i]);
-    });
+    compare(original, sums);
+    const matches = sums.filter((sum, i) => sum === original[i]).length;
     byId("metric").textContent = matches + "/4";
     byId("unit").textContent = matches === 1 ? "sum matches the original line" : "sums match the original line";
   }
@@ -819,6 +932,10 @@ function drawChart(item) {
   const chart = byId("chart");
   chart.replaceChildren();
   byId("square-choices").hidden = !item.center;
+  if (item.id === "prime-swaps") {
+    drawPrimeSwaps(chart);
+    return;
+  }
   if (item.id === "prime-paths") {
     drawPrimePaths(chart);
     return;

@@ -306,6 +306,28 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### Six-prime swaps
+
+**December 23, 2026.** Exactly 21 of the 596 lines let you replace six primes, keep seven, and preserve the sums of powers one through five. Every successful swap moves three pairs around one prime. Two overlapping lines share a swap, giving 20 distinct sets of six new primes. The census includes every increasing 13-term prime progression ending by 536,838,145. The replacement primes can lie anywhere. [Try all 21 swaps](https://lucronn.github.io/prime-grid/milestones/#prime-swaps)
+
+Start at **17,746,277** and take steps of **6,726,720**. The tenth prime, **78,286,757**, stays fixed. Measure distances from it in units of 517,440, one thirteenth of a step. Replace the pairs at distances 13, 26 and 39 with pairs at 6, 31 and 37. In both triples the first two distances add to the third. The identity behind the swap is
+
+~~~text
+13² + 13 × 26 + 26² = 1,183 = 6² + 6 × 31 + 31².
+~~~
+
+For any distances u, v and u + v, put Q = u² + uv + v². Taking both signs gives square sum 4Q and fourth-power sum 4Q². The centered odd powers cancel in pairs. Expanding each power after adding the fixed prime shows that the first five ordinary totals agree too.
+
+**Why the original line behaves differently.** Make that same move about the tenth prime on the line starting at 14,933,623. The five sums still agree, but 15,118,423 and 15,275,503 are divisible by 17. Choose the second line in the viewer to see the two failures. The earlier four-sum test proves that this particular line can be recovered even when all thirteen entries are hidden.
+
+**How we checked every shape.** Cancel the seven shared primes. In row units, write F(X) for the monic polynomial with the six removed row numbers as roots. Newton’s identities force the six inserted positions to have polynomial F(X) − C. Its roots share a reduced denominator d that divides the step. Every prime dividing d is 1 modulo 6. The 1,489 possible step multiples of 30,030 give 577 possible denominators, including one.
+
+Translation and reflection reduce the 1,716 ways to choose six rows to 416 shapes. For the 376 asymmetric shapes we paired roots modulo cubes of prime powers dividing d. Only one candidate pair in lowest terms survived. Its polynomial had just two rational roots. A separate calculation used polynomial splitting modulo primes through 113, then checked the one remaining shape by enumerating 2,402 triples. Both searches excluded every asymmetric swap.
+
+For the 40 symmetric shapes the roots come in opposite pairs. The product (a+b+c)(−a+b+c)(a−b+c)(a+b−c) is fixed by the square and fourth sums of the distances. When this product is nonzero, take each prime power dividing the denominator in turn. Its fourth power must divide a single factor after scaling to integers. Two searches excluded all 34 shapes with nonzero product. The other six have a+b=c. Enumerating their equal-Q distances and checking the actual primes gives the 21 swaps above.
+
+**If only four totals must match**, changing five entries is impossible on every one of the 596 lines, even with integer replacements. For six changes we found 4,590 rational swaps with prime denominator through 1,489. Just ten change the fifth total, all translations or reflections of one pattern. In units of one seventh of a step it replaces 0, 7, 14, 28, 49 and 56 with 1, 4, 20, 23, 52 and 54. In all 5,960 placements on the recorded lines, at least one inserted number was composite. The general four-total question for six changes with composite denominator remains open.
+
 ### Four sums of thirteen primes
 
 **December 23, 2026.** You can change every one of the 13 primes and keep the same sum, sum of squares and sum of cubes. On the board below we did that twelve times, using a fresh set of primes each time. All 169 primes are distinct. Column A starts at 14,933,623 and advances by 30,030. Each replacement stays within 14,610 of the original prime in its row. [Try the 79 matching paths](https://lucronn.github.io/prime-grid/milestones/#prime-paths)

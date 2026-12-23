@@ -286,7 +286,7 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
 }
 .prime-key span + span::before { background: #80bdff; border-radius: 50% }
 .prime-row .prime.match, .prime-key .match::before { background: var(--gold); border-radius: 2px }
-.path-controls, .path-board, .power-totals {
+.path-controls, .path-board, .power-totals, .swap-table, .swap-info, .swap-status {
   width: min(100%, 432px);
   margin-inline: auto;
   min-width: 0;
@@ -301,6 +301,29 @@ figcaption { display: flex; justify-content: space-between; align-items: center;
 }
 .path-controls select { flex: 1; min-width: 0; font-size: 14px }
 .path-controls button { width: 40px; font-size: 20px; line-height: 1 }
+.swap-info, .swap-status, .swap-head { font-size: 13px; color: var(--muted) }
+.swap-info, .swap-status { text-align: center; text-wrap: balance }
+.swap-status { color: var(--ink) }
+.swap-head, .swap-table label {
+  display: grid;
+  grid-template-columns: 44px 1fr 1fr;
+  align-items: center;
+  text-align: right;
+}
+.swap-head span:first-child { text-align: center }
+.swap-table label {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font: clamp(12px, 3.4vw, 15px)/1.45 var(--mono);
+  cursor: pointer;
+  color: var(--muted);
+}
+.swap-table label:hover { background: #17273b }
+.swap-table input { width: 18px; height: 18px; justify-self: center; accent-color: var(--mint) }
+.swap-table span span { display: block }
+.swap-table input:not(:checked) + span { color: var(--gold) }
+.swap-table input:checked ~ span:last-child { color: var(--mint) }
+.swap-table .composite { text-decoration: line-through; color: #ffab99 }
 .path-board { font: 13px/1 var(--mono); text-align: right }
 .path-row, .path-letters {
   display: grid;

@@ -233,6 +233,59 @@ def check_prime_paths(page):
     expect(page.locator(".path-remainder")).to_contain_text("Original 5 · Your path 6")
 
 
+def check_prime_swaps(page):
+    page.click('.intro a[href="#prime-swaps"]')
+    expect(page.locator("#metric")).to_have_text("21/596")
+    cases = page.locator(".path-controls select").evaluate("""select =>
+        [...select.options].map(option => {
+            select.value = option.value;
+            select.dispatchEvent(new Event('change'));
+            const text = css => Array.from(document.querySelectorAll(css), e => e.textContent);
+            return [Number(option.value), text('.swap-info')[0], text('.swap-table label span span'),
+                    text('.power-totals dd'), text('.swap-table .composite')];
+        })""")
+    assert len(cases) == len({case[0] for case in cases}) == 22
+    inserted = set()
+    for first, info, cells, totals, crossed in cases:
+        step, center = [int(part.split()[-1].replace(",", "")) for part in info.split(" · ")]
+        line = {first + step*i for i in range(13)}
+        assert center in line and all(map(is_prime, line))
+        numbers = [int(x.replace(",", "")) for x in cells]
+        before = {x for i, x in enumerate(numbers) if i % 4 < 2}
+        after = set(numbers) - before
+        assert len(before) == len(after) == 6 and before <= line and after.isdisjoint(line)
+        assert all(numbers[i]+numbers[i+1] == 2*center for i in range(0, 12, 2))
+        bad = sorted(n for n in after if not is_prime(n))
+        assert sorted(int(v.replace(",", "")) for v in crossed) == bad
+        if first == THIRTEEN[0]:
+            assert bad == [15_118_423, 15_275_503]
+        else:
+            assert not bad
+            inserted.add(tuple(sorted(after)))
+        changed = (line-before) | after
+        for k in range(1, 7):
+            pair = [sum(x**k for x in values) for values in (line, changed)]
+            assert (pair[0] == pair[1]) == (k < 6)
+            assert totals[2*k-2:2*k] == [f"{value:,}" for value in pair]
+    assert len(inserted) == 20
+    page.get_by_role("button", name="Next line", exact=True).click()
+    expect(page.locator(".swap-status")).to_have_text("6 changed · 13 primes")
+    page.get_by_label("Swap pair 1").uncheck()
+    expect(page.locator(".power-totals summary span").nth(1)).to_have_text("Different")
+    page.get_by_role("button", name="Next line", exact=True).click()
+    expect(page.locator(".swap-status")).to_contain_text("11 primes")
+    for box in page.locator(".swap-table input").all():
+        box.uncheck()
+    expect(page.locator(".power-totals .equal")).to_have_count(6)
+    expect(page.locator(".swap-status")).to_have_text("0 changed · 13 primes · Crossed out = divisible by 17")
+    page.set_viewport_size({"width": 360, "height": 812})
+    page.select_option(".path-controls select", "262165417")
+    page.locator(".power-totals summary").last.click()
+    expect(page.locator(".power-totals dd").last).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1440, "height": 850})
+
+
 def check_milestones(page):
     """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
@@ -245,6 +298,7 @@ def check_milestones(page):
     expect(page.locator("#chart b")).to_have_text(
         ["1,378.99", "386.2", "258.53", "109.27", "79.96", "25.27", "21.55"])
     check_prime_paths(page)
+    check_prime_swaps(page)
     page.click('#events a[href="#shared-check"]')
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("288.85")
