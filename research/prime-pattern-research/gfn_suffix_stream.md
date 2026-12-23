@@ -1,0 +1,290 @@
+# Can a different exponent stream remove the GFN plain-phase premium?
+
+## Protocol · December 21, 2026
+
+The [doubled screen](gfn_doubled_screen.md)
+still charges a higher T4 price to trailing
+zero bits of the [certificate exponent](gfn_doubled_order.md).
+Try subtracting one from that exponent and
+restoring a factor of three inside each
+independent terminal evaluation. That makes
+all trailing bits ones. More generally consider
+resetting a repeated mixed pattern by a fixed
+product. The two [timing trials](gfn_tail.md)
+ran the mixed phase first, so alternative
+explanations include launch order and device
+conditions. Check what the data identify before
+offering a price change.
+
+* Prove exactness over composites, including
+  the existing side tests and the two direct
+  [error checks](gfn_discovery.md). Test every
+  possible sign and side result over even bases
+  2 through 120 avoiding three, lengths 2, 4
+  and 8, all subsets of the odd primes in B,
+  using one prime power per selected factor.
+  Require equality of all terminal residues
+  and a failure when the final correction is
+  omitted. At the actual spacing verify maximum
+  correction lengths for both rows and both tail
+  shapes against the symbolic scheduler. Test
+  at least two moduli including a nonunit case.
+* Price all primary steps at the mixed rate
+  as a favorable sensitivity, with the existing
+  maximum lengths and terminal allowances.
+  Charge every full and short check at mixed
+  cost, and include the extra correction in
+  three copies on every job and retry. Derive
+  a break-even covered rate and the penalty
+  with no intrinsic speedup. Check the same
+  quotas and both supply assumptions. Reject
+  for further study if even full rate transfer
+  saves less than 500 projected T4-years.
+* Inspect the dated paired and two-term source
+  and measurements, including all four
+  alternating 64-step pairs from the earlier
+  [product trial](gfn_product.md). Compare
+  the signs, means and order dependence with
+  the phase transfer assumption. Require two
+  independent order-balanced measurements of
+  the selected kernel and actual new pattern
+  before applying any timing credit. No
+  device, cloud, target run or label.
+
+### Extension before the modular controls
+
+An independent suggestion replaces repeated
+mask resets by one small integer division.
+For \(d=2^p-1\) choose \(hE\equiv m\bmod d\)
+with h odd, coprime to W, and E the full long
+exponent before the side tests. Evaluate
+\(Y=3^{(hE-m)/d}\). Test both the natural
+remainder at h = 1 and deliberate embedding
+of the two archived 384-bit mixed patterns
+at the first \(p\ge384\) coprime in the sense
+\(\gcd(2^p-1,2xy)=1\) for every axis pair.
+Check the entire repeated suffix algebraically,
+including a partial period. Use the same
+terminal and tiny checks, comparing all
+residues with those for the actual witness
+\(3^h\) and proving identical decisions at
+primes. Search for a failed transfer without
+the coprimality condition. Verify the new
+upper length, terminal, interval and retry
+charges. Use one edit to the protected schedule
+and one terminal reconstruction in each copy.
+No priced credit for the shorter prefix.
+
+## Borrow one or choose a periodic word
+
+Use the original \(N=B^L+1,\ B=256xy,\ L=2^{23}\),
+odd product W and \(E=(N-1)/(2W)\). Put
+\(t=v_2(E)=L v_2(B)-1\). Since \(E\) is
+even, \(E-1\) ends in t ones. A single
+tripling of \(3^{E-1}\) gives the desired
+\(H=3^E\) for every modulus. Treat the
+tripling as part of each terminal copy.
+
+A more general construction from the independent
+audit realizes any nonconstant 389-bit pattern
+in that suffix. Put \(d=2^{389}-1\). A scan
+of all 6,626 entries gives \(\gcd(d,2xy)=1\),
+so E is invertible modulo d. The first failing
+axis and gcd at periods 384 to 388 are
+(62,750, 5), (62,764, 71), (65,630, 6,563),
+(62,755, 7) and (62,750, 5). Primality of d
+is unnecessary.
+
+For a word \(0<m<d\), choose h congruent to
+\(m/E\) modulo d, positive, odd and coprime
+to W. Start with the odd representative in
+\([1,2d)\), then try increments of 2d. Each
+of the at most four primes dividing W is at
+least five and coprime to 2d, so it forbids at
+most one of five consecutive choices. This
+gives \(h<10d\). Form
+\[
+ A=(hE-m)/d,\qquad Y=3^A,\qquad H'=Y^d3^m=H^h
+ \pmod N.
+\]
+The primary runs through A. Its low t bits
+are exactly
+\[
+ A\equiv m(1-2^{389})^{-1}
+  \equiv m\sum_{j\ge0}2^{389j}\pmod {2^t}.
+\]
+The copies are disjoint and the highest one
+can be partial. Thus the archived 384-bit
+schedule with any five padding bits works.
+The two selected words each have 192 set bits.
+For an exact reconstruction of H use h = 1,
+\(m=E\bmod d,\ A=\lfloor E/d\rfloor\).
+This natural word can have any weight allowed
+by E. A nonconstant word has least period 389
+because 389 is prime.
+
+The sign and side tests use witness \(3^h\).
+Whenever the original sign is minus one,
+\(H^{2W}=1\). Raising to h permutes the
+subgroup generated by H while fixing minus
+one, hence preserves all original comparisons.
+This includes every prime on the grid. At any
+new full pass the [same order argument](gfn_doubled_order.md)
+applies to \(3^h\), a unit. A changed composite
+sign is possible. For \(B=46,L=2,N=2117=29\cdot73\),
+take \(W=23,E=46,p=7,d=127,m=77,h=21\).
+The initial Euler residue 1,907 becomes minus
+one. The side residue is also minus one and
+the result is inconclusive. Dropping coprimality
+can lose a prime. For \(B=10,L=2,N=101,W=5\)
+the choice h = 5 destroys a passing side test.
+
+The [small replay](gfn_suffix_stream.py)
+took \(r^{v_r(B)}\) per selected prime.
+In 234 base, length and subset cases it
+checked the borrowed exponent and eight
+periodic schedules at p = 7 and 389. All
+1,872 schedules and 2,832 terminal residues
+agreed with independent powers. Omitting the
+borrow correction changed all 234 sign residues.
+The separate composite example above followed
+a targeted search after the initial patterns
+gave zero sign changes.
+
+Four physical base pairs, the natural word
+and 32 paddings for each archived pattern gave
+260 modular checks of three repeats and 137
+additional bits, plus two terminal comparisons
+per schedule. Compute E modulo u by reducing
+\(B^L\) modulo \(2Wu\) before dividing by 2W.
+To obtain A modulo v use \(u=dv\) and divide
+the reduced numerator by d. This verifies
+the exponent stream at small moduli without
+forming a full target power. A separate
+implementation matched the first archived word,
+eligibility of period 389 and the padding rule.
+
+## Checks, tails and proof costs
+
+The new primary exponent has at most four
+additional bits since \(A<10E\). It loses at
+most 389 bits relative to E as \(A\ge\lfloor
+E/d\rfloor\). The widest W has 155 bits. The
+number of primary steps lies between 332,192,805
+minus 544 and 333,192,837 plus four. This
+still fits at most 318 intervals, with
+316 full intervals and up to two further
+intervals bounded by the mixed tail price.
+Use spacing 1,584 throughout with the existing
+tail split and independent two-row checker.
+
+For n interior chunks and a first chunk of
+width a followed by widths b = 1,584, the
+largest correction for row k is
+\[
+ (2^a-1)2^{kn}+(2^b-1)\sum_{j=0}^{n-1}2^{kj}.
+\]
+Here \(n\le661\), so the widths for rows
+zero and one are at most 1,594 and 2,246.
+Both fit the 36 limbs in the [host scheduler](gfn_long_rows.h).
+Eight shapes, including the single and split
+tails, both archived masks and saturated
+chunks gave 48 matching formal rows. All 96
+scalar comparisons passed at 1,009 with seed
+five and at 35 with the same nonunit seed.
+The row proof depends on the intended chunks,
+so the recoded values must enter the protected
+schedule before dispatch.
+
+In each of three terminal copies precompute
+3Y and perform a binary scan with factor Y
+or 3Y at every bit, costing 388 squares and
+389 products including the precomputation.
+It gives \(Y^d3^m\) even on nonunits. A full
+acceptance implies Y is a unit, as required
+for the backward argument. Keep unanimity,
+the same incident limits on the longer attempts
+and the previous dispute and quarantine rules.
+Charge all three reconstructions on every
+primary and retry. Generic verification can
+compute the original H then \(H^h\), with 393
+squares and 393 products allowed per copy.
+The original exponent schedule is sufficient
+for independent proof at a prime. Preserve the
+remaining fixed charges and the projected
+2,727.50 T4-year screen.
+
+## What would the pattern have to save?
+
+Using the [archived rates](gfn_tail.md),
+the mixed price is 5.887822 ms and the plain
+price 6.067557 ms per step. The nominal worst
+trailing-bit sum is 174,720,064,858,064 over
+1,660,976 jobs. Full transfer of the difference
+would save 995.11 T4-years before added costs.
+Charge 57.710213 seconds per full mixed check
+and at most 84.500571 per short check and retry,
+up from the earlier 58.055971 retry allowance.
+Initial checks rise from 17,984.047244 seconds
+to 18,405.428247 seconds per job. Assume the
+original setup covers the small-divisor pass.
+Adding 60 seconds to every job and retry reduces
+the periodic saving below by 9.44 nominal years.
+
+| Case | Added years at zero speedup | Break-even suffix ms | Years at full transfer | Saved years | Saved fraction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Borrow, nominal | 25.09 | 6.063025 | 109,721.42 | 970.02 | .8763% |
+| Periodic, nominal | 28.48 | 6.062413 | 109,724.81 | 966.63 | .8733% |
+| Borrow, stress | 25.35 | 6.063020 | 110,816.92 | 978.71 | .8754% |
+| Periodic, stress | 28.77 | 6.062407 | 110,820.35 | 975.29 | .8724% |
+
+The nominal periodic upside is 1.00881× at
+the same .5000875775814 score. This sensitivity
+requires unchanged prefix performance on the
+new bits and a real suffix speedup. The 500-year
+upside gate passes. Existing receipts do not
+justify applying it.
+
+## The phase comparison is confounded
+
+The [selected engine](gfn_tail.cu) ran six
+mixed blocks before six plain blocks on both
+inputs. Reversing engine order in the replicate
+preserved phase order. Compare the two-term
+times in the hash-verified reports.
+
+| D | Plain vs mixed means | Later vs earlier half of mixed | Later vs earlier half of plain | First plain vs last mixed |
+| ---: | ---: | ---: | ---: | ---: |
+| 90,999,989 | +2.2944% | +.7332% | +.7233% | +.4929% |
+| 77,137,957 | +3.5622% | +2.1843% | +1.8017% | +.4870% |
+
+The earlier [paired and wide trial](gfn_product.cu)
+alternated MP, PM, MP, PM with 64 steps per
+block. Paired plain minus mixed means were
++.022157, −.172387, +.087561 and −.017276 ms.
+The second block was always slower. The plain
+mean was .3413% faster overall, 5.836560 versus
+5.856546 ms. The wide plain mean was 1.1738%
+faster. Those are different engines and only
+four serial pairs. An independent receipt audit
+reproduced the orders, changes and means.
+The data cannot distinguish a multiplier effect
+on the selected kernel from time drift.
+
+Keep **110,691.45 projected T4-years** for the
+doubled scenario and 112,760.61 as the reference.
+Only an order-balanced comparison on the same
+kernel and new patterns can measure the saving.
+Until then, prioritize changes that reduce the
+underlying arithmetic or the required job count.
+
+~~~sh
+rtk proxy /usr/bin/time -l nice -n 19 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --with gmpy2==2.3.2 --with python-flint==0.9.0 --with numpy==2.5.5 --python 3.12 python -B -u gfn_suffix_stream.py
+~~~
+
+Two local replays and the counterexample search
+used 3.75 CPU / 4.16 wall seconds on one
+low-priority M4 thread, peak RSS 118,980,608
+bytes. Independent axis and word checks used
+.00251 CPU seconds and receipt analysis .12 CPU
+seconds. No accelerator or new target label.

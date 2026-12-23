@@ -1,0 +1,102 @@
+{
+  "points": 4032,
+  "pairs": 1395744,
+  "checks": [
+    {
+      "m": 4,
+      "d": 3,
+      "points": 32,
+      "pairs": 496,
+      "polynomial_charts": 2,
+      "matrix_charts": 4
+    },
+    {
+      "m": 5,
+      "d": 3,
+      "points": 64,
+      "pairs": 2016,
+      "polynomial_charts": 4,
+      "matrix_charts": 4
+    },
+    {
+      "m": 6,
+      "d": 3,
+      "points": 128,
+      "pairs": 8128,
+      "polynomial_charts": 4,
+      "matrix_charts": 8
+    },
+    {
+      "m": 7,
+      "d": 3,
+      "points": 256,
+      "pairs": 32640,
+      "polynomial_charts": 8,
+      "matrix_charts": 8
+    },
+    {
+      "m": 8,
+      "d": 3,
+      "points": 512,
+      "pairs": 130816,
+      "polynomial_charts": 8,
+      "matrix_charts": 16
+    },
+    {
+      "m": 9,
+      "d": 3,
+      "points": 1024,
+      "pairs": 523776,
+      "polynomial_charts": 16,
+      "matrix_charts": 16
+    },
+    {
+      "m": 4,
+      "d": 7,
+      "points": 32,
+      "pairs": 496,
+      "polynomial_charts": 2,
+      "matrix_charts": 4
+    },
+    {
+      "m": 5,
+      "d": 7,
+      "points": 64,
+      "pairs": 2016,
+      "polynomial_charts": 4,
+      "matrix_charts": 4
+    },
+    {
+      "m": 6,
+      "d": 7,
+      "points": 128,
+      "pairs": 8128,
+      "polynomial_charts": 4,
+      "matrix_charts": 8
+    },
+    {
+      "m": 7,
+      "d": 7,
+      "points": 256,
+      "pairs": 32640,
+      "polynomial_charts": 8,
+      "matrix_charts": 8
+    },
+    {
+      "m": 8,
+      "d": 7,
+      "points": 512,
+      "pairs": 130816,
+      "polynomial_charts": 8,
+      "matrix_charts": 16
+    },
+    {
+      "m": 9,
+      "d": 7,
+      "points": 1024,
+      "pairs": 523776,
+      "polynomial_charts": 16,
+      "matrix_charts": 16
+    }
+  ]
+}

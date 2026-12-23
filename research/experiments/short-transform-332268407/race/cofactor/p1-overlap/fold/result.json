@@ -1,0 +1,144 @@
+{
+  "gpu": {
+    "replay": {
+      "p": 340124137,
+      "seconds": 105.311869,
+      "blocks": 1,
+      "sha256": "96528bd6b312c4d9239757273b159f8dee980bb85b0c1c9e3c969aa4f638aff2",
+      "carry": 61,
+      "roundoff": [
+        0.00455991,
+        0.00282569
+      ],
+      "matched_bytes": 42515518
+    },
+    "prior_seconds": 138.514003,
+    "native": {
+      "p": 340127537,
+      "seconds": 133.013573,
+      "blocks": 23,
+      "sha256": "b1fcbd4fb60bd159b47c9d6212c4938d735b597c51e64963a7b8d6c5fcb603cc"
+    },
+    "folded": {
+      "p": 340127537,
+      "seconds": 109.257753,
+      "blocks": 1,
+      "sha256": "b1fcbd4fb60bd159b47c9d6212c4938d735b597c51e64963a7b8d6c5fcb603cc",
+      "carry": 53,
+      "roundoff": [
+        0.004653,
+        0.00279185
+      ],
+      "hashed_bytes": 42515943
+    },
+    "first_session_upper_seconds": 110.0,
+    "stage2": 89.73068,
+    "plan": {
+      "d": 210,
+      "m": 494,
+      "table_size": 114,
+      "primes": 13454,
+      "differences": 8241,
+      "pairs": 5213,
+      "cross_pairs": 4086,
+      "controls": 6,
+      "historical_hits": [
+        335067959,
+        335068417,
+        335069381,
+        335088227,
+        335088463,
+        335097563
+      ],
+      "schedule_sha256": "cbe45221268025f8f248f3e98c10ae144e2f3a4130455e05e9116de08ba4260e",
+      "n_mul": 9671
+    },
+    "acc": {
+      "sha256": "4de5f107e039a6644c5d890c8bd605273038cd7acb24222de267b9bacc1f9956",
+      "low64": "3b2acfdb6176f2f4"
+    },
+    "x": {
+      "sha256": "b1fcbd4fb60bd159b47c9d6212c4938d735b597c51e64963a7b8d6c5fcb603cc",
+      "low64": "c7b61185e41cef10",
+      "pieces": [
+        "5930bc382b1fd1b051c57c229370883315c8cc784b97fceb564d41f8a29d5470",
+        "c4c16b5683d763a2bbbe3c8dedd0ab5b3e1c56f29e31e1dd1b29ad73ed40ba79",
+        "2f94dd87ca34080da9ad2cccd5161b9a3743038db42fde0aeacfe18cb763d378",
+        "7e4b5bce8662c12c884843e04e1fc6221665a5507e05bfe52327b024c5f9a6c0",
+        "c42f47998b89a23b7b770779ba43d38f51c3a42bac08689ea3aa2c2dd70c168a",
+        "a572a8d9f9f38086b64aa8711b9e2eff84b4e8838f589b1e7de6148790db69bd",
+        "24620e8d592f17e78ed7e789e6974d9e9117e928b2e7998ed40a3c0ab0222d4a",
+        "680abdfada21d17a22b2bd51936e78abc0b95e946089331200c9a26cfc1e6c7c",
+        "bd1800dfbc160593c16929a5c52b306e76be3a2ca3494572f3387b7a8cd0e4b7",
+        "774005e4505faca08609a742d407e0de7daf238d78b901d2f452cb3155174427",
+        "2964c1e75c840cd2085e06fc4f5d5046aec8ef32f39dc7a5e6969bace5d9b6b3"
+      ]
+    }
+  },
+  "gcd": {
+    "p": 340127537,
+    "factor": "0x1",
+    "seconds": 64.52853729199705,
+    "cpu": 62.550792291,
+    "acc": "4de5f107e039a6644c5d890c8bd605273038cd7acb24222de267b9bacc1f9956",
+    "system": "Darwin",
+    "gmp": "6.3.0"
+  },
+  "seconds_gcd": 64.52853729199705,
+  "comparison": {
+    "stage1_seconds_saved": 23.755820000000014,
+    "stage1_fraction_saved": 0.1785969616799935,
+    "same_session_min_saving": 0.17301672664638523,
+    "stage1_speed_ratio": 1.2174291466528697,
+    "stage1_vs_earlier": 0.23970236424399638,
+    "native_serial": 287.27279029199707,
+    "folded_serial": 263.51697029199704,
+    "serial_fraction_saved": 0.08269429198586306
+  },
+  "model": {
+    "chance_of_divisor": 0.004646956323741791,
+    "other_fresh": 7,
+    "chance_any_other_divisor": 0.032078842815147834,
+    "other_batch": {
+      "isolated": {
+        "native_minutes": 28.881819857033335,
+        "folded_minutes": 25.995698847007763
+      },
+      "concurrent": {
+        "native_minutes": 32.444658525633336,
+        "folded_minutes": 29.074126699331853
+      }
+    }
+  },
+  "sessions": [
+    {
+      "seconds": 689.544497013092,
+      "estimated": 0.2528329822381338,
+      "metered": 0.2210643298255377
+    },
+    {
+      "seconds": 379.4539442062378,
+      "estimated": 0.13913311287562052,
+      "metered": 0.04068032066373917
+    }
+  ],
+  "released": true,
+  "estimated_units": 0.3919660951137543,
+  "metered_units": 0.26174465048927686,
+  "driver": "f405c61ef10005f91d88ed0b82fb98a29c53e0e29b0326e576088c216852ec8e",
+  "hashes": {
+    "report.json": "d2c9c14a644c47b2796bca7d2028ef188422cf5a1737c5cf4ec56e1b96a969a2",
+    "budget.json": "c08cff53a9bbaf2e0d7164417362ca642bf67eebb4c2f5c1d5c0ff9af619b2b0",
+    "reference_seed.json": "ff5608d77f52f0609b4f01d8644add40b4c3d3a8b1bf36ab4b16e9b438c7926a",
+    "preflight.json": "40904eebf38cde65d2c69f6f382f631dd821e7e7f2ed124412b9fc15f470ec1a",
+    "exercise.py": "db7ff97f0cc55c2ccb958fbb5c8761310f2699ed4354dfbf0e109fef133b47e9",
+    "remote.py": "b7323e43f0f1944fa375006254b439a85c3fbf6fa116381b2e0821e3a4054dc8",
+    "public/record.json": "76e43e9e7d242521fff3ec7a4f78c85cef7668c9b4c120400bf2e4394dcf6ada",
+    "retry.py": "c1eb776faad516631e296e988e562e13b13427839868451ede8f1b710fcc8e06",
+    "retry/remote.py": "bd2239dc3e26dcbff28f0647bd4f4a575e483188ef4416255c2f70a31d04d792",
+    "retry/budget.json": "c8bf44767a330e51161c1a1110ff2f269882f995937cb7ce594fb8f70f3653b0",
+    "retry/gcd.json": "d4f614ab07915fae04e82188c5833a7401a7b78b8c6ebd3c8dbc6fa3f7e4e4bb",
+    "retry/report.json": "80c6c9f377506feaa1f0ba6b9bf62460ea25771340e0ca6b482cc671a5f9f7c1",
+    "retry/backup/report.json": "8f7d4415b799fa4daaf00cc7601ab5d19f4780be2ffcf6ba1f9a1650500106cf"
+  }
+}

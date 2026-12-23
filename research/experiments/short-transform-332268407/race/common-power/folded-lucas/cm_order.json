@@ -1,0 +1,103 @@
+{
+  "result": {
+    "local": {
+      "inert": 35,
+      "phi_identities": 13581,
+      "split": 28,
+      "largest_split_depth": 2
+    },
+    "prime_controls": [
+      {
+        "k": 335,
+        "m": 162,
+        "s": 38,
+        "a": 169830,
+        "b": 194399,
+        "joint_doublings": 17
+      },
+      {
+        "k": 371,
+        "m": 162,
+        "s": 38,
+        "a": 169830,
+        "b": 194399,
+        "joint_doublings": 17
+      },
+      {
+        "k": 35,
+        "m": 174,
+        "s": 40,
+        "a": -728458,
+        "b": -24569,
+        "joint_doublings": 19
+      },
+      {
+        "k": 83,
+        "m": 198,
+        "s": 45,
+        "a": -4419886,
+        "b": 605613,
+        "joint_doublings": 22
+      },
+      {
+        "k": 161,
+        "m": 222,
+        "s": 51,
+        "a": -14895902,
+        "b": -17860139,
+        "joint_doublings": 24
+      },
+      {
+        "k": 11,
+        "m": 246,
+        "s": 55,
+        "a": -136952638,
+        "b": 62547845,
+        "joint_doublings": 27
+      },
+      {
+        "k": 347,
+        "m": 258,
+        "s": 58,
+        "a": 399000966,
+        "b": -50690897,
+        "joint_doublings": 28
+      },
+      {
+        "k": 455,
+        "m": 270,
+        "s": 61,
+        "a": -899383726,
+        "b": -246928275,
+        "joint_doublings": 29
+      },
+      {
+        "k": 503,
+        "m": 270,
+        "s": 61,
+        "a": -899383726,
+        "b": -246928275,
+        "joint_doublings": 29
+      }
+    ],
+    "benchmark": {
+      "m": 332192808,
+      "s": 68729556,
+      "a_bits": 34364778,
+      "b_bits": 34364777,
+      "joint_doublings": 34364777,
+      "joint_additions": 25774198,
+      "jacobian_base_products": 1494886257,
+      "x_only_base_products": 274918220,
+      "rational_prefix": 263463252
+    },
+    "coverage": {
+      "original_inert": 6042733,
+      "original_total": 12082520,
+      "extended_inert": 5438222,
+      "extended_total": 10874643
+    }
+  },
+  "small_seconds": 0.6032200830086367,
+  "total_seconds": 4.030354708011146
+}

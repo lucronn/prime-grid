@@ -1,0 +1,160 @@
+{
+  "result": {
+    "examples": [
+      {
+        "n": 127,
+        "seed_width": 2,
+        "known_split_control": false,
+        "full_cutoff": 5,
+        "checked_mates": 0,
+        "explicit_cube": true,
+        "cube_exact": "30433/32512",
+        "cube_ppm": 936054,
+        "full_ppm": {
+          "hit": 853356,
+          "factor": 0,
+          "neutral": 146644
+        }
+      },
+      {
+        "n": 255,
+        "seed_width": 2,
+        "known_split_control": false,
+        "full_cutoff": 7,
+        "checked_mates": 8,
+        "explicit_cube": true,
+        "cube_exact": "3/16",
+        "cube_ppm": 187500,
+        "full_ppm": {
+          "hit": 0,
+          "factor": 17716,
+          "neutral": 982284
+        }
+      },
+      {
+        "n": 1279,
+        "seed_width": 10,
+        "known_split_control": false,
+        "full_cutoff": 17,
+        "checked_mates": 0,
+        "explicit_cube": false,
+        "cube_exact": "4927183231/5116000000",
+        "cube_ppm": 963093,
+        "full_ppm": {
+          "hit": 925606,
+          "factor": 0,
+          "neutral": 74394
+        }
+      },
+      {
+        "n": 5119,
+        "seed_width": 40,
+        "known_split_control": false,
+        "full_cutoff": 35,
+        "checked_mates": 0,
+        "explicit_cube": false,
+        "cube_exact": "40379945849087/41934848000000",
+        "cube_ppm": 962921,
+        "full_ppm": {
+          "hit": 966160,
+          "factor": 0,
+          "neutral": 33840
+        }
+      },
+      {
+        "n": 27263,
+        "seed_width": 212,
+        "known_split_control": false,
+        "full_cutoff": 82,
+        "checked_mates": 164,
+        "explicit_cube": false,
+        "cube_exact": "331560116345529557/19800620317406887936",
+        "cube_ppm": 16745,
+        "full_ppm": {
+          "hit": 4950,
+          "factor": 4950,
+          "neutral": 990100
+        }
+      },
+      {
+        "n": 27263,
+        "seed_width": 212,
+        "known_split_control": true,
+        "full_cutoff": 82,
+        "checked_mates": 164,
+        "explicit_cube": false,
+        "cube_exact": "3402627405592828521/9900310158703443968",
+        "cube_ppm": 343689,
+        "full_ppm": {
+          "hit": 333360,
+          "factor": 333360,
+          "neutral": 333281
+        }
+      }
+    ],
+    "walks": [
+      {
+        "hit_tenths": 0,
+        "factor_tenths": 0,
+        "accepted_per_100m": 0,
+        "calls_per_100m": 100000000
+      },
+      {
+        "hit_tenths": 1,
+        "factor_tenths": 1,
+        "accepted_per_100m": 185040,
+        "calls_per_100m": 151946720
+      },
+      {
+        "hit_tenths": 2,
+        "factor_tenths": 5,
+        "accepted_per_100m": 453040,
+        "calls_per_100m": 138962700
+      },
+      {
+        "hit_tenths": 5,
+        "factor_tenths": 5,
+        "accepted_per_100m": 6250000,
+        "calls_per_100m": 187500000
+      },
+      {
+        "hit_tenths": 9,
+        "factor_tenths": 0,
+        "accepted_per_100m": 89984115,
+        "calls_per_100m": 399981700
+      }
+    ],
+    "budgets": {
+      "full": {
+        "count": 5400000,
+        "cap": 11100000,
+        "rounds": 256,
+        "keep_ppb": 899980000,
+        "mean_calls_ceiling_millionths": 2000000,
+        "overrun_ppb_ceiling": 2870188,
+        "success_ppb_floor": 502293527,
+        "microseconds_per_call_floor": 2434594
+      },
+      "cube": {
+        "count": 7000000,
+        "cap": 12800000,
+        "rounds": 1024,
+        "keep_ppb": 696186969,
+        "mean_calls_ceiling_millionths": 1802427,
+        "overrun_ppb_ceiling": 6461,
+        "success_ppb_floor": 506093382,
+        "microseconds_per_call_floor": 2111249
+      },
+      "cube_composite_bound": "35651206337/103079215104",
+      "cube_index_bits": 6,
+      "cube_rule": {
+        "gain": 3,
+        "loss": 5,
+        "reject": 0,
+        "accept": 420,
+        "rounds": 1024
+      }
+    }
+  },
+  "seconds": 1.1348310419998597
+}

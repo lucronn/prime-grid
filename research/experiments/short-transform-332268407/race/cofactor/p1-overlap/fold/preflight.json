@@ -1,0 +1,94 @@
+{
+  "samples": [
+    {
+      "p": 340124137,
+      "head": 3145,
+      "h": 61,
+      "seed_bits": 5082,
+      "r": "c2a5408fbd842bc2578779ccc75d7ad2"
+    },
+    {
+      "p": 340125937,
+      "head": 3145,
+      "h": 63,
+      "seed_bits": 5085,
+      "r": "0c73e3ffd70e386faecaf7646c3beda3"
+    },
+    {
+      "p": 340127537,
+      "head": 3145,
+      "h": 53,
+      "seed_bits": 5069,
+      "r": "a36475470a339909c378bc5cfec8c578"
+    },
+    {
+      "p": 340129457,
+      "head": 3145,
+      "h": 57,
+      "seed_bits": 5076,
+      "r": "2551f0694793a68f75e2dbedaea4fbac"
+    },
+    {
+      "p": 340132417,
+      "head": 3145,
+      "h": 54,
+      "seed_bits": 5071,
+      "r": "e2f5639366326612e8f121ecbdc32490"
+    },
+    {
+      "p": 340134017,
+      "head": 3145,
+      "h": 58,
+      "seed_bits": 5077,
+      "r": "79e5f4da9957c6acfd9ee6e5504ffc66"
+    },
+    {
+      "p": 340134857,
+      "head": 3145,
+      "h": 59,
+      "seed_bits": 5079,
+      "r": "02bddab99431cc977bad54b49d40541d"
+    },
+    {
+      "p": 340135097,
+      "head": 3145,
+      "h": 56,
+      "seed_bits": 5074,
+      "r": "72fb8a1ddbddce4831fa98a6b33bdae3"
+    },
+    {
+      "p": 340135297,
+      "head": 3145,
+      "h": 52,
+      "seed_bits": 5068,
+      "r": "25d99c46c2427a5b74905145c58d75de"
+    },
+    {
+      "p": 340135417,
+      "head": 3145,
+      "h": 56,
+      "seed_bits": 5074,
+      "r": "5df873f8e6187b33cfb6f33ed08b3941"
+    }
+  ],
+  "carry_edge_cases": 4,
+  "modulus": "170141183460469231731687303715884105727",
+  "rejected_faults": 1150,
+  "current": {
+    "steps": 14475,
+    "blocks": 23,
+    "minimum_check_ops": 1171
+  },
+  "trial": {
+    "steps": 14464,
+    "blocks": 1,
+    "check_ops": 241,
+    "products": 113,
+    "squares": 128
+  },
+  "hashes": {
+    "Fold.h": "65c5a4df4c29bb364d50038d497ef342f51a58060a959fa4c1fe8a1ec8a4a249",
+    "block.inc": "bbbde40be30759161482c10b5717cfa96c245e1b58de1e9b7561ee45edbd13b1",
+    "reference.cpp": "9f2f320681fe620547313336da93e817d4d1147be738f0a778302113e4992aff"
+  }
+}

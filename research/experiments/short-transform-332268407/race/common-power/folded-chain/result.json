@@ -1,0 +1,77 @@
+{
+  "local": {
+    "precision": 8192,
+    "support_after_three": {
+      "2": 74,
+      "4": 227,
+      "6": 249
+    }
+  },
+  "windows": [
+    {
+      "h": 1,
+      "c": 12,
+      "a": 18,
+      "left_classes": 2,
+      "right_classes": 2,
+      "rank": 2
+    },
+    {
+      "h": 2,
+      "c": 12,
+      "a": 18,
+      "left_classes": 4,
+      "right_classes": 4,
+      "rank": 4
+    },
+    {
+      "h": 3,
+      "c": 14,
+      "a": 22,
+      "left_classes": 8,
+      "right_classes": 8,
+      "rank": 8
+    },
+    {
+      "h": 4,
+      "c": 16,
+      "a": 24,
+      "left_classes": 16,
+      "right_classes": 16,
+      "rank": 16
+    },
+    {
+      "h": 5,
+      "c": 16,
+      "a": 26,
+      "left_classes": 32,
+      "right_classes": 32,
+      "rank": 32
+    },
+    {
+      "h": 6,
+      "c": 18,
+      "a": 30,
+      "left_classes": 64,
+      "right_classes": 64,
+      "rank": 64
+    },
+    {
+      "h": 7,
+      "c": 20,
+      "a": 32,
+      "left_classes": 128,
+      "right_classes": 128,
+      "rank": 128
+    }
+  ],
+  "scale": {
+    "m": 332192808,
+    "a": 209590328,
+    "k": 13,
+    "digits": 100000001,
+    "c": 104795168,
+    "even_sections": 83048200,
+    "log2_rank": 83048197
+  }
+}

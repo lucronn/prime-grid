@@ -1,0 +1,266 @@
+{
+  "result": {
+    "controls": {
+      "totals": {
+        "products": 4825112,
+        "composites": 22,
+        "rejected": 22,
+        "composite_signs": 44,
+        "proofs": 10,
+        "primes": 10
+      },
+      "cases": [
+        {
+          "n": 319,
+          "t": 199,
+          "prime": false,
+          "signs": 2,
+          "passed": false
+        },
+        {
+          "n": 703,
+          "t": 619,
+          "prime": false,
+          "signs": 4,
+          "passed": false
+        },
+        {
+          "n": 1087,
+          "t": 754,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 1471,
+          "t": 500,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 1855,
+          "t": 613,
+          "prime": false,
+          "signs": 3,
+          "passed": false
+        },
+        {
+          "n": 2239,
+          "t": 1658,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 2623,
+          "t": 1097,
+          "prime": false,
+          "signs": 2,
+          "passed": false
+        },
+        {
+          "n": 3007,
+          "t": 978,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 1279,
+          "t": 1096,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 2815,
+          "t": 2638,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 4351,
+          "t": 3916,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 5887,
+          "t": 1866,
+          "prime": false,
+          "signs": 2,
+          "passed": false
+        },
+        {
+          "n": 7423,
+          "t": 6178,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 8959,
+          "t": 3876,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 10495,
+          "t": 1061,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 12031,
+          "t": 6947,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 13567,
+          "t": 3617,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 15103,
+          "t": 782,
+          "prime": false,
+          "signs": 2,
+          "passed": false
+        },
+        {
+          "n": 16639,
+          "t": 6668,
+          "prime": false,
+          "signs": 3,
+          "passed": false
+        },
+        {
+          "n": 18175,
+          "t": 3339,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 19711,
+          "t": 10504,
+          "prime": false,
+          "signs": 4,
+          "passed": false
+        },
+        {
+          "n": 21247,
+          "t": 4345,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 22783,
+          "t": 17655,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 24319,
+          "t": 501,
+          "prime": false,
+          "signs": 2,
+          "passed": false
+        },
+        {
+          "n": 5119,
+          "t": 1081,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 11263,
+          "t": 8247,
+          "prime": false,
+          "signs": 5,
+          "passed": false
+        },
+        {
+          "n": 17407,
+          "t": 8243,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 23551,
+          "t": 19503,
+          "prime": false,
+          "signs": 2,
+          "passed": false
+        },
+        {
+          "n": 29695,
+          "t": 6178,
+          "prime": false,
+          "signs": 1,
+          "passed": false
+        },
+        {
+          "n": 35839,
+          "t": 30750,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 41983,
+          "t": 1052,
+          "prime": true,
+          "signs": 128,
+          "passed": true
+        },
+        {
+          "n": 48127,
+          "t": 43031,
+          "prime": false,
+          "signs": 3,
+          "passed": false
+        }
+      ]
+    },
+    "seeds": {
+      "seeds": 1024,
+      "pairs": 28
+    },
+    "model": {
+      "positions": 5000000,
+      "modulus_bits": 332192839,
+      "seed_bits": 664386042,
+      "seed_bytes": 83048256,
+      "reduction_bias_exponent": -160,
+      "sum_nonunit_bound": 14,
+      "any_false_pass_exponent": -104,
+      "signs": 128,
+      "mean_ceiling": 10001921,
+      "variance_ceiling": 10229377,
+      "sign_cap": 10100000,
+      "overrun_ppb_ceiling": 1063402,
+      "iid_hit_ppb_floor": 515099172,
+      "success_ppb_floor": 514035770,
+      "seconds_per_proof_slot": 2256001,
+      "screening_seconds": 27023998,
+      "milliseconds_per_sign_floor": 2675,
+      "direct_rows_log2_lower": 332192836
+    }
+  },
+  "screen_seconds": 0.2644785019947449,
+  "total_seconds": 0.2879264999937732
+}

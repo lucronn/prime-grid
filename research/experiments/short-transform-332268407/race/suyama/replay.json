@@ -1,0 +1,286 @@
+{
+  "b1": 2000000,
+  "b2": 30000000,
+  "plans_considered": 92,
+  "controls": 31,
+  "runs": [
+    {
+      "capacity": 24,
+      "wheel": 210,
+      "scale": 143,
+      "products": 1435536,
+      "giant_advances": 133470,
+      "stage1_hits": 9,
+      "baseline_stage2_hits": 8,
+      "costs": [
+        {
+          "degree": 2,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 267,
+          "stage2_ops": 1702743,
+          "extra_ops": 10361,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 4,
+          "total_hits": 18,
+          "extra": [
+            {
+              "p": 335097317,
+              "order": 94517317,
+              "k": 28374,
+              "n": 11
+            }
+          ],
+          "setup": 2190,
+          "stage2_ops": 1971606,
+          "extra_ops": 279224,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 6,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 3557,
+          "stage2_ops": 2239913,
+          "extra_ops": 547531,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 12,
+          "total_hits": 18,
+          "extra": [
+            {
+              "p": 335097317,
+              "order": 94517317,
+              "k": 28374,
+              "n": 11
+            }
+          ],
+          "setup": 8886,
+          "stage2_ops": 3046062,
+          "extra_ops": 1353680,
+          "lowest_cost_for_degree": true
+        }
+      ]
+    },
+    {
+      "capacity": 24,
+      "wheel": 210,
+      "scale": 2431,
+      "products": 1420680,
+      "giant_advances": 135715,
+      "stage1_hits": 9,
+      "baseline_stage2_hits": 8,
+      "costs": [
+        {
+          "degree": 2,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 272,
+          "stage2_ops": 1692382,
+          "extra_ops": 0,
+          "lowest_cost_for_degree": true
+        },
+        {
+          "degree": 4,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 2772,
+          "stage2_ops": 1966312,
+          "extra_ops": 273930,
+          "lowest_cost_for_degree": true
+        },
+        {
+          "degree": 6,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 4447,
+          "stage2_ops": 2239417,
+          "extra_ops": 547035,
+          "lowest_cost_for_degree": true
+        },
+        {
+          "degree": 12,
+          "total_hits": 18,
+          "extra": [
+            {
+              "p": 335096071,
+              "order": 995515153,
+              "k": 36340,
+              "n": 97
+            }
+          ],
+          "setup": 10665,
+          "stage2_ops": 3059925,
+          "extra_ops": 1367543,
+          "lowest_cost_for_degree": false
+        }
+      ]
+    },
+    {
+      "capacity": 96,
+      "wheel": 210,
+      "scale": 2431,
+      "products": 1143183,
+      "giant_advances": 135711,
+      "stage1_hits": 9,
+      "baseline_stage2_hits": 8,
+      "costs": [
+        {
+          "degree": 2,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 591,
+          "stage2_ops": 1415196,
+          "extra_ops": 0,
+          "lowest_cost_for_degree": true
+        },
+        {
+          "degree": 4,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 11004,
+          "stage2_ops": 1697031,
+          "extra_ops": 281835,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 6,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 16820,
+          "stage2_ops": 1974269,
+          "extra_ops": 559073,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 12,
+          "total_hits": 18,
+          "extra": [
+            {
+              "p": 335096071,
+              "order": 995515153,
+              "k": 36340,
+              "n": 97
+            }
+          ],
+          "setup": 35328,
+          "stage2_ops": 2807043,
+          "extra_ops": 1391847,
+          "lowest_cost_for_degree": false
+        }
+      ]
+    },
+    {
+      "capacity": 96,
+      "wheel": 420,
+      "scale": 143,
+      "products": 1295158,
+      "giant_advances": 66804,
+      "stage1_hits": 9,
+      "baseline_stage2_hits": 8,
+      "costs": [
+        {
+          "degree": 2,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 593,
+          "stage2_ops": 1429359,
+          "extra_ops": 14163,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 4,
+          "total_hits": 18,
+          "extra": [
+            {
+              "p": 335097317,
+              "order": 94517317,
+              "k": 14187,
+              "n": 11
+            }
+          ],
+          "setup": 8582,
+          "stage2_ops": 1570956,
+          "extra_ops": 155760,
+          "lowest_cost_for_degree": true
+        },
+        {
+          "degree": 6,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 13246,
+          "stage2_ops": 1709228,
+          "extra_ops": 294032,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 12,
+          "total_hits": 18,
+          "extra": [
+            {
+              "p": 335097317,
+              "order": 94517317,
+              "k": 14187,
+              "n": 11
+            }
+          ],
+          "setup": 28388,
+          "stage2_ops": 2125194,
+          "extra_ops": 709998,
+          "lowest_cost_for_degree": false
+        }
+      ]
+    },
+    {
+      "capacity": 96,
+      "wheel": 840,
+      "scale": 143,
+      "products": 1437688,
+      "giant_advances": 33470,
+      "stage1_hits": 9,
+      "baseline_stage2_hits": 8,
+      "costs": [
+        {
+          "degree": 2,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 587,
+          "stage2_ops": 1505215,
+          "extra_ops": 90019,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 4,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 8572,
+          "stage2_ops": 1580140,
+          "extra_ops": 164944,
+          "lowest_cost_for_degree": false
+        },
+        {
+          "degree": 6,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 13258,
+          "stage2_ops": 1651766,
+          "extra_ops": 236570,
+          "lowest_cost_for_degree": true
+        },
+        {
+          "degree": 12,
+          "total_hits": 17,
+          "extra": [],
+          "setup": 28414,
+          "stage2_ops": 1867742,
+          "extra_ops": 452546,
+          "lowest_cost_for_degree": true
+        }
+      ]
+    }
+  ],
+  "cost_model": "One product per pair/single plus degree products per giant advance. Degree 2 uses archived initialization. Others use binary powering for babies and initial forward differences. Excludes memory, GCD, stage 1 and I/O."
+}

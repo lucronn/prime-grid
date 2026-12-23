@@ -1,0 +1,35 @@
+{
+  "bounds": {
+    "k": 104795184,
+    "minimum_products": 166096437,
+    "bits_per_direct_norm": 332192809,
+    "minimum_direct_relations": 5867589
+  },
+  "pade": {
+    "approximants": 64,
+    "odd_exponents": 4096,
+    "least_bit_slack_times_25": 549
+  },
+  "smith": [
+    {
+      "products": 1,
+      "tested": 3,
+      "maximum": 3
+    },
+    {
+      "products": 2,
+      "tested": 66,
+      "maximum": 3
+    },
+    {
+      "products": 3,
+      "tested": 4495,
+      "maximum": 9
+    },
+    {
+      "products": 4,
+      "tested": 135751,
+      "maximum": 9
+    }
+  ]
+}

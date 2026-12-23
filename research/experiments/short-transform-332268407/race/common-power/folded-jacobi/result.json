@@ -1,0 +1,710 @@
+{
+  "moduli": 340,
+  "repeated_factors": 30,
+  "examples": [
+    {
+      "n": 7,
+      "factors": [
+        [
+          7,
+          1
+        ]
+      ],
+      "prime": true,
+      "pair": -1,
+      "T3": -2,
+      "T8": -2,
+      "T1": -2,
+      "nonzero": 4,
+      "half": 1
+    },
+    {
+      "n": 25,
+      "factors": [
+        [
+          5,
+          2
+        ]
+      ],
+      "prime": false,
+      "pair": 15,
+      "T3": 10,
+      "T8": 10,
+      "T1": 10,
+      "nonzero": 10,
+      "half": 10
+    },
+    {
+      "n": 35,
+      "factors": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "prime": false,
+      "pair": 1,
+      "T3": 4,
+      "T8": 4,
+      "T1": 0,
+      "nonzero": 8,
+      "half": 6
+    },
+    {
+      "n": 49,
+      "factors": [
+        [
+          7,
+          2
+        ]
+      ],
+      "prime": false,
+      "pair": 35,
+      "T3": 28,
+      "T8": 28,
+      "T1": 28,
+      "nonzero": 28,
+      "half": 21
+    },
+    {
+      "n": 125,
+      "factors": [
+        [
+          5,
+          3
+        ]
+      ],
+      "prime": false,
+      "pair": -25,
+      "T3": -50,
+      "T8": -50,
+      "T1": 0,
+      "nonzero": 50,
+      "half": 0
+    },
+    {
+      "n": 343,
+      "factors": [
+        [
+          7,
+          3
+        ]
+      ],
+      "prime": false,
+      "pair": -49,
+      "T3": -98,
+      "T8": -98,
+      "T1": -98,
+      "nonzero": 196,
+      "half": 1
+    },
+    {
+      "n": 385,
+      "factors": [
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          11,
+          1
+        ]
+      ],
+      "prime": false,
+      "pair": -1,
+      "T3": -8,
+      "T8": -8,
+      "T1": 0,
+      "nonzero": 64,
+      "half": 0
+    }
+  ],
+  "sampling": {
+    "input_pairs": [
+      [
+        247,
+        151
+      ],
+      [
+        391,
+        223
+      ],
+      [
+        703,
+        367
+      ]
+    ],
+    "distributions": 48
+  },
+  "blocks": [
+    {
+      "m": 4,
+      "length": 2,
+      "primes": 1,
+      "matching_composite_pairs": [],
+      "rows": [
+        {
+          "n": 79,
+          "factors": [
+            [
+              79,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 76,
+          "half": 5
+        },
+        {
+          "n": 175,
+          "factors": [
+            [
+              5,
+              2
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": -15,
+          "T3": -20,
+          "T8": -20,
+          "T1": -20,
+          "nonzero": 40,
+          "half": 2
+        }
+      ]
+    },
+    {
+      "m": 6,
+      "length": 10,
+      "primes": 4,
+      "matching_composite_pairs": [
+        1855
+      ],
+      "rows": [
+        {
+          "n": 319,
+          "factors": [
+            [
+              11,
+              1
+            ],
+            [
+              29,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 208,
+          "half": 10
+        },
+        {
+          "n": 703,
+          "factors": [
+            [
+              19,
+              1
+            ],
+            [
+              37,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 544,
+          "half": 14
+        },
+        {
+          "n": 1087,
+          "factors": [
+            [
+              1087,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 1084,
+          "half": 9
+        },
+        {
+          "n": 1471,
+          "factors": [
+            [
+              1471,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 1468,
+          "half": 23
+        },
+        {
+          "n": 1855,
+          "factors": [
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              53,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": -1,
+          "T3": -8,
+          "T8": -8,
+          "T1": 0,
+          "nonzero": 400,
+          "half": 28
+        },
+        {
+          "n": 2239,
+          "factors": [
+            [
+              2239,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 2236,
+          "half": 35
+        },
+        {
+          "n": 2623,
+          "factors": [
+            [
+              43,
+              1
+            ],
+            [
+              61,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 2320,
+          "half": 22
+        },
+        {
+          "n": 3007,
+          "factors": [
+            [
+              31,
+              1
+            ],
+            [
+              97,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 4,
+          "nonzero": 2632,
+          "half": 20
+        },
+        {
+          "n": 3391,
+          "factors": [
+            [
+              3391,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 3388,
+          "half": 37
+        },
+        {
+          "n": 3775,
+          "factors": [
+            [
+              5,
+              2
+            ],
+            [
+              151,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": -15,
+          "T3": -20,
+          "T8": -20,
+          "T1": -20,
+          "nonzero": 1480,
+          "half": 0
+        }
+      ]
+    },
+    {
+      "m": 8,
+      "length": 16,
+      "primes": 4,
+      "matching_composite_pairs": [],
+      "rows": [
+        {
+          "n": 1279,
+          "factors": [
+            [
+              1279,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 1276,
+          "half": 23
+        },
+        {
+          "n": 2815,
+          "factors": [
+            [
+              5,
+              1
+            ],
+            [
+              563,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 1120,
+          "half": 22
+        },
+        {
+          "n": 4351,
+          "factors": [
+            [
+              19,
+              1
+            ],
+            [
+              229,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 3616,
+          "half": 44
+        },
+        {
+          "n": 5887,
+          "factors": [
+            [
+              7,
+              1
+            ],
+            [
+              29,
+              2
+            ]
+          ],
+          "prime": false,
+          "pair": -783,
+          "T3": -1508,
+          "T8": -1508,
+          "T1": -1508,
+          "nonzero": 3016,
+          "half": 0
+        },
+        {
+          "n": 7423,
+          "factors": [
+            [
+              13,
+              1
+            ],
+            [
+              571,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 5680,
+          "half": 40
+        },
+        {
+          "n": 8959,
+          "factors": [
+            [
+              17,
+              2
+            ],
+            [
+              31,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": -255,
+          "T3": -476,
+          "T8": -476,
+          "T1": -476,
+          "nonzero": 6664,
+          "half": 6
+        },
+        {
+          "n": 10495,
+          "factors": [
+            [
+              5,
+              1
+            ],
+            [
+              2099,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 4192,
+          "half": 40
+        },
+        {
+          "n": 12031,
+          "factors": [
+            [
+              53,
+              1
+            ],
+            [
+              227,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 11200,
+          "half": 76
+        },
+        {
+          "n": 13567,
+          "factors": [
+            [
+              13567,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 13564,
+          "half": 41
+        },
+        {
+          "n": 15103,
+          "factors": [
+            [
+              11,
+              1
+            ],
+            [
+              1373,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 10960,
+          "half": 48
+        },
+        {
+          "n": 16639,
+          "factors": [
+            [
+              7,
+              1
+            ],
+            [
+              2377,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 4,
+          "nonzero": 9496,
+          "half": 104
+        },
+        {
+          "n": 18175,
+          "factors": [
+            [
+              5,
+              2
+            ],
+            [
+              727,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": -15,
+          "T3": -20,
+          "T8": -20,
+          "T1": -20,
+          "nonzero": 7240,
+          "half": 26
+        },
+        {
+          "n": 19711,
+          "factors": [
+            [
+              23,
+              1
+            ],
+            [
+              857,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 4,
+          "nonzero": 17080,
+          "half": 128
+        },
+        {
+          "n": 21247,
+          "factors": [
+            [
+              21247,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 21244,
+          "half": 47
+        },
+        {
+          "n": 22783,
+          "factors": [
+            [
+              22783,
+              1
+            ]
+          ],
+          "prime": true,
+          "pair": -1,
+          "T3": -2,
+          "T8": -2,
+          "T1": -2,
+          "nonzero": 22780,
+          "half": 69
+        },
+        {
+          "n": 24319,
+          "factors": [
+            [
+              83,
+              1
+            ],
+            [
+              293,
+              1
+            ]
+          ],
+          "prime": false,
+          "pair": 1,
+          "T3": 4,
+          "T8": 4,
+          "T1": 0,
+          "nonzero": 23200,
+          "half": 88
+        }
+      ]
+    }
+  ],
+  "positions": 28,
+  "primes": 9,
+  "target": {
+    "survivors": 12082520,
+    "height": 332192838,
+    "sign_sample_exponent": 625014669
+  }
+}

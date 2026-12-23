@@ -1,0 +1,20 @@
+{
+  "controls": {
+    "composites": 1455,
+    "repeated": 358,
+    "cuts": 3412,
+    "nonempty_triple_cuts": 722,
+    "beyond_smallest_factor": 182
+  },
+  "jacobi_terms": 16891,
+  "mersenne": {
+    "bits": 84,
+    "unit_width": 9671406556917033397649408,
+    "triple_width": 3223802185639011132549802
+  },
+  "riesel": {
+    "bits": 27,
+    "unit_width": 67108864,
+    "triple_width": 22369621
+  }
+}

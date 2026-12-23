@@ -1,0 +1,43 @@
+{
+  "controls": {
+    "inputs": 150,
+    "oriented_pairs": 61470,
+    "poles": 89,
+    "proper_gcds": 97,
+    "additional_conjugate_hits": 4,
+    "shared_norm_batches": 15
+  },
+  "timing": {
+    "modulus": 2305843009213693951,
+    "X": 636260618972345636,
+    "rows": [
+      {
+        "length": 128,
+        "pairs": 41024,
+        "product": 1346094483173878837,
+        "norm": 1818649877389481622,
+        "direct_cpu_s": 0.006481,
+        "tree_cpu_s": 0.002123,
+        "norm_cpu_s": 0.003973
+      },
+      {
+        "length": 512,
+        "pairs": 655616,
+        "product": 1659439876217038664,
+        "norm": 1209336070453952511,
+        "direct_cpu_s": 0.103604,
+        "tree_cpu_s": 0.009362,
+        "norm_cpu_s": 0.018726
+      },
+      {
+        "length": 2048,
+        "pairs": 10486784,
+        "product": 2155634222257120196,
+        "norm": 2022625514610599427,
+        "direct_cpu_s": 1.759402,
+        "tree_cpu_s": 0.049441,
+        "norm_cpu_s": 0.092756
+      }
+    ]
+  }
+}

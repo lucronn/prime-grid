@@ -1,0 +1,108 @@
+{
+  "calibration": {
+    "earlier_pool": 5789770,
+    "new_factors": 527360,
+    "distinct_q": 118462,
+    "guaranteed": {
+      "first": 526984,
+      "second": 376
+    },
+    "observed": 0.09108479266015748,
+    "modeled": 0.1113597606331268
+  },
+  "b1": 2000000,
+  "stage_one_steps": 2885579,
+  "stage_one_survival": 0.7457043636100854,
+  "minimum_long_steps": 332352476,
+  "best": {
+    "b2": 100000000,
+    "stage_two_operations": 5378440,
+    "survive": 0.6409239282054686,
+    "equivalent_squares": 223919685.82156378,
+    "fraction_of_full": 0.6737415906044394
+  },
+  "t4_mersenne_ms": 6.734592229492187,
+  "break_even_ms": 5.536700424828479,
+  "best_rough_denominator": 4240964.779887175,
+  "after_pm1": 2718135.806106329,
+  "rough_worst_denominator": 4392305.20424291,
+  "all_plans": [
+    {
+      "b2": 5000000,
+      "stage_two_operations": 184925,
+      "survive": 0.7184003300212264,
+      "equivalent_squares": 241923506.2006529,
+      "fraction_of_full": 0.7279124534058019
+    },
+    {
+      "b2": 10000000,
+      "stage_two_operations": 481350,
+      "survive": 0.6989770719380728,
+      "equivalent_squares": 235910229.11669603,
+      "fraction_of_full": 0.709819381988585
+    },
+    {
+      "b2": 20000000,
+      "stage_two_operations": 1055262,
+      "survive": 0.6805136970224385,
+      "equivalent_squares": 230629818.11362505,
+      "fraction_of_full": 0.6939313974409056
+    },
+    {
+      "b2": 30000000,
+      "stage_two_operations": 1615007,
+      "survive": 0.6701263213956228,
+      "equivalent_squares": 228012356.68292868,
+      "fraction_of_full": 0.6860558387503293
+    },
+    {
+      "b2": 40000000,
+      "stage_two_operations": 2166561,
+      "survive": 0.6629313110855501,
+      "equivalent_squares": 226443669.64066368,
+      "fraction_of_full": 0.6813358888310604
+    },
+    {
+      "b2": 50000000,
+      "stage_two_operations": 2711780,
+      "survive": 0.6574468034145737,
+      "equivalent_squares": 225434024.31141993,
+      "fraction_of_full": 0.6782980136769613
+    },
+    {
+      "b2": 60000000,
+      "stage_two_operations": 3251836,
+      "survive": 0.6530266578168007,
+      "equivalent_squares": 224770422.2093072,
+      "fraction_of_full": 0.676301331991001
+    },
+    {
+      "b2": 80000000,
+      "stage_two_operations": 4321200,
+      "survive": 0.6461605440331406,
+      "equivalent_squares": 224083311.0949851,
+      "fraction_of_full": 0.6742339151250526
+    },
+    {
+      "b2": 100000000,
+      "stage_two_operations": 5378440,
+      "survive": 0.6409239282054686,
+      "equivalent_squares": 223919685.82156378,
+      "fraction_of_full": 0.6737415906044394
+    },
+    {
+      "b2": 150000000,
+      "stage_two_operations": 7986203,
+      "survive": 0.6316012784310823,
+      "equivalent_squares": 224710520.5828875,
+      "fraction_of_full": 0.6761210967565877
+    },
+    {
+      "b2": 200000000,
+      "stage_two_operations": 10557246,
+      "survive": 0.6251326925970966,
+      "equivalent_squares": 226395146.03300217,
+      "fraction_of_full": 0.6811898883912698
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+
+{"status":"NF", "exponent":344700023, "worktype":"P-1", "fft-length":20971520, "B1":10000, "B2":0, "program":{"name":"Mlucas", "version":"21.0.2"}, "timestamp":"2026-12-09 06:22:06 UTC"}

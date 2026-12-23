@@ -1,0 +1,50 @@
+{
+  "bits": 64,
+  "leader": 0,
+  "total_seconds": 114.56879019737242,
+  "estimated_units": 0.04200855640570322,
+  "powers": 150342345462,
+  "audited": 189968,
+  "gpu_seconds": 74.74835825,
+  "leader_powers": 136872692430,
+  "reference": {
+    "one_in": 2144983.2835470415,
+    "days": 26.111121194537183,
+    "trials_50": 1486789,
+    "t4_years_50": 106360.89799919107
+  },
+  "direct": {
+    "one_in": 2915663.286172433,
+    "days": 19.944091142471418,
+    "trials_50": 2020984,
+    "t4_years_50": 110429.28518760674
+  },
+  "ratio_direct": 1.0382505885147144,
+  "hypothetical_pm1": {
+    "one_in": 2915663.286172433,
+    "days": 18.439145496679654,
+    "trials_50": 2020984,
+    "t4_years_50": 102096.4877327716
+  },
+  "screen": {
+    "one_in": 2915663.286172433,
+    "days": 18.43781946901533,
+    "trials_50": 2020984,
+    "t4_years_50": 102089.14559388623,
+    "b1": 1500000,
+    "b2": 50000000,
+    "rejection": 0.09767615845353184,
+    "direct_ratio": 1.038181558093973,
+    "staged_ratio": 0.9598370152785548,
+    "margin_hours": 18.516090123886414,
+    "ratio_with_checks": 0.9790337555841259,
+    "ratio_lower_hazard": 0.9695942324192645,
+    "ratio_costly_products": 0.9679916459001517
+  },
+  "ratio_staged": 0.9599060456992963,
+  "extra_hours_allowed": 18.484265459942662,
+  "extra_fraction_allowed": 0.041771627539356926,
+  "ratio_2pct_overhead": 0.9791027860048672,
+  "ratio_5pct_overhead": 1.0078978964632241,
+  "required_ms_per_step": 4.993406721625546
+}

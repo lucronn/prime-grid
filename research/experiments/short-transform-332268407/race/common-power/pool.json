@@ -1,0 +1,43 @@
+{
+  "controls": 10816,
+  "native": {
+    "primes": 41405139,
+    "trial_primes": 7603553,
+    "eligible": 76229717,
+    "kept": 8697880,
+    "sum": 3355705966786372,
+    "eligible_sha256": "f94c933c8e0c8706147036abb0ae1ab12e2e2a2403c250115fb07f7c7ab25e35",
+    "kept_sha256": "47f921c3a2897e016877e344bbec46c75bf904ee4ec637f04dd64c2ca9ce526b"
+  },
+  "design": {
+    "m": 332192752,
+    "a": 59604644775390625,
+    "count": 134217728,
+    "bound": 1048576,
+    "first_u": 61,
+    "last_u": 805306327,
+    "digits": [
+      100000002,
+      100000009
+    ],
+    "H_bits": 1512583,
+    "E_bits": 333705334,
+    "H_sha256": "fe5596eac3237f83ae83d4d4d6e08517714355ff5c4c19eb2974abdb28b0658f",
+    "gcd_projection_bits": 112,
+    "dense_bits_lower": 2889373224336440,
+    "minimum_bytes": 361171653042055,
+    "read_write_bytes_per_second": 7608993214564800.0,
+    "dense_years_at_320GB_s": 23778.103795515,
+    "model": {
+      "one_in": 6907881.675244845,
+      "half": 4788179,
+      "any_prime": 0.7160974257543584,
+      "seconds_per_survivor_for_half": 6.586219938728273
+    }
+  },
+  "cpp_sha256": "b4d50346dfb47d46883e51c334e19036b15df1abccf9fd16dbb2abf15024be35",
+  "seconds": [
+    1.58124,
+    4.82675
+  ]
+}

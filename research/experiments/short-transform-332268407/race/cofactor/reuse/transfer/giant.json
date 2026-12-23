@@ -1,0 +1,496 @@
+{
+  "full": [
+    {
+      "p": 23,
+      "bits": 6,
+      "guard": 3,
+      "rotations": 8,
+      "width": 4,
+      "first": 0,
+      "last": 1,
+      "blocks": 1,
+      "windows": 8,
+      "prefixes": 3,
+      "discarded": 2,
+      "found": [
+        47
+      ],
+      "prime_complements": [
+        47
+      ]
+    },
+    {
+      "p": 29,
+      "bits": 8,
+      "guard": 3,
+      "rotations": 8,
+      "width": 4,
+      "first": 0,
+      "last": 4,
+      "blocks": 2,
+      "windows": 16,
+      "prefixes": 3,
+      "discarded": 3,
+      "found": [],
+      "prime_complements": []
+    },
+    {
+      "p": 31,
+      "bits": 10,
+      "guard": 3,
+      "rotations": 8,
+      "width": 3,
+      "first": 0,
+      "last": 16,
+      "blocks": 6,
+      "windows": 48,
+      "prefixes": 17,
+      "discarded": 16,
+      "found": [
+        1
+      ],
+      "prime_complements": [
+        1
+      ]
+    },
+    {
+      "p": 37,
+      "bits": 12,
+      "guard": 3,
+      "rotations": 8,
+      "width": 4,
+      "first": 0,
+      "last": 55,
+      "blocks": 14,
+      "windows": 112,
+      "prefixes": 20,
+      "discarded": 18,
+      "found": [
+        223
+      ],
+      "prime_complements": [
+        223
+      ]
+    },
+    {
+      "p": 41,
+      "bits": 14,
+      "guard": 3,
+      "rotations": 8,
+      "width": 3,
+      "first": 0,
+      "last": 199,
+      "blocks": 67,
+      "windows": 469,
+      "prefixes": 69,
+      "discarded": 68,
+      "found": [
+        13367
+      ],
+      "prime_complements": [
+        13367
+      ]
+    },
+    {
+      "p": 47,
+      "bits": 15,
+      "guard": 3,
+      "rotations": 8,
+      "width": 6,
+      "first": 0,
+      "last": 348,
+      "blocks": 59,
+      "windows": 472,
+      "prefixes": 75,
+      "discarded": 75,
+      "found": [],
+      "prime_complements": []
+    },
+    {
+      "p": 59,
+      "bits": 18,
+      "guard": 3,
+      "rotations": 8,
+      "width": 8,
+      "first": 0,
+      "last": 2221,
+      "blocks": 278,
+      "windows": 2224,
+      "prefixes": 377,
+      "discarded": 376,
+      "found": [
+        179951
+      ],
+      "prime_complements": [
+        179951
+      ]
+    },
+    {
+      "p": 61,
+      "bits": 17,
+      "guard": 3,
+      "rotations": 8,
+      "width": 11,
+      "first": 0,
+      "last": 1074,
+      "blocks": 98,
+      "windows": 784,
+      "prefixes": 114,
+      "discarded": 113,
+      "found": [
+        1
+      ],
+      "prime_complements": [
+        1
+      ]
+    },
+    {
+      "p": 67,
+      "bits": 16,
+      "guard": 3,
+      "rotations": 8,
+      "width": 15,
+      "first": 0,
+      "last": 489,
+      "blocks": 33,
+      "windows": 264,
+      "prefixes": 41,
+      "discarded": 41,
+      "found": [],
+      "prime_complements": []
+    },
+    {
+      "p": 83,
+      "bits": 18,
+      "guard": 3,
+      "rotations": 8,
+      "width": 21,
+      "first": 0,
+      "last": 1579,
+      "blocks": 76,
+      "windows": 608,
+      "prefixes": 91,
+      "discarded": 90,
+      "found": [
+        167
+      ],
+      "prime_complements": [
+        167
+      ]
+    },
+    {
+      "p": 97,
+      "bits": 16,
+      "guard": 3,
+      "rotations": 8,
+      "width": 31,
+      "first": 0,
+      "last": 337,
+      "blocks": 11,
+      "windows": 88,
+      "prefixes": 13,
+      "discarded": 12,
+      "found": [
+        11447
+      ],
+      "prime_complements": [
+        11447
+      ]
+    },
+    {
+      "p": 113,
+      "bits": 16,
+      "guard": 3,
+      "rotations": 8,
+      "width": 40,
+      "first": 0,
+      "last": 289,
+      "blocks": 8,
+      "windows": 64,
+      "prefixes": 7,
+      "discarded": 7,
+      "found": [],
+      "prime_complements": []
+    },
+    {
+      "p": 127,
+      "bits": 17,
+      "guard": 3,
+      "rotations": 8,
+      "width": 47,
+      "first": 0,
+      "last": 516,
+      "blocks": 11,
+      "windows": 88,
+      "prefixes": 23,
+      "discarded": 22,
+      "found": [
+        1
+      ],
+      "prime_complements": [
+        1
+      ]
+    }
+  ],
+  "targeted": [
+    {
+      "p": 67,
+      "bits": 28,
+      "guard": 3,
+      "rotations": 16,
+      "width": 2,
+      "first": 1445577,
+      "last": 1445582,
+      "blocks": 3,
+      "windows": 42,
+      "prefixes": 9,
+      "discarded": 8,
+      "found": [
+        193707721
+      ],
+      "prime_complements": [
+        193707721
+      ]
+    },
+    {
+      "p": 73,
+      "bits": 30,
+      "guard": 3,
+      "rotations": 16,
+      "width": 4,
+      "first": 6909856,
+      "last": 6909867,
+      "blocks": 3,
+      "windows": 45,
+      "prefixes": 5,
+      "discarded": 4,
+      "found": [
+        1008839999
+      ],
+      "prime_complements": [
+        1008839999
+      ]
+    },
+    {
+      "p": 101,
+      "bits": 43,
+      "guard": 3,
+      "rotations": 16,
+      "width": 4,
+      "first": 36793758452,
+      "last": 36793758463,
+      "blocks": 3,
+      "windows": 45,
+      "prefixes": 5,
+      "discarded": 4,
+      "found": [
+        7432339208719
+      ],
+      "prime_complements": [
+        7432339208719
+      ]
+    },
+    {
+      "p": 103,
+      "bits": 32,
+      "guard": 3,
+      "rotations": 16,
+      "width": 19,
+      "first": 12379496,
+      "last": 12379552,
+      "blocks": 3,
+      "windows": 45,
+      "prefixes": 8,
+      "discarded": 7,
+      "found": [
+        2550183799
+      ],
+      "prime_complements": [
+        2550183799
+      ]
+    },
+    {
+      "p": 109,
+      "bits": 30,
+      "guard": 3,
+      "rotations": 16,
+      "width": 25,
+      "first": 3421918,
+      "last": 3421992,
+      "blocks": 3,
+      "windows": 48,
+      "prefixes": 9,
+      "discarded": 8,
+      "found": [
+        745988807
+      ],
+      "prime_complements": [
+        745988807
+      ]
+    }
+  ],
+  "synthetic": {
+    "examples": 2920,
+    "p": 73,
+    "G": 1008839999,
+    "denominators": [
+      1,
+      439,
+      2298041,
+      1008839999
+    ]
+  },
+  "prefixes": [
+    {
+      "bits": 3,
+      "guard": 3,
+      "population": 512,
+      "hits": 68
+    },
+    {
+      "bits": 4,
+      "guard": 4,
+      "population": 4096,
+      "hits": 280
+    },
+    {
+      "bits": 5,
+      "guard": 3,
+      "population": 8192,
+      "hits": 1216
+    }
+  ],
+  "projections": {
+    "product_ratio": 1.2481051744177745,
+    "intervals": [
+      {
+        "p": 337223773,
+        "lower_bit": 0,
+        "upper_bit": 80,
+        "baby_width": 186164402,
+        "k_count": 1792468260555624,
+        "seed_steps": 337223743,
+        "blocks": 9628416,
+        "giant_products": 9628415,
+        "rotations": 8,
+        "windows": 77027328,
+        "prefix_bits": 224,
+        "uniform_expected_hits_upper": 1.6702639271670705e-11,
+        "square_ms": 6.689922395263672,
+        "seed_days": 26.111119,
+        "giant_days_equal_square_cost": 0.745525,
+        "giant_days": 0.930493,
+        "total_days": 27.041612,
+        "relative_to_p": 1.035636
+      },
+      {
+        "p": 337223773,
+        "lower_bit": 84,
+        "upper_bit": 85,
+        "baby_width": 186164396,
+        "k_count": 28679492168889983,
+        "seed_steps": 337223743,
+        "blocks": 154054657,
+        "giant_products": 154054656,
+        "rotations": 8,
+        "windows": 1232437256,
+        "prefix_bits": 234,
+        "uniform_expected_hits_upper": 2.6724223008145476e-10,
+        "square_ms": 6.689922395263672,
+        "seed_days": 26.111119,
+        "giant_days_equal_square_cost": 11.928399,
+        "giant_days": 14.887897,
+        "total_days": 40.999016,
+        "relative_to_p": 1.570174
+      },
+      {
+        "p": 337223773,
+        "lower_bit": 84,
+        "upper_bit": 88,
+        "baby_width": 186164392,
+        "k_count": 430192382533349750,
+        "seed_steps": 337223743,
+        "blocks": 2310819905,
+        "giant_products": 2310819904,
+        "rotations": 8,
+        "windows": 18486559240,
+        "prefix_bits": 240,
+        "uniform_expected_hits_upper": 4.008633537957995e-09,
+        "square_ms": 6.689922395263672,
+        "seed_days": 26.111119,
+        "giant_days_equal_square_cost": 178.925993,
+        "giant_days": 223.318458,
+        "total_days": 249.429577,
+        "relative_to_p": 9.552618
+      },
+      {
+        "p": 332268407,
+        "lower_bit": 82,
+        "upper_bit": 83,
+        "baby_width": 183428787,
+        "k_count": 7276802694122100,
+        "seed_steps": 332268377,
+        "blocks": 39670997,
+        "giant_products": 39670996,
+        "rotations": 8,
+        "windows": 317367976,
+        "prefix_bits": 230,
+        "uniform_expected_hits_upper": 6.881820981130549e-11,
+        "square_ms": 7.261895029052734,
+        "seed_days": 27.927061,
+        "giant_days_equal_square_cost": 3.334336,
+        "giant_days": 4.161602,
+        "total_days": 32.088663,
+        "relative_to_p": 1.149017
+      },
+      {
+        "p": 340124137,
+        "lower_bit": 76,
+        "upper_bit": 80,
+        "baby_width": 187765549,
+        "k_count": 1666109270993483,
+        "seed_steps": 340124107,
+        "blocks": 8873350,
+        "giant_products": 8873349,
+        "rotations": 8,
+        "windows": 70986800,
+        "prefix_bits": 224,
+        "uniform_expected_hits_upper": 1.53928085555588e-11,
+        "square_ms": 6.975908712158203,
+        "seed_days": 27.461513,
+        "giant_days_equal_square_cost": 0.716431,
+        "giant_days": 0.894182,
+        "total_days": 28.355695,
+        "relative_to_p": 1.032561
+      },
+      {
+        "p": 1000000007,
+        "lower_bit": 75,
+        "upper_bit": 80,
+        "baby_width": 552050336,
+        "k_count": 585573439776822,
+        "seed_steps": 999999976,
+        "blocks": 1060725,
+        "giant_products": 1060724,
+        "rotations": 8,
+        "windows": 8485800,
+        "prefix_bits": 224,
+        "uniform_expected_hits_upper": 1.8400645590554987e-12
+      },
+      {
+        "p": 1000000007,
+        "lower_bit": 80,
+        "upper_bit": 84,
+        "baby_width": 552050331,
+        "k_count": 9066943583641113,
+        "seed_steps": 999999976,
+        "blocks": 16424125,
+        "giant_products": 16424124,
+        "rotations": 8,
+        "windows": 131393000,
+        "prefix_bits": 232,
+        "uniform_expected_hits_upper": 2.8491315209877577e-11
+      }
+    ]
+  }
+}

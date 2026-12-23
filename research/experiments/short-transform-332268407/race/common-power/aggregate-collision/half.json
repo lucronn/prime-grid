@@ -1,0 +1,18 @@
+{
+  "size": 8697880,
+  "half": 4348940,
+  "anchors": 84,
+  "radius": 49152,
+  "left": 21907,
+  "right": 42840,
+  "max_span": 57354,
+  "rank_cutoff": 224,
+  "minimum_edges": 569,
+  "minimum_at": 19638,
+  "counts_sha256": "fc7fc51f0c93d22bff7110e1f39fbdd8b635ba7e26af1939fa2441cffa39cd97",
+  "matching": 201,
+  "bits": 487,
+  "iid": 6.442244110946671e-26,
+  "correction": 1.0136989655030275,
+  "uniform_half": 6.530496190784613e-26
+}

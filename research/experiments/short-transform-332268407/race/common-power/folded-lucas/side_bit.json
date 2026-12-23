@@ -1,0 +1,93 @@
+{
+  "benchmark": {
+    "survivors": 10874643,
+    "composite_ppb_ceilings_bits_0_to_8": [
+      667317713,
+      667968754,
+      669270838,
+      671875004,
+      677083338,
+      687500004,
+      708333338,
+      750000004,
+      833333338
+    ],
+    "recovery_ppb_floors_small_large": [
+      899987791,
+      509983885
+    ]
+  },
+  "primes": [
+    {
+      "p": 22783,
+      "q": 2,
+      "mode": "direct",
+      "pairs": 32442992,
+      "oriented_hits": 31429104,
+      "label_only_hits": 16220784,
+      "protected_modes": 192,
+      "nonzero_lifts": 0,
+      "protected_ppm": 991559,
+      "recovered_ppm": 994659
+    },
+    {
+      "p": 39679,
+      "q": 128,
+      "mode": "lift",
+      "pairs": 98403920,
+      "oriented_hits": 95328720,
+      "label_only_hits": 49797440,
+      "protected_modes": 96,
+      "nonzero_lifts": 180,
+      "protected_ppm": 882498,
+      "recovered_ppm": 885316
+    },
+    {
+      "p": 58111,
+      "q": 256,
+      "mode": "scaled",
+      "pairs": 211059152,
+      "oriented_hits": 204463440,
+      "label_only_hits": 106663856,
+      "protected_modes": 96,
+      "nonzero_lifts": 8,
+      "protected_ppm": 881855,
+      "recovered_ppm": 902949
+    }
+  ],
+  "composites": [
+    {
+      "a": 167,
+      "b": 233,
+      "n": 38911,
+      "q": 2,
+      "pairs": 94631552,
+      "oriented_hits": 47302484,
+      "label_only_hits": 47314560,
+      "split_hits": 61110656,
+      "bound_ppm_ceiling": 817950
+    },
+    {
+      "a": 157,
+      "b": 331,
+      "n": 51967,
+      "q": 4,
+      "pairs": 168788816,
+      "oriented_hits": 84391672,
+      "label_only_hits": 84392784,
+      "split_hits": 109122388,
+      "bound_ppm_ceiling": 904943
+    },
+    {
+      "a": 337,
+      "b": 463,
+      "n": 156031,
+      "q": 8,
+      "pairs": 1521614312,
+      "oriented_hits": 760598380,
+      "label_only_hits": 760812032,
+      "split_hits": 983812140,
+      "bound_ppm_ceiling": 906063
+    }
+  ]
+}

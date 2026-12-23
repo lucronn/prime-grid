@@ -1,0 +1,1 @@
+{"status":"F","exponent":25633,"worktype":"PM1","factors":["1971023903"],"b1":10001,"b2":40000,"errors":{"gerbicz":0},"fft-length":1024,"program":{"name":"prmers","version":"4.20.97-alpha-v100.51-aevum-v03111","port":9},"os":{"os":"macOS","architecture":"arm64"},"timestamp":"2026-12-09 05:48:30","checksum":{"version":1,"checksum":"91F1DAB2"}}

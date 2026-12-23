@@ -1,0 +1,37 @@
+{
+  "rows": 2239,
+  "stage_one_only": 326,
+  "fit": 2237,
+  "verified_complete": 1704,
+  "small_bounds": 371,
+  "groups": 61,
+  "near_cases": 17352,
+  "optimistic": {
+    "weight": 0.92,
+    "rate_per_hour": 0.03487517500790947,
+    "example": [
+      0.004510937261436942,
+      493.09000000000003,
+      333010829,
+      30000,
+      150000,
+      1500000
+    ]
+  },
+  "free_gcd": {
+    "weight": 1,
+    "rate_per_hour": 0.05808352805376966,
+    "example": [
+      0.00023217276908159593,
+      14.39,
+      null,
+      2000,
+      14000000,
+      3000000
+    ]
+  },
+  "fresh_factor_rate": 0.06113053698988477,
+  "ratio_to_fresh": 0.5705033314803082,
+  "seconds_per_operation": 0.005,
+  "seconds_gcd": 150
+}

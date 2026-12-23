@@ -1,0 +1,103 @@
+{
+  "controls": {
+    "inputs": 58,
+    "primes": 15,
+    "blocks": 1019,
+    "stripped": 808,
+    "suffixes": 14487,
+    "direct": 60
+  },
+  "examples": [
+    {
+      "numbers": [
+        35,
+        39,
+        43,
+        47
+      ],
+      "modulus": 2758665,
+      "suffixes": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "selected": null
+    },
+    {
+      "numbers": [
+        35,
+        39,
+        51,
+        59
+      ],
+      "modulus": 1369095,
+      "suffixes": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "selected": 3
+    },
+    {
+      "numbers": [
+        35,
+        39,
+        43,
+        51
+      ],
+      "modulus": 997815,
+      "suffixes": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "selected": 2
+    },
+    {
+      "numbers": [
+        35,
+        39,
+        51,
+        55
+      ],
+      "modulus": 255255,
+      "suffixes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected": null
+    }
+  ],
+  "selection": {
+    "tested_patterns": 65812,
+    "max_probes": 5,
+    "missed_nonempty": 2063,
+    "located": 63745
+  },
+  "target": {
+    "exponent": 332192808,
+    "index_bits": 30,
+    "count": 134217728,
+    "threshold_bits": 332192838,
+    "digit_bounds": [
+      100000009,
+      100000009
+    ],
+    "aggregate_bits_between": [
+      44586164350353408,
+      44586168108449792
+    ],
+    "minimum_bytes": 5573270543794176,
+    "maximum_probes": 28,
+    "modeled_probability_millionths": [
+      762848,
+      762849
+    ],
+    "seconds_per_probe_upper": 1126285
+  }
+}

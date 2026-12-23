@@ -1,0 +1,95 @@
+{
+  "bounds": {
+    "primes_lower": 1918992650348388947622317714470147156,
+    "cases": [
+      {
+        "bank": 16,
+        "coefficient_bits": 250,
+        "log2_norm_ceiling": 331350016,
+        "tables": [
+          {
+            "residues": 256,
+            "joint_support": 16,
+            "possible_primes": 151181274030334708119498000,
+            "fraction_ceiling_1e21": 78781580536
+          },
+          {
+            "residues": 512,
+            "joint_support": 16,
+            "possible_primes": 12617121852317370967791022356000,
+            "fraction_ceiling_1e21": 6574867209640829
+          },
+          {
+            "residues": 1024,
+            "joint_support": 16,
+            "possible_primes": 931361623273407850482515967898213440,
+            "fraction_ceiling_1e21": 485338817271822886187
+          },
+          {
+            "residues": 1024,
+            "joint_support": 8,
+            "possible_primes": 34000672233545250,
+            "fraction_ceiling_1e21": 18
+          }
+        ]
+      },
+      {
+        "bank": 17,
+        "coefficient_bits": 83,
+        "log2_norm_ceiling": 332116788,
+        "tables": [
+          {
+            "residues": 256,
+            "joint_support": 16,
+            "possible_primes": 9485883860726883646713600,
+            "fraction_ceiling_1e21": 4943157995
+          },
+          {
+            "residues": 512,
+            "joint_support": 16,
+            "possible_primes": 791662547596384060724142579200,
+            "fraction_ceiling_1e21": 412540687663739
+          },
+          {
+            "residues": 1024,
+            "joint_support": 16,
+            "possible_primes": 58438376362253041598902962691652608,
+            "fraction_ceiling_1e21": 30452631671957514428
+          },
+          {
+            "residues": 1024,
+            "joint_support": 8,
+            "possible_primes": 19200379614237317,
+            "fraction_ceiling_1e21": 11
+          }
+        ]
+      }
+    ],
+    "sign_probes": {
+      "address_bits": 8132,
+      "maximum_calls": 20400,
+      "pair_pass_ceiling_per_trillion": 500000000022
+    }
+  },
+  "control": {
+    "prime_bits": 521,
+    "formal_minors": 1104,
+    "nonzero_minors": 916,
+    "twists": 30,
+    "saturated_banks": [
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        31
+      ],
+      [
+        37,
+        97
+      ]
+    ],
+    "vector_pairs_per_bank": 15500
+  }
+}

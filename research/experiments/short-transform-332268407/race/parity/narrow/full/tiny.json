@@ -1,0 +1,40 @@
+{
+  "device": "DEVICE Apple M4",
+  "samples": 12,
+  "passes": {
+    "1": {
+      "median_ms": {
+        "mersenne61": 0.35832552,
+        "pair32": 0.35111458500000003,
+        "pair31": 0.353875
+      },
+      "median_ratio": 1.0276702941440132,
+      "wins": 10
+    },
+    "2": {
+      "median_ms": {
+        "mersenne61": 0.74594271,
+        "pair32": 0.5964479149999999,
+        "pair31": 0.462989585
+      },
+      "median_ratio": 1.6102722344956506,
+      "wins": 12
+    },
+    "4": {
+      "median_ms": {
+        "mersenne61": 1.376742185,
+        "pair32": 1.093007815,
+        "pair31": 0.8256901000000001
+      },
+      "median_ratio": 1.6685348926919041,
+      "wins": 12
+    }
+  },
+  "shader_sha256": "83137d6d4b113aabfdd3af590ea7ab91b21796f64eae367a587a468e049eeeef",
+  "sha256": {
+    "tiny.py": "97ec5fbbe10a31e239d39966ac7aabccca872c8ae7974f1b745a8b9eaaf963dc",
+    "tiny.log": "be5ee14c63c360c99779a2138945cf8df3e1495340a7676be1a8953d3e66ab6c",
+    "run.py": "309d507ea049b12a95cd2ab0db6341a87a42e60bb62d3e4404e6a3d894918473",
+    "../timing.json": "77aa68f93ab702a81ab0bb9e6fa29d0818e388c4bbe9ca273f421dcf4b7ecf66"
+  }
+}

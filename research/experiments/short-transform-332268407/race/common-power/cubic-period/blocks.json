@@ -1,0 +1,23 @@
+{
+  "small": 192,
+  "original": {
+    "inputs": 94,
+    "first": {
+      "w": 1374619003989,
+      "length": 79167488,
+      "terms": 237502465,
+      "matrix_mod_billion_seven": [
+        590234306,
+        277411316,
+        572472192,
+        539140150
+      ]
+    },
+    "hits": []
+  },
+  "sample": {
+    "count": 4096,
+    "additional_eliminations": 0,
+    "sha256": "982f147d0f3740345cb7e94c71b0ff9f2823cb10ad1ac28f3c40b17bcb6da44e"
+  }
+}

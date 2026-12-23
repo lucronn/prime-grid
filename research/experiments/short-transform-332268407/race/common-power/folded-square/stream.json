@@ -1,0 +1,21 @@
+{
+  "count": 2097152,
+  "first": 1125899973951487,
+  "last": 1970324501430271,
+  "input_bits": 51,
+  "output_bytes": 262144,
+  "divisors": 14796112,
+  "pairs": 11395988,
+  "coprime_pairs": 10336288,
+  "bitmap_sha256": "f7383e07a7a45095bfb1286f64893b19c841a2f79ee3a007ad6f4a0d7025610d",
+  "results": {
+    "groups": 131072,
+    "nonempty": 101544,
+    "primes": 179470,
+    "selected_and_proved": 95146
+  },
+  "seconds": {
+    "scan": 0.35655995800334495,
+    "flint": 0.5047915000031935
+  }
+}

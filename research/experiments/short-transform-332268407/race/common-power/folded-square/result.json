@@ -1,0 +1,346 @@
+{
+  "odd": {
+    "coefficients": 1049600,
+    "moduli": 1024,
+    "repeated_factor_moduli": 194,
+    "intervals": 524800,
+    "correlations": 6561
+  },
+  "mersenne": [
+    {
+      "p": 2,
+      "decoded": 3,
+      "factors": [
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 3,
+      "decoded": 7,
+      "factors": [
+        [
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 4,
+      "decoded": 3,
+      "factors": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 5,
+      "decoded": 31,
+      "factors": [
+        [
+          31,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 6,
+      "decoded": 13,
+      "factors": [
+        [
+          3,
+          2
+        ],
+        [
+          7,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 7,
+      "decoded": 127,
+      "factors": [
+        [
+          127,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 8,
+      "decoded": 3,
+      "factors": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          17,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 9,
+      "decoded": 7,
+      "factors": [
+        [
+          7,
+          1
+        ],
+        [
+          73,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 10,
+      "decoded": 23,
+      "factors": [
+        [
+          3,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          31,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 11,
+      "decoded": 23,
+      "factors": [
+        [
+          23,
+          1
+        ],
+        [
+          89,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 12,
+      "decoded": 13,
+      "factors": [
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 13,
+      "decoded": 8191,
+      "factors": [
+        [
+          8191,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 14,
+      "decoded": 87,
+      "factors": [
+        [
+          3,
+          1
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          127,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 15,
+      "decoded": 143,
+      "factors": [
+        [
+          7,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          151,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 16,
+      "decoded": 3,
+      "factors": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          257,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 17,
+      "decoded": 131071,
+      "factors": [
+        [
+          131071,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 18,
+      "decoded": 5,
+      "factors": [
+        [
+          3,
+          3
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          73,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 19,
+      "decoded": 524287,
+      "factors": [
+        [
+          524287,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 20,
+      "decoded": 23,
+      "factors": [
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          41,
+          1
+        ]
+      ]
+    }
+  ],
+  "semiprimes": {
+    "moduli": 35,
+    "coefficients": 101493
+  },
+  "scale": {
+    "targets": [
+      {
+        "p": 332268407,
+        "digits": 100022758,
+        "guaranteed_top_bits": 29,
+        "reported_trial_bits": 82,
+        "conditional_top_bits": 82,
+        "max_distinct_factors_after_trial": 4052053,
+        "conditional_probability_below_two_to_minus": 60,
+        "unconditional_probability_below_ppb": 10
+      },
+      {
+        "p": 337223773,
+        "digits": 101514471,
+        "guaranteed_top_bits": 29,
+        "reported_trial_bits": 84,
+        "conditional_top_bits": 84,
+        "max_distinct_factors_after_trial": 4014568,
+        "conditional_probability_below_two_to_minus": 62,
+        "unconditional_probability_below_ppb": 10
+      }
+    ],
+    "archive": {
+      "inputs": 51,
+      "counts": {
+        "visible": 35,
+        "zero_real_part": 23
+      },
+      "examples": {
+        "visible": {
+          "p": 332192863,
+          "q": 2147935798657591
+        },
+        "zero_real_part": {
+          "p": 332192863,
+          "q": 3105904939962553
+        }
+      }
+    }
+  }
+}

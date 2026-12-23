@@ -1,0 +1,48 @@
+{
+  "2": {
+    "order": {
+      "groups": 32970,
+      "observed_usable": 0.5500454959053686,
+      "shuffled_usable": 0.5235546242434299,
+      "observed_occupied": 0.7232029117379436,
+      "shuffled_occupied": 0.7033589530459058
+    },
+    "interval": {
+      "unconstrained_mean": 1.1880701917938552,
+      "unconstrained_success": 0.5134760043443003,
+      "whole": {
+        "count": 134217728,
+        "prime_mean": 1.1658002849039821,
+        "poisson_success": 0.5133649850335908
+      },
+      "three_quarters": {
+        "count": 100663296,
+        "prime_mean": 0.8743502147703887,
+        "poisson_success": 0.48804712033053566
+      }
+    }
+  },
+  "6": {
+    "order": {
+      "groups": 31801,
+      "observed_usable": 0.550108487154492,
+      "shuffled_usable": 0.5320122085043217,
+      "observed_occupied": 0.8575516493192038,
+      "shuffled_occupied": 0.8416456283759557
+    },
+    "interval": {
+      "unconstrained_mean": 1.3123364795595283,
+      "unconstrained_success": 0.5548549806836154,
+      "whole": {
+        "count": 134217728,
+        "prime_mean": 1.7487004190125524,
+        "poisson_success": 0.5250727197213267
+      },
+      "three_quarters": {
+        "count": 100663296,
+        "prime_mean": 1.3115253158980174,
+        "poisson_success": 0.5548548542036391
+      }
+    }
+  }
+}

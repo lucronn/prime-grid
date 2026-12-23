@@ -1,0 +1,11 @@
+controls primes=208 composites=1328
+n=332192807 bound=67108864 total=16777216
+sieve_seconds=10.111541 odd_primes=3957808
+audit odd_primes=3957808 verified_divisors=15732636
+sign=-1 eliminated=7866503 survivors=522105
+sign=+1 eliminated=7866133 survivors=522475
+additional_composite k=1 sign=-1 divisor=2147483647
+signed_pair_sieve.cpp 8069 8cb9cb8ab0a4eacd8ef37aeac994589a3f3ba7248f18c7ad19bd5525fe553b75
+signed_pair_sieve 37776 31885d13f4795e50a7efcb4ed8954e57b1fbb8e28f047d5d680706747d0a7dfe
+factors.u32.gz 22353861 0147c7dbb2076df052ab446069bdb509506fa56157eb02c8d744b547ea8b1b79
+wall_seconds 23.376071250000678

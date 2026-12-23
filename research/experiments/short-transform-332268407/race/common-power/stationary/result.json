@@ -1,0 +1,106 @@
+{
+  "source": "710aef9e9c8e99759408315de00fb1db17a75721b3e3a3e1e8c1e3ef7d348a9d",
+  "m": 332192808,
+  "controls": [
+    {
+      "k": 1,
+      "kernel": 0,
+      "coefficients": 0,
+      "positions": 64
+    },
+    {
+      "k": 2,
+      "kernel": 5,
+      "coefficients": 57028489191705307,
+      "positions": 64
+    },
+    {
+      "k": 3,
+      "kernel": 15,
+      "coefficients": 2733873630604247009,
+      "positions": 64
+    },
+    {
+      "k": 4,
+      "kernel": 41421,
+      "coefficients": 786053450297395891,
+      "positions": 64
+    },
+    {
+      "k": 5,
+      "kernel": 2396112927,
+      "coefficients": 5728245367471286257,
+      "positions": 64
+    },
+    {
+      "k": 6,
+      "kernel": 5643366950231081310,
+      "coefficients": 594910643265802574,
+      "positions": 64
+    }
+  ],
+  "rows": [
+    {
+      "k": 20,
+      "mass_bound": 1048576,
+      "aligned_exponent": 332192786,
+      "kernel_sha256": "151a91a05e1e55c301312d619dd2296e2c01e8f1185eb2445760dbf42f73cff0",
+      "kernel_weight": 523808,
+      "output_sha256": "18853fc3e7a7313be7dd7aba281c56d36b8b5837e7fc013238bc7e30729bb69b",
+      "positions": 134217728,
+      "ones": 67100543,
+      "ones_on_proven_zeros": 58296296,
+      "first_forced_cancellation_u": 7,
+      "ones_on_rough": 6795457,
+      "floor_checks": 512,
+      "direct_divisor_checks": 1028
+    },
+    {
+      "k": 22,
+      "mass_bound": 4194304,
+      "aligned_exponent": 332192784,
+      "kernel_sha256": "98554c90d651f6418e1170028df013a082b560d9ab8bf5a5c66f414e11028b68",
+      "kernel_weight": 2097396,
+      "output_sha256": "bf49d1d1deca1fdf719c2b65662e45de482ca20432eebd826ed260980b28efd9",
+      "positions": 134217728,
+      "ones": 67103842,
+      "ones_on_proven_zeros": 58305267,
+      "first_forced_cancellation_u": 11,
+      "ones_on_rough": 6791006,
+      "floor_checks": 512,
+      "direct_divisor_checks": 1028
+    },
+    {
+      "k": 24,
+      "mass_bound": 16777216,
+      "aligned_exponent": 332192782,
+      "kernel_sha256": "a54f700589b0ee0c0d37b744314e18bc5a2c2dd8ee5bb04de7365b33e7ed1bfa",
+      "kernel_weight": 8389332,
+      "output_sha256": "3dfe521e4ec79691d0aa618c83ecd5ee80504d83940b934f73ab10a06c94bfc1",
+      "positions": 134217728,
+      "ones": 67101276,
+      "ones_on_proven_zeros": 58301656,
+      "first_forced_cancellation_u": 5,
+      "ones_on_rough": 6792213,
+      "floor_checks": 512,
+      "direct_divisor_checks": 1028
+    }
+  ],
+  "local_timings": [
+    {
+      "k": 20,
+      "seconds_for_kernel": 0.0858645,
+      "seconds_for_positions": 1.24957
+    },
+    {
+      "k": 22,
+      "seconds_for_kernel": 0.752319,
+      "seconds_for_positions": 1.27645
+    },
+    {
+      "k": 24,
+      "seconds_for_kernel": 7.06259,
+      "seconds_for_positions": 1.35348
+    }
+  ]
+}

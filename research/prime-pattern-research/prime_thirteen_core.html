@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three shifts of the 13 primes</title>
+<style>
+:root {
+  --ink:#102b40; --muted:#465f72; --teal:#00675f; --violet:#6635a4;
+  --gold:#ffc656; --paper:#f7fafc; --idle:#e9eff5;
+}
+* {box-sizing:border-box}
+body {margin:0; font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  background:var(--paper); color:var(--ink); font-variant-numeric:tabular-nums}
+main {max-width:1170px; margin:auto; padding:28px clamp(18px,3vw,40px)}
+h1,h2,p,figure,dl,dd {margin:0}
+h1 {font-size:clamp(29px,3.5vw,44px); letter-spacing:-.045em; line-height:1.08}
+h2 {font-size:24px; letter-spacing:-.03em; line-height:1.13}
+header,footer,.legend,dl,#controls {display:flex; align-items:center; justify-content:space-between; gap:12px}
+header,footer,.legend {flex-wrap:wrap}
+button,select {background:white; border:1px solid #95acbd; border-radius:5px; color:inherit;
+  font:inherit; font-weight:600; padding:8px 12px; cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible {outline:3px solid #1384cc; outline-offset:2px; z-index:1}
+button:disabled {cursor:default; opacity:.55}
+a {color:var(--teal); text-underline-offset:3px}
+select {max-width:100%}
+p,footer {color:var(--muted)}
+#intro {margin:10px 0 24px; max-width:78ch}
+section {display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:0 46px; align-items:start}
+figure {grid-row:1/3}
+#board,.heads {display:grid; grid-template-columns:24px minmax(0,1fr) 17% minmax(0,1fr) 17% minmax(0,1fr)}
+.heads {align-items:end; text-align:center; color:var(--muted); font-weight:550; margin-bottom:10px; font-size:14px}
+.heads strong {display:block; color:var(--ink); font-size:clamp(16px,1.65vw,21px); line-height:1.15}
+.heads div:nth-child(1) {grid-column:2}
+.heads div:nth-child(2) {grid-column:4}
+.heads div:nth-child(3) {grid-column:6}
+.col {display:grid; gap:3px; grid-template-rows:repeat(13, 1fr); min-width:0}
+#rows {color:var(--muted); font-size:13px; text-align:right; padding-right:6px}
+#rows span {align-self:center}
+.cell {background:var(--idle); color:var(--muted); padding:0; border:0; border-radius:3px;
+  font-size:clamp(15px,1.6vw,19px); min-height:clamp(34px,4.6vh,44px); min-width:0; white-space:nowrap}
+.down {background:var(--teal); color:white}
+.up {background:var(--violet); color:white}
+.cell.change {box-shadow:inset 0 -4px var(--gold)}
+.cell.change:not(.up,.down) {color:var(--ink); background:#ffefca}
+.cell[aria-pressed=true] {outline:2px solid var(--ink); outline-offset:-2px; font-weight:760}
+.cell:hover {outline:2px solid var(--ink); outline-offset:-2px}
+.routes {position:relative}
+canvas {position:absolute; inset:0; width:100%; height:100%}
+.legend {justify-content:flex-start; column-gap:19px; row-gap:5px; margin:14px 0 0; color:var(--muted); font-size:14px}
+.legend i {display:inline-block; width:11px; height:11px; margin-right:5px; border-radius:2px}
+#summary {padding-top:14px}
+dl {margin:18px 0; justify-content:flex-start; gap:28px}
+dt {font-weight:550; color:var(--muted); font-size:15px}
+dd {font-weight:700; font-size:30px; line-height:1.2}
+#swap {flex:1; background:var(--ink); border-color:var(--ink); color:white}
+#swap:hover {background:var(--teal)}
+#note,#fact {margin-top:12px}
+#tour {margin-top:16px}
+#tour nav {display:flex; align-items:center; gap:9px; margin-top:6px; font-size:14px}
+#tour button {padding:6px 11px}
+#tour strong {font-size:16px}
+#move {flex:1; text-align:center; white-space:nowrap}
+#details {align-self:start; margin-top:24px; border-top:2px solid var(--ink); padding-top:16px}
+#path {margin:6px 0; font-weight:600; color:var(--ink)}
+#details p {font-size:15px}
+#other {margin-top:12px; padding:7px 10px; font-size:15px}
+footer {margin-top:24px; padding-top:14px; border-top:1px solid #bdcdda; font-size:14px}
+@media(max-width:950px) {
+  main {max-width:730px; padding:20px 14px}
+  section {display:flex; flex-direction:column; gap:16px; align-items:stretch}
+  header {gap:10px}
+  #intro {font-size:15px; margin:8px 0 14px}
+  #summary {order:-1; display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 10px; padding:0}
+  #summary h2 {font-size:20px}
+  #tour {grid-column:1/-1; margin:4px 0 0; max-width:330px}
+  dl {margin:0; gap:14px}
+  dl div {display:flex; align-items:baseline; gap:5px}
+  dd {font-size:20px}
+  #note {margin:0; font-size:14px}
+  #details {margin:0; width:100%; padding-top:12px}
+  .cell {font-size:clamp(12px,3.3vw,19px); min-height:clamp(31px,7vw,40px)}
+  #board,.heads {grid-template-columns:19px minmax(0,1fr) 12% minmax(0,1fr) 12% minmax(0,1fr)}
+}
+@media(max-width:610px) {
+  main {padding:16px 10px}
+  #summary {grid-template-columns:1fr; gap:9px}
+  #summary h2 {font-size:19px}
+  dl {gap:20px}
+  #controls {grid-row:3}
+  .heads,.legend {font-size:12px}
+  .heads strong {font-size:clamp(12px,3.35vw,17px)}
+  .heads {margin-bottom:6px}
+  .legend {column-gap:10px; margin-top:9px}
+  #board,.heads {grid-template-columns:18px minmax(0,1fr) 10% minmax(0,1fr) 10% minmax(0,1fr)}
+  #rows {padding-right:3px; font-size:11px}
+  select {font-size:15px}
+}
+@media(max-width:365px) {
+  #board,.heads {grid-template-columns:16px minmax(0,1fr) 8% minmax(0,1fr) 8% minmax(0,1fr)}
+  .cell {font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Three shifts of the 13 primes</h1>
+  <select id="line" aria-label="Choose a center line">
+    <option value="original">Original line at 14,933,623</option>
+    <option value="first">12 per pair at 33,478,433</option>
+    <option value="second">12 per pair at 204,227,593</option>
+  </select>
+</header>
+<p id="intro"></p>
+<section>
+  <figure>
+    <div class="heads">
+      <div>A<strong></strong></div><div>B<strong></strong></div><div>C<strong></strong></div>
+    </div>
+    <div id="board">
+      <div id="rows" class="col" aria-hidden="true"></div>
+      <div class="col" id="A"></div><div class="routes"><canvas aria-hidden="true"></canvas></div>
+      <div class="col" id="B"></div><div class="routes"><canvas aria-hidden="true"></canvas></div>
+      <div class="col" id="C"></div>
+    </div>
+    <figcaption class="legend">
+      <span><i class="down"></i>In all three, moving down</span>
+      <span><i class="up"></i>In all three, moving up</span>
+      <span><i style="background:var(--gold)"></i>Switch location</span>
+    </figcaption>
+  </figure>
+  <div id="summary">
+    <h2 id="score" aria-live="polite"></h2>
+    <dl aria-label="Primes shared by each pair">
+      <div><dt>A + B</dt><dd></dd></div>
+      <div><dt>A + C</dt><dd></dd></div>
+      <div><dt>B + C</dt><dd></dd></div>
+    </dl>
+    <div id="controls"><button id="swap"></button><button id="reset">Reset</button></div>
+    <p id="note"></p>
+    <div id="tour">
+      <strong>Visit all 12 sets of nine</strong>
+      <nav aria-label="Fourteen moves through the best selections">
+        <button id="back">Back</button>
+        <span id="move" aria-live="polite"></span>
+        <button id="next">Next move</button>
+      </nav>
+    </div>
+  </div>
+  <aside id="details" aria-live="polite">
+    <h2 id="number"></h2>
+    <p id="path"></p>
+    <p id="calculation"></p>
+    <button id="other"></button>
+    <p id="fact"></p>
+  </aside>
+</section>
+<footer>
+  <a href="prime_thirteen_swaps.html#original-3">Follow the twelve shared primes</a>
+  <a href="prime_thirteen_neighbors.html#1247046">See both sides of each row</a>
+  <a href="prime_thirteen_core.md">Read the proof and grid counts</a>
+  <a href="prime_thirteen_cubes.html#split">See row 5 in 674 partitions</a>
+</footer>
+</main>
+<script>
+"use strict";
+const lines = {
+  original: {
+    start:14933623, step:30030, distance:[1247046,1337136,1367166],
+    masks:[455,3640,7764], switchBits:[0,16,0], best:9,
+    required:[13686577,13926817,16300789,16330819,16510999]
+  },
+  first: {
+    start:33478433, step:4294290, distance:[5368044,9662334,13956624],
+    masks:[5461,2730,5460], switchBits:[546,0,2184], best:11
+  },
+  second: {
+    start:204227593, step:3063060, distance:[62549646,65612706,68675766],
+    masks:[2731,5461,6826], switchBits:[2184,0,546], best:11
+  }
+};
+const $ = id => document.getElementById(id);
+const names = ["A","B","C"];
+const fmt = n => n.toLocaleString("en-US");
+const columns = names.map(name => $(name));
+const cells = columns.map(() => []);
+const canvases = document.querySelectorAll("canvas");
+const compact = matchMedia("(max-width:610px)");
+const tour = ["B10","C7","C6","C7","B10","C7","C6","B5","A8","B10","C7","B10","A8","B5"];
+let move = 0, lastStep;
+let line, masks, values, common, picked, switched;
+function prime(n) {
+  if (n < 2) return false;
+  for (let p=2; p*p<=n; p++) if (n%p===0) return false;
+  return true;
+}
+function center(i) {return line.start+i*line.step}
+function value(c,i) {
+  return center(i)+((masks[c] >> i) & 1 ? -1 : 1)*line.distance[c];
+}
+function draw() {
+  const tracked = value(...picked);
+  const styles = getComputedStyle(document.documentElement);
+  canvases.forEach((canvas,c) => {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width*ratio);
+    canvas.height = Math.round(rect.height*ratio);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(ratio,ratio);
+    function y(column,n) {
+      const row = cells[column][values[column].indexOf(n)].getBoundingClientRect();
+      return row.top-rect.top+row.height/2;
+    }
+    function connect(n,active) {
+      const from = y(c,n), to = y(c+1,n), w = rect.width;
+      ctx.beginPath();
+      ctx.moveTo(0,from);
+      ctx.bezierCurveTo(.38*w,from,.62*w,to,w,to);
+      ctx.strokeStyle = styles.getPropertyValue(active ? "--ink" : from<to ? "--teal" : "--violet").trim();
+      ctx.globalAlpha = active ? 1 : .52;
+      ctx.lineWidth = active ? 3.8 : 2;
+      ctx.stroke();
+    }
+    for (const n of common) if (n!==tracked) connect(n,false);
+    if (values[c].includes(tracked) && values[c+1].includes(tracked)) connect(tracked,true);
+  });
+}
+function inspect(c,i) {
+  picked = [c,i];
+  const n = value(c,i), alternate = 2*center(i)-n;
+  const path = [];
+  cells.forEach((column,j) => column.forEach((el,r) => {
+    const on = values[j][r]===n;
+    el.setAttribute("aria-pressed",String(on));
+    if (on) path.push(names[j]+" row "+(r+1));
+  }));
+  $("number").textContent = fmt(n);
+  $("path").textContent = path.join(" → ");
+  $("calculation").textContent = names[c]+" row "+(i+1)+" gives "+fmt(center(i))+
+      (n<center(i) ? " − " : " + ")+fmt(line.distance[c])+".";
+  $("other").disabled = !prime(alternate);
+  $("other").textContent = $("other").disabled ? fmt(alternate)+" is composite" : "Choose "+fmt(alternate)+" instead";
+  let fact = "Select any number to trace its position. You can switch sides wherever both numbers are prime.";
+  if (line.required?.includes(n)) fact = "Every one of the 12 best sets includes this prime.";
+  if (line.required && n===13836727) fact = "This prime competes with 16,330,819 in A and 16,510,999 in B. Choosing it in all three costs a match.";
+  $("fact").textContent = fact;
+  draw();
+}
+function render() {
+  values = cells.map((column,c) => column.map((_,i) => value(c,i)));
+  common = values[0].filter(n => values[1].includes(n) && values[2].includes(n));
+  $("score").textContent = common.length+(common.length===1 ? " prime" : " primes")+" in all three";
+  const pairs = [[0,1],[0,2],[1,2]];
+  document.querySelectorAll("dd").forEach((el,i) => {
+    const [a,b] = pairs[i];
+    el.textContent = values[a].filter(n => values[b].includes(n)).length;
+  });
+  cells.forEach((column,c) => column.forEach((el,i) => {
+    const n = values[c][i];
+    const included = common.includes(n);
+    const marked = move > 0 ? lastStep===names[c]+(i+1) : (line.switchBits[c] >> i) & 1;
+    const direction = n < center(i) ? "down" : "up";
+    el.className = "cell"+(included ? " "+direction : "")+(marked ? " change" : "");
+    el.textContent = compact.matches ? n : fmt(n);
+    el.setAttribute("aria-label",names[c]+" row "+(i+1)+", "+fmt(n)+
+        (included ? ", shared in all three, moves "+direction : "")+(marked ? ", switch row" : ""));
+  }));
+  $("swap").textContent = move > 0 || customChoice() ? "Show comparison" : switched ? "Switch back" :
+      line.required ? "Switch row 5 in B" : "Switch six rows";
+  $("note").textContent = customChoice() ? "Your choices keep "+common.length+" of a possible "+line.best+
+    " primes in common. Reset to restore the first selection." : line.required ?
+    "Row 5 in B can share 13,716,607 with A or 16,390,879 with C. The same nine primes survive either choice." :
+    "Each pair can share twelve. Switching three rows each in A and C gives the outer pair its twelve. Eleven is the most all three can share.";
+  $("tour").hidden = !line.required;
+  $("back").disabled = move <= 0;
+  $("next").textContent = move < 0 ? "Start tour" : move===tour.length ? "Restart" : "Next move";
+  $("move").textContent = move < 0 ? "Manual" : "Move "+move+" of "+tour.length;
+  inspect(...picked);
+}
+function walk(target) {
+  const previous = common;
+  lastStep = tour[target>move ? target-1 : target];
+  preset(false,target);
+  if (move===0) return;
+  const oldPrime = previous.find(n => !common.includes(n));
+  const newPrime = common.find(n => !previous.includes(n));
+  const result = oldPrime ? fmt(newPrime)+" replaces "+fmt(oldPrime)+" in the shared set." :
+      "The same nine survive. This switch lets the pair counts change.";
+  $("note").textContent = lastStep[0]+" row "+lastStep.slice(1)+" switched. "+result+
+      (move===tour.length ? " All twelve sets visited." : "");
+  inspect(names.indexOf(lastStep[0]), Number(lastStep.slice(1))-1);
+}
+function customChoice() {
+  return masks.some((m,c) => m !== (line.masks[c] ^ (switched ? line.switchBits[c] : 0)));
+}
+function preset(useSwitch,position=useSwitch ? -1 : 0) {
+  move = position;
+  switched = useSwitch;
+  masks = line.masks.map((m,c) => m ^ (switched ? line.switchBits[c] : 0));
+  for (let index=0; index<move; index++) {
+    const step = tour[index];
+    masks[names.indexOf(step[0])] ^= 1 << (Number(step.slice(1))-1);
+  }
+  picked = line.required ? [1,4] : [0,line.switchBits[0]===546 ? 1 : 3];
+  render();
+}
+function show(key) {
+  line = lines[key];
+  $("line").value = key;
+  $("intro").textContent = "Start at "+fmt(line.start)+" and add "+fmt(line.step)+
+    " per row. Each column adds or subtracts the distance above it to reach another prime.";
+  document.querySelectorAll(".heads strong").forEach((el,c) => el.textContent=fmt(line.distance[c]));
+  preset(false);
+}
+for (let i=0; i<13; i++) {
+  const row = document.createElement("span");
+  row.textContent = i+1;
+  $("rows").append(row);
+  columns.forEach((column,c) => {
+    const el = document.createElement("button");
+    el.onclick = () => inspect(c,i);
+    column.append(el);
+    cells[c].push(el);
+  });
+}
+$("other").onclick = () => {
+  const [c,i] = picked;
+  masks[c] ^= 1 << i;
+  switched = masks.every((m,j) => m===(line.masks[j] ^ line.switchBits[j]));
+  move = switched || customChoice() ? -1 : 0;
+  render();
+};
+$("back").onclick = () => walk(move-1);
+$("next").onclick = () => walk(move===tour.length ? 0 : move+1);
+$("swap").onclick = () => preset(customChoice() || !switched);
+$("reset").onclick = () => preset(false);
+$("line").onchange = () => {location.hash = $("line").value};
+function fromHash() {
+  const key = location.hash.slice(1);
+  show(Object.hasOwn(lines,key) ? key : "original");
+}
+window.addEventListener("hashchange", fromHash);
+compact.addEventListener("change",() => {
+  const note = $("note").textContent;
+  render();
+  $("note").textContent = note;
+});
+fromHash();
+new ResizeObserver(draw).observe($("board"));
+</script>
+</body>
+</html>

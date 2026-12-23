@@ -1,0 +1,52 @@
+{
+  "controls": {
+    "small_fractions": 2212,
+    "archive": 53,
+    "archive_signs": 227
+  },
+  "model": {
+    "infinite_pool_13_test_bits": 9617859,
+    "candidates": 1800000,
+    "tests": 8,
+    "verification_test_allowance": 1,
+    "cutoff": 18000001,
+    "mean_replies_ceiling": 3099,
+    "expected_attempts_thousandths": 1993,
+    "cap_per_candidate_on_average": 3500,
+    "total_cap": 6300000000,
+    "success_ppm_floor": 505798,
+    "overrun_ppm_ceiling": 1318,
+    "after_cap_success_ppm_floor": 504480,
+    "seconds_millis_floor": 6239,
+    "replies_per_second_ceiling": 561
+  },
+  "known_split": [
+    {
+      "b": 65536,
+      "constructed_exponent": 2424832,
+      "signs": 131071,
+      "bytes": 16384,
+      "signs_sha256": "6c1ff4668429bfd9aa424eb4b3381cd77c87561e38b25e1890828aad76858f2a",
+      "verified_denominator_bits": 65536,
+      "stages": 1
+    },
+    {
+      "b": 9617859,
+      "constructed_exponent": 355860783,
+      "signs": 19235717,
+      "bytes": 2404465,
+      "signs_sha256": "8aa0648c142cbcc4f71255ce7af7138f212c319b521c9a5647fc15628989036e",
+      "verified_denominator_bits": 9617859,
+      "stages": 1
+    },
+    {
+      "b": 18000001,
+      "constructed_exponent": 342000019,
+      "stages": 18,
+      "signs": 36000001,
+      "bytes": 4500001,
+      "signs_sha256": "a37878327647c3d9a7049c4710f1bf326cae7a6a733589c974d3083cc95fe4a4",
+      "verified_denominator_bits": 18000001
+    }
+  ]
+}

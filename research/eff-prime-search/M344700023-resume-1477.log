@@ -1,0 +1,34 @@
+{
+  "exponent": 344700023,
+  "threads": 4,
+  "signal": "SIGINT",
+  "start_utc": "2026-12-09T03:37:35.411326+00:00",
+  "end_utc": "2026-12-09T03:40:11.341014+00:00",
+  "elapsed_seconds": 155.92852575000143,
+  "sigint_at_seconds": 155.0046932080004,
+  "hard_kill": false,
+  "exit": 0,
+  "start_archive_method": "APFS copy-on-write clone",
+  "start_iteration": 1477,
+  "end_iteration": 3033,
+  "completed_iterations": 1556,
+  "wall_milliseconds_per_iteration": 100.21113480077213,
+  "client_clocks": "00:02:34.779",
+  "client_milliseconds_per_iteration": 99.4725,
+  "start_native_sha256": "b33e40ed1de6b5ea9c301f292f5eadbfa7c07b2bd52a1f0091dfe0572da7bb27",
+  "end_native_sha256": "c34bdd2ae0f4419de64aae4aba295e5476d1cb041658248469e5d5553f864e53",
+  "end_native_bytes": 43087550,
+  "end_low64_hex": "43388E146D69EC55",
+  "end_mod_2p35_minus_1": 5004478226,
+  "end_mod_2p36_minus_1": 6702570029,
+  "shift": 0,
+  "roundoff_errors": 0,
+  "gerbicz_errors": 0
+}
+
+Restarting M344700023 at iteration = 1477. Res64: 6B858586A333ABCE, residue shift count = 0
+M344700023: using FFT length 20480K = 20971520 8-byte floats, initial residue shift count = 0
+This gives an average   16.436577939987181 bits per digit
+Using complex FFT radices       320        32        32        32
+Received SIGINT signal: writing savefile at Iter = 3033 and exiting.
+[2026-12-08 22:40:11] M344700023 Iter# = 3033 [ 0.00% complete] clocks = 00:02:34.779 [ 99.4725 msec/iter] Res64: 43388E146D69EC55. AvgMaxErr = 0.056399622. MaxErr = 0.078125000. Residue shift count = 0.

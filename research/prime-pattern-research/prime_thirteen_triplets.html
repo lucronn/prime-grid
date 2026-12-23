@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081322">
+<title>Six pairs of primes in 58 places · Prime Grid</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #081322;
+  --tile: #192e45;
+  --text: #edf5ff;
+  --secondary: #afc5df;
+  --prime: #94b2d1;
+  --paired: #4ce7c7;
+  --overlap: #ffbf66;
+  --other: #c3adff;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.45 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums }
+main { margin: auto; max-width: 1160px; padding: clamp(14px, 3vw, 42px) }
+h1, p, figure { margin: 0 }
+h1 { font-size: clamp(30px, 4.2vw, 54px); line-height: 1.1; letter-spacing: -.044em; font-weight: 650 }
+header p { margin-top: 10px; color: var(--secondary); font-size: clamp(15px, 1.6vw, 18px); max-width: 75ch }
+a { color: var(--paired); text-underline-offset: 3px }
+button, select { font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent; padding: 0 }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid white; outline-offset: 2px; z-index: 4 }
+button:disabled { opacity: .35; cursor: default }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(376px, 1fr); grid-template-areas: "plot browse" "plot table"; align-items: start; column-gap: clamp(22px, 4vw, 54px); margin-top: 24px }
+#browse { grid-area: browse; padding-top: 8px }
+.shortcuts, .selection { display: grid; gap: 6px; grid-template-columns: 1fr 1.2fr 1fr }
+.selection { margin-top: 8px; grid-template-columns: 44px minmax(0, 1fr) 44px }
+#browse button, select { border: 1px solid #405d7c; border-radius: 5px; min-height: 42px; font-size: 15px; font-weight: 550 }
+#browse button:enabled:hover, #browse [aria-pressed=true] { background: #253f5b; border-color: var(--secondary) }
+#browse .selection button { font-size: 22px }
+select { padding: 0 6px; text-align: center; font-family: var(--mono); background: var(--ground); width: 100% }
+.position { margin: 14px 0 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px }
+label { color: var(--secondary); font-size: 14px; cursor: pointer }
+input { accent-color: var(--paired); vertical-align: -2px }
+figure { grid-area: plot }
+#plot { display: grid; grid-template: repeat(14,1fr) / repeat(14,1fr); aspect-ratio: 1 }
+.tick { display: grid; place-items: center; font: 500 clamp(10px,1.15vw,14px) var(--mono); color: var(--secondary) }
+.tick.center { color: white; background: var(--tile) }
+#field {
+  grid-area: 2 / 2 / 15 / 15;
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template: repeat(13,1fr) / repeat(13,1fr);
+}
+.cell { position: relative; margin: 1px; background: var(--tile) }
+.cell.middle { background: #2a4564 }
+.cell.axis { background: #365273 }
+.cell.prime::after { content: ""; position: absolute; inset: 26%; background: var(--prime); box-shadow: 0 0 0 2px var(--ground); z-index: 2 }
+.cell.pair::after { inset: 18%; background: currentColor }
+.main { color: var(--paired) }
+.extra { color: var(--other) }
+.both { color: var(--overlap) }
+.cell.active { outline: 2px solid white; outline-offset: -2px }
+.cell.partner { outline: 1px solid currentColor; outline-offset: -2px }
+.diagonal { position: absolute; height: 2px; margin-top: -1px; transform-origin: center left; transform: rotate(135deg); width: 43.514263%; z-index: 1; background: currentColor; pointer-events: none }
+.diagonal.focus { height: 4px; margin-top: -2px }
+figcaption { display: flex; justify-content: center; gap: 5px 16px; flex-wrap: wrap; color: var(--secondary); margin-top: 13px; font-size: 14px }
+.key { display: flex; align-items: center; gap: 6px }
+.key::before { content: ""; width: 10px; height: 10px; background: currentColor }
+.key.ordinary::before { background: var(--prime) }
+[hidden] { display: none !important }
+#readout { text-align: center; margin-top: 12px; font-size: 14px; color: var(--secondary) }
+#number { display: block; margin-top: 2px; font: 500 clamp(14px, 1.5vw, 17px)/1.5 var(--mono); overflow-wrap: anywhere; color: var(--text) }
+.details { grid-area: table; align-self: start; padding-top: 4px }
+#pairs { display: grid; grid-template-columns: 1fr; gap: 2px }
+.line { display: grid; grid-template-columns: 2.5em 1fr 1fr; align-items: center; text-align: right; gap: 8px; padding: 0 10px 0 4px }
+.line span:first-child { text-align: center; color: var(--secondary) }
+.head { font-size: 14px; margin: 4px 0 7px; color: var(--secondary) }
+button.line { min-height: 36px; font: 500 clamp(13px,1.35vw,16px) var(--mono); border-radius: 3px }
+button.line:nth-child(odd) { background: #102035 }
+button.line:hover, button.line.focus { background: #263f5b }
+.composite { color: #9aaec5; text-decoration: line-through; text-decoration-thickness: 1px }
+#explain { margin-top: 14px; color: var(--secondary); font-size: 15px }
+header a { display: inline-block; margin-top: 9px }
+.aligning .workspace { grid-template-areas: "plot shifts"; grid-template-rows: auto }
+#shifts { grid-area: shifts; min-width: 0; padding-top: 6px }
+#shifts h2 { margin: 0; font-size: 20px; font-weight: 550 }
+#shifts p { color: var(--secondary); font-size: 15px; margin: 6px 0 14px }
+#shifts .shortcuts { grid-template-columns: repeat(3,1fr); margin-bottom: 14px }
+#shifts button { border: 1px solid #405d7c; border-radius: 5px; min-height: 42px }
+#shifts button:hover { border-color: var(--secondary) }
+.matrix { display: grid; grid-template-columns: 3.2em 1fr 5em; align-items: center; width: 100%; gap: 7px; font: 14px var(--mono); padding: 0 6px; margin-top: 5px }
+div.matrix { font: 13px Inter, system-ui, sans-serif; text-align: center; color: var(--secondary) }
+.matrix > :last-child { text-align: right }
+.strip { display: grid; grid-template-columns: repeat(13,1fr); gap: 2px; font: 12px var(--mono) }
+i.slot { background: #304763; height: 18px }
+i.slot.on { background: #8475a6 }
+.matrix[aria-pressed=true] { background: #223451; color: white }
+#shifts .matrix[aria-pressed=true] { border-color: var(--other) }
+.matrix[aria-pressed=true] i.on { background: var(--other) }
+.matrix[aria-pressed=true] i.shared { background: var(--overlap) }
+#coverage { display: block; margin: 18px 0 6px; font-weight: 600 }
+#coverage.full { color: var(--paired) }
+.aligning .diagonal { background: var(--other); opacity: .62 }
+.aligning .diagonal.focus { opacity: 1; background: white }
+.aligning .cell.both::after { inset: 12%; outline: 2px solid var(--ground) }
+.aligning .cell[data-count]::after { content: attr(data-count); display: grid; place-items: center; font: 700 clamp(10px,1.4vw,15px) var(--mono); color: var(--ground); background: var(--overlap) }
+.aligning .cell.partner { outline: 2px solid currentColor }
+footer { margin-top: 26px; border-top: 1px solid #35506e; padding: 16px 0 8px; color: var(--secondary); font-size: 14px }
+@media(max-width: 860px) {
+  main { max-width: 600px }
+  .workspace { grid-template-areas: "browse" "plot" "table"; grid-template-columns: minmax(0,1fr); gap: 10px; margin-top: 12px }
+  .position { margin-bottom: 0 }
+  .details { margin-top: 12px }
+  .tick { font-size: 12px }
+  button.line { font-size: 15px; min-height: 40px }
+  select { font-size: 14px }
+  .aligning .workspace { grid-template-areas: "plot" "shifts" }
+}
+@media(max-width: 410px) {
+  .tick { font-size: 10px }
+  .line { padding: 0 3px; grid-template-columns: 26px 1fr 1fr; gap: 5px; font-size: 12px }
+  button.line { font-size: clamp(12px, 3.55vw, 14px) }
+  #browse button, #browse select { font-size: 13px }
+  .selection { grid-template-columns: 38px minmax(0,1fr) 38px }
+  .cell { margin: .6px }
+  figcaption { font-size: 13px; gap: 6px 12px }
+  .position { font-size: 14px }
+  #shifts button, div.matrix { font-size: 12px }
+  .matrix { padding: 0 3px; gap: 4px }
+  .strip { font-size: 10px; gap: 1px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Six pairs of primes in 58 places</h1>
+    <p>Move four rows down and four columns left to add 120,116. Three pairs repeat five rows later. Only the original square has 13 primes down the center.</p>
+    <a id="mode" href="#alignments">Compare six alignments on the original line</a>
+  </header>
+  <div class="workspace">
+    <section id="browse" aria-label="Find a copy">
+      <div class="shortcuts">
+        <button id="original">Original</button>
+        <button id="repeat">First repeat</button>
+        <button id="overlap">16 primes</button>
+      </div>
+      <div class="selection">
+        <button id="prev" aria-label="Previous copy">←</button>
+        <select id="starts" aria-label="Copy number and first prime of the six pairs"></select>
+        <button id="next" aria-label="Next copy">→</button>
+      </div>
+      <div class="position">
+        <strong id="summary" aria-live="polite"></strong>
+        <label><input id="later" type="checkbox"> Shift down one row</label>
+      </div>
+    </section>
+    <section id="shifts" hidden aria-label="Center line alignments">
+      <h2>Which shifts cover all 13 primes?</h2>
+      <p>Select shifts to overlay their pairs. A positive shift moves the center endpoints down. Gold cells show the number of pairs that meet there.</p>
+      <div class="shortcuts">
+        <button id="resetShift">Original</button>
+        <button id="firstCover">Cover A</button>
+        <button id="secondCover">Cover B</button>
+      </div>
+      <div class="matrix"><span>Shift</span><span id="rowNumbers" class="strip"></span><span>Gap</span></div>
+      <div id="patterns"></div>
+      <output id="coverage" aria-live="polite"></output>
+      <p id="shared"></p>
+      <p>Two shifts reach at most eleven centers. Cover A and Cover B are the only ways to reach all thirteen with three shifts. Look for the gold 3 when you switch between them.</p>
+      <a href="prime_thirteen_boxes.md">Why there are exactly 13 covers</a>
+    </section>
+    <figure>
+      <div id="plot">
+        <div id="field" role="group" aria-label="Prime positions. Use arrow keys to inspect any cell."></div>
+      </div>
+      <figcaption>
+        <span class="key ordinary">Prime</span>
+        <span class="key main" id="key-main">Six pairs</span>
+        <span class="key both" id="key-both" hidden>In both copies</span>
+        <span class="key extra" id="key-extra" hidden>Extra pair</span>
+      </figcaption>
+      <div id="readout" aria-live="polite">
+        <span id="coordinate"></span>
+        <output id="number"></output>
+      </div>
+    </figure>
+    <section class="details" aria-label="Pair endpoints by starting row">
+      <div class="line head"><span>Row</span><span>Start at +4</span><span>Center 4 rows later</span></div>
+      <div id="pairs"></div>
+      <p id="explain"></p>
+    </section>
+  </div>
+  <footer>Each row adds 30,030. Select a cell to check its value.
+    <span id="copyInfo">Crossed-out numbers are composite. The search covered first primes of the pattern through 137,438,953,472.
+    <a href="prime_thirteen_triplets.md">Counts and proof</a> · </span>
+    <a href="prime_thirteen_order.html">Shuffle the original rows</a>
+    · <a href="prime_thirteen_repeats.html">Test five neighbors that keep the squares apart</a>
+  </footer>
+</main>
+<script>
+const starts = [
+  14963657, 226357073, 799537877, 1111344167, 1111908827, 1150664297,
+  1451628491, 2591667557, 3021044531, 3332104673, 3990295073, 4419473507,
+  5141592503, 5141622533, 5483683571, 5559008633, 7373704697, 9011286887,
+  9728153093, 10564637093, 10827529547, 11315577113, 15452497187, 15741321527,
+  17894350931, 24015769097, 32964498377, 33068237303, 35369335787, 35587772723,
+  45351582767, 47527715237, 47559540257, 50065480277, 52590944687, 53376896711,
+  57328448483, 61832855027, 71070084521, 71326029503, 74840421197, 75762119747,
+  81858732173, 87989206307, 90787770551, 97147160237, 97450882157, 99215466041,
+  99956568461, 102654134423, 103563828707, 104756709371, 106608287987, 108211029653,
+  122028976217, 124325908661, 135896841947, 136254679997
+];
+const step = 30030;
+const record = 5141592503;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const cells = [];
+const links = [];
+const table = [];
+const factors = new Map();
+const sideRows = [1,2,3,6,7,8];
+const shifts = [-1,0,1,2,3,4];
+const heading = document.querySelector("h1");
+const introduction = document.querySelector("header p");
+const details = document.querySelector(".details");
+const originalText = [heading.textContent, introduction.textContent, document.title];
+let selectedShifts = new Set([-1,1,4]);
+let alignedCell = 23;
+function divisor(n) {
+  if (!factors.has(n)) {
+    let d = n % 2 === 0 ? 2 : 3;
+    while (d*d <= n && n % d) d += 2;
+    factors.set(n, d*d > n ? null : d);
+  }
+  return factors.get(n);
+}
+
+function inspect(index, focus = false) {
+  const aligning = !$("shifts").hidden;
+  const cell = cells[index];
+  const {r,c,n,factor} = cell;
+  const row = c === 10 ? r : c === 6 ? r-4 : -1;
+  const partners = new Set();
+  if (aligning) {
+    alignedCell = index;
+    for (const link of $("field").querySelectorAll(".shift-link")) {
+      const [a,b] = link.ends;
+      link.classList.toggle("focus", index === a || index === b);
+      if (index === a) partners.add(b);
+      if (index === b) partners.add(a);
+    }
+  }
+  for (const item of cells) {
+    item.button.classList.toggle("axis", item.r === r || item.c === c);
+    item.button.classList.toggle("active", item === cell);
+    item.button.classList.toggle("partner", aligning ? partners.has(item.r*13+item.c) : item !== cell && row >= 0 &&
+      row < 9 && ((item.c === 10 && item.r === row) || (item.c === 6 && item.r === row+4)));
+    item.button.tabIndex = item === cell ? 0 : -1;
+  }
+  for (let j = 0; j < 9; j++) {
+    table[j].classList.toggle("focus", row === j);
+    links[j].classList.toggle("focus", row === j);
+  }
+  $("coordinate").textContent = "Row " + (r+1) + " · Column " + (c > 6 ? "+" : "") + (c-6);
+  const connections = partners.size ? " · "+partners.size+(partners.size === 1 ? " pair" : " pairs") : "";
+  $("number").textContent = fmt(n) + (factor ? " = " + fmt(factor) + " × " + fmt(n/factor) : " is prime"+connections);
+  if (focus) cell.button.focus({preventScroll:true});
+}
+
+function populate() {
+  starts.forEach((n,i) => $("starts").add(new Option((i+1)+" / "+starts.length+" · "+fmt(n),i)));
+  for (let j = 0; j < 13; j++) {
+    for (const horizontal of [true,false]) {
+      const tick = document.createElement("span");
+      tick.className = "tick" + (horizontal && j === 6 ? " center" : "");
+      tick.style.gridArea = horizontal ? "1 / "+(j+2) : (j+2)+" / 1";
+      tick.textContent = horizontal ? (j>6?"+":"")+(j-6) : j+1;
+      $("plot").append(tick);
+    }
+  }
+  for (let i = 0; i < 169; i++) {
+    const button = document.createElement("button");
+    const r = Math.floor(i/13), c = i%13;
+    button.addEventListener("click", () => inspect(i));
+    button.addEventListener("keydown", event => {
+      const delta = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-13,ArrowDown:13}[event.key];
+      if (!delta) return;
+      event.preventDefault();
+      if ((c === 0 && delta === -1) || (c === 12 && delta === 1)) return;
+      if (cells[i+delta]) inspect(i+delta,true);
+    });
+    $("field").append(button);
+    cells.push({r,c,button});
+  }
+  for (let j = 0; j < 9; j++) {
+    const link = document.createElement("i");
+    link.style.left = (100*10.5/13)+"%";
+    link.style.top = (100*(j+0.5)/13)+"%";
+    $("field").append(link);
+    links.push(link);
+    const line = document.createElement("button");
+    line.addEventListener("click", event => {
+      const left = 13*j+10, right = 13*(j+4)+6;
+      if (event.target === line.children[1]) return inspect(left);
+      if (event.target === line.children[2]) return inspect(right);
+      const selectedLeft = cells[left].button.tabIndex === 0;
+      inspect(selectedLeft ? right : left);
+    });
+    $("pairs").append(line);
+    table.push(line);
+  }
+}
+
+function fillGrid(top) {
+  for (const cell of cells) {
+    const {r,c,button} = cell;
+    const n = top-4+r*step+c-6;
+    const factor = divisor(n);
+    delete button.dataset.count;
+    cell.n = n;
+    cell.factor = factor;
+    button.className = "cell" + (c === 6 ? " middle" : "") + (factor ? "" : " prime");
+    button.setAttribute("aria-label","Row "+(r+1)+", column "+(c-6)+", "+fmt(n)+
+      (factor ? ", divisible by "+factor : ", prime"));
+  }
+}
+
+function render(index, later) {
+  const start = starts[index];
+  const top = start + (later ? 0 : -step);
+  const double = top === record;
+  $("starts").selectedIndex = index;
+  $("later").checked = later;
+  $("prev").disabled = index === 0;
+  $("next").disabled = index === starts.length-1;
+  $("original").setAttribute("aria-pressed",String(index === 0 && !later));
+  $("repeat").setAttribute("aria-pressed",String(index === 1 && !later));
+  $("overlap").setAttribute("aria-pressed",String(double));
+  fillGrid(top);
+  let extras = 0;
+  for (let j = 0; j < 9; j++) {
+    const a = cells[13*j+10], b = cells[13*(j+4)+6];
+    const paired = !a.factor && !b.factor;
+    const common = double && [1,2,6,7].includes(j);
+    const primary = double || [0,1,2,5,6,7].includes(j-(later ? 0 : 1));
+    const kind = common ? "both" : primary ? "main" : "extra";
+    if (paired) {
+      if (!primary) extras++;
+      for (const cell of [a,b]) cell.button.classList.add("pair",kind);
+    }
+    links[j].hidden = !paired;
+    links[j].className = "diagonal "+kind;
+    const button = table[j];
+    button.className = "line"+(paired?" "+kind:"");
+    button.replaceChildren();
+    for (const cell of [null,a,b]) {
+      const value = document.createElement("span");
+      value.textContent = cell ? fmt(cell.n) : j+1;
+      if (cell && cell.factor) value.className = "composite";
+      button.append(value);
+    }
+    button.setAttribute("aria-label","Row "+(j+1)+". "+[a,b].map(cell =>
+      fmt(cell.n)+(cell.factor?" composite":" prime")).join(", "));
+  }
+  const centers = cells.filter(c => c.c === 6 && !c.factor).length;
+  $("summary").textContent = centers+" of 13 center primes";
+  $("key-main").textContent = double ? "In one copy" : "Six pairs";
+  $("key-both").hidden = !double;
+  $("key-extra").hidden = !extras;
+  let note = centers === 6 ? "The pairs account for every center prime in this crop." :
+    "Six center primes come from the pairs. This crop contains "+(centers-6)+" more.";
+  let selected = later ? 0 : 1;
+  if (double) {
+    note = "Two copies start one row apart. Four pairs belong to both. Together they give eight pairs of primes, with a single break in row 5.";
+    selected = 4;
+  } else if (index === 0) {
+    note = "The gap at 15,083,777 is divisible by both 17 and 19. With all 13 center primes in place, at least one of the two gaps must be a multiple of 17.";
+    selected += 4;
+  } else if (index === 1 && !later) {
+    note = "The first repeat begins at 226,357,073. Its six endpoints are the only primes in the center column of this crop.";
+  }
+  $("explain").textContent = note;
+  inspect(13*selected+10);
+}
+
+function buildShifts() {
+  for (let i = 1; i <= 13; i++) {
+    const row = document.createElement("span");
+    row.textContent = i;
+    $("rowNumbers").append(row);
+  }
+  for (const shift of shifts) {
+    const button = document.createElement("button");
+    button.className = "matrix";
+    const label = document.createElement("span");
+    label.textContent = shift > 0 ? "+"+shift : String(shift).replace("-", "−");
+    const strip = document.createElement("span");
+    strip.className = "strip";
+    const rows = sideRows.map(r => r+shift);
+    for (let r = 0; r < 13; r++) {
+      const slot = document.createElement("i");
+      slot.className = rows.includes(r) ? "slot on" : "slot";
+      strip.append(slot);
+    }
+    const gap = document.createElement("span");
+    gap.textContent = fmt(Math.abs(shift*step-4));
+    button.setAttribute("aria-label", "Shift "+shift+", center rows "+rows.map(r => r+1).join(", ")+", prime gap "+gap.textContent);
+    button.append(label, strip, gap);
+    button.onclick = () => {
+      if (selectedShifts.has(shift)) selectedShifts.delete(shift);
+      else selectedShifts.add(shift);
+      drawShifts();
+    };
+    $("patterns").append(button);
+  }
+  function choose(values) {
+    selectedShifts = new Set(values);
+    drawShifts();
+  }
+  $("resetShift").onclick = () => choose([4]);
+  $("firstCover").onclick = () => choose([-1,1,4]);
+  $("secondCover").onclick = () => choose([-1,2,4]);
+}
+
+function drawShifts() {
+  fillGrid(starts[0]-step);
+  for (const link of links) link.hidden = true;
+  for (const link of $("field").querySelectorAll(".shift-link")) link.remove();
+  const counts = Array(13).fill(0);
+  for (const r of sideRows) {
+    const side = 13*r+10;
+    cells[side].button.classList.add("pair","main");
+    for (const shift of selectedShifts) {
+      counts[r+shift]++;
+      const line = document.createElement("i");
+      line.className = "diagonal shift-link";
+      line.ends = [side, 13*(r+shift)+6];
+      line.style.left = (100*10.5/13)+"%";
+      line.style.top = (100*(r+.5)/13)+"%";
+      line.style.width = (100*Math.hypot(4,shift)/13)+"%";
+      line.style.transform = "rotate("+Math.atan2(shift,-4)+"rad)";
+      $("field").append(line);
+    }
+  }
+  counts.forEach((count,r) => {
+    const button = cells[13*r+6].button;
+    if (count) {
+      button.classList.add("pair", count > 1 ? "both" : "extra");
+      button.setAttribute("aria-label",button.getAttribute("aria-label")+", "+count+(count === 1 ? " pair" : " pairs"));
+    }
+    if (count > 1) button.dataset.count = count;
+  });
+  shifts.forEach((shift,i) => {
+    const button = $("patterns").children[i];
+    button.setAttribute("aria-pressed",String(selectedShifts.has(shift)));
+    const slots = button.querySelectorAll(".slot");
+    counts.forEach((n,r) => slots[r].classList.toggle("shared", n>1 && slots[r].classList.contains("on")));
+  });
+  const covered = counts.filter(Boolean).length;
+  const shared = counts.flatMap((n,i) => n>1 ? [i+1] : []);
+  $("key-main").textContent = "Fixed primes";
+  $("key-extra").textContent = "One shift";
+  $("key-extra").hidden = false;
+  $("key-both").textContent = "Overlap";
+  $("key-both").hidden = false;
+  $("coverage").textContent = covered+" of 13 centers covered";
+  $("coverage").classList.toggle("full",covered === 13);
+  const peak = Math.max(...counts);
+  const busiest = counts.flatMap((n,i) => n === peak ? [i+1] : []);
+  $("shared").textContent = shared.length ? (busiest.length === 1 ? "Row " : "Rows ")+busiest.join(", ")+
+    (busiest.length === 1 ? " connects" : " each connect")+" to "+peak+" side primes."
+    : "Select two or more shifts to see where they overlap.";
+  inspect(alignedCell);
+}
+
+function showMode() {
+  const aligning = location.hash === "#alignments";
+  document.body.classList.toggle("aligning",aligning);
+  $("shifts").hidden = !aligning;
+  $("browse").hidden = $("copyInfo").hidden = details.hidden = aligning;
+  $("mode").href = aligning ? "#copies" : "#alignments";
+  $("mode").textContent = aligning ? "Explore all 58 copies of the four-row shift" : "Compare six alignments on the original line";
+  if (aligning) {
+    heading.textContent = "13 ways to cover 13 primes";
+    document.title = heading.textContent+" · Prime Grid";
+    introduction.textContent = "Keep the two triplets in column +4 fixed. Of the 64 combinations of row shifts, exactly 13 reach every prime on the center line.";
+    drawShifts();
+    return;
+  }
+  [heading.textContent, introduction.textContent, document.title] = originalText;
+  for (const link of $("field").querySelectorAll(".shift-link")) link.remove();
+  $("key-both").textContent = "In both copies";
+  $("key-extra").textContent = "Extra pair";
+  const initial = location.hash === "#overlap" ? starts.indexOf(record) : location.hash === "#repeat" ? 1 : 0;
+  render(initial,location.hash === "#overlap");
+}
+
+populate();
+buildShifts();
+$("original").onclick = () => render(0,false);
+$("repeat").onclick = () => render(1,false);
+$("overlap").onclick = () => render(starts.indexOf(record),true);
+$("starts").onchange = () => render($("starts").selectedIndex,$("later").checked);
+$("prev").onclick = () => render($("starts").selectedIndex-1,$("later").checked);
+$("next").onclick = () => render($("starts").selectedIndex+1,$("later").checked);
+$("later").onchange = () => render($("starts").selectedIndex,$("later").checked);
+window.addEventListener("hashchange", showMode);
+showMode();
+</script>
+</body>
+</html>

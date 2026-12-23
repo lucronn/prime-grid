@@ -1,0 +1,437 @@
+{
+  "python": "3.14.6",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "shuffle_s": 0.01540874999773223,
+  "training": {
+    "blocks": [
+      {
+        "n": 19,
+        "raw": 4096,
+        "survivors": 954,
+        "primes": 315
+      },
+      {
+        "n": 20,
+        "raw": 4096,
+        "survivors": 1004,
+        "primes": 352
+      },
+      {
+        "n": 21,
+        "raw": 4096,
+        "survivors": 965,
+        "primes": 278
+      },
+      {
+        "n": 22,
+        "raw": 4096,
+        "survivors": 977,
+        "primes": 279
+      },
+      {
+        "n": 23,
+        "raw": 4096,
+        "survivors": 993,
+        "primes": 299
+      },
+      {
+        "n": 24,
+        "raw": 4096,
+        "survivors": 975,
+        "primes": 264
+      },
+      {
+        "n": 25,
+        "raw": 4096,
+        "survivors": 967,
+        "primes": 284
+      },
+      {
+        "n": 26,
+        "raw": 4096,
+        "survivors": 941,
+        "primes": 256
+      }
+    ],
+    "sha256": "e0028821ad02c1bc2df226509e93d4fc3e410fb254864fe7808f7a536f965323",
+    "preparation_s": {
+      "generation": 0.0017206250049639493,
+      "sieve97": 0.008998708028229885
+    },
+    "all_labels_s": {
+      "strong_tests": 0.06277933198725805,
+      "prime_proofs": 0.022360584000125527,
+      "proof_rechecks": 0.00616554100997746
+    },
+    "model_s": {
+      "features": 0.003569500011508353,
+      "fit": 0.004360666003776714
+    },
+    "slopes": [
+      0.0005267087556287855,
+      0.0005757606234687681,
+      -0.0013895167357961034,
+      0.00044531267600762765,
+      -0.004112852012850608,
+      0.0031515940369915884
+    ],
+    "training_s": 0.10995495604583994
+  },
+  "primary": {
+    "blocks": [
+      {
+        "n": 27,
+        "raw": 4096,
+        "survivors": 1000,
+        "quota": 100,
+        "survivors997": 679,
+        "primes": 282,
+        "binary": 25,
+        "random": 27,
+        "sieve997": 36
+      },
+      {
+        "n": 28,
+        "raw": 4096,
+        "survivors": 958,
+        "quota": 95,
+        "survivors997": 659,
+        "primes": 248,
+        "binary": 23,
+        "random": 24,
+        "sieve997": 38
+      },
+      {
+        "n": 29,
+        "raw": 4096,
+        "survivors": 990,
+        "quota": 99,
+        "survivors997": 663,
+        "primes": 262,
+        "binary": 25,
+        "random": 25,
+        "sieve997": 37
+      },
+      {
+        "n": 30,
+        "raw": 4096,
+        "survivors": 942,
+        "quota": 94,
+        "survivors997": 634,
+        "primes": 245,
+        "binary": 24,
+        "random": 25,
+        "sieve997": 32
+      },
+      {
+        "n": 31,
+        "raw": 4096,
+        "survivors": 984,
+        "quota": 98,
+        "survivors997": 669,
+        "primes": 256,
+        "binary": 29,
+        "random": 27,
+        "sieve997": 44
+      },
+      {
+        "n": 32,
+        "raw": 4096,
+        "survivors": 988,
+        "quota": 98,
+        "survivors997": 657,
+        "primes": 219,
+        "binary": 31,
+        "random": 19,
+        "sieve997": 25
+      },
+      {
+        "n": 33,
+        "raw": 4096,
+        "survivors": 1008,
+        "quota": 100,
+        "survivors997": 698,
+        "primes": 227,
+        "binary": 18,
+        "random": 24,
+        "sieve997": 31
+      },
+      {
+        "n": 34,
+        "raw": 4096,
+        "survivors": 988,
+        "quota": 98,
+        "survivors997": 656,
+        "primes": 218,
+        "binary": 22,
+        "random": 28,
+        "sieve997": 34
+      },
+      {
+        "n": 35,
+        "raw": 4096,
+        "survivors": 1003,
+        "quota": 100,
+        "survivors997": 660,
+        "primes": 231,
+        "binary": 16,
+        "random": 28,
+        "sieve997": 40
+      }
+    ],
+    "sha256": "632debf468fa894a7cb7d621615bb5856cf9e0f11f947b7fb6b00973bb6d6da9",
+    "preparation_s": {
+      "generation": 0.0017940839752554893,
+      "sieve97": 0.00999266498547513
+    },
+    "all_labels_s": {
+      "strong_tests": 0.0787417919782456,
+      "prime_proofs": 0.02513720901333727,
+      "proof_rechecks": 0.006971042035729624
+    },
+    "model_s": {
+      "features": 0.003176919010002166,
+      "inference_sort": 0.003645583987236023
+    },
+    "expected_random_hits": 217.8337222472866,
+    "total_primes": 2188,
+    "total_tests": 882,
+    "total_survivors": 8861,
+    "extension_s": {
+      "sieve997": 0.02470291600911878
+    },
+    "methods": {
+      "binary": {
+        "hits": 213,
+        "enrichment": 0.9778100369519495,
+        "recall": 0.09734917733089579,
+        "missed": 1975,
+        "tests_s": {
+          "selection": 2.5042012566700578e-05,
+          "strong_tests": 0.007857374992454425,
+          "prime_proofs": 0.00249891696148552,
+          "proof_rechecks": 0.0006973329727770761
+        },
+        "end_to_end_s": 0.1550516249408247,
+        "hits_per_s": 1373.7360061933646
+      },
+      "random": {
+        "hits": 227,
+        "enrichment": 1.0420792412586504,
+        "recall": 0.10374771480804387,
+        "missed": 1961,
+        "tests_s": {
+          "selection": 1.3834986020810902e-05,
+          "strong_tests": 0.00811029298347421,
+          "prime_proofs": 0.002804290968924761,
+          "proof_rechecks": 0.0007410839898511767
+        },
+        "end_to_end_s": 0.03886500188673381,
+        "hits_per_s": 5840.730451050981
+      },
+      "sieve997": {
+        "hits": 317,
+        "enrichment": 1.4552384118017276,
+        "recall": 0.14488117001828155,
+        "missed": 1871,
+        "tests_s": {
+          "selection": 1.3042008504271507e-05,
+          "strong_tests": 0.009948001999873668,
+          "prime_proofs": 0.003912999978638254,
+          "proof_rechecks": 0.0010263750300509855
+        },
+        "end_to_end_s": 0.06679883398464881,
+        "hits_per_s": 4745.591817857936
+      }
+    },
+    "bootstrap_95": [
+      0.8662524677981109,
+      1.1083711669437615
+    ],
+    "permuted_hits_95": [
+      194,
+      243
+    ],
+    "permutation_p": 0.657
+  },
+  "transfer": {
+    "blocks": [
+      {
+        "n": 36,
+        "raw": 4096,
+        "survivors": 988,
+        "quota": 98,
+        "survivors997": 660,
+        "primes": 236,
+        "binary": 30,
+        "random": 25,
+        "sieve997": 38
+      },
+      {
+        "n": 37,
+        "raw": 4096,
+        "survivors": 972,
+        "quota": 97,
+        "survivors997": 651,
+        "primes": 216,
+        "binary": 14,
+        "random": 26,
+        "sieve997": 41
+      },
+      {
+        "n": 38,
+        "raw": 4096,
+        "survivors": 969,
+        "quota": 96,
+        "survivors997": 637,
+        "primes": 185,
+        "binary": 11,
+        "random": 25,
+        "sieve997": 31
+      },
+      {
+        "n": 39,
+        "raw": 4096,
+        "survivors": 971,
+        "quota": 97,
+        "survivors997": 654,
+        "primes": 195,
+        "binary": 14,
+        "random": 16,
+        "sieve997": 25
+      },
+      {
+        "n": 40,
+        "raw": 4096,
+        "survivors": 1011,
+        "quota": 101,
+        "survivors997": 669,
+        "primes": 204,
+        "binary": 22,
+        "random": 18,
+        "sieve997": 28
+      },
+      {
+        "n": 41,
+        "raw": 4096,
+        "survivors": 974,
+        "quota": 97,
+        "survivors997": 661,
+        "primes": 192,
+        "binary": 16,
+        "random": 20,
+        "sieve997": 30
+      },
+      {
+        "n": 42,
+        "raw": 4096,
+        "survivors": 973,
+        "quota": 97,
+        "survivors997": 648,
+        "primes": 180,
+        "binary": 21,
+        "random": 17,
+        "sieve997": 24
+      },
+      {
+        "n": 43,
+        "raw": 4096,
+        "survivors": 985,
+        "quota": 98,
+        "survivors997": 658,
+        "primes": 168,
+        "binary": 24,
+        "random": 22,
+        "sieve997": 31
+      },
+      {
+        "n": 44,
+        "raw": 4096,
+        "survivors": 954,
+        "quota": 95,
+        "survivors997": 634,
+        "primes": 180,
+        "binary": 17,
+        "random": 19,
+        "sieve997": 27
+      }
+    ],
+    "sha256": "ea3ac90902915e2755cd7f7d0198d04aba501197dbd08662ab26662a69ece609",
+    "preparation_s": {
+      "generation": 0.0020090409961994737,
+      "sieve97": 0.010370792020694353
+    },
+    "all_labels_s": {
+      "strong_tests": 0.10584733099676669,
+      "prime_proofs": 0.05061295903578866,
+      "proof_rechecks": 0.048361207998823375
+    },
+    "model_s": {
+      "features": 0.0032336240401491523,
+      "inference_sort": 0.003693332997499965
+    },
+    "expected_random_hits": 174.8572759349512,
+    "total_primes": 1756,
+    "total_tests": 876,
+    "total_survivors": 8797,
+    "extension_s": {
+      "sieve997": 0.025381710031069815
+    },
+    "methods": {
+      "binary": {
+        "hits": 169,
+        "enrichment": 0.9665025324017391,
+        "recall": 0.09624145785876993,
+        "missed": 1587,
+        "tests_s": {
+          "selection": 3.408298653084785e-05,
+          "strong_tests": 0.010305207018973306,
+          "prime_proofs": 0.005461207969347015,
+          "proof_rechecks": 0.004759664996527135
+        },
+        "end_to_end_s": 0.1652306590694934,
+        "hits_per_s": 1022.8125999843725
+      },
+      "random": {
+        "hits": 188,
+        "enrichment": 1.0751625804232363,
+        "recall": 0.1070615034168565,
+        "missed": 1568,
+        "tests_s": {
+          "selection": 1.6331992810592055e-05,
+          "strong_tests": 0.010825501012732275,
+          "prime_proofs": 0.004700583012891002,
+          "proof_rechecks": 0.005113790000905283
+        },
+        "end_to_end_s": 0.04844478903396521,
+        "hits_per_s": 3880.706341154484
+      },
+      "sieve997": {
+        "hits": 275,
+        "enrichment": 1.5727112213637766,
+        "recall": 0.15660592255125286,
+        "missed": 1481,
+        "tests_s": {
+          "selection": 1.558400981593877e-05,
+          "strong_tests": 0.013766289994237013,
+          "prime_proofs": 0.00731291800912004,
+          "proof_rechecks": 0.00743925002461765
+        },
+        "end_to_end_s": 0.08170433508348651,
+        "hits_per_s": 3365.7944798033245
+      }
+    },
+    "bootstrap_95": [
+      0.7877475226874783,
+      1.153434228640402
+    ],
+    "permuted_hits_95": [
+      153,
+      197
+    ],
+    "permutation_p": 0.7345
+  },
+  "wall_s": 1.0214942499878816,
+  "cpu_s": 0.989939,
+  "peak_rss_mib": 25.703125
+}

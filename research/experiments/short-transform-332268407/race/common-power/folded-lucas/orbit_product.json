@@ -1,0 +1,122 @@
+{
+  "controls": {
+    "products": 752,
+    "exact_sets": 10,
+    "examples": [
+      {
+        "p": 179,
+        "factor": 359,
+        "rotation": 168
+      },
+      {
+        "p": 239,
+        "factor": 479,
+        "rotation": 89
+      },
+      {
+        "p": 487,
+        "factor": 4871,
+        "rotation": 156
+      }
+    ]
+  },
+  "archive": {
+    "exponents": 3212,
+    "pairs": 3895,
+    "sha256": "3f565525b79b34bdc894c49769f0da4fefec517c7b5920b07da7d6dfc4a847e6",
+    "pairs_above_84": 53,
+    "largest_factor_bits": 114,
+    "comparisons": 31160,
+    "distinct_hits": 441,
+    "exponents_with_hits": 439,
+    "largest_hit": 841989048839,
+    "largest_hit_bits": 40,
+    "largest_multiplier": 1267,
+    "by_coefficient": {
+      "1": {
+        "hits": 103,
+        "above_84": 0,
+        "first": [
+          332192879,
+          664385759,
+          1
+        ]
+      },
+      "3": {
+        "hits": 121,
+        "above_84": 0,
+        "first": [
+          332192857,
+          1993157143,
+          3
+        ]
+      },
+      "5": {
+        "hits": 125,
+        "above_84": 0,
+        "first": [
+          332192879,
+          664385759,
+          1
+        ]
+      },
+      "7": {
+        "hits": 127,
+        "above_84": 0,
+        "first": [
+          332192857,
+          1993157143,
+          3
+        ]
+      },
+      "11": {
+        "hits": 158,
+        "above_84": 0,
+        "first": [
+          332192879,
+          664385759,
+          1
+        ]
+      },
+      "13": {
+        "hits": 130,
+        "above_84": 0,
+        "first": [
+          332192891,
+          664385783,
+          1
+        ]
+      },
+      "17": {
+        "hits": 121,
+        "above_84": 0,
+        "first": [
+          332192857,
+          1993157143,
+          3
+        ]
+      },
+      "19": {
+        "hits": 120,
+        "above_84": 0,
+        "first": [
+          332192879,
+          664385759,
+          1
+        ]
+      }
+    }
+  },
+  "scale": {
+    "p": 337223773,
+    "terms": 337223773,
+    "binary_products_after_leading_bit": 56,
+    "lucas_one_bits": 234114878,
+    "factor_bits_ceiling_for_one": 24989,
+    "all_positive_128_bit_cutoff": 339275,
+    "tests_if_entire_cutoff_free": 379,
+    "years_if_free_floor": 27,
+    "uniform_128_bit_a_rejection_below": "7e-11",
+    "independent_draws_for_half_at_least": 9903486072
+  }
+}

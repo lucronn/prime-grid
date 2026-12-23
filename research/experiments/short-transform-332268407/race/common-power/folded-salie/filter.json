@@ -1,0 +1,115 @@
+{
+  "controls": {
+    "moduli": 255,
+    "repeated": 46,
+    "sum_checks": 711,
+    "two_powers": 137
+  },
+  "small": [
+    {
+      "m": 4,
+      "size": 2,
+      "t": 6532645980425085666666237463,
+      "kept": [
+        0
+      ],
+      "results": {
+        "keep": 1,
+        "phase": 1
+      }
+    },
+    {
+      "m": 6,
+      "size": 10,
+      "t": 17062249175234808495669034489,
+      "kept": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "results": {
+        "phase": 6,
+        "keep": 4
+      }
+    },
+    {
+      "m": 8,
+      "size": 12,
+      "t": 98557765759786329040552082577,
+      "kept": [
+        0,
+        8
+      ],
+      "results": {
+        "keep": 2,
+        "phase": 10
+      }
+    },
+    {
+      "m": 10,
+      "size": 8,
+      "t": 108777781264070305771967236186,
+      "kept": [
+        0,
+        5,
+        6
+      ],
+      "results": {
+        "keep": 3,
+        "phase": 4,
+        "divisor": 1
+      }
+    }
+  ],
+  "target": {
+    "shared_random_bits": 332192898,
+    "survivors": 12082520,
+    "tolerance_bits": 44,
+    "continuous_per_trillion": 14075399,
+    "grid_per_trillion": 3214341,
+    "bias_per_trillion": 21,
+    "any_false_pass_per_trillion": 17289761,
+    "seconds_full_batch_per_input_milli": 2610,
+    "min_half_scan_exponent": 332192837,
+    "lower_precision": [
+      {
+        "bits": 2,
+        "max_rounds": 39,
+        "false_per_trillion_upper": 11545558,
+        "expected_milli_probes_composite_upper": 1968
+      },
+      {
+        "bits": 4,
+        "max_rounds": 16,
+        "false_per_trillion_upper": 11957040,
+        "expected_milli_probes_composite_upper": 1217
+      },
+      {
+        "bits": 8,
+        "max_rounds": 7,
+        "false_per_trillion_upper": 7397903,
+        "expected_milli_probes_composite_upper": 1019
+      },
+      {
+        "bits": 12,
+        "max_rounds": 5,
+        "false_per_trillion_upper": 110192,
+        "expected_milli_probes_composite_upper": 1002
+      },
+      {
+        "bits": 16,
+        "max_rounds": 4,
+        "false_per_trillion_upper": 2875,
+        "expected_milli_probes_composite_upper": 1001
+      },
+      {
+        "bits": 24,
+        "max_rounds": 2,
+        "false_per_trillion_upper": 6097526,
+        "expected_milli_probes_composite_upper": 1001
+      }
+    ]
+  },
+  "direct_seconds": 0.1440938330051722
+}

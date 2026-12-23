@@ -1,0 +1,48 @@
+{
+  "parents": 3532,
+  "known_divisors": 63,
+  "factored_parents": 56,
+  "covered_parents": 3475,
+  "first_unsearched_digits": {
+    "23": 11,
+    "24": 33,
+    "25": 3198,
+    "26": 224,
+    "27": 9
+  },
+  "above_report_cap": 1000000007,
+  "bands": {
+    "long": {
+      "rows": 307,
+      "known": 12,
+      "matches": 12
+    },
+    "digits25": {
+      "rows": 387,
+      "known": 20,
+      "matches": 20
+    },
+    "digits24-low": {
+      "rows": 922,
+      "known": 18,
+      "matches": 18
+    },
+    "digits24-high": {
+      "rows": 31,
+      "known": 0,
+      "matches": 0
+    },
+    "tf76": {
+      "rows": 9,
+      "known": 0,
+      "matches": 0
+    }
+  },
+  "by_date": {
+    "2026-12-15": 355,
+    "2026-12-16": 267
+  },
+  "recent_hits": [],
+  "known_recovered": 50,
+  "additional_divisors": []
+}

@@ -1,0 +1,622 @@
+{
+  "measurement": {
+    "full_ms": 1770519926.99274,
+    "mixed_ms": 5.3198913333333335,
+    "average_ms": 5.327235555160239,
+    "short_sample_range_ms": [
+      5.269113,
+      5.432745
+    ]
+  },
+  "b1_values": [
+    750000,
+    875000,
+    1000000,
+    1125000,
+    1250000,
+    1375000,
+    1500000,
+    1625000,
+    1750000,
+    1875000,
+    2000000,
+    2125000,
+    2250000,
+    2375000,
+    2500000
+  ],
+  "b2_values": [
+    20000000,
+    30000000,
+    40000000,
+    50000000,
+    60000000,
+    80000000,
+    100000000,
+    150000000,
+    200000000
+  ],
+  "depths": {
+    "46": {
+      "raw_denominator": 4056575.006848602,
+      "best": {
+        "b1": 1500000,
+        "b2": 80000000,
+        "days": 14.598392367865774,
+        "first_rejection": 0.21350303613213173,
+        "total_rejection": 0.31468729619138736,
+        "ratio_common": 1.0127886789278653,
+        "ratio_gimps": 0.9731287817984774,
+        "overhead_hours": -4.4240815105461415,
+        "extra_fraction_allowed": -0.012627193800589631
+      },
+      "fixed_2M": {
+        "b1": 2000000,
+        "b2": 80000000,
+        "days": 14.606474925240375,
+        "first_rejection": 0.22210871616583894,
+        "total_rejection": 0.31608584037002196,
+        "ratio_common": 1.0133494203026348,
+        "ratio_gimps": 0.9736675650434787,
+        "overhead_hours": -4.618062887536552,
+        "extra_fraction_allowed": -0.013173560901281078
+      },
+      "product_cost": {
+        "1.0": {
+          "b1": 1500000,
+          "b2": 150000000,
+          "days": 14.309370689230427,
+          "first_rejection": 0.21350303613213173,
+          "total_rejection": 0.3271651539057614,
+          "ratio_common": 0.9927373008918191,
+          "ratio_gimps": 0.9538625977587285,
+          "overhead_hours": 2.5124387767022185,
+          "extra_fraction_allowed": 0.00731583179322115
+        },
+        "1.5": {
+          "b1": 1500000,
+          "b2": 100000000,
+          "days": 14.477061476436804,
+          "first_rejection": 0.21350303613213173,
+          "total_rejection": 0.3192122003603932,
+          "ratio_common": 1.0043711388216015,
+          "ratio_gimps": 0.9650408650200042,
+          "overhead_hours": -1.512140116250846,
+          "extra_fraction_allowed": -0.0043521151222344345
+        },
+        "2.5": {
+          "b1": 1375000,
+          "b2": 60000000,
+          "days": 14.697029362138245,
+          "first_rejection": 0.2108916384474443,
+          "total_rejection": 0.30826855168066414,
+          "ratio_common": 1.0196317907312258,
+          "ratio_gimps": 0.9797039234755789,
+          "overhead_hours": -6.791369373085432,
+          "extra_fraction_allowed": -0.01925380407877131
+        },
+        "3.0": {
+          "b1": 1500000,
+          "b2": 60000000,
+          "days": 14.776639285345842,
+          "first_rejection": 0.21350303613213173,
+          "total_rejection": 0.30869492933551734,
+          "ratio_common": 1.0251548666236405,
+          "ratio_gimps": 0.9850107206651523,
+          "overhead_hours": -8.702007530067762,
+          "extra_fraction_allowed": -0.024537625916451478
+        }
+      },
+      "smoothness_hazard": {
+        "0.9": {
+          "b1": 1375000,
+          "b2": 80000000,
+          "days": 15.149056374163672,
+          "first_rejection": 0.19197838087504127,
+          "total_rejection": 0.287874096808034,
+          "ratio_common": 1.0509919452477379,
+          "ratio_gimps": 1.009836042442362,
+          "overhead_hours": -17.64001766169568,
+          "extra_fraction_allowed": -0.04851792202433891
+        },
+        "1.1": {
+          "b1": 1500000,
+          "b2": 80000000,
+          "days": 14.067612220598116,
+          "first_rejection": 0.2321670315446286,
+          "total_rejection": 0.34010071050045054,
+          "ratio_common": 0.9759648896635315,
+          "ratio_gimps": 0.9377469791247558,
+          "overhead_hours": 8.314642023877633,
+          "extra_fraction_allowed": 0.024627023565114925
+        }
+      },
+      "common_ratio_two_percent_extra": 1.0330444525064226
+    },
+    "54": {
+      "raw_denominator": 3455600.9317599204,
+      "best": {
+        "b1": 1625000,
+        "b2": 80000000,
+        "days": 16.9654568771847,
+        "first_rejection": 0.11733955882532465,
+        "total_rejection": 0.20218925001854082,
+        "ratio_common": 1.002636330886775,
+        "ratio_gimps": 0.9633739906093827,
+        "overhead_hours": -1.0706148962468571,
+        "extra_fraction_allowed": -0.0026293989211852997
+      },
+      "fixed_2M": {
+        "b1": 2000000,
+        "b2": 80000000,
+        "days": 16.969808317907308,
+        "first_rejection": 0.12230031518776396,
+        "total_rejection": 0.2033488142148554,
+        "ratio_common": 1.002893495346994,
+        "ratio_gimps": 0.9636210847397789,
+        "overhead_hours": -1.1750494735895263,
+        "extra_fraction_allowed": -0.0028851471870328105
+      },
+      "product_cost": {
+        "1.0": {
+          "b1": 1625000,
+          "b2": 150000000,
+          "days": 16.67492351564201,
+          "first_rejection": 0.11733955882532465,
+          "total_rejection": 0.21456334918937248,
+          "ratio_common": 0.9854661888902395,
+          "ratio_gimps": 0.9468762159876489,
+          "overhead_hours": 5.9021857807776,
+          "extra_fraction_allowed": 0.014748158053121463
+        },
+        "1.5": {
+          "b1": 1625000,
+          "b2": 100000000,
+          "days": 16.84279319853833,
+          "first_rejection": 0.11733955882532465,
+          "total_rejection": 0.20661916409938907,
+          "ratio_common": 0.9953870677763625,
+          "ratio_gimps": 0.9564086021464705,
+          "overhead_hours": 1.8733133912659354,
+          "extra_fraction_allowed": 0.004634309981485396
+        },
+        "2.5": {
+          "b1": 1625000,
+          "b2": 60000000,
+          "days": 17.056547680824956,
+          "first_rejection": 0.11733955882532465,
+          "total_rejection": 0.196415738489223,
+          "ratio_common": 1.0080196783439377,
+          "ratio_gimps": 0.968546531004021,
+          "overhead_hours": -3.256794183613062,
+          "extra_fraction_allowed": -0.007955874787199724
+        },
+        "3.0": {
+          "b1": 1500000,
+          "b2": 50000000,
+          "days": 17.133174935795335,
+          "first_rejection": 0.11543560303990319,
+          "total_rejection": 0.19229446421159802,
+          "ratio_common": 1.0125482489757576,
+          "ratio_gimps": 0.9728977668678505,
+          "overhead_hours": -5.095848302902182,
+          "extra_fraction_allowed": -0.012392741766578341
+        }
+      },
+      "smoothness_hazard": {
+        "0.9": {
+          "b1": 1375000,
+          "b2": 60000000,
+          "days": 17.334796376106894,
+          "first_rejection": 0.10263834899701829,
+          "total_rejection": 0.17778647667823821,
+          "ratio_common": 1.024463812618134,
+          "ratio_gimps": 0.9843467277152631,
+          "overhead_hours": -9.934762870379554,
+          "extra_fraction_allowed": -0.02387962592413484
+        },
+        "1.1": {
+          "b1": 1750000,
+          "b2": 80000000,
+          "days": 16.594348579897606,
+          "first_rejection": 0.13020744791974426,
+          "total_rejection": 0.22046384981718892,
+          "ratio_common": 0.980704315483526,
+          "ratio_gimps": 0.9423008132765336,
+          "overhead_hours": 7.835984238643381,
+          "extra_fraction_allowed": 0.019675333545320806
+        }
+      },
+      "common_ratio_two_percent_extra": 1.0226890575045104,
+      "incremental_hours_vs_previous": 4.122872094394211
+    },
+    "56": {
+      "raw_denominator": 3332186.6127684945,
+      "best": {
+        "b1": 1500000,
+        "b2": 60000000,
+        "days": 17.452444899891475,
+        "first_rejection": 0.09737806399671256,
+        "total_rejection": 0.17264907249540906,
+        "ratio_common": 0.9945803763932601,
+        "ratio_gimps": 0.9556335000750722,
+        "overhead_hours": 2.2824262682788903,
+        "extra_fraction_allowed": 0.005449155981132048
+      },
+      "fixed_2M": {
+        "b1": 2000000,
+        "b2": 60000000,
+        "days": 17.45842400618729,
+        "first_rejection": 0.10373035008866338,
+        "total_rejection": 0.1742273185428005,
+        "ratio_common": 0.9949211138557932,
+        "ratio_gimps": 0.9559608945638997,
+        "overhead_hours": 2.138927717179325,
+        "extra_fraction_allowed": 0.005104812907752665
+      },
+      "product_cost": {
+        "1.0": {
+          "b1": 1750000,
+          "b2": 150000000,
+          "days": 17.18074088184978,
+          "first_rejection": 0.10077150376361299,
+          "total_rejection": 0.19079957064653252,
+          "ratio_common": 0.979096500862838,
+          "ratio_gimps": 0.9407559592356647,
+          "overhead_hours": 8.803322701279587,
+          "extra_fraction_allowed": 0.021349784335599864
+        },
+        "1.5": {
+          "b1": 1625000,
+          "b2": 80000000,
+          "days": 17.338699453614694,
+          "first_rejection": 0.0991370210419601,
+          "total_rejection": 0.17856988008024266,
+          "ratio_common": 0.9880982479911998,
+          "ratio_gimps": 0.9494052060127454,
+          "overhead_hours": 5.012316978921626,
+          "extra_fraction_allowed": 0.01204510991998653
+        },
+        "2.5": {
+          "b1": 1500000,
+          "b2": 50000000,
+          "days": 17.539887934344026,
+          "first_rejection": 0.09737806399671256,
+          "total_rejection": 0.1691731602625023,
+          "ratio_common": 0.9995635822774587,
+          "ratio_gimps": 0.9604215680821855,
+          "overhead_hours": 0.1837934414176146,
+          "extra_fraction_allowed": 0.0004366082661264592
+        },
+        "3.0": {
+          "b1": 1500000,
+          "b2": 40000000,
+          "days": 17.613063018670335,
+          "first_rejection": 0.09737806399671256,
+          "total_rejection": 0.16488681196111876,
+          "ratio_common": 1.0037336858548844,
+          "ratio_gimps": 0.9644283741402566,
+          "overhead_hours": -1.5724085824137264,
+          "extra_fraction_allowed": -0.003719797300321237
+        }
+      },
+      "smoothness_hazard": {
+        "0.9": {
+          "b1": 1500000,
+          "b2": 60000000,
+          "days": 17.78059435111074,
+          "first_rejection": 0.08808303470724799,
+          "total_rejection": 0.1568190571132515,
+          "ratio_common": 1.0132809657134951,
+          "ratio_gimps": 0.9736017910747092,
+          "overhead_hours": -5.593160560983486,
+          "extra_fraction_allowed": -0.013106893510176021
+        },
+        "1.1": {
+          "b1": 1750000,
+          "b2": 80000000,
+          "days": 17.125976155329894,
+          "first_rejection": 0.11027239122700228,
+          "total_rejection": 0.1950404138703158,
+          "ratio_common": 0.9759755672270263,
+          "ratio_gimps": 0.937757238564432,
+          "overhead_hours": 10.117676137756838,
+          "extra_fraction_allowed": 0.02461581373520727
+        }
+      },
+      "common_ratio_two_percent_extra": 1.0144719839211254,
+      "incremental_hours_vs_previous": 3.3926935680905217
+    },
+    "58": {
+      "raw_denominator": 3217283.6261213054,
+      "best": {
+        "b1": 1625000,
+        "b2": 60000000,
+        "days": 17.89603349661884,
+        "first_rejection": 0.08317089118737264,
+        "total_rejection": 0.15177825543057966,
+        "ratio_common": 0.9846920417703072,
+        "ratio_gimps": 0.9461323837752372,
+        "overhead_hours": 6.677053656310373,
+        "extra_fraction_allowed": 0.015545934749479295
+      },
+      "fixed_2M": {
+        "b1": 2000000,
+        "b2": 60000000,
+        "days": 17.90140249259454,
+        "first_rejection": 0.08738411327615236,
+        "total_rejection": 0.15292974374019364,
+        "ratio_common": 0.9849874596130692,
+        "ratio_gimps": 0.946416233319994,
+        "overhead_hours": 6.548197752893634,
+        "extra_fraction_allowed": 0.015241351796324576
+      },
+      "product_cost": {
+        "1.0": {
+          "b1": 1625000,
+          "b2": 100000000,
+          "days": 17.644979615794618,
+          "first_rejection": 0.08317089118737264,
+          "total_rejection": 0.16086386497865623,
+          "ratio_common": 0.9708783238562304,
+          "ratio_gimps": 0.93285959867651,
+          "overhead_hours": 12.702346796091728,
+          "extra_fraction_allowed": 0.029995186243422678
+        },
+        "1.5": {
+          "b1": 1625000,
+          "b2": 80000000,
+          "days": 17.788901886620188,
+          "first_rejection": 0.08317089118737264,
+          "total_rejection": 0.1569130248074435,
+          "ratio_common": 0.9787973476299746,
+          "ratio_gimps": 0.9404685205753356,
+          "overhead_hours": 9.24821229627808,
+          "extra_fraction_allowed": 0.021661943017484475
+        },
+        "2.5": {
+          "b1": 1500000,
+          "b2": 50000000,
+          "days": 17.97940191711663,
+          "first_rejection": 0.08156167080880039,
+          "total_rejection": 0.14805119608593065,
+          "ratio_common": 0.9892792158060868,
+          "ratio_gimps": 0.9505399281862403,
+          "overhead_hours": 4.6762115643635065,
+          "extra_fraction_allowed": 0.010836964956529194
+        },
+        "3.0": {
+          "b1": 1500000,
+          "b2": 40000000,
+          "days": 18.046754681996383,
+          "first_rejection": 0.08156167080880039,
+          "total_rejection": 0.14403643563775503,
+          "ratio_common": 0.9929851616840296,
+          "ratio_gimps": 0.9541007525444186,
+          "overhead_hours": 3.0597452072493896,
+          "extra_fraction_allowed": 0.007064393896957899
+        }
+      },
+      "smoothness_hazard": {
+        "0.9": {
+          "b1": 1375000,
+          "b2": 50000000,
+          "days": 18.186208468567273,
+          "first_rejection": 0.07213546377128399,
+          "total_rejection": 0.13383033276482936,
+          "ratio_common": 1.000658316400522,
+          "ratio_gimps": 0.9614734333979568,
+          "overhead_hours": -0.28714567045191924,
+          "extra_fraction_allowed": -0.0006578833051527067
+        },
+        "1.1": {
+          "b1": 1625000,
+          "b2": 60000000,
+          "days": 17.609049577709104,
+          "first_rejection": 0.09109763642590218,
+          "total_rejection": 0.16562680838538624,
+          "ratio_common": 0.9689013482001445,
+          "ratio_gimps": 0.9309600396155925,
+          "overhead_hours": 13.564667710144123,
+          "extra_fraction_allowed": 0.0320968196170075
+        }
+      },
+      "common_ratio_two_percent_extra": 1.0043858826057135,
+      "incremental_hours_vs_previous": 4.313112164164437
+    },
+    "60": {
+      "raw_denominator": 3110040.8385839285,
+      "best": {
+        "b1": 1625000,
+        "b2": 60000000,
+        "days": 18.300045407498533,
+        "first_rejection": 0.06928332639753843,
+        "total_rejection": 0.13233616730668074,
+        "ratio_common": 0.973357892082446,
+        "ratio_gimps": 0.935242069232873,
+        "overhead_hours": 12.021521504686143,
+        "extra_fraction_allowed": 0.027371338059996253
+      },
+      "fixed_2M": {
+        "b1": 2000000,
+        "b2": 60000000,
+        "days": 18.304988727396786,
+        "first_rejection": 0.07310752130161946,
+        "total_rejection": 0.13351403606682277,
+        "ratio_common": 0.9736208214538715,
+        "ratio_gimps": 0.9354947025257186,
+        "overhead_hours": 11.902881827128132,
+        "extra_fraction_allowed": 0.02709389319215405
+      },
+      "product_cost": {
+        "1.0": {
+          "b1": 1625000,
+          "b2": 100000000,
+          "days": 18.06051904897181,
+          "first_rejection": 0.06928332639753843,
+          "total_rejection": 0.14081129175372298,
+          "ratio_common": 0.9606177667853676,
+          "ratio_gimps": 0.923000835826285,
+          "overhead_hours": 17.770154109327528,
+          "extra_fraction_allowed": 0.0409967778822391
+        },
+        "1.5": {
+          "b1": 1625000,
+          "b2": 80000000,
+          "days": 18.200022530608074,
+          "first_rejection": 0.06928332639753843,
+          "total_rejection": 0.13712262473405745,
+          "ratio_common": 0.9680377929000566,
+          "ratio_gimps": 0.9301303003672435,
+          "overhead_hours": 14.422070550057226,
+          "extra_fraction_allowed": 0.03301751990920798
+        },
+        "2.5": {
+          "b1": 1500000,
+          "b2": 40000000,
+          "days": 18.377362025412424,
+          "first_rejection": 0.06782712078016773,
+          "total_rejection": 0.12509635497850868,
+          "ratio_common": 0.9774702720552723,
+          "ratio_gimps": 0.9391934120909757,
+          "overhead_hours": 10.165922674752805,
+          "extra_fraction_allowed": 0.023049016004707434
+        },
+        "3.0": {
+          "b1": 1500000,
+          "b2": 40000000,
+          "days": 18.440454880202747,
+          "first_rejection": 0.06782712078016773,
+          "total_rejection": 0.12509635497850868,
+          "ratio_common": 0.9808261067964806,
+          "ratio_gimps": 0.9424178353508073,
+          "overhead_hours": 8.651694159785045,
+          "extra_fraction_allowed": 0.019548718239305485
+        }
+      },
+      "smoothness_hazard": {
+        "0.9": {
+          "b1": 1375000,
+          "b2": 50000000,
+          "days": 18.55046258074846,
+          "first_rejection": 0.059832859923474646,
+          "total_rejection": 0.11625846029917053,
+          "ratio_common": 0.9866772870056911,
+          "ratio_gimps": 0.9480398885861376,
+          "overhead_hours": 6.011509346687992,
+          "extra_fraction_allowed": 0.013502604316290467
+        },
+        "1.1": {
+          "b1": 1625000,
+          "b2": 60000000,
+          "days": 18.046749571080678,
+          "first_rejection": 0.07594197354056076,
+          "total_rejection": 0.14456573075642032,
+          "ratio_common": 0.9598853844509667,
+          "ratio_gimps": 0.9222971329278277,
+          "overhead_hours": 18.100621578714648,
+          "extra_fraction_allowed": 0.04179104734673911
+        }
+      },
+      "common_ratio_two_percent_extra": 0.992825049924095,
+      "incremental_hours_vs_previous": 5.114224618847857
+    },
+    "61": {
+      "raw_denominator": 3059056.5625415687,
+      "best": {
+        "b1": 1500000,
+        "b2": 50000000,
+        "days": 18.485562400204756,
+        "first_rejection": 0.061692950529960044,
+        "total_rejection": 0.11989273229234154,
+        "ratio_common": 0.967106874819641,
+        "ratio_gimps": 0.9292358362046816,
+        "overhead_hours": 15.089490534481076,
+        "extra_fraction_allowed": 0.03401188228187646
+      },
+      "fixed_2M": {
+        "b1": 2000000,
+        "b2": 50000000,
+        "days": 18.491758411022065,
+        "first_rejection": 0.06669918953684151,
+        "total_rejection": 0.12149609757238988,
+        "ratio_common": 0.9674310307489089,
+        "ratio_gimps": 0.9295472984782285,
+        "overhead_hours": 14.940786274865602,
+        "extra_fraction_allowed": 0.03366541718832261
+      },
+      "product_cost": {
+        "1.0": {
+          "b1": 1625000,
+          "b2": 100000000,
+          "days": 18.254406800403736,
+          "first_rejection": 0.06307182004847078,
+          "total_rejection": 0.13145054765622333,
+          "ratio_common": 0.9550135359814271,
+          "ratio_gimps": 0.9176160616788,
+          "overhead_hours": 20.63722492970553,
+          "extra_fraction_allowed": 0.04710557738047361
+        },
+        "1.5": {
+          "b1": 1625000,
+          "b2": 80000000,
+          "days": 18.391559912462856,
+          "first_rejection": 0.06307182004847078,
+          "total_rejection": 0.12789739269678613,
+          "ratio_common": 0.9621889583301578,
+          "ratio_gimps": 0.9245105009180912,
+          "overhead_hours": 17.345550240286588,
+          "extra_fraction_allowed": 0.039296898330096974
+        },
+        "2.5": {
+          "b1": 1500000,
+          "b2": 40000000,
+          "days": 18.559489864200074,
+          "first_rejection": 0.061692950529960044,
+          "total_rejection": 0.11630996066167865,
+          "ratio_common": 0.9709745287822309,
+          "ratio_gimps": 0.9329520363038154,
+          "overhead_hours": 13.315231398593387,
+          "extra_fraction_allowed": 0.02989313350389522
+        },
+        "3.0": {
+          "b1": 1500000,
+          "b2": 30000000,
+          "days": 18.622561241399676,
+          "first_rejection": 0.061692950529960044,
+          "total_rejection": 0.11166622030654794,
+          "ratio_common": 0.9742742261987077,
+          "ratio_gimps": 0.9361225205262486,
+          "overhead_hours": 11.801518345802956,
+          "extra_fraction_allowed": 0.026405064518298493
+        }
+      },
+      "smoothness_hazard": {
+        "0.9": {
+          "b1": 1375000,
+          "b2": 50000000,
+          "days": 18.71936501204168,
+          "first_rejection": 0.05435293105033767,
+          "total_rejection": 0.10810677313497252,
+          "ratio_common": 0.9793386970581559,
+          "ratio_gimps": 0.9409886712450004,
+          "overhead_hours": 9.478227850394845,
+          "extra_fraction_allowed": 0.021097198552358698
+        },
+        "1.1": {
+          "b1": 1750000,
+          "b2": 60000000,
+          "days": 18.250560215685667,
+          "first_rejection": 0.07056172341143896,
+          "total_rejection": 0.13522378193903695,
+          "ratio_common": 0.9548122946859294,
+          "ratio_gimps": 0.9174227008121063,
+          "overhead_hours": 20.729542962939142,
+          "extra_fraction_allowed": 0.04732627089697705
+        }
+      },
+      "common_ratio_two_percent_extra": 0.9864490123160338,
+      "incremental_hours_vs_previous": 2.8676103380500706
+    }
+  }
+}

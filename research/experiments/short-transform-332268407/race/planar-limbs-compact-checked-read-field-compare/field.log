@@ -1,0 +1,38 @@
+[GPU memory plan] regs=4 reg=0.5 GiB root=0.1875 GiB weight=0.25 GiB carry=0.03125 GiB width=0.015625 GiB total=0.984375 GiB before driver overhead | device=17.76 GiB | max-alloc=3.33 GiB
+[GPU memory alloc] allocating carry...
+[GPU memory alloc] carry OK
+[GPU memory alloc] allocating root...
+[GPU memory alloc] root OK
+[GPU memory alloc] allocating weight...
+[GPU memory alloc] weight OK
+[GPU memory alloc] allocating digit_width...
+[GPU memory alloc] digit_width OK
+PASS mode 1 field checks 524288
+PASS mode 2 field checks 524288
+SAMPLE 0 0 22.95876
+SAMPLE 1 0 23.64236
+SAMPLE 2 0 23.17015
+SAMPLE 1 1 24.08647
+SAMPLE 2 1 23.35512
+SAMPLE 0 1 31.63347
+SAMPLE 2 2 22.83933
+SAMPLE 0 2 23.32297
+SAMPLE 1 2 23.97869
+SAMPLE 0 3 23.13622
+SAMPLE 1 3 22.95785
+SAMPLE 2 3 32.99307
+SAMPLE 1 4 23.27099
+SAMPLE 2 4 23.14977
+SAMPLE 0 4 28.73742
+SAMPLE 2 5 34.86250
+SAMPLE 0 5 23.84762
+SAMPLE 1 5 23.63534
+SAMPLE 0 6 24.20756
+SAMPLE 1 6 24.00845
+SAMPLE 2 6 24.15937
+RESIDUE 0 PASS
+RESIDUE 1 PASS
+RESIDUE 2 PASS
+PRODUCT 0 PASS
+PRODUCT 1 PASS
+PRODUCT 2 PASS

@@ -1,0 +1,90 @@
+{
+  "lambert": {
+    "precision": 512,
+    "series": 8
+  },
+  "minima": {
+    "positive_r": 4095,
+    "nonzero_choices": 527345
+  },
+  "ranks": [
+    {
+      "h": 1,
+      "rows": 2,
+      "columns": 4,
+      "observed": 2
+    },
+    {
+      "h": 2,
+      "rows": 4,
+      "columns": 8,
+      "observed": 4
+    },
+    {
+      "h": 3,
+      "rows": 8,
+      "columns": 16,
+      "observed": 8
+    },
+    {
+      "h": 4,
+      "rows": 16,
+      "columns": 32,
+      "observed": 16
+    },
+    {
+      "h": 5,
+      "rows": 32,
+      "columns": 64,
+      "observed": 32
+    },
+    {
+      "h": 6,
+      "rows": 64,
+      "columns": 128,
+      "observed": 64
+    },
+    {
+      "h": 7,
+      "rows": 128,
+      "columns": 256,
+      "observed": 128
+    }
+  ],
+  "slices": [
+    {
+      "m": 10,
+      "i": 5,
+      "h": 2,
+      "cases": 7,
+      "checked_entries": 224
+    },
+    {
+      "m": 11,
+      "i": 5,
+      "h": 3,
+      "cases": 7,
+      "checked_entries": 896
+    },
+    {
+      "m": 12,
+      "i": 6,
+      "h": 3,
+      "cases": 7,
+      "checked_entries": 896
+    },
+    {
+      "m": 13,
+      "i": 6,
+      "h": 4,
+      "cases": 7,
+      "checked_entries": 3584
+    }
+  ],
+  "integer_ballot_checks": 10542,
+  "scaled": {
+    "m": 332192808,
+    "i": 166096404,
+    "rank_power_of_two": 166096401
+  }
+}

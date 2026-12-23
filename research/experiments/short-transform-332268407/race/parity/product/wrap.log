@@ -1,0 +1,15 @@
+20261215 19:42:30  device 0, OpenCL Metal (Version 27.3 (Build 26C5047e)), Apple M4, unique id ''
+20261215 19:42:30  config: 
+20261215 19:42:30  Using CARRY64
+20261215 19:42:31  FFT: 8M 1:512:8:1K:101 (39.61 bpw)
+20261215 19:42:31  Warning: 1:512:8:1K:101 (max 328414016) may be too small for 332268407
+PASS restored residue
+PASS restored Gerbicz product
+PRODUCT step=15543 x=1749027783 y=3503147162 z=4087008855 diff=1879048448 near_limit=0
+PASS raw product differs from GMP by exactly one CRT modulus
+PASS recovered product from GMP
+PASS GMP residue
+PASS GMP product
+PASS cumulative base-3 Gerbicz identity
+PARITY corrections=149 near_limit=0
+PASS checked segment 15479..15543

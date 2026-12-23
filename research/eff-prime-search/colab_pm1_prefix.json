@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "mersenne_exponent": 344700023,
+  "B1": 500000,
+  "base": 3,
+  "operation": "Fresh single chunk, RSTATE=1, read exponent MSB first including its leading 1",
+  "upstream": [
+    "https://github.com/cherubrock-seb/PrMers/blob/aa48ff32564597ce6b1f0e48a0b0dabf43c1835a/include/core/AlgoUtils.hpp#L334",
+    "https://github.com/cherubrock-seb/PrMers/blob/aa48ff32564597ce6b1f0e48a0b0dabf43c1835a/src/modes/RunPM1.cpp#L8096",
+    "https://github.com/cherubrock-seb/PrMers/blob/aa48ff32564597ce6b1f0e48a0b0dabf43c1835a/src/modes/RunPM1.cpp#L8196",
+    "https://github.com/cherubrock-seb/PrMers/blob/aa48ff32564597ce6b1f0e48a0b0dabf43c1835a/src/modes/RunPM1.cpp#L8262"
+  ],
+  "exponent": {
+    "formula": "2*p*lcm(1,...,B1)",
+    "bit_length": 721541,
+    "bytes_minimal": 90193,
+    "prime_count_through_B1": 41538,
+    "sha256_be": "4af90232fe4979469abcc2c09ada298cfbcc43266b8fe86e258d43fc7d5dad40",
+    "sha256_le": "5f3a96e01e4653b47269694d99a54ba38583a8b2ff1c65fcf7f9f0f8ea6506e3"
+  },
+  "known_factor_control": {
+    "mersenne_exponent": 29,
+    "B1": 5,
+    "full_exponent": 3480,
+    "residue": 93479834,
+    "gcd": 233
+  },
+  "residue_encoding": "Canonical nonnegative unshifted integer, zero padded to residue_bytes",
+  "residue_bytes": 43087503,
+  "endpoints": [
+    {
+      "bits_processed": 30,
+      "prefix_exponent": 676750138,
+      "prefix_binary": "101000010101100110001100111010",
+      "residue_bit_length": 344700021,
+      "low64": "75ED1FBE8395E66B",
+      "sha256_be": "fb306d5accb5a0521d15af5fbcbe33abfcbf758625ca422aba66ea9e152704e7",
+      "sha256_le": "ba3344f1554669621dc47f06ed8a1601dc9b779cc68d7ac6c4c1e7022b5071a6"
+    },
+    {
+      "bits_processed": 32,
+      "prefix_exponent": 2707000552,
+      "prefix_binary": "10100001010110011000110011101000",
+      "residue_bit_length": 344700020,
+      "low64": "90298FB2952C3658",
+      "sha256_be": "699efcde3f14e30c628201651fd5aa14640cc246f9deaf5f078a8c24db633cac",
+      "sha256_le": "45801c2bb38a4f503ee6a1f38053b0bcc41cc6b123acb481bae530f5e5c7efb8"
+    },
+    {
+      "bits_processed": 40,
+      "prefix_exponent": 692992141446,
+      "prefix_binary": "1010000101011001100011001110100010000110",
+      "residue_bit_length": 344700023,
+      "low64": "765FADE19C7E734E",
+      "sha256_be": "3956411bef6ad5017de0fa8e765189946b6ebe1ef9e901454d74f729ed528d5f",
+      "sha256_le": "576ea2406c4e4f2cae14576b6c01bcbb7d9f0a084edefa65fc20791071ea18d0"
+    }
+  ],
+  "generation": {
+    "gmpy2": "2.3.2",
+    "gmp": "GMP 6.3.0",
+    "cpu_wall_clock": {
+      "exponent_seconds": 0.851,
+      "endpoints_cumulative_seconds": {
+        "30": 27.949,
+        "32": 53.155,
+        "40": 152.263
+      }
+    }
+  }
+}

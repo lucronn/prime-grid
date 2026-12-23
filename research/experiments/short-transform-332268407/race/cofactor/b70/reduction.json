@@ -1,0 +1,16 @@
+[
+  {
+    "bits": 69,
+    "checks": 41240,
+    "negative": 13176,
+    "moduli": 2062,
+    "shader_sha256": "b47290bd1e97ef616b738af49dffb7234b7ceeb6757eb96e4d5fc3b19517e8cf"
+  },
+  {
+    "bits": 70,
+    "checks": 41240,
+    "negative": 12853,
+    "moduli": 2062,
+    "shader_sha256": "5a33a9dd98200fc09fd398c5ea167fdf1339bd4b559ad5f7905aed8dcaadab39"
+  }
+]

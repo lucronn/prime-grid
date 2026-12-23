@@ -1,0 +1,73 @@
+{
+  "controls": {
+    "outcomes": {
+      "pass": 11,
+      "mismatch": 43,
+      "factor": 125
+    },
+    "prime_heights": [
+      2,
+      5,
+      6,
+      9,
+      12,
+      16,
+      51,
+      68,
+      83,
+      90,
+      117
+    ],
+    "certificates": [
+      {
+        "h": 9,
+        "n": 466423,
+        "order": 467724,
+        "ell": 38977,
+        "cofactor": 12,
+        "point": [
+          406296,
+          306153
+        ]
+      },
+      {
+        "h": 12,
+        "n": 68591527,
+        "order": 68608092,
+        "ell": 816763,
+        "cofactor": 84,
+        "point": [
+          21917936,
+          39978286
+        ]
+      },
+      {
+        "h": 16,
+        "n": 22687744999,
+        "order": 22687906332,
+        "ell": 20776471,
+        "cofactor": 1092,
+        "point": [
+          2982002252,
+          7290108099
+        ]
+      }
+    ],
+    "local_at_7": {
+      "pass": 285,
+      "mismatch": 285
+    },
+    "order_gcd": 12,
+    "sample_max_content_bits_and_height": [
+      89,
+      839
+    ],
+    "content_one": 563
+  },
+  "bounds": {
+    "h": 166096404,
+    "additive_steps": 166096403,
+    "generic_x_multiplications": 332192806,
+    "point_exact_multiplications_with_budget_2_pow_40": 332192765
+  }
+}

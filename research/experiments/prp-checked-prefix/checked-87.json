@@ -1,0 +1,23 @@
+{
+  "exponent": 344700023,
+  "test": "base-3 Fermat PRP",
+  "stock_binary_sha256": "c4a3315a45899d8548cd4e69c13328e124342c5bb012c6747a9636b934391e37",
+  "original_seed": 3,
+  "inject_step": 36,
+  "failed_check_step": 55,
+  "rollback_step": 23,
+  "recovered_check_step": 55,
+  "stored_live_step": 87,
+  "stored_verified_step": 87,
+  "block_size": 32,
+  "bytes_compared_per_register": 43087503,
+  "two_gmp_reductions_agree": true,
+  "canonical_sha256": {
+    "verified": "6502029c6605b9025cbc539d153896ff467a822899c1c4d554fb4d53a845a816",
+    "live": "6502029c6605b9025cbc539d153896ff467a822899c1c4d554fb4d53a845a816"
+  },
+  "native_sha256": "604a82ebe26c7f6aadfac23c45065d0c6e97147d699a5f07d5558671c480ed76",
+  "native_elapsed_seconds": 111.068846667,
+  "audit_wall_seconds": 439.742,
+  "checked_utc": "2026-12-09T06:39:46+00:00"
+}

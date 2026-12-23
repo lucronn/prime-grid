@@ -1,0 +1,711 @@
+{
+  "result": {
+    "steps": 4,
+    "stats": {
+      "all_starts": 289568,
+      "literal_pairs": 112819,
+      "fourier_checks": 2622,
+      "inversions_attempted": 72394,
+      "products": 149984,
+      "eligible_composites": 13,
+      "rejected_at_one": 12,
+      "rejected_three_or_more": 8
+    },
+    "benchmark": {
+      "p": 337223773,
+      "m": 128,
+      "split": 2048,
+      "grid_error_exponent": -162485,
+      "fourier_term_exponent": -610,
+      "per_word_error_exponent": -600,
+      "total_variation_exponent": -473,
+      "inversions_exponent": 337223771
+    },
+    "controls": [
+      {
+        "n": 7,
+        "powers": [
+          7
+        ],
+        "pairs": 1,
+        "trial": {
+          "reject": false,
+          "method": "hyperbola",
+          "word": "0000",
+          "inversions_attempted": 2,
+          "products": 8
+        },
+        "histogram": [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_error": 0.9375,
+        "literal_pairs": 4,
+        "fourier_checks": 6
+      },
+      {
+        "n": 31,
+        "powers": [
+          31
+        ],
+        "pairs": 1,
+        "trial": {
+          "reject": false,
+          "method": "hyperbola",
+          "word": "0000",
+          "inversions_attempted": 8,
+          "products": 32
+        },
+        "histogram": [
+          31,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_error": 0.9375,
+        "literal_pairs": 64,
+        "fourier_checks": 30
+      },
+      {
+        "n": 127,
+        "powers": [
+          127
+        ],
+        "pairs": 1,
+        "trial": {
+          "reject": false,
+          "method": "hyperbola",
+          "word": "0000",
+          "inversions_attempted": 32,
+          "products": 128
+        },
+        "histogram": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_error": 0.9375,
+        "literal_pairs": 1024,
+        "fourier_checks": 126
+      },
+      {
+        "n": 511,
+        "powers": [
+          7,
+          73
+        ],
+        "pairs": 2,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1011",
+          "inversions_attempted": 128,
+          "products": 432
+        },
+        "histogram": [
+          31,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "max_error": 0.001834637965,
+        "grid_bound": 0.41095890411,
+        "fourier_bound": 7.711973814989,
+        "literal_pairs": 16384,
+        "fourier_checks": 510
+      },
+      {
+        "n": 2047,
+        "powers": [
+          23,
+          89
+        ],
+        "pairs": 2,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1101",
+          "inversions_attempted": 512,
+          "products": 1936
+        },
+        "histogram": [
+          127,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128
+        ],
+        "max_error": 0.000457987298,
+        "grid_bound": 0.337078651685,
+        "fourier_bound": 8.821282336679
+      },
+      {
+        "n": 8191,
+        "powers": [
+          8191
+        ],
+        "pairs": 1,
+        "trial": {
+          "reject": false,
+          "method": "hyperbola",
+          "word": "0000",
+          "inversions_attempted": 2048,
+          "products": 8192
+        },
+        "histogram": [
+          8191,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_error": 0.9375
+      },
+      {
+        "n": 32767,
+        "powers": [
+          7,
+          31,
+          151
+        ],
+        "pairs": 4,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1101",
+          "inversions_attempted": 8192,
+          "products": 27008
+        },
+        "histogram": [
+          2029,
+          2052,
+          2048,
+          2046,
+          2062,
+          2056,
+          2044,
+          2038,
+          2052,
+          2042,
+          2070,
+          2036,
+          2032,
+          2050,
+          2038,
+          2072
+        ],
+        "max_error": 0.000734351634,
+        "grid_bound": 0.596026490066,
+        "fourier_bound": 8.673744117232
+      },
+      {
+        "n": 15,
+        "powers": [
+          3,
+          5
+        ],
+        "pairs": 2,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1100",
+          "inversions_attempted": 4,
+          "products": 8
+        },
+        "histogram": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          2,
+          0,
+          0,
+          2
+        ],
+        "max_error": 0.070833333333,
+        "grid_bound": 6.0,
+        "fourier_bound": 4.702956754478,
+        "literal_pairs": 16,
+        "fourier_checks": 14
+      },
+      {
+        "n": 45,
+        "powers": [
+          9,
+          5
+        ],
+        "pairs": 2,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1011",
+          "inversions_attempted": 11,
+          "products": 24
+        },
+        "histogram": [
+          3,
+          2,
+          2,
+          4,
+          4,
+          2,
+          4,
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          4,
+          2,
+          2
+        ],
+        "max_error": 0.026388888889,
+        "grid_bound": 3.333333333333,
+        "fourier_bound": 5.488850934346,
+        "literal_pairs": 121,
+        "fourier_checks": 44
+      },
+      {
+        "n": 49,
+        "powers": [
+          49
+        ],
+        "pairs": 1,
+        "trial": {
+          "reject": false,
+          "method": "hyperbola",
+          "word": "0000",
+          "inversions_attempted": 12,
+          "products": 40
+        },
+        "histogram": [
+          49,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_error": 0.9375,
+        "literal_pairs": 144,
+        "fourier_checks": 48
+      },
+      {
+        "n": 105,
+        "powers": [
+          3,
+          5,
+          7
+        ],
+        "pairs": 4,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1001",
+          "inversions_attempted": 26,
+          "products": 48
+        },
+        "histogram": [
+          3,
+          6,
+          6,
+          8,
+          8,
+          10,
+          8,
+          4,
+          6,
+          8,
+          12,
+          4,
+          6,
+          6,
+          4,
+          6
+        ],
+        "max_error": 0.051785714286,
+        "grid_bound": 12.857142857143,
+        "fourier_bound": 5.237474693395,
+        "literal_pairs": 676,
+        "fourier_checks": 104
+      },
+      {
+        "n": 273,
+        "powers": [
+          3,
+          7,
+          13
+        ],
+        "pairs": 4,
+        "trial": {
+          "reject": false,
+          "method": "hyperbola",
+          "word": "0000",
+          "inversions_attempted": 68,
+          "products": 144
+        },
+        "histogram": [
+          29,
+          22,
+          16,
+          14,
+          18,
+          8,
+          14,
+          16,
+          22,
+          8,
+          10,
+          16,
+          12,
+          18,
+          16,
+          34
+        ],
+        "max_error": 0.062042124542,
+        "grid_bound": 6.923076923077,
+        "fourier_bound": 5.82045687009,
+        "literal_pairs": 4624,
+        "fourier_checks": 272
+      },
+      {
+        "n": 315,
+        "powers": [
+          9,
+          5,
+          7
+        ],
+        "pairs": 4,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1010",
+          "inversions_attempted": 79,
+          "products": 144
+        },
+        "histogram": [
+          13,
+          18,
+          14,
+          22,
+          20,
+          22,
+          20,
+          20,
+          18,
+          18,
+          28,
+          18,
+          16,
+          24,
+          20,
+          24
+        ],
+        "max_error": 0.026388888889,
+        "grid_bound": 10.0,
+        "fourier_bound": 5.734681897408,
+        "literal_pairs": 6241,
+        "fourier_checks": 314
+      },
+      {
+        "n": 1155,
+        "powers": [
+          3,
+          5,
+          7,
+          11
+        ],
+        "pairs": 8,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "0111",
+          "inversions_attempted": 289,
+          "products": 480
+        },
+        "histogram": [
+          73,
+          66,
+          76,
+          70,
+          74,
+          76,
+          74,
+          68,
+          66,
+          80,
+          74,
+          72,
+          72,
+          70,
+          68,
+          76
+        ],
+        "max_error": 0.006764069264,
+        "grid_bound": 19.090909090909,
+        "fourier_bound": 5.454551457811,
+        "literal_pairs": 83521,
+        "fourier_checks": 1154
+      },
+      {
+        "n": 3465,
+        "powers": [
+          9,
+          5,
+          7,
+          11
+        ],
+        "pairs": 8,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "0110",
+          "inversions_attempted": 866,
+          "products": 1440
+        },
+        "histogram": [
+          219,
+          198,
+          228,
+          202,
+          232,
+          234,
+          210,
+          202,
+          198,
+          232,
+          238,
+          210,
+          198,
+          214,
+          202,
+          248
+        ],
+        "max_error": 0.009072871573,
+        "grid_bound": 19.090909090909,
+        "fourier_bound": 5.696191632811
+      },
+      {
+        "n": 15015,
+        "powers": [
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "pairs": 16,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1101",
+          "inversions_attempted": 3754,
+          "products": 5760
+        },
+        "histogram": [
+          913,
+          938,
+          950,
+          944,
+          926,
+          928,
+          950,
+          926,
+          938,
+          956,
+          904,
+          932,
+          968,
+          908,
+          926,
+          1008
+        ],
+        "max_error": 0.004632867133,
+        "grid_bound": 34.615384615385,
+        "fourier_bound": 5.246104101108
+      },
+      {
+        "n": 15135,
+        "powers": [
+          3,
+          5,
+          1009
+        ],
+        "pairs": 4,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "0011",
+          "inversions_attempted": 3784,
+          "products": 8064
+        },
+        "histogram": [
+          943,
+          942,
+          944,
+          950,
+          948,
+          946,
+          952,
+          942,
+          942,
+          952,
+          950,
+          944,
+          946,
+          948,
+          942,
+          944
+        ],
+        "max_error": 0.000400561612,
+        "grid_bound": 0.089197224975,
+        "fourier_bound": 9.262401366568
+      },
+      {
+        "n": 210315,
+        "powers": [
+          3,
+          5,
+          7,
+          2003
+        ],
+        "pairs": 8,
+        "trial": {
+          "reject": true,
+          "method": "hyperbola",
+          "word": "1000",
+          "inversions_attempted": 52579,
+          "products": 96096
+        },
+        "histogram": [
+          13111,
+          13178,
+          13146,
+          13140,
+          13154,
+          13142,
+          13138,
+          13148,
+          13178,
+          13108,
+          13150,
+          13146,
+          13132,
+          13154,
+          13148,
+          13142
+        ],
+        "max_error": 0.00017444072,
+        "grid_bound": 0.104842735896,
+        "fourier_bound": 8.653394152035
+      }
+    ],
+    "second_start": {
+      "n": 273,
+      "t": 2,
+      "trial": {
+        "reject": true,
+        "method": "hyperbola",
+        "word": "0001",
+        "inversions_attempted": 68,
+        "products": 144
+      }
+    }
+  },
+  "seconds": {
+    "screen": 0.02659799999673851,
+    "all": 0.28660420898813754
+  }
+}

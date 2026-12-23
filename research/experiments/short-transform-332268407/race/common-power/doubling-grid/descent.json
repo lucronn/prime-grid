@@ -1,0 +1,90 @@
+{
+  "small": {
+    "inputs": 25,
+    "cancellations": 14,
+    "examples": [
+      {
+        "t": 7,
+        "depth": 1,
+        "n": 95999047341409,
+        "pi": [
+          9285777,
+          10240192
+        ],
+        "required": 1,
+        "factors": [
+          {
+            "q": 73,
+            "exponent": 1,
+            "generator": [
+              1,
+              -8
+            ],
+            "halvings": 0
+          },
+          {
+            "q": 102433,
+            "exponent": 1,
+            "generator": [
+              361,
+              112
+            ],
+            "halvings": 0
+          },
+          {
+            "q": 12838201,
+            "exponent": 1,
+            "generator": [
+              1321,
+              4056
+            ],
+            "halvings": 0
+          }
+        ]
+      },
+      {
+        "t": 19,
+        "depth": 1,
+        "n": 255629471178534374401,
+        "pi": [
+          18449875761,
+          8649581920
+        ],
+        "required": 1,
+        "factors": [
+          {
+            "q": 171444073,
+            "exponent": 1,
+            "generator": [
+              -11311,
+              -14344
+            ],
+            "halvings": 0
+          },
+          {
+            "q": 1491037086937,
+            "exponent": 1,
+            "generator": [
+              -397279,
+              972968
+            ],
+            "halvings": 0
+          }
+        ]
+      }
+    ]
+  },
+  "target": {
+    "required": {
+      "11": 128
+    },
+    "local": {
+      "0": 44,
+      "1": 9,
+      "2": 2
+    },
+    "inputs": 128,
+    "components": 55,
+    "rejected": 46
+  }
+}

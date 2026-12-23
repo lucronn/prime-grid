@@ -1,0 +1,64 @@
+{
+  "block": {
+    "m": 332192808,
+    "boundary_s": 332192807,
+    "degree_exponent": 332192806
+  },
+  "counts": {
+    "above_boundary_order_checks": 384,
+    "cancellations": 1577,
+    "exact_phase_checks": 1962,
+    "inputs": 48,
+    "local_symbols": 14841,
+    "minus_one_products": 192,
+    "nontrivial_local_symbols": 13715,
+    "prime_ideals": 2955,
+    "primes": 16,
+    "repeated_prime_inputs": 9,
+    "small_field_above_boundary": 548
+  },
+  "examples": [
+    {
+      "n": 79,
+      "quartic_rows": [
+        [
+          79,
+          1,
+          1,
+          0
+        ]
+      ],
+      "gaussian_power": [
+        1,
+        0
+      ]
+    },
+    {
+      "n": 319,
+      "quartic_rows": [
+        [
+          11,
+          1,
+          1,
+          0
+        ],
+        [
+          29,
+          12,
+          1,
+          3
+        ],
+        [
+          29,
+          17,
+          1,
+          1
+        ]
+      ],
+      "gaussian_power": [
+        16,
+        124
+      ]
+    }
+  ]
+}

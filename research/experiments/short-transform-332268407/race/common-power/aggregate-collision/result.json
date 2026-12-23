@@ -1,0 +1,40 @@
+{
+  "parent_sha256": "47f921c3a2897e016877e344bbec46c75bf904ee4ec637f04dd64c2ca9ce526b",
+  "primes": 7027290,
+  "strict_bounds": [
+    134217728,
+    268435456
+  ],
+  "factor_records": 317147,
+  "factors_sha256": "843151a0420fff1d617e4bf414b281f4d242ab2eeda7c11502d85401fb1a74f5",
+  "composite_indices": 311522,
+  "indices_sha256": "72be1905ad441b08f2285eb2698546019f2ee615f39539bcc44b4affddeb8217",
+  "first": 172,
+  "last": 134217666,
+  "remaining_bitmap_sha256": "27e6954da29b089c52fde18fc047a415e86276a84b2354aa942390899f322811",
+  "differences": {
+    "max_gap": 5928,
+    "radius": 2964,
+    "max_rank_difference": 24,
+    "minimum_pairs": 586,
+    "minimum_at": 2748,
+    "count_sha256": "bf5d03c6ba53a2f5aaa2b6d5b346ccad2d050a0b094e9d8d982f9a7d3eaa478b"
+  },
+  "collisions": {
+    "total": 8386358,
+    "backup_count": 31,
+    "example_j_b_a_h": [
+      10,
+      68775,
+      172,
+      68613
+    ],
+    "witness_u32le_sha256": "c909873e8073fa954c6be4351f558e28e332e88f3fc2939165c8a898f8d29cbd",
+    "example_factors_b_a_h": [
+      155185867,
+      227969141,
+      145002619
+    ],
+    "example_common_product_mod_A2": 2862356950737038373947143554687501
+  }
+}

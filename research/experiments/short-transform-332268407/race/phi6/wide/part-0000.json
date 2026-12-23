@@ -1,0 +1,80 @@
+{
+  "source": {
+    "criterion.py": "0b0cd8707550ea7af520bf4678b9a35f2f476606794c4696a186131a01687437",
+    "sieve.py": "d97c8bf4b4e1425449db817e7240ed30bfcd5e8b309cc679ec45d67d0cf44c58",
+    "screen.cpp": "0fd6845151fecc3af1f62e7458811c69549d3ffd03d781f603af61a28ef6b7b0",
+    "pm1_complement.cpp": "180c4d887b1a7a4ab9e60389496efb70c03c708b398c9ce94f7235f5595210b9",
+    "pm1_complement.cl": "f6c242e6dd306b257da4c0e38c588b9a4dd627d21cf44a25e57688bd8d0ae0e1",
+    "shared.py": "ccdb46badb9ba1af9d6a966f3480ec4875b747c6ddd7026b93b0d90087e4ad85",
+    "montgomery.cl": "78286c94a3104cefc59820abe85f65838eba15cf73f4b6d7ee00c92a00822414",
+    "audit.py": "e2693ba33be765f848226b90f53095fcc004575c6eafbb2cc29305a19efc0fca",
+    "through62.json": "29fe2d28cdbc536fe72d9737d4931ea71d1d9d8d18a41d735126159e7ba62764",
+    "phi6/wide/wide.cl": "e1e768865e05d6f709698631671b0eb9801252ae225c9ebf05190d714c6b38be",
+    "phi6/wide/scan.py": "2f72a7326eb32bfa51a4cf3f09ee540d9810139a42de487664b03690a11214e3",
+    "phi6/wide/check.py": "8cab90cbd902163aa794e809db9e89c51c97b6ae2d814058a654ac8332de4d21",
+    "cofactor/b70/signed.cl": "5a33a9dd98200fc09fd398c5ea167fdf1339bd4b559ad5f7905aed8dcaadab39",
+    "phi6/union64/experiment.py": "59fadc549cab54f0f3a716f12b7e4ccc00cb42c42970be527a7fced076426b7b",
+    "phi6/union64/results.json": "3df2bf63846b0a1e84979515256b7dd39030b287fd7e9021e86bd1462477c51b"
+  },
+  "previous": "3df2bf63846b0a1e84979515256b7dd39030b287fd7e9021e86bd1462477c51b",
+  "binary": "8d05f126362c7ee967e0a304829fe6e67df2272660c51dc37d4730776c3c4442",
+  "interval": {
+    "mode": "wide",
+    "lo": 18446744073709551616,
+    "hi": 27670116110564327424,
+    "wall_seconds": 12.886047624997445,
+    "raw": [
+      "control p=222170784 paired=0 blocks=2 positions=8193 powers=1865 seconds=0.001493833 hits=2 k=105131755012 k=105131755012",
+      "control p=94057872 paired=0 blocks=2 positions=8193 powers=1743 seconds=0.001360041 hits=2 k=3174374135252 k=3174374135252",
+      "control p=188115744 paired=0 blocks=2 positions=8193 powers=1758 seconds=0.001330666 hits=2 k=1587187067626 k=1587187067626",
+      "control p=94057872 paired=0 blocks=2 positions=8193 powers=1743 seconds=0.001587417 hits=2 k=3174374135252 k=3174374135252",
+      "control p=213179616 paired=0 blocks=2 positions=8193 powers=1799 seconds=0.0015225 hits=2 k=3665889663086 k=3665889663086",
+      "control p=1010029440 paired=0 blocks=2 positions=8193 powers=2415 seconds=0.001302584 hits=2 k=1627881401828 k=1627881401828",
+      "control p=1010676480 paired=0 blocks=2 positions=8193 powers=2296 seconds=0.00116225 hits=2 k=1626839224234 k=1626839224234",
+      "control p=944021412 paired=0 blocks=2 positions=8193 powers=1677 seconds=0.001069167 hits=2 k=2347317485604 k=2347317485604",
+      "control p=504363132 paired=0 blocks=2 positions=8193 powers=2278 seconds=0.00130625 hits=2 k=4681514352640 k=4681514352640",
+      "control p=504363132 paired=0 blocks=2 positions=8193 powers=2278 seconds=0.001403875 hits=2 k=4681514352640 k=4681514352640",
+      "control p=1008726264 paired=0 blocks=2 positions=8193 powers=2317 seconds=0.001257833 hits=2 k=2340757176320 k=2340757176320",
+      "sample p=1033121304 paired=0 blocks=8 positions=57957 powers=11633 seconds=0.001100167 hits=0",
+      "interval p=1033121304 paired=0 blocks=276048 positions=2231918944 powers=450999634 seconds=1.109838792 hits=0",
+      "sample p=918330048 paired=0 blocks=8 positions=64177 powers=12924 seconds=0.001146333 hits=0",
+      "interval p=918330048 paired=0 blocks=273024 positions=2231918943 powers=450999170 seconds=1.081958958 hits=0",
+      "sample p=612220032 paired=0 blocks=8 positions=59402 powers=12088 seconds=0.000885459 hits=0",
+      "interval p=612220032 paired=0 blocks=308448 positions=2510908812 powers=507379453 seconds=1.246357583 hits=1 k=19003850752",
+      "sample p=644972544 paired=0 blocks=8 positions=59362 powers=11918 seconds=0.004318917 hits=0",
+      "interval p=644972544 paired=0 blocks=437536 positions=3560390229 powers=719446882 seconds=1.700024375 hits=1 k=18345885704",
+      "sample p=573308928 paired=0 blocks=8 positions=59614 powers=12114 seconds=0.00120025 hits=0",
+      "interval p=573308928 paired=0 blocks=438912 positions=3575102585 powers=722418162 seconds=1.71056375 hits=0",
+      "sample p=764411904 paired=0 blocks=8 positions=63142 powers=12903 seconds=0.001212333 hits=0",
+      "interval p=764411904 paired=0 blocks=246240 positions=2010995204 powers=406360343 seconds=0.954309542 hits=0",
+      "sample p=509607936 paired=0 blocks=8 positions=57850 powers=11657 seconds=0.000879167 hits=0",
+      "interval p=509607936 paired=0 blocks=370656 positions=3016492806 powers=609543168 seconds=1.377022458 hits=0",
+      "sample p=679477248 paired=0 blocks=8 positions=61819 powers=12485 seconds=0.001246208 hits=0",
+      "interval p=679477248 paired=0 blocks=277344 positions=2262369605 powers=457154009 seconds=1.060915875 hits=0",
+      "sample p=905969664 paired=0 blocks=8 positions=64796 powers=13128 seconds=0.001142458 hits=0",
+      "interval p=905969664 paired=0 blocks=207360 positions=1696777203 powers=342869304 seconds=0.778630875 hits=0",
+      "sample p=603979776 paired=0 blocks=8 positions=64427 powers=12970 seconds=0.00076625 hits=0",
+      "interval p=603979776 paired=0 blocks=311040 positions=2545165805 powers=514304494 seconds=1.14606175 hits=0"
+    ],
+    "gmp_checks": 145989,
+    "positions": 25642040136,
+    "powers": 5181474619,
+    "interval_seconds": 12.165683957999999,
+    "hits": [
+      {
+        "owner": 204073344,
+        "k": 19003850752,
+        "q": 23269076231025328129,
+        "power": 320979616137216,
+        "factors": {}
+      },
+      {
+        "owner": 214990848,
+        "k": 18345885704,
+        "q": 23665185148884221953,
+        "power": 2579890176,
+        "factors": {}
+      }
+    ]
+  }
+}

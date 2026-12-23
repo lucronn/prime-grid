@@ -4,6 +4,19 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## Full research project
+
+[Download the project ZIP](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip) to keep the dashboard, code, journals and experiment data together. Extract the entire archive so the relative links and shared source files work.
+
+| Start here | Contents |
+| --- | --- |
+| [Pattern research](research/prime-pattern-research/README.md) · [Full ledger](research/prime-pattern-research/LEDGER.md) | Candidate selection, number theory, GPU implementations and experimental results |
+| [Mersenne search](research/eff-prime-search/README.md) | Candidate comparisons, screening and verification tools |
+| [13-prime study](research/prime-pattern-research/prime_line_13.md) · [Interactive source](patterns/prime-thirteen.canvas.tsx) | The original line, its spacing and the grid visualization |
+| [Experiments](research/experiments/) · [Figures](research/figures/) | Supporting reports, datasets, benchmarks and plots |
+
+The research folders are a snapshot. The [activity tracker](research/README.md) updates separately. Open large journals locally or use GitHub’s **Raw** button. References marked “local file” point to machine-specific logs, account records or saved runs.
+
 ## Main search milestones
 
 The timeline follows the initial Mersenne shortlist, tests of prediction models and GPU benchmarks at 100 million digits. Select a milestone to see the comparison and its assumptions. The daily activity chart reads the public ledger on page load. The timeline highlights selected results from both research journals. [Open the interactive timeline](https://lucronn.github.io/prime-grid/milestones/)

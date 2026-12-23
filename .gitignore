@@ -21,6 +21,10 @@
 /research/*
 !/research/README.md
 !/research/INDEX.md
+!/research/prime-pattern-research/
+!/research/eff-prime-search/
+!/research/experiments/
+!/research/figures/
 
 .DS_Store
 __pycache__/

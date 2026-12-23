@@ -1,0 +1,18 @@
+{
+  "count": 8214570,
+  "minimum_v2": 40,
+  "maximum_v2": 68,
+  "counts_by_target_sign": {
+    "-1": 4107938,
+    "1": 4106632
+  },
+  "target_digit": 1787331,
+  "step_reduction": 22,
+  "control_stride": 2048,
+  "mod_q_checks": {
+    "1": 739,
+    "-1": 718
+  },
+  "mod_q_matches": [],
+  "source_hash": "fffdd545a7ac681b608bd737af198056fcef6ed0bd15612f4c21d86a20684ec9"
+}

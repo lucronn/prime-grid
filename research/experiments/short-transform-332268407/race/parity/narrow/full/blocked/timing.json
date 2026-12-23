@@ -1,0 +1,68 @@
+{
+  "device": "DEVICE Apple M4",
+  "exponent": 332268407,
+  "origin": 15479,
+  "end": 15543,
+  "gmp_verified_after": [
+    1,
+    64
+  ],
+  "reduction_checks": 12288,
+  "guard_flags": 0,
+  "groups": 8,
+  "group_size": 8,
+  "single_dispatch_ms": [
+    7.25504167,
+    6.0125,
+    2.49716667,
+    2.58633334,
+    3.3145,
+    2.39033333,
+    2.724125,
+    3.322625,
+    2.503625,
+    4.94995833,
+    0.174375
+  ],
+  "gpu_ms_per_square": [
+    22.37267188,
+    20.41802083,
+    20.50126562,
+    20.53964583,
+    20.47095312,
+    20.48023437,
+    20.48301562,
+    20.48533333
+  ],
+  "wall_ms_per_square": [
+    22.46422912,
+    20.47101562,
+    20.55101563,
+    20.59506775,
+    20.53604688,
+    20.5439115,
+    20.5395365,
+    20.55464063
+  ],
+  "median_ms": 20.547463565,
+  "median_gpu_ms": 20.484174475,
+  "speed_ratio_vs_five": 0.7924187459193092,
+  "speed_ratio_vs_baseline": 0.7447316405546817,
+  "reference_sha256": {
+    "gmp-15479.bin": "e8681b0ee171716f6293a33b3e8a7a6a0ee8ac2667f92ca306518c0e7002b4ed",
+    "gmp-15543.bin": "d5d254b842b173885fb0d96b83db743060ee528fa38741c13f3bfd4b784129e8"
+  },
+  "sha256": {
+    "build.py": "541d36d00133964eb37bb26821954ae1881674c4b82c30b7dbaa780c20fa5c2f",
+    "test.py": "d1ca6733964edce120fdd84f741a3298661d6714aaf12ad9e912f011ac4a3b73",
+    "fft.metal": "f4e1919da6d7fe8085ffa64bd03e1875495bdbfb2ed21b307de2632a4f174eb3",
+    "blocked.metal": "24d73f259f71d0b9e85f0257631ef8895eedd573d20ba2b52a5a8e84644d9be4",
+    "transform.metal": "fd280634182b2666568aaa2a28fb9ea3cd2bed78cda8a5335e7e1164a8257d73",
+    "carry.metal": "88e025bd44d574129a8b53ebbae6dcd6989cd5d2b3f2a4237615b867e1630d7d",
+    "measure.mm": "bed0749f1fa3c34c6d50c91ae37e185e964860c004b808218bd2813ed87ac854",
+    "measure": "3b30e8290c207c5e76bccd5eedd580f47068419fa529e3408b923490914b75e4",
+    "../values.h": "6665b1e8b91f46921246377c32661c1ca1bde918451741ba6e1cda16668b7734",
+    "../timing.json": "1e26a3ade06253b6018f8881c2fc3e220ec621893ba83ce8850afb710ee7817f",
+    "timing.log": "24bd3f34171ca405b0bc72b5050d847a977b3934ea6b02661c5c3e2c2e93809a"
+  }
+}

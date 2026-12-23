@@ -1,0 +1,104 @@
+{
+  "exponent": 332268407,
+  "origin": 15479,
+  "end": 15543,
+  "group_size": 8,
+  "groups": 8,
+  "prototype": {
+    "device": "Apple M4",
+    "single_dispatch_ms": [
+      3.814625,
+      2.65170834,
+      4.1935,
+      2.63504167,
+      3.44025,
+      3.77029167,
+      2.62054167,
+      4.16770834,
+      2.61425,
+      3.435375,
+      1.87054167,
+      0.96954167,
+      1.53920833,
+      0.96770833,
+      1.245875,
+      2.654625,
+      0.1925
+    ],
+    "single_totals_ms": {
+      "weight_outer": 9.45545834,
+      "middle": 6.24179168,
+      "inner_square": 9.90041667,
+      "inverse_middle": 6.2170000000000005,
+      "inverse_unweight": 8.1215,
+      "reconstruct_carry": 2.8471249999999997
+    },
+    "gpu_ms_per_square": [
+      17.73213542,
+      16.22117188,
+      16.25222917,
+      16.03657813,
+      16.00214583,
+      16.25444792,
+      16.20039062,
+      16.26129688
+    ],
+    "wall_ms_per_square": [
+      17.8286615,
+      16.26401562,
+      16.300375,
+      16.092927,
+      16.06782812,
+      16.31464062,
+      16.2629895,
+      16.329901
+    ],
+    "median_ms": 16.28219531,
+    "median_gpu_ms": 16.236700525,
+    "reduction_checks": 12288,
+    "guard_flags": 0,
+    "gmp_verified_after": [
+      1,
+      64
+    ]
+  },
+  "baseline": {
+    "wall_ms_per_square": [
+      70.00284375,
+      17.46725,
+      14.88639125,
+      15.3561975,
+      14.57064,
+      15.063135,
+      15.248495,
+      39.12175
+    ],
+    "median_ms": 15.30234625,
+    "binary_sha256": "90c8aa0d96abe64fab400d6fff923aa0d5d02cbc67f3578fab1a60d7f6a7f212",
+    "origin": 15479,
+    "end": 15543,
+    "hashes": {
+      "x": "d5d254b842b173885fb0d96b83db743060ee528fa38741c13f3bfd4b784129e8",
+      "d": "10cc14a753122a2fab32be819b27ed28606cc88b66f944dc022dc396545af394"
+    },
+    "corrections": 149,
+    "near_limit": 0,
+    "log_sha256": "521da6e252a9dd461ae8e2b199794b2531cd47e847dea3fb4670779879a5e660"
+  },
+  "reference_sha256": {
+    "gmp-15479.bin": "e8681b0ee171716f6293a33b3e8a7a6a0ee8ac2667f92ca306518c0e7002b4ed",
+    "gmp-15543.bin": "d5d254b842b173885fb0d96b83db743060ee528fa38741c13f3bfd4b784129e8"
+  },
+  "speed_ratio": 0.9398208262863542,
+  "sha256": {
+    "transform.metal": "0505a84997789712368f98a21c0b7c407cd488a1d69396cc53d6cf47b27cc503",
+    "carry.metal": "3a970e9f717aa0e70b2339680e23722f9287f25da0ce2373d23b5f8a39a59733",
+    "values.h": "6665b1e8b91f46921246377c32661c1ca1bde918451741ba6e1cda16668b7734",
+    "measure.mm": "64c8834dff2ccb94b9523bf079dd2ea814e9542e4ced4e87bd29ffe783009c81",
+    "measure": "d68e12584c0f6eaef45d5e63e071e0c32ad4a98a5209ba510247075b56bcbd26",
+    "baseline.py": "44debc4c6d9c4c141bd57b6b4c995bc3866a33e9e29a42145fbdc7af180d9db1",
+    "run.py": "309d507ea049b12a95cd2ab0db6341a87a42e60bb62d3e4404e6a3d894918473",
+    "timing.log": "9080e3a6cb246eb8c558a648550081cc34abb8a31f522ce50aec92525e11e089",
+    "baseline.log": "521da6e252a9dd461ae8e2b199794b2531cd47e847dea3fb4670779879a5e660"
+  }
+}

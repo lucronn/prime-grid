@@ -1,0 +1,42 @@
+{
+  "attempt": "7ead09b02eed4e0bb8a3e68613c10a7f",
+  "calibration": "gfn-draw-transfer",
+  "odd": 55826137939,
+  "shift": 4,
+  "source": {
+    "gfn_draw_t4.py": "03f6347eacf23b8e28b68ee750f54984c7fb871d13f4e2506148ef14b6a4a527",
+    "gfn_draw_trial.cu": "185d455ded7fb41ee3773dd9381ffa7e007e624bcf8cd80df9626a6731108ef9",
+    "gfn_draw_expand.cuh": "92d32d8a692fd3b3e68cc2bdab87eb3bc870f97e84de6525372956e0deb46cf2",
+    "gfn_t4.py": "e241ae1e456c19234ee43dde665e845593218c00dc7bee97a97642b0fe135baa",
+    "gfn_dither_refresh.cuh": "c07771db24eda276da8a80076682c9fb9093b755a5f681bc474edb31627ae237",
+    "gfn_refresh_plan.h": "d114a81ee0dcaf9e22944c7289903734c9ddf32210b119c3ba1c522d201970a4",
+    "gfn_draw_input.h": "e864a1c70273994f51e51d13a599677d46fcb3a39e654f9af6e5e8b3c6c24384"
+  },
+  "version_seconds": 0.01824136999999837,
+  "version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "version_stderr": "",
+  "version_exit": 0,
+  "compiler": "g++-13",
+  "local_gmp": false,
+  "command": [
+    "nvcc",
+    "-ccbin",
+    "g++-13",
+    "-std=c++17",
+    "-O3",
+    "-arch=sm_75",
+    "-Xptxas=-v",
+    "-DPACKED_D=55826137939ULL",
+    "gfn_draw_trial.cu",
+    "-o",
+    "check"
+  ],
+  "build_seconds": 5.429630987999985,
+  "build": "",
+  "build_stderr": "ptxas info    : 0 bytes gmem, 1008 bytes cmem[3]\nptxas info    : Compiling entry function '_ZN14dither_refresh7refreshEPKjPKhPKtPjPh' for 'sm_75'\nptxas info    : Function properties for _ZN14dither_refresh7refreshEPKjPKhPKtPjPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 30 registers, used 1 barriers, 1024 bytes smem, 392 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 57.213 ms\nptxas info    : Compiling entry function '_ZN11draw_expand6expandILj256EEEvPKtPt' for 'sm_75'\nptxas info    : Function properties for _ZN11draw_expand6expandILj256EEEvPKtPt\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 0 barriers, 368 bytes cmem[0]\nptxas info    : Compile time = 68.157 ms\nptxas info    : Compiling entry function '_ZN11draw_expand6expandILj128EEEvPKtPt' for 'sm_75'\nptxas info    : Function properties for _ZN11draw_expand6expandILj128EEEvPKtPt\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 0 barriers, 368 bytes cmem[0]\nptxas info    : Compile time = 27.747 ms\n",
+  "build_exit": 0,
+  "trial_seconds": 4.254582534999997,
+  "trial": "DEVICE Tesla T4 7.5\nROW 0 012 19.7086330 1.4808510 1.3558550\nROW 1 021 19.4436870 1.4091800 1.3116100\nROW 2 102 18.4278910 1.4620200 1.1489310\nROW 3 120 19.1231860 1.3908030 1.4323130\nROW 4 201 12.8915440 1.3128110 1.1974790\nROW 5 210 13.8886180 1.2314350 1.1866070\nROW 6 012 13.2624890 1.2448330 1.1474300\nROW 7 021 12.6133880 1.2350570 1.1778120\nROW 8 102 13.0255510 1.3288660 1.1805260\nROW 9 120 12.7582390 1.2853430 1.1809140\nROW 10 201 13.4362130 1.2723280 1.1729040\nROW 11 210 16.3326920 1.3122180 1.1760500\nPASS DRAW\n",
+  "trial_stderr": "",
+  "trial_exit": 0
+}

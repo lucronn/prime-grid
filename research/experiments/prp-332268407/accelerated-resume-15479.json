@@ -1,0 +1,28 @@
+{
+  "exponent": 332268407,
+  "utc": "2026-12-15T23:52:30+00:00",
+  "upstream_source_commit": "aa48ff32564597ce6b1f0e48a0b0dabf43c1835a",
+  "released_binary_sha256": "c4a3315a45899d8548cd4e69c13328e124342c5bb012c6747a9636b934391e37",
+  "verified_step": 15479,
+  "live_step": 15537,
+  "full_bytes_per_register": 41533551,
+  "canonical_verified_sha256": {
+    "residue": "e8681b0ee171716f6293a33b3e8a7a6a0ee8ac2667f92ca306518c0e7002b4ed",
+    "product": "d83c71e8f31490d7566d24dc5d4494ee8038d90ad9ffe458227312d96e4ad8b4"
+  },
+  "production_checkpoint_sha256": "4ea9136bfe2aab6bf2beab0493553b18c85931a4d0c2082a5c91fc38a2ad70d2",
+  "native_predecessor_sha256": "2f0e268315ebba4cd94b7c5e3c66cc9b8c1bd94fce4fabb18b31956c2186ef17",
+  "proof_power": 7,
+  "first_required_proof_step": 2595847,
+  "primality": "undetermined",
+  "verified_step_before_resume": 8695,
+  "released_client_control": 15479,
+  "segment_wall_seconds": 315.222622,
+  "cuda_live_step_handed_to_release": 15415,
+  "cuda_source_sha256": "42b2a7f0179614863e1ad23c1005ae057e7892bd06298b05b96761bface0d5d6",
+  "cuda_report_sha256": "447f1418ea1d7ec1921a8846e5e5412691aa0a3c2ff92e67ed5c9bd31aecc319",
+  "cuda_comparison_sha256": {
+    "residue": "e8681b0ee171716f6293a33b3e8a7a6a0ee8ac2667f92ca306518c0e7002b4ed",
+    "product": "d83c71e8f31490d7566d24dc5d4494ee8038d90ad9ffe458227312d96e4ad8b4"
+  }
+}

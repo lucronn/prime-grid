@@ -1,0 +1,599 @@
+{
+  "target": 0.7160974257543584,
+  "small": {
+    "summary": {
+      "groups": 3566,
+      "hits": 2553,
+      "expected": 2545.895076426835,
+      "observed_fraction": 0.7159282108805384,
+      "predicted_fraction": 0.7139358038213223,
+      "difference": 0.001992407059216152,
+      "row_cluster_difference_95": [
+        -0.012339582043031316,
+        0.016324396161463618
+      ],
+      "dropped": 458,
+      "direct_python_checks": 3093
+    },
+    "rows": [
+      {
+        "m": 100,
+        "groups": 190,
+        "hits": 143,
+        "expected": 136.31676779075403,
+        "dropped": 8
+      },
+      {
+        "m": 120,
+        "groups": 170,
+        "hits": 126,
+        "expected": 121.88114743005467,
+        "dropped": 4
+      },
+      {
+        "m": 128,
+        "groups": 173,
+        "hits": 111,
+        "expected": 121.30355177511548,
+        "dropped": 4
+      },
+      {
+        "m": 144,
+        "groups": 154,
+        "hits": 112,
+        "expected": 109.23219305644194,
+        "dropped": 8
+      },
+      {
+        "m": 156,
+        "groups": 139,
+        "hits": 98,
+        "expected": 100.3932293829619,
+        "dropped": 1
+      },
+      {
+        "m": 162,
+        "groups": 138,
+        "hits": 100,
+        "expected": 98.36166122359955,
+        "dropped": 8
+      },
+      {
+        "m": 168,
+        "groups": 139,
+        "hits": 99,
+        "expected": 97.72019903151993,
+        "dropped": 10
+      },
+      {
+        "m": 184,
+        "groups": 126,
+        "hits": 94,
+        "expected": 89.44243692304741,
+        "dropped": 10
+      },
+      {
+        "m": 200,
+        "groups": 119,
+        "hits": 84,
+        "expected": 85.14154591731196,
+        "dropped": 4
+      },
+      {
+        "m": 204,
+        "groups": 121,
+        "hits": 89,
+        "expected": 85.91128536156289,
+        "dropped": 9
+      },
+      {
+        "m": 210,
+        "groups": 110,
+        "hits": 81,
+        "expected": 79.30316032297166,
+        "dropped": 13
+      },
+      {
+        "m": 224,
+        "groups": 111,
+        "hits": 87,
+        "expected": 78.82381330239465,
+        "dropped": 13
+      },
+      {
+        "m": 238,
+        "groups": 101,
+        "hits": 72,
+        "expected": 72.46803354673514,
+        "dropped": 13
+      },
+      {
+        "m": 258,
+        "groups": 94,
+        "hits": 67,
+        "expected": 67.40634866401855,
+        "dropped": 5
+      },
+      {
+        "m": 272,
+        "groups": 94,
+        "hits": 72,
+        "expected": 67.88041726784884,
+        "dropped": 5
+      },
+      {
+        "m": 286,
+        "groups": 89,
+        "hits": 65,
+        "expected": 63.051286894540375,
+        "dropped": 13
+      },
+      {
+        "m": 306,
+        "groups": 86,
+        "hits": 60,
+        "expected": 60.94367665059105,
+        "dropped": 1
+      },
+      {
+        "m": 316,
+        "groups": 82,
+        "hits": 52,
+        "expected": 58.88616076455539,
+        "dropped": 19
+      },
+      {
+        "m": 332,
+        "groups": 79,
+        "hits": 61,
+        "expected": 56.94146438260542,
+        "dropped": 15
+      },
+      {
+        "m": 346,
+        "groups": 78,
+        "hits": 54,
+        "expected": 55.30204140685759,
+        "dropped": 6
+      },
+      {
+        "m": 356,
+        "groups": 73,
+        "hits": 44,
+        "expected": 52.39774177741961,
+        "dropped": 15
+      },
+      {
+        "m": 366,
+        "groups": 71,
+        "hits": 51,
+        "expected": 50.35253956565739,
+        "dropped": 20
+      },
+      {
+        "m": 378,
+        "groups": 70,
+        "hits": 52,
+        "expected": 50.109808174740095,
+        "dropped": 3
+      },
+      {
+        "m": 388,
+        "groups": 66,
+        "hits": 47,
+        "expected": 47.458763930745285,
+        "dropped": 23
+      },
+      {
+        "m": 392,
+        "groups": 66,
+        "hits": 49,
+        "expected": 47.51704633860361,
+        "dropped": 14
+      },
+      {
+        "m": 410,
+        "groups": 64,
+        "hits": 44,
+        "expected": 46.10949861329103,
+        "dropped": 4
+      },
+      {
+        "m": 424,
+        "groups": 64,
+        "hits": 44,
+        "expected": 45.50737206861357,
+        "dropped": 16
+      },
+      {
+        "m": 442,
+        "groups": 60,
+        "hits": 41,
+        "expected": 42.75657406949418,
+        "dropped": 17
+      },
+      {
+        "m": 452,
+        "groups": 59,
+        "hits": 48,
+        "expected": 42.43743356021348,
+        "dropped": 9
+      },
+      {
+        "m": 460,
+        "groups": 60,
+        "hits": 46,
+        "expected": 42.83654109650101,
+        "dropped": 9
+      },
+      {
+        "m": 472,
+        "groups": 57,
+        "hits": 40,
+        "expected": 40.9833175227394,
+        "dropped": 11
+      },
+      {
+        "m": 480,
+        "groups": 55,
+        "hits": 42,
+        "expected": 39.264614387141066,
+        "dropped": 18
+      },
+      {
+        "m": 484,
+        "groups": 56,
+        "hits": 34,
+        "expected": 39.83110492543579,
+        "dropped": 8
+      },
+      {
+        "m": 492,
+        "groups": 55,
+        "hits": 33,
+        "expected": 39.53230629769791,
+        "dropped": 13
+      },
+      {
+        "m": 502,
+        "groups": 54,
+        "hits": 37,
+        "expected": 38.481829774063996,
+        "dropped": 27
+      },
+      {
+        "m": 522,
+        "groups": 50,
+        "hits": 31,
+        "expected": 35.62828492076118,
+        "dropped": 16
+      },
+      {
+        "m": 536,
+        "groups": 51,
+        "hits": 39,
+        "expected": 36.52363848893581,
+        "dropped": 17
+      },
+      {
+        "m": 556,
+        "groups": 48,
+        "hits": 37,
+        "expected": 34.36943514430812,
+        "dropped": 10
+      },
+      {
+        "m": 562,
+        "groups": 47,
+        "hits": 32,
+        "expected": 33.491120252732095,
+        "dropped": 28
+      },
+      {
+        "m": 578,
+        "groups": 47,
+        "hits": 35,
+        "expected": 33.59568442225212,
+        "dropped": 11
+      }
+    ]
+  },
+  "matched_cuts": {
+    "summary": {
+      "groups": 18917,
+      "hits": 13556,
+      "expected": 13557.21757091957,
+      "observed_fraction": 0.7166041127028598,
+      "predicted_fraction": 0.7166684765512276,
+      "difference": -6.43638483676476e-05,
+      "row_cluster_difference_95": [
+        -0.0061609134514799685,
+        0.006032185754744674
+      ],
+      "dropped": 234,
+      "direct_python_checks": 8506
+    },
+    "rows": [
+      {
+        "m": 100,
+        "groups": 1066,
+        "hits": 754,
+        "expected": 749.3469401829449,
+        "dropped": 2
+      },
+      {
+        "m": 120,
+        "groups": 872,
+        "hits": 635,
+        "expected": 644.7193859934757,
+        "dropped": 2
+      },
+      {
+        "m": 128,
+        "groups": 842,
+        "hits": 597,
+        "expected": 609.7133380076975,
+        "dropped": 1
+      },
+      {
+        "m": 144,
+        "groups": 847,
+        "hits": 603,
+        "expected": 588.242334792116,
+        "dropped": 1
+      },
+      {
+        "m": 156,
+        "groups": 715,
+        "hits": 527,
+        "expected": 527.359844236963,
+        "dropped": 3
+      },
+      {
+        "m": 162,
+        "groups": 693,
+        "hits": 499,
+        "expected": 505.42521570945337,
+        "dropped": 1
+      },
+      {
+        "m": 168,
+        "groups": 722,
+        "hits": 544,
+        "expected": 519.6376072765097,
+        "dropped": 5
+      },
+      {
+        "m": 184,
+        "groups": 711,
+        "hits": 507,
+        "expected": 494.25144951394856,
+        "dropped": 5
+      },
+      {
+        "m": 200,
+        "groups": 613,
+        "hits": 436,
+        "expected": 445.8838904834183,
+        "dropped": 2
+      },
+      {
+        "m": 204,
+        "groups": 623,
+        "hits": 462,
+        "expected": 449.7948882611338,
+        "dropped": 5
+      },
+      {
+        "m": 210,
+        "groups": 611,
+        "hits": 439,
+        "expected": 436.19908050307924,
+        "dropped": 4
+      },
+      {
+        "m": 224,
+        "groups": 618,
+        "hits": 417,
+        "expected": 429.87510484539985,
+        "dropped": 5
+      },
+      {
+        "m": 238,
+        "groups": 524,
+        "hits": 379,
+        "expected": 380.5059639953783,
+        "dropped": 8
+      },
+      {
+        "m": 258,
+        "groups": 524,
+        "hits": 368,
+        "expected": 368.25955744915933,
+        "dropped": 7
+      },
+      {
+        "m": 272,
+        "groups": 477,
+        "hits": 348,
+        "expected": 347.80513389774643,
+        "dropped": 3
+      },
+      {
+        "m": 286,
+        "groups": 471,
+        "hits": 327,
+        "expected": 336.5924510731421,
+        "dropped": 4
+      },
+      {
+        "m": 306,
+        "groups": 423,
+        "hits": 308,
+        "expected": 308.23382837797135,
+        "dropped": 10
+      },
+      {
+        "m": 316,
+        "groups": 422,
+        "hits": 291,
+        "expected": 304.87033835434494,
+        "dropped": 8
+      },
+      {
+        "m": 332,
+        "groups": 429,
+        "hits": 312,
+        "expected": 303.51113569605775,
+        "dropped": 3
+      },
+      {
+        "m": 346,
+        "groups": 386,
+        "hits": 289,
+        "expected": 281.0376708692118,
+        "dropped": 4
+      },
+      {
+        "m": 356,
+        "groups": 381,
+        "hits": 283,
+        "expected": 274.4207090768002,
+        "dropped": 8
+      },
+      {
+        "m": 366,
+        "groups": 375,
+        "hits": 267,
+        "expected": 266.909920874369,
+        "dropped": 10
+      },
+      {
+        "m": 378,
+        "groups": 393,
+        "hits": 272,
+        "expected": 275.7750976693941,
+        "dropped": 6
+      },
+      {
+        "m": 388,
+        "groups": 353,
+        "hits": 257,
+        "expected": 255.8170215666223,
+        "dropped": 11
+      },
+      {
+        "m": 392,
+        "groups": 358,
+        "hits": 261,
+        "expected": 258.34418196592577,
+        "dropped": 7
+      },
+      {
+        "m": 410,
+        "groups": 349,
+        "hits": 255,
+        "expected": 246.95907706870005,
+        "dropped": 1
+      },
+      {
+        "m": 424,
+        "groups": 328,
+        "hits": 229,
+        "expected": 237.94383435456717,
+        "dropped": 11
+      },
+      {
+        "m": 442,
+        "groups": 333,
+        "hits": 229,
+        "expected": 237.31010366802926,
+        "dropped": 2
+      },
+      {
+        "m": 452,
+        "groups": 325,
+        "hits": 243,
+        "expected": 229.31080509573,
+        "dropped": 3
+      },
+      {
+        "m": 460,
+        "groups": 303,
+        "hits": 219,
+        "expected": 219.81341594078017,
+        "dropped": 1
+      },
+      {
+        "m": 472,
+        "groups": 301,
+        "hits": 202,
+        "expected": 216.21887048931188,
+        "dropped": 9
+      },
+      {
+        "m": 480,
+        "groups": 296,
+        "hits": 209,
+        "expected": 211.05180472521064,
+        "dropped": 10
+      },
+      {
+        "m": 484,
+        "groups": 301,
+        "hits": 209,
+        "expected": 213.81405487893505,
+        "dropped": 7
+      },
+      {
+        "m": 492,
+        "groups": 302,
+        "hits": 214,
+        "expected": 212.94420716148483,
+        "dropped": 10
+      },
+      {
+        "m": 502,
+        "groups": 284,
+        "hits": 215,
+        "expected": 205.4062263533247,
+        "dropped": 14
+      },
+      {
+        "m": 522,
+        "groups": 285,
+        "hits": 197,
+        "expected": 202.5904442649447,
+        "dropped": 5
+      },
+      {
+        "m": 536,
+        "groups": 273,
+        "hits": 193,
+        "expected": 197.7328675225122,
+        "dropped": 12
+      },
+      {
+        "m": 556,
+        "groups": 269,
+        "hits": 199,
+        "expected": 191.9528834820231,
+        "dropped": 8
+      },
+      {
+        "m": 562,
+        "groups": 271,
+        "hits": 182,
+        "expected": 192.43471707040678,
+        "dropped": 5
+      },
+      {
+        "m": 578,
+        "groups": 248,
+        "hits": 179,
+        "expected": 179.202168171347,
+        "dropped": 11
+      }
+    ]
+  }
+}

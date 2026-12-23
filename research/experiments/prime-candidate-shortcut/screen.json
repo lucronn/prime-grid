@@ -1,0 +1,117 @@
+{
+  "checked_utc": "2026-12-09T07:08:08+00:00",
+  "minimum_integer_exponent_for_100_million_digits": 332192807,
+  "ranges": [
+    {
+      "lo": 332192807,
+      "hi": 332196806,
+      "prime_exponents": 221,
+      "statuses": {
+        "published_composite_test": 47,
+        "published_factor": 156,
+        "unconfirmed_composite_test": 18
+      },
+      "proper_factors_verified": 156,
+      "source": "https://www.mersenne.org/report_exponent/?exp_lo=332192807&exp_hi=332196806",
+      "public_page_sha256": "f1becbcbd03080b87b7bede35a9d11a9c3e031229e6db5cecec01b9f2bae515c",
+      "saved_public_page": "332192807-332196806.html.gz"
+    },
+    {
+      "lo": 332196807,
+      "hi": 332207806,
+      "prime_exponents": 544,
+      "statuses": {
+        "published_composite_test": 116,
+        "published_factor": 366,
+        "unconfirmed_composite_test": 62
+      },
+      "proper_factors_verified": 366,
+      "source": "https://www.mersenne.org/report_exponent/?exp_lo=332196807&exp_hi=332207806",
+      "public_page_sha256": "8c08d32820298de50c544bea3c5f518658607fb1e2397fdc3abd7fd4e46105fe",
+      "saved_public_page": "332196807-332207806.html.gz"
+    },
+    {
+      "lo": 332260143,
+      "hi": 332274142,
+      "prime_exponents": 712,
+      "statuses": {
+        "unconfirmed_composite_test": 85,
+        "published_factor": 451,
+        "untested": 121,
+        "published_composite_test": 55
+      },
+      "proper_factors_verified": 451,
+      "source": "https://www.mersenne.org/report_exponent/?exp_lo=332260143&exp_hi=332274142",
+      "public_page_sha256": "688b794c68faef87ce11a603fc2cddbc81dda91a23d3a12d71803e9785709284",
+      "saved_public_page": "332260143-332274142.html.gz"
+    },
+    {
+      "lo": 332274143,
+      "hi": 332278142,
+      "prime_exponents": 207,
+      "statuses": {
+        "published_factor": 137,
+        "published_composite_test": 42,
+        "untested": 19,
+        "unconfirmed_composite_test": 9
+      },
+      "proper_factors_verified": 137,
+      "source": "https://www.mersenne.org/report_exponent/?exp_lo=332274143&exp_hi=332278142",
+      "public_page_sha256": "e991a28548fed849a93777eeaf7d3c8affe6573d4c8d15e32eb46d8cafa9c877",
+      "saved_public_page": "332274143-332278142.html.gz"
+    },
+    {
+      "lo": 332278143,
+      "hi": 332292142,
+      "prime_exponents": 725,
+      "statuses": {
+        "published_factor": 493,
+        "untested": 155,
+        "published_composite_test": 39,
+        "unconfirmed_composite_test": 38
+      },
+      "proper_factors_verified": 493,
+      "source": "https://www.mersenne.org/report_exponent/?exp_lo=332278143&exp_hi=332292142",
+      "public_page_sha256": "02cbe69175b342e22aef0bc178a62c3520f9210ce400305ed7c7f0e315c07f78",
+      "saved_public_page": "332278143-332292142.html.gz"
+    }
+  ],
+  "distinct_prime_exponents": 2409,
+  "statuses": {
+    "published_composite_test": 299,
+    "published_factor": 1603,
+    "unconfirmed_composite_test": 212,
+    "untested": 295
+  },
+  "first_15000_exponents_statuses": {
+    "published_composite_test": 163,
+    "published_factor": 522,
+    "unconfirmed_composite_test": 80
+  },
+  "independent_proper_factor_certificates": 1603,
+  "certificate_file": "verified-factors.json",
+  "arithmetic_check": "1 < q, bit_length(q) < p and pow(2,p,q) == 1; one q per excluded exponent",
+  "ranking": "Completed public trial-factor depth only, maximum (bits-1)/p^2 among the untested exponents in the scanned ranges with no reported assignment; equal cost per update assumed",
+  "higher_ranked_with_assignment": [
+    {
+      "exponent": 332290099,
+      "bits": 83,
+      "public_assignments": 1,
+      "time": "2026-12-09T07:08:00+00:00"
+    }
+  ],
+  "candidate": {
+    "p": 332268407,
+    "decimal_digits": 100022758,
+    "trial_factor_bits": 82,
+    "pm1_summary": "P-1 B1 = 100 000 B2 = 1 000 000",
+    "local_reservation": false,
+    "public_assignments": 0,
+    "assignment_time": "2026-12-09T07:08:01+00:00",
+    "history_url": "https://www.mersenne.org/M332268407",
+    "assignment_url": "https://www.mersenne.org/assignments/?exp_lo=332268407&exp_hi=332268407&f=j",
+    "heuristic_odds_denominator": 2367784.3144725696,
+    "modelled_relative_chance_per_gpu_day_vs_current": 1.1623268805198248,
+    "classic_days_if_equal_update_speed": 216.17059390572916
+  }
+}

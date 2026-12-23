@@ -1,0 +1,14 @@
+{
+  "count": 1086247,
+  "smallest": 68765614081,
+  "largest": 70368714817537,
+  "prime_sha256": "a74494c6100bf2ed13f2dbac7a1a2e89f9f9d167b029d347524b73db2ff205b2",
+  "evaluations": 102107218,
+  "factors": 17,
+  "columns_verified": 17,
+  "rejected": 16,
+  "gain_times_billion": [
+    1277232025,
+    1277232026
+  ]
+}

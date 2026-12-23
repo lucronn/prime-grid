@@ -1,0 +1,29 @@
+{
+  "example": {
+    "n": 2047,
+    "support_size": 22,
+    "factors": [
+      23,
+      89
+    ],
+    "uniform": "110/2047",
+    "fourier": "180/2047",
+    "gain": "18/11"
+  },
+  "signed_differences": 179592,
+  "window_tests": 18,
+  "correlations": 10908,
+  "frequency_classes": 11106,
+  "scale": {
+    "exponent": 337223773,
+    "assumed_trial_bits": 84,
+    "prime_divisors_at_most": 4014568,
+    "max_signed_terms": 1000000,
+    "collision_log2_d_above": 187,
+    "sparse_l1_below_power_of_two": -142,
+    "dense_cutoff_bits": 30000,
+    "dense_min_blocks": 11240,
+    "dense_l1_below_power_of_two": -3732,
+    "proper_factor_probability_below": "2.08e-19"
+  }
+}

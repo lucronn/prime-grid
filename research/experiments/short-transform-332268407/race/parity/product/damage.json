@@ -1,0 +1,19 @@
+{
+  "mode": "damage",
+  "origin": 15479,
+  "end": 15543,
+  "seconds": 11.448164958001144,
+  "binary_sha256": "a0469012091859a093ac3a4a49e2a1ffbede573d9bffab48b37a0b448c8368ea",
+  "log_sha256": "a6e276d44421624ff8c5736d20db8a5d7185685845921e9c3669a843b17c602e",
+  "products": 1,
+  "recoveries": 0,
+  "first_product": [
+    15543,
+    1749027784,
+    3503147162,
+    1416140290,
+    0,
+    0
+  ],
+  "rejected_before_save": true
+}

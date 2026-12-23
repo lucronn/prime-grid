@@ -1,0 +1,13 @@
+{
+  "check": "checked 5857280 positions and 242125 hits",
+  "sources": {
+    "sieve.hpp": "a8d12d0633a524cc9314801a6c31b4b5af677bddf73627a8d6fa4f49195bc6c6",
+    "run.cu": "7ce7c51da722cd854b690e26f78d425e50c767cfbdaea342eef86d5a7a31a0e5",
+    "remote.py": "d5d1fb5cec135d7027e4300ccb7e5fc9553f324a1f1b9e340ebd9e69c463b84c"
+  },
+  "tests": {
+    "control.py": "fe5909e854ab15170b22b31c658af7d7ac57a2aca5dd96bba338c2f86a4775b5",
+    "check.cpp": "3657096d65c22241b3aa14141a4e7a32410031638ca68b89e70cc2fef37923fc",
+    "control.json": "331cd45a495b3b2b980257903b50afe2899d860774a888a667d8d9ac6eada7d9"
+  }
+}

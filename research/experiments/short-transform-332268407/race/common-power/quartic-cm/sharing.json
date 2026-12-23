@@ -1,0 +1,24 @@
+{
+  "verification": {
+    "pair_checks": 1278,
+    "hensel_lifts": 568
+  },
+  "heights_bits": [
+    7,
+    25,
+    101,
+    400,
+    1595,
+    6381,
+    25521
+  ],
+  "bounds": {
+    "sample": 6463678,
+    "log2_lower_each": 332192855,
+    "small_loss_bound_bits": 86973087744,
+    "large_loss_bound_bits": 115964116128,
+    "lcm_log2_lower": 2146984711416818,
+    "dense_bytes_lower": 268373088927102,
+    "max_fractional_loss": 0.0001
+  }
+}

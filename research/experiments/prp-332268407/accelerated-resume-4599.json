@@ -1,0 +1,47 @@
+{
+  "exponent": 332268407,
+  "utc": "2026-12-15T07:12:54+00:00",
+  "upstream_source_commit": "aa48ff32564597ce6b1f0e48a0b0dabf43c1835a",
+  "released_binary_sha256": "c4a3315a45899d8548cd4e69c13328e124342c5bb012c6747a9636b934391e37",
+  "verified_step_before_resume": 4151,
+  "released_client_control": 4279,
+  "short_transform_live_step_handed_to_release": 4535,
+  "verified_step": 4599,
+  "live_step": 4648,
+  "full_bytes_per_register": 41533551,
+  "canonical_verified_sha256": {
+    "residue": "3a846181a9c066b61327af7386ab15e374350c19ba03a480a99bbd1849261f2d",
+    "product": "8d74a9735809637e69dd25df62728d4f8b64ef3cb5b4c1a7fb6801f5ad09de8b"
+  },
+  "production_checkpoint_sha256": "b12702f2b416d56ca5d9c8b5d81771ce014f97015ea49e1bf1c084c7950d3174",
+  "native_predecessor_sha256": "5cd87563c3853e2bc9ac6a6374d2b9370ed8109830e86287dd43d200da65e2f8",
+  "proof_power": 7,
+  "first_required_proof_step": 2595847,
+  "square_ms_per_step_for_seven_groups_of_16": {
+    "stock": [
+      42.5552,
+      42.0719,
+      41.4291,
+      42.0606,
+      41.9365,
+      42.0708,
+      42.219
+    ],
+    "balanced": [
+      33.8167,
+      33.2987,
+      33.1547,
+      34.0044,
+      35.7282,
+      34.6672,
+      33.19
+    ]
+  },
+  "median_square_ms": {
+    "stock": 42.0708,
+    "balanced": 33.8167
+  },
+  "fraction_less_time_per_square": 0.1961954609848161,
+  "cold_start_and_checks_in_timing": false,
+  "primality": "undetermined"
+}

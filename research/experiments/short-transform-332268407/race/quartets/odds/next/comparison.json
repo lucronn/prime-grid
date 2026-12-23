@@ -1,0 +1,153 @@
+{
+  "candidate": {
+    "rank": 1366,
+    "B": 741972821432093483466752,
+    "digits": 100119664,
+    "L": 4194304,
+    "mixed": 110292212,
+    "plain": 222298111,
+    "steps": 332590323
+  },
+  "tf_bits": 61,
+  "tf_one_in": 3061245.7652035546,
+  "tf_survivors_50": 2121894,
+  "timing": {
+    "file": "cuda-next/summary.json",
+    "sha256": "d42787c216de4d1e78e292c7bb63a227a1596053260a06f8aa571e6f1283ed16",
+    "mode": "summary.paired",
+    "mixed_ms": 5.728327666666667,
+    "plain_ms": 5.856668833333334,
+    "weighted_ms": 5.814108872374015,
+    "full_days": 22.380976247917122
+  },
+  "screening": {
+    "b1": 1500000,
+    "b2": 50000000,
+    "stage_one_steps": 2164260,
+    "stage_two_operations": 2743710,
+    "product_equivalent": 2,
+    "after_first": 0.93830704947004,
+    "after_both": 0.8801072677076585
+  },
+  "mersenne_exponent": 332268407,
+  "mersenne": {
+    "mertens": {
+      "one_in": 2257662.8824123573,
+      "tests_50": 1564893,
+      "days_per_test": 25.899215646851246,
+      "days_per_prime": 58471697.849489406
+    },
+    "gimps": {
+      "one_in": 2349674.011200298,
+      "tests_50": 1628670,
+      "days_per_test": 25.899215646851246,
+      "days_per_prime": 60854713.91587849
+    }
+  },
+  "tf_only": {
+    "days_per_tf_survivor": 22.380976247917122,
+    "days_per_prime": 68513668.76005763,
+    "one_in_among_full_tests": 3061245.7652035546,
+    "full_tests_50_conditional": 2121894,
+    "expected_full_tests_for_tf_pool_50": 2121894.0,
+    "device_years_50": 130020.69600163682,
+    "comparison": {
+      "mertens": {
+        "ratio": 1.1717407101195698,
+        "extra_hours": -78.72850477838455,
+        "equal_step_break_even_ms": 4.961941513306913,
+        "weighted_break_even_ms": 4.961941513306913
+      },
+      "gimps": {
+        "ratio": 1.1258563938820971,
+        "extra_hours": -60.04578866214513,
+        "equal_step_break_even_ms": 5.164165611145327,
+        "weighted_break_even_ms": 5.164165611145328
+      }
+    }
+  },
+  "staged": {
+    "days_per_tf_survivor": 20.182522007954503,
+    "days_per_prime": 61783660.027978264,
+    "one_in_among_full_tests": 2694224.6461949404,
+    "full_tests_50_conditional": 1867494,
+    "expected_full_tests_for_tf_pool_50": 1867494.3307052741,
+    "device_years_50": 117248.9318372255,
+    "comparison": {
+      "mertens": {
+        "ratio": 1.0566421414171026,
+        "extra_hours": -25.9656030192817,
+        "equal_step_break_even_ms": 5.500460127945392,
+        "weighted_break_even_ms": 5.502438947377676
+      },
+      "gimps": {
+        "ratio": 1.015264981992749,
+        "extra_hours": -7.282886903042282,
+        "equal_step_break_even_ms": 5.72463157053231,
+        "weighted_break_even_ms": 5.726691036818937
+      }
+    }
+  },
+  "sensitivity": {
+    "cheap_products": {
+      "product_equivalent": 1.0,
+      "hazard_scale": 1.0,
+      "fractional_overhead": 0.0,
+      "days_per_prime": 61261148.962295406,
+      "ratios": {
+        "mertens": 1.0477060050485665,
+        "gimps": 1.0066787767169318
+      }
+    },
+    "costly_products": {
+      "product_equivalent": 3.0,
+      "hazard_scale": 1.0,
+      "fractional_overhead": 0.0,
+      "days_per_prime": 62306171.09366113,
+      "ratios": {
+        "mertens": 1.0655782777856384,
+        "gimps": 1.0238511872685663
+      }
+    },
+    "lower_factor_rate": {
+      "product_equivalent": 2.0,
+      "hazard_scale": 0.9,
+      "fractional_overhead": 0.0,
+      "days_per_prime": 62565366.540120475,
+      "ratios": {
+        "mertens": 1.0700111137728288,
+        "gimps": 1.0281104373706642
+      }
+    },
+    "higher_factor_rate": {
+      "product_equivalent": 2.0,
+      "hazard_scale": 1.1,
+      "fractional_overhead": 0.0,
+      "days_per_prime": 61011830.98722886,
+      "ratios": {
+        "mertens": 1.0434420964528506,
+        "gimps": 1.0025818389610304
+      }
+    },
+    "extra_checks": {
+      "product_equivalent": 2.0,
+      "hazard_scale": 1.0,
+      "fractional_overhead": 0.02,
+      "days_per_prime": 63019333.228537835,
+      "ratios": {
+        "mertens": 1.0777749842454445,
+        "gimps": 1.035570281632604
+      }
+    },
+    "lower_rate_plus_checks": {
+      "product_equivalent": 2.0,
+      "hazard_scale": 0.9,
+      "fractional_overhead": 0.02,
+      "days_per_prime": 63816673.87092288,
+      "ratios": {
+        "mertens": 1.0914113360482853,
+        "gimps": 1.0486726461180773
+      }
+    }
+  }
+}

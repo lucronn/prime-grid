@@ -1,0 +1,709 @@
+{
+  "totals": {
+    "digits": 196608,
+    "splits": 196704,
+    "residues": 1179648,
+    "crossings": 22084,
+    "corrections": 25094
+  },
+  "parameters": [
+    {
+      "d": 79200457,
+      "b": 713374297265545983033344,
+      "reciprocal": 3639251426,
+      "bias_words": [
+        0,
+        33554432,
+        39600228,
+        33554432,
+        98356968,
+        784089071993780
+      ],
+      "reference_fraction": 0.10903047573746179,
+      "lazy_fraction": 0.7452213861821863,
+      "division_error": 0.8842098389151601
+    },
+    {
+      "d": 80621093,
+      "b": 726170248786004206944256,
+      "reciprocal": 3575123648,
+      "bias_words": [
+        0,
+        33554432,
+        40310546,
+        33554432,
+        49195180,
+        812470103777826
+      ],
+      "reference_fraction": 0.11297696282401956,
+      "lazy_fraction": 0.7721955560856216,
+      "division_error": 0.8699404621715012
+    },
+    {
+      "d": 81669959,
+      "b": 735617593839527372259328,
+      "reciprocal": 3529209267,
+      "bias_words": [
+        0,
+        33554432,
+        40834979,
+        33554432,
+        15700696,
+        833747800230330
+      ],
+      "reference_fraction": 0.11593570494870535,
+      "lazy_fraction": 0.7924185065276913,
+      "division_error": 0.8597386035053283
+    },
+    {
+      "d": 82057549,
+      "b": 739108694198672433348608,
+      "reciprocal": 3512539427,
+      "bias_words": [
+        0,
+        33554432,
+        41028774,
+        33554432,
+        114561172,
+        841680193569948
+      ],
+      "reference_fraction": 0.11703873348263978,
+      "lazy_fraction": 0.7999576871787639,
+      "division_error": 0.8560378395663317
+    },
+    {
+      "d": 82375531,
+      "b": 741972821432093483466752,
+      "reciprocal": 3498980493,
+      "bias_words": [
+        0,
+        33554432,
+        41187765,
+        33554432,
+        28452700,
+        848216038720302
+      ],
+      "reference_fraction": 0.11794756684295864,
+      "lazy_fraction": 0.806169547229859,
+      "division_error": 0.8530289763579629
+    },
+    {
+      "d": 82752047,
+      "b": 745364176066691542810624,
+      "reciprocal": 3483060378,
+      "bias_words": [
+        0,
+        33554432,
+        41376023,
+        33554432,
+        45396560,
+        855987685846696
+      ],
+      "reference_fraction": 0.11902824302340814,
+      "lazy_fraction": 0.8135559499375558,
+      "division_error": 0.8494976145623786
+    },
+    {
+      "d": 82775777,
+      "b": 745577916905006546550784,
+      "reciprocal": 3482061861,
+      "bias_words": [
+        0,
+        33554432,
+        41387888,
+        33554432,
+        25014496,
+        856478682769269
+      ],
+      "reference_fraction": 0.11909651795538445,
+      "lazy_fraction": 0.8140226078981373,
+      "division_error": 0.8492761793425577
+    },
+    {
+      "d": 82780523,
+      "b": 745620665072669547298816,
+      "reciprocal": 3481862226,
+      "bias_words": [
+        0,
+        33554432,
+        41390261,
+        33554432,
+        34824540,
+        856576899047171
+      ],
+      "reference_fraction": 0.11911017529086752,
+      "lazy_fraction": 0.8141159555462275,
+      "division_error": 0.8492319082933056
+    }
+  ],
+  "reference": {
+    "primes": [
+      2130706433,
+      2113929217,
+      2088763393,
+      2013265921,
+      1811939329,
+      1711276033
+    ],
+    "product": 58731104426782801470774319634392291206341275005359226881,
+    "modulus_columns": [
+      58720257,
+      7340120,
+      72358253,
+      24638045,
+      80797161,
+      5393600114940392
+    ],
+    "quotient_divisor": 1255795,
+    "input_divisor": 1,
+    "crt_weights": [
+      1369610189,
+      16595712,
+      1331210655,
+      991954977,
+      312018660,
+      80639121
+    ],
+    "weight_columns": [
+      [
+        75497473,
+        16777288,
+        26218605,
+        61402519,
+        10315368,
+        2531367
+      ],
+      [
+        92274689,
+        30408776,
+        20451451,
+        4517573,
+        39156903,
+        2551457
+      ],
+      [
+        117440513,
+        58720328,
+        123736208,
+        61927566,
+        99458696,
+        2582197
+      ],
+      [
+        58720257,
+        66060361,
+        103813329,
+        10941967,
+        20973584,
+        2679030
+      ],
+      [
+        125829121,
+        53477450,
+        37753221,
+        51840463,
+        23281932,
+        2976700
+      ],
+      [
+        92274689,
+        5242955,
+        39326179,
+        60100174,
+        24637724,
+        3151800
+      ]
+    ]
+  },
+  "lazy": {
+    "primes": [
+      998244353,
+      985661441,
+      943718401,
+      935329793,
+      918552577,
+      897581057
+    ],
+    "product": 716060172964628452280110427147669574023082285119569921,
+    "modulus_columns": [
+      41943041,
+      36175914,
+      104482259,
+      17184192,
+      88402163,
+      65759741263183
+    ],
+    "quotient_divisor": 15310,
+    "input_divisor": 2048,
+    "crt_weights": [
+      425507481,
+      912466084,
+      363381412,
+      17284409,
+      170378050,
+      52945318
+    ],
+    "weight_columns": [
+      [
+        117440513,
+        51904546,
+        104154060,
+        22678909,
+        53043268,
+        65875
+      ],
+      [
+        130023425,
+        62783522,
+        8627153,
+        16743091,
+        48008909,
+        66716
+      ],
+      [
+        37748737,
+        26607651,
+        120382435,
+        5411689,
+        71020530,
+        69681
+      ],
+      [
+        46137345,
+        62783523,
+        59909094,
+        65260431,
+        63833043,
+        70306
+      ],
+      [
+        62914561,
+        4063267,
+        74032110,
+        9649115,
+        82159014,
+        71590
+      ],
+      [
+        83886081,
+        3670051,
+        80561143,
+        48856892,
+        38921000,
+        73263
+      ]
+    ]
+  },
+  "bound_checks": [
+    {
+      "d": 75000001,
+      "b": 675539953112773654740992,
+      "reciprocal": 3843071630,
+      "bias_words": [
+        0,
+        33554432,
+        37500000,
+        33554432,
+        82227392,
+        703125039704758
+      ],
+      "reference_fraction": 0.09777212860140412,
+      "lazy_fraction": 0.6682707812975884,
+      "division_error": 0.9297094384166105
+    },
+    {
+      "d": 90999999,
+      "b": 819655123174231017259008,
+      "reciprocal": 3167366805,
+      "bias_words": [
+        0,
+        33554432,
+        45499999,
+        33554432,
+        54836032,
+        1035125008099128
+      ],
+      "reference_fraction": 0.1439379480112014,
+      "lazy_fraction": 0.9838133459072081,
+      "division_error": 0.7798352287393435
+    }
+  ],
+  "lazy_max_odd_safe": 91699669,
+  "results": {
+    "ref_79200457": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "fold_79200457": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "lazy_79200457": [
+      {
+        "multiplier": 1,
+        "crossings": 1199,
+        "corrections": 1560,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "crossings": 1246,
+        "corrections": 1602,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "ref_80621093": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "fold_80621093": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "lazy_80621093": [
+      {
+        "multiplier": 1,
+        "crossings": 1341,
+        "corrections": 1571,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "crossings": 1297,
+        "corrections": 1584,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "ref_81669959": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "fold_81669959": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "lazy_81669959": [
+      {
+        "multiplier": 1,
+        "crossings": 1391,
+        "corrections": 1577,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "crossings": 1400,
+        "corrections": 1569,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "ref_82057549": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "fold_82057549": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "lazy_82057549": [
+      {
+        "multiplier": 1,
+        "crossings": 1391,
+        "corrections": 1603,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "crossings": 1414,
+        "corrections": 1551,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "ref_82375531": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "fold_82375531": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "lazy_82375531": [
+      {
+        "multiplier": 1,
+        "crossings": 1421,
+        "corrections": 1561,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "crossings": 1400,
+        "corrections": 1561,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "ref_82752047": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "fold_82752047": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "lazy_82752047": [
+      {
+        "multiplier": 1,
+        "crossings": 1453,
+        "corrections": 1518,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "crossings": 1407,
+        "corrections": 1608,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "ref_82775777": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "fold_82775777": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "lazy_82775777": [
+      {
+        "multiplier": 1,
+        "crossings": 1454,
+        "corrections": 1540,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "crossings": 1408,
+        "corrections": 1576,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "ref_82780523": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "fold_82780523": [
+      {
+        "multiplier": 1,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ],
+    "lazy_82780523": [
+      {
+        "multiplier": 1,
+        "crossings": 1454,
+        "corrections": 1531,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      },
+      {
+        "multiplier": 3,
+        "crossings": 1408,
+        "corrections": 1582,
+        "splits": 4098,
+        "digits": 4096,
+        "residues": 24576
+      }
+    ]
+  },
+  "host_sha256": "461ef407599d15753221bf8e47246abaf8f74eda58e1173140567782e945d51f",
+  "files": {
+    "quartet_radix.h": "ffe893eac3089ffc864968f1a7c091e18f2718f313837f270a540d07deadced6",
+    "quartet_carry.cuh": "a8ab20c8de3ec96bea9b39a4a5ae95a9aa763f4302843bf43edc66e2e8da6047",
+    "quartet_lazy_carry.cuh": "493b6fac9870fde7c9dafe4bf5ec88313d262517e3e3cea72448f301bf9826a5",
+    "validate.py": "0cd681386be26d09b4296a00b7e15d831538af7c448563348d2def2fd29e4f70"
+  }
+}

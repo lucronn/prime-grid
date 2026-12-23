@@ -1,0 +1,14 @@
+{
+  "max_length": 115867648,
+  "product_log2_upper": 44379064282429539280917002,
+  "primes_through_cutoff": 1087525,
+  "multiplier_upper_millionths": 12695272,
+  "multiplier_from_36_upper_millionths": 16214808,
+  "arbitrary_2_pow_7000_bits_upper": 86520,
+  "model": {
+    "baseline_tests": 2810453,
+    "optimistic_minimum_tests": 221378,
+    "seconds_per_test_upper_millis": 142454,
+    "required_squares_per_second": 2331944
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "dimensions": {
+    "r": 57885161,
+    "p": 347310967,
+    "h": 173655482,
+    "digits": 104551019
+  },
+  "controls": [
+    {
+      "r": 13,
+      "checked": 78,
+      "primes": 3
+    },
+    {
+      "r": 17,
+      "checked": 512,
+      "primes": 22
+    },
+    {
+      "r": 19,
+      "checked": 512,
+      "primes": 29
+    },
+    {
+      "r": 31,
+      "checked": 512,
+      "primes": 20
+    },
+    {
+      "r": 61,
+      "checked": 512,
+      "primes": 7
+    }
+  ],
+  "sieve": {
+    "block": 134217728,
+    "bound": 1048576,
+    "odd_primes": 82024,
+    "split": 41003,
+    "surviving": 20111181,
+    "expected_survivors": 20109666,
+    "independent_checks": 11,
+    "sha256": "fa80f49ebd054a48989f3b491db9eef60e213ad6339cefd11df41a5c3dbc9fb3"
+  }
+}

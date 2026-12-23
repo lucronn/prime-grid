@@ -1,0 +1,164 @@
+{
+  "records": [
+    {
+      "p": 127,
+      "multiplier": 1,
+      "all_records": 572,
+      "correct": 50,
+      "exact": 38,
+      "inner_records": 418,
+      "inner_correct": 38,
+      "outer_records": 946
+    },
+    {
+      "p": 127,
+      "multiplier": 4,
+      "all_records": 572,
+      "correct": 50,
+      "exact": 38,
+      "inner_records": 418,
+      "inner_correct": 40,
+      "outer_records": 946
+    },
+    {
+      "p": 383,
+      "multiplier": 1,
+      "all_records": 2096,
+      "correct": 128,
+      "exact": 82,
+      "inner_records": 1526,
+      "inner_correct": 88,
+      "outer_records": 3362
+    },
+    {
+      "p": 383,
+      "multiplier": 4,
+      "all_records": 2096,
+      "correct": 126,
+      "exact": 82,
+      "inner_records": 1526,
+      "inner_correct": 88,
+      "outer_records": 3362
+    },
+    {
+      "p": 1279,
+      "multiplier": 1,
+      "all_records": 8278,
+      "correct": 374,
+      "exact": 166,
+      "inner_records": 6030,
+      "inner_correct": 280,
+      "outer_records": 13138
+    },
+    {
+      "p": 1279,
+      "multiplier": 4,
+      "all_records": 8278,
+      "correct": 394,
+      "exact": 166,
+      "inner_records": 6030,
+      "inner_correct": 308,
+      "outer_records": 13138
+    },
+    {
+      "p": 5119,
+      "multiplier": 1,
+      "all_records": 39222,
+      "correct": 1568,
+      "exact": 388,
+      "inner_records": 28442,
+      "inner_correct": 1210,
+      "outer_records": 61206
+    },
+    {
+      "p": 5119,
+      "multiplier": 4,
+      "all_records": 39222,
+      "correct": 1690,
+      "exact": 388,
+      "inner_records": 28442,
+      "inner_correct": 1276,
+      "outer_records": 61206
+    }
+  ],
+  "moments": [
+    {
+      "p": 19,
+      "reciprocal": false,
+      "shifts": 4,
+      "unnormalized_fourth_moment": 8448
+    },
+    {
+      "p": 19,
+      "reciprocal": true,
+      "shifts": 4,
+      "unnormalized_fourth_moment": 7872
+    },
+    {
+      "p": 23,
+      "reciprocal": false,
+      "shifts": 4,
+      "unnormalized_fourth_moment": 14288
+    },
+    {
+      "p": 23,
+      "reciprocal": true,
+      "shifts": 4,
+      "unnormalized_fourth_moment": 14632
+    },
+    {
+      "p": 31,
+      "reciprocal": false,
+      "shifts": 4,
+      "unnormalized_fourth_moment": 30864
+    },
+    {
+      "p": 31,
+      "reciprocal": true,
+      "shifts": 4,
+      "unnormalized_fourth_moment": 29376
+    }
+  ],
+  "multiplicities": [
+    {
+      "p": 31,
+      "shifts": 3,
+      "second_moments": [
+        90,
+        76,
+        18
+      ]
+    },
+    {
+      "p": 127,
+      "shifts": 3,
+      "second_moments": [
+        378,
+        354,
+        243,
+        54
+      ]
+    },
+    {
+      "p": 383,
+      "shifts": 3,
+      "second_moments": [
+        1146,
+        1091,
+        850,
+        589,
+        60
+      ]
+    }
+  ],
+  "bounds": {
+    "modulus_bits": 332192839,
+    "shift_bits": 8000000,
+    "moment": 128,
+    "aggregate_error_power_of_two": -900,
+    "fixed_scale_upper_ppm": 55460,
+    "all_records_upper_ppm": 80001,
+    "square_tolerance_exponent": "1/5",
+    "near_square_probability_power_of_two": -33219000
+  }
+}

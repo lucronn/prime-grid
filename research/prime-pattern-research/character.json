@@ -1,0 +1,95 @@
+{
+  "characters": {
+    "counts": {
+      "prime": 27,
+      "jacobi_checks": 544,
+      "prime_eligible": 15,
+      "prime_symbols": 139,
+      "minus_signs": 82,
+      "composite": 69,
+      "composite_eligible": 33,
+      "composite_symbols": 329,
+      "cancellations": 198
+    },
+    "composite_example": {
+      "k": 1,
+      "x": 8,
+      "n": 65,
+      "m": 4,
+      "g": "T",
+      "factors": {
+        "5": 1,
+        "13": 1
+      },
+      "local_codes": {
+        "5": 1,
+        "13": 3
+      }
+    },
+    "outside_2m": {
+      "k": 1,
+      "x": 2,
+      "n": 5,
+      "m": 4,
+      "g": "T",
+      "code": 1
+    },
+    "T_plus_3_by_label_and_sign": {
+      "composite_-1": [
+        1,
+        8,
+        65
+      ],
+      "prime_-1": [
+        1,
+        16,
+        257
+      ],
+      "prime_1": [
+        1,
+        24,
+        577
+      ],
+      "composite_0": [
+        1,
+        32,
+        1025
+      ],
+      "composite_1": [
+        1,
+        64,
+        4097
+      ]
+    }
+  },
+  "character_s": 0.019576999999117106,
+  "screen": {
+    "unique_bases": 609,
+    "by_least_odd_prime_exponent": {
+      "3": 594,
+      "5": 13,
+      "7": 2
+    },
+    "trial_primes": 2553,
+    "trials": 987806,
+    "extra_composites": 361,
+    "survivors_at_least": 186906574848,
+    "max_fraction_removed": 1.9314462334649268e-09,
+    "example": {
+      "r": 824862293248,
+      "x": 906945682740152734056448,
+      "y": 96796672,
+      "d": 3
+    },
+    "enumerate_s": 0.00012966699432581663,
+    "progression_s": 0.02038400000310503,
+    "trial_s": 1.2177281659969594,
+    "independent_survivors": 361,
+    "crosscheck_s": 1.4054112919984618
+  },
+  "python": "3.14.6",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "elapsed_s": 2.735033832999761,
+  "cpu_s": 2.621257,
+  "peak_rss_bytes": 20758528
+}

@@ -1,0 +1,15 @@
+Running on device 'Apple M4', vendor 'Apple', version 'OpenCL 1.2 ', driver '1.2 1.0'.
+10 Compute Units @ 1000 MHz, local memory size = 32 kB, max work-group size = 256.
+
+[GPU memory plan] regs=4 reg=0.625 GiB root=0.46875 GiB weight=0.3125 GiB carry=0.0390625 GiB width=0.0195312 GiB total=1.46484 GiB before driver overhead | device=17.76 GiB | max-alloc=3.33 GiB
+[GPU memory alloc] allocating carry...
+[GPU memory alloc] carry OK
+[GPU memory alloc] allocating root...
+[GPU memory alloc] root OK
+[GPU memory alloc] allocating weight...
+[GPU memory alloc] weight OK
+[GPU memory alloc] allocating digit_width...
+[GPU memory alloc] digit_width OK
+PREFIX 30 14.692814 75ED1FBE8395E66B fb306d5accb5a0521d15af5fbcbe33abfcbf758625ca422aba66ea9e152704e7
+PREFIX 32 0.561337 90298FB2952C3658 699efcde3f14e30c628201651fd5aa14640cc246f9deaf5f078a8c24db633cac
+PREFIX 40 3.609510 765FADE19C7E734E 3956411bef6ad5017de0fa8e765189946b6ebe1ef9e901454d74f729ed528d5f

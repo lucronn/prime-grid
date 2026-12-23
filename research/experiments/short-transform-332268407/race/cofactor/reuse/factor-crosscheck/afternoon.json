@@ -1,0 +1,59 @@
+{
+  "sources": {
+    "all-prp.csv.gz": {
+      "url": "https://www.mersenne.org/report_prp/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "time": "2026-12-16T18:40:18+00:00",
+      "sha256": "b4f2df8b6905b4706ff8a9ae2f1f8b45260454adf5ef890316a34debaa906a6a"
+    },
+    "all-ll.csv.gz": {
+      "url": "https://www.mersenne.org/report_ll/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "time": "2026-12-16T18:40:20+00:00",
+      "sha256": "7ea7ebe4001063b4cc87468b2c097ae4963a8380ebcc26f987b6a7029c46df2f"
+    },
+    "all-prpcf.csv.gz": {
+      "url": "https://www.mersenne.org/report_prpcf/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "time": "2026-12-16T18:40:21+00:00",
+      "sha256": "b0bd7711fc3777d74ac9cc44035421abae7392e9d284e9472cbd0280843f6ccc"
+    },
+    "recent.html.gz": {
+      "url": "https://www.mersenne.org/report_factors/?exp_lo=332192807&exp_hi=999999937&txt=1&dispdate=1&exp_date=2026-12-15&end_date=2026-12-16",
+      "time": "2026-12-16T18:40:22+00:00",
+      "sha256": "fe90df60dde5269bc3e20dbe5eac561d17c547e372f4a7d229c5210f8409b253"
+    }
+  },
+  "results": {
+    "parents": 3532,
+    "factor_count": 629,
+    "new_pairs": [
+      [
+        503916911,
+        "85252520069395215369817"
+      ],
+      [
+        897144697,
+        "513052581054983314343"
+      ],
+      [
+        897145037,
+        "3142477974669584892343"
+      ],
+      [
+        897145411,
+        "1545314822767634230073"
+      ],
+      [
+        897146527,
+        "2057615796317333892049"
+      ],
+      [
+        897146561,
+        "2348011486463576144257"
+      ],
+      [
+        994550891,
+        "96312749079937130644601"
+      ]
+    ],
+    "new_matches": []
+  }
+}

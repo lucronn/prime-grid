@@ -1,0 +1,40 @@
+{
+  "p": 332268407,
+  "steps": [
+    4151,
+    4152
+  ],
+  "source_sha256": "46b574d16bd012f110a387afb8c3e44cb4f349778817f1ea8d788714e5411d98",
+  "input_sha256": "da486e370859f7b378e8b8a410904e6e6ec9bd7344afbb6851843501c5f2a541",
+  "expected_sha256": "65a109498ba3899f2f4fdcf09e6ae4c77ada1fcc0be889f5f7c5665e6620825c",
+  "controls": {
+    "exact": "10557",
+    "fallback": "1731"
+  },
+  "samples": [
+    {
+      "full_ms": "862.719625",
+      "project_ms": "5.731625",
+      "high": "A9EDDDE77572DC61",
+      "low": "C0D8533EF0FF30FA",
+      "fallback": "0"
+    },
+    {
+      "full_ms": "813.018250",
+      "project_ms": "4.964792",
+      "high": "A9EDDDE77572DC61",
+      "low": "C0D8533EF0FF30FA",
+      "fallback": "0"
+    },
+    {
+      "full_ms": "861.210000",
+      "project_ms": "5.379125",
+      "high": "A9EDDDE77572DC61",
+      "low": "C0D8533EF0FF30FA",
+      "fallback": "0"
+    }
+  ],
+  "median_project_ms": 5.379125,
+  "median_full_ms": 861.21,
+  "ratio": 160.10224711268097
+}

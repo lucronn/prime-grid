@@ -1,0 +1,163 @@
+{
+  "pm1.csv": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=1&bits_hi=95&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=1",
+    "http_date": "Wed, 16 Dec 2026 10:32:26 GMT",
+    "received_utc": "2026-12-16T10:32:27.280767+00:00",
+    "size": 166319,
+    "sha256": "aaa4e225b28f9871fbc987fae520149387c3defd4866fee73710815a0f775c11"
+  },
+  "deep.csv": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=83&bits_hi=95&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=0",
+    "http_date": "Wed, 16 Dec 2026 10:32:27 GMT",
+    "received_utc": "2026-12-16T10:32:27.919655+00:00",
+    "size": 19350,
+    "sha256": "af47e7a75070dd12b8e01740a16b4f95d9d1cc76f430995f9099cf8482a2e3da"
+  },
+  "short.csv": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=334199999&bits_lo=1&bits_hi=95&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=0",
+    "http_date": "Wed, 16 Dec 2026 10:32:30 GMT",
+    "received_utc": "2026-12-16T10:32:32.935063+00:00",
+    "size": 749306,
+    "sha256": "32500fedf63dc5ba8144bfcd5d15b558ca50c999dc2187d49ea38808f6424bbd"
+  },
+  "tf88.csv": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=88&bits_hi=88&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=0",
+    "http_date": "Wed, 16 Dec 2026 10:32:33 GMT",
+    "received_utc": "2026-12-16T10:32:33.525053+00:00",
+    "size": 290,
+    "sha256": "64da88f24a46c5ca572d06c2aaabdd9b46766addcb948ba82ddf2a538515ad3d"
+  },
+  "tf96.csv": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=96&bits_hi=96&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=0",
+    "http_date": "Wed, 16 Dec 2026 10:32:33 GMT",
+    "received_utc": "2026-12-16T10:32:34.049211+00:00",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tf97.csv": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=97&bits_hi=97&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=0",
+    "http_date": "Wed, 16 Dec 2026 10:32:34 GMT",
+    "received_utc": "2026-12-16T10:32:34.556659+00:00",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tf98.csv": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=98&bits_hi=98&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=0",
+    "http_date": "Wed, 16 Dec 2026 10:32:34 GMT",
+    "received_utc": "2026-12-16T10:32:35.062969+00:00",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tf99.csv": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=99&bits_hi=99&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=0",
+    "http_date": "Wed, 16 Dec 2026 10:32:35 GMT",
+    "received_utc": "2026-12-16T10:32:35.578700+00:00",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "M332237359.html": {
+    "url": "https://www.mersenne.org/M332237359",
+    "http_date": "Wed, 16 Dec 2026 10:32:35 GMT",
+    "received_utc": "2026-12-16T10:32:36.199288+00:00",
+    "size": 19732,
+    "sha256": "28886b109787cde70883e6a8c3dcf19cb91b5a9b7bfd853bfa2ad8147d293dff"
+  },
+  "effort332237359.json": {
+    "url": "https://www.mersenne.org/report_exponent_simple/?exp_lo=332237359&exp_hi=332237359&faclim=1&json=1",
+    "http_date": "Wed, 16 Dec 2026 10:32:36 GMT",
+    "received_utc": "2026-12-16T10:32:36.453546+00:00",
+    "size": 120,
+    "sha256": "b7f94446984f5c04209246e40d9e9daf8489042aee4a1371e6b4ac20b1af73b8"
+  },
+  "assignments332237359.json": {
+    "url": "https://www.mersenne.org/assignments/?exp_lo=332237359&exp_hi=332237359&f=j",
+    "http_date": "Wed, 16 Dec 2026 10:32:36 GMT",
+    "received_utc": "2026-12-16T10:32:36.719305+00:00",
+    "size": 374,
+    "sha256": "69bbb1d61c66676531d3e4cdc8b27fcaabcc114e9388798363c497ddf6c66a24"
+  },
+  "M332237557.html": {
+    "url": "https://www.mersenne.org/M332237557",
+    "http_date": "Wed, 16 Dec 2026 10:32:36 GMT",
+    "received_utc": "2026-12-16T10:32:37.316855+00:00",
+    "size": 19807,
+    "sha256": "b151fe18353ded2e1f2d53d160a71d9a7b4cdbb2822fa56f3b7c9a7ec208d9f0"
+  },
+  "effort332237557.json": {
+    "url": "https://www.mersenne.org/report_exponent_simple/?exp_lo=332237557&exp_hi=332237557&faclim=1&json=1",
+    "http_date": "Wed, 16 Dec 2026 10:32:37 GMT",
+    "received_utc": "2026-12-16T10:32:37.570861+00:00",
+    "size": 120,
+    "sha256": "a65a1d1f246d5110035a875ef29be68989e04fa20a35a12b8479ed36b415ed41"
+  },
+  "assignments332237557.json": {
+    "url": "https://www.mersenne.org/assignments/?exp_lo=332237557&exp_hi=332237557&f=j",
+    "http_date": "Wed, 16 Dec 2026 10:32:37 GMT",
+    "received_utc": "2026-12-16T10:32:37.827158+00:00",
+    "size": 374,
+    "sha256": "d89c1b8ed6061b1db8622e6bbf165cfd025f9a7e242bd7b06b92aba1cf76d2e8"
+  },
+  "M332237713.html": {
+    "url": "https://www.mersenne.org/M332237713",
+    "http_date": "Wed, 16 Dec 2026 10:32:37 GMT",
+    "received_utc": "2026-12-16T10:32:38.431559+00:00",
+    "size": 19723,
+    "sha256": "7182288ff3a9fc00ecec0b7fe9acaf38da9a65e2492abcd0851c509b54f4c2a1"
+  },
+  "effort332237713.json": {
+    "url": "https://www.mersenne.org/report_exponent_simple/?exp_lo=332237713&exp_hi=332237713&faclim=1&json=1",
+    "http_date": "Wed, 16 Dec 2026 10:32:38 GMT",
+    "received_utc": "2026-12-16T10:32:38.688147+00:00",
+    "size": 120,
+    "sha256": "f7dd47febd8c7361778cdf536245d42cd9059c6a55404f1d71f2c699039f201d"
+  },
+  "assignments332237713.json": {
+    "url": "https://www.mersenne.org/assignments/?exp_lo=332237713&exp_hi=332237713&f=j",
+    "http_date": "Wed, 16 Dec 2026 10:32:38 GMT",
+    "received_utc": "2026-12-16T10:32:38.952013+00:00",
+    "size": 374,
+    "sha256": "2dba9b476fee344f63b16f299dd747ff16295231a94f0141741f12e9d1b966d5"
+  },
+  "M337223773.html": {
+    "url": "https://www.mersenne.org/M337223773",
+    "http_date": "Wed, 16 Dec 2026 10:32:39 GMT",
+    "received_utc": "2026-12-16T10:32:39.621478+00:00",
+    "size": 21063,
+    "sha256": "cf047c7ed1604546c99e7441a2cfdc64ac229a78e5bbd1e7651ed86ba9c3e07b"
+  },
+  "effort337223773.json": {
+    "url": "https://www.mersenne.org/report_exponent_simple/?exp_lo=337223773&exp_hi=337223773&faclim=1&json=1",
+    "http_date": "Wed, 16 Dec 2026 10:32:39 GMT",
+    "received_utc": "2026-12-16T10:32:39.896037+00:00",
+    "size": 121,
+    "sha256": "6e6404986964b48d94b573c6ce94ce4c7ad8a83a8fe997253149e315d8696745"
+  },
+  "assignments337223773.json": {
+    "url": "https://www.mersenne.org/assignments/?exp_lo=337223773&exp_hi=337223773&f=j",
+    "http_date": "Wed, 16 Dec 2026 10:32:39 GMT",
+    "received_utc": "2026-12-16T10:32:40.147851+00:00",
+    "size": 374,
+    "sha256": "baaa8195b02dd2afce31af4b25f5653507749936c5676560fe31a2a6343b49b0"
+  },
+  "M335064503.html": {
+    "url": "https://www.mersenne.org/M335064503",
+    "http_date": "Wed, 16 Dec 2026 10:32:40 GMT",
+    "received_utc": "2026-12-16T10:32:40.813350+00:00",
+    "size": 18986,
+    "sha256": "0606eb488b104cc17ebc2ac876878708cd62b330ec048f8937ff66f6d68a0bcf"
+  },
+  "effort335064503.json": {
+    "url": "https://www.mersenne.org/report_exponent_simple/?exp_lo=335064503&exp_hi=335064503&faclim=1&json=1",
+    "http_date": "Wed, 16 Dec 2026 10:32:40 GMT",
+    "received_utc": "2026-12-16T10:32:41.067426+00:00",
+    "size": 121,
+    "sha256": "767b82f42fece5e6e17e7a3feb252f815bdf8f201f744fc01c4c8ab07bda4673"
+  },
+  "assignments335064503.json": {
+    "url": "https://www.mersenne.org/assignments/?exp_lo=335064503&exp_hi=335064503&f=j",
+    "http_date": "Wed, 16 Dec 2026 10:32:40 GMT",
+    "received_utc": "2026-12-16T10:32:41.326336+00:00",
+    "size": 374,
+    "sha256": "0779b055bf70e0fedfdabe93386917c190a256f3c4b53916a0c115389b40c130"
+  }
+}

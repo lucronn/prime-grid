@@ -1,0 +1,65 @@
+{
+  "observed_factor_coverage": {
+    "0": {
+      "q": 119607616602113,
+      "k": 14258339,
+      "prime_powers": [
+        14258339
+      ],
+      "generator": 3,
+      "stage": 2
+    },
+    "8": {
+      "q": 68562906941227009,
+      "k": 8173335426,
+      "prime_powers": [
+        2,
+        3,
+        113,
+        2131,
+        5657
+      ],
+      "generator": 7,
+      "stage": 1
+    },
+    "331": {
+      "q": 9437712079650817,
+      "k": 1125062952,
+      "prime_powers": [
+        8,
+        3,
+        13,
+        1217,
+        2963
+      ],
+      "generator": 11,
+      "stage": 1
+    },
+    "49": {
+      "q": 739823207841793,
+      "k": 88193799,
+      "prime_powers": [
+        27,
+        23,
+        142019
+      ],
+      "generator": 7,
+      "stage": 1
+    }
+  },
+  "stage_one_hours": 3.4437751210722225,
+  "minimum_chain_products": 332590324,
+  "tf_effective_bits_staged": 67.64464572786616,
+  "tf_bits_double_vs_staged": 136,
+  "time_per_tf_survivor_for_10x_days": 1.9100621882151099,
+  "tenfold_all_steps_ms": 0.5500460127945392,
+  "array_bytes_per_step": 805306368,
+  "nominal_bandwidth_gb_s": 320.0,
+  "bandwidth_reference": "https://www.nvidia.com/en-us/data-center/tesla-t4/",
+  "nominal_streaming_ms": 2.5165824,
+  "tenfold_logical_bandwidth_tb_s": 1.4640709127380023,
+  "tenfold_fraction_of_traffic_at_nominal": 0.2185686480182565,
+  "tenfold_extra_rejection_if_free_before_staging": 0.9053605794428318,
+  "tenfold_tf_bits_alone_if_free": 715,
+  "t4_units_per_full_test": 709.0293275340144
+}

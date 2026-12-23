@@ -1,0 +1,12 @@
+{
+  "radix": 713374297265545983033344,
+  "height": 256,
+  "multipliers": [
+    1,
+    11
+  ],
+  "batches": 36,
+  "compared_words": 442368,
+  "header_sha256": "37217b21d79e715b8dbd6549b8d968136c9d3f267dc639a09280cbcb5d5b10f5",
+  "output_sha256": "a2c3914ca2f19de86b7fd9fd1a03663a98c4b2455593045b6bd7ef3038b10072"
+}

@@ -1,0 +1,33 @@
+{
+  "c": 2,
+  "start": 52397582,
+  "stride": 3,
+  "count": 4096,
+  "bound": 1048576,
+  "digits": [
+    100000002,
+    100023448
+  ],
+  "eligible_trial_primes": 20455,
+  "max_obstruction": 409,
+  "counts": {
+    "period_factor_0_trial_factor_1": 3552,
+    "period_factor_0_trial_factor_0": 524,
+    "period_factor_1_trial_factor_1": 20
+  },
+  "factor_pair_sha256": "982f147d0f3740345cb7e94c71b0ff9f2823cb10ad1ac28f3c40b17bcb6da44e",
+  "largest_trial_factor": 1038157,
+  "example": {
+    "k": 52403963,
+    "digits": 100012180,
+    "period": 314423779,
+    "factor": 1074061,
+    "n_mod_factor_squared": 455198866471,
+    "matrix_mod_factor": [
+      327510,
+      492680,
+      1028478,
+      459329
+    ]
+  }
+}

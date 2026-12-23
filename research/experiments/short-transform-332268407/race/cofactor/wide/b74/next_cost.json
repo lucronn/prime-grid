@@ -1,0 +1,106 @@
+{
+  "measured_paired_positions_per_second": 14705650560.636728,
+  "next_trial_bits": [
+    74,
+    75
+  ],
+  "seconds_if_rate_holds": 229.81292357287398,
+  "estimated_factor_probability": 0.004403908169945711,
+  "next_band_seconds_per_expected_screen": 52183.859132491176,
+  "next_band_illustrative_cofactor_one_in": 6542097.916169503,
+  "t4_checked_square_proxy": 0.006975908712158203,
+  "mac_gcd_seconds": 233.94400000000002,
+  "parents": 11,
+  "illustrative_cofactor_one_in": 2512755.925208949,
+  "illustrative_screens_for_half": 1741710,
+  "illustrative_seconds_per_screen_for_half_in_year": 18.106343765609658,
+  "ideal_pairing_with_free_gcd": {
+    "b1": 5000,
+    "b2": 80000,
+    "seconds_per_parent": 75.29795863903564,
+    "seconds_per_expected_screen": 29732.165760002314,
+    "vs_next_band": 1.7551314476623958
+  },
+  "schedules": [
+    {
+      "b1": 7500,
+      "b2": 60000,
+      "slots": 48,
+      "squares": 10823,
+      "products": 4029,
+      "estimated_factor_probability": 0.0028439388690671874,
+      "max_single_smooth_factor_bits": 10826,
+      "min_cofactor_digits": 102383201,
+      "break_even_seconds_per_parent": 148.40770532481838,
+      "arithmetic_with_mac_ratio": 110.5794243963684,
+      "allowable_overhead_s": 37.828280928449985,
+      "max_overlapped_gcd_s": 138.35503037969397,
+      "overlapped_batch_seconds": 2683.9634243963683,
+      "modeled_probability_any_factor": 0.03084226199011264,
+      "seconds_per_expected_screen": 85795.33041269462,
+      "relative_screen_rate": 0.6082365891182564,
+      "illustrative_expected_prime_cofactors": 1.2449807498568602e-08,
+      "illustrative_relative_prime_rate": 1.583577331283262,
+      "sensitivity": [
+        {
+          "product_to_square": 1,
+          "arithmetic_s": 103.60619619297364,
+          "remaining_serial_s": 44.80150913184474,
+          "max_overlapped_gcd_s": 138.98896021636622
+        },
+        {
+          "product_to_square": 1.5,
+          "arithmetic_s": 117.65916429361634,
+          "remaining_serial_s": 30.748541031202038,
+          "max_overlapped_gcd_s": 137.71141766176234
+        },
+        {
+          "product_to_square": 2,
+          "arithmetic_s": 131.71213239425904,
+          "remaining_serial_s": 16.695572930559337,
+          "max_overlapped_gcd_s": 136.43387510715846
+        }
+      ]
+    },
+    {
+      "b1": 15000,
+      "b2": 180000,
+      "slots": 48,
+      "squares": 21670,
+      "products": 11794,
+      "estimated_factor_probability": 0.005745690346069219,
+      "max_single_smooth_factor_bits": 21675,
+      "min_cofactor_digits": 102379935,
+      "break_even_seconds_per_parent": 299.8322956381906,
+      "arithmetic_with_mac_ratio": 253.8543813528549,
+      "allowable_overhead_s": 45.977914285335714,
+      "max_overlapped_gcd_s": 276.7546246061129,
+      "overlapped_batch_seconds": 3026.342194881404,
+      "modeled_probability_any_factor": 0.06141782193375689,
+      "seconds_per_expected_screen": 47883.19612537241,
+      "relative_screen_rate": 1.0898157047799892,
+      "illustrative_expected_prime_cofactors": 2.5152699143075657e-08,
+      "illustrative_relative_prime_rate": 2.837394981232447,
+      "sensitivity": [
+        {
+          "product_to_square": 1,
+          "arithmetic_s": 233.4418091436621,
+          "remaining_serial_s": 66.39048649452849,
+          "max_overlapped_gcd_s": 278.6103129887668
+        },
+        {
+          "product_to_square": 1.5,
+          "arithmetic_s": 274.57874281925905,
+          "remaining_serial_s": 25.253552818931553,
+          "max_overlapped_gcd_s": 274.8705917455307
+        },
+        {
+          "product_to_square": 2,
+          "arithmetic_s": 315.715676494856,
+          "remaining_serial_s": -15.883380856665383,
+          "max_overlapped_gcd_s": null
+        }
+      ]
+    }
+  ]
+}

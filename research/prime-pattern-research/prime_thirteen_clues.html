@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the 13 primes · The shortest square test</title>
+<style>
+:root{--paper:#f4f8fb;--ink:#132e46;--sub:#476177;--teal:#00685e;--ice:#deebf2;--rule:#b5cdd9;--plum:#584497;--red:#aa293d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:25px 30px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(31px,4.4vw,47px);line-height:1.09;letter-spacing:-.048em}
+h2{font-size:clamp(23px,2.6vw,30px);letter-spacing:-.035em;line-height:1.18}
+header,nav,footer,.legend,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.actions{justify-content:space-between}
+a{color:var(--teal);text-underline-offset:3px;font-size:14px}
+.intro{max-width:76ch;color:var(--sub);margin:10px 0 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #1462c0;outline-offset:3px;z-index:1}
+.actions{margin-bottom:12px}
+.actions button{background:white;border:1px solid #a5becc;font-size:14px;padding:9px 14px;border-radius:6px;font-weight:600}
+.actions button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#extend{margin-left:auto}
+.composite{background:#ffdf94;color:#573907;font-weight:650}
+.actions button:disabled{opacity:.58;cursor:default}
+.actions button:enabled:hover{border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,536px) minmax(365px,1fr);gap:clamp(24px,5vw,65px)}
+#board{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+#board>*{min-width:0;aspect-ratio:1;display:grid;place-items:center;border-radius:12%;border:0;padding:0;width:100%}
+.axis{font-size:14px;font-weight:650}
+.axis.band{background:var(--plum);color:white}
+.axis.track{background:var(--ink);color:white}
+.diagonal:before{content:"";width:43%;border-top:2px solid var(--rule);transform:rotate(-45deg)}
+.square,.other{background:var(--ice)}
+.square:before,.other:before,.chosen:before{content:"";width:33%;aspect-ratio:1;box-sizing:border-box;border-radius:50%;border:2px solid #7395a9}
+.other:before{width:12%;background:#9eb8ca;border:none;border-radius:1px}
+.band:not(.axis,.chosen){background:#e2dff5}
+.chosen{color:white;background:var(--teal)}
+.chosen:before{width:48%;border-color:white}
+.chosen[aria-pressed=true]{background:var(--red)}
+.chosen[aria-pressed=true]:before{content:"×";width:auto;aspect-ratio:auto;border:0;font-size:clamp(16px,2.35vw,25px);font-weight:650;line-height:1}
+.chosen:hover{box-shadow:inset 0 0 0 3px var(--ink)}
+#board .track:not(.axis){outline:1px solid #496477;outline-offset:-1px}
+#board button:focus-visible{outline:3px solid #1059ba;outline-offset:1px}
+.legend{margin-top:15px;gap:7px 15px;color:var(--sub);font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:19px;height:19px;display:grid;place-items:center;border-radius:3px;font-style:normal}
+.legend .square:before{width:45%}
+.legend .other:before{width:22%}
+.lost{color:white;background:var(--red);font-size:16px;line-height:1}
+aside{min-width:0;padding-top:4px}
+#explain{margin:7px 0 12px;color:var(--sub);min-height:3em;font-size:15px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}
+td,th{padding:3px 10px;line-height:1.35}
+thead{color:var(--sub);font-size:13px}
+thead th{border-bottom:1px solid var(--rule);padding-bottom:6px}
+tbody th{text-align:left;color:var(--sub);font-weight:500;width:27%}
+tr:nth-child(even){background:#e9f1f6}
+tr.row,tr.col{font-weight:650;background:#c6e9e4;color:#004f48}
+tr.col{background:#e3def5;color:#42307b}
+tr.row th,tr.col th{color:inherit;font-size:13px;font-weight:650}
+#proof{margin-top:14px;border-left:3px solid var(--teal);padding:0 0 0 12px;font-size:14px}
+#proof.active{border-color:var(--red)}
+#proof p+p{margin-top:5px}
+footer{border-top:1px solid var(--rule);padding-top:14px;margin-top:23px;color:var(--sub);font-size:14px}
+footer p{max-width:72ch}
+@media(max-width:835px){
+ main{max-width:588px;padding:19px}
+ .layout{grid-template-columns:1fr;gap:19px}
+ #explain{min-height:0}
+ .actions button{padding:8px;font-size:13px}
+}
+@media(max-width:490px){
+ main{padding:16px 11px}
+ .intro{font-size:15px;margin:9px 0 13px}
+ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%}
+ nav button{min-height:44px;line-height:1.2}
+ #restore,#extend{margin-left:0;background:none;color:var(--ink);padding:6px 0;border:0;text-decoration:underline;text-underline-offset:3px}
+ .actions{gap:5px;margin-bottom:6px}
+ #board{gap:2px}.axis{font-size:12px}
+ .legend{font-size:12px;gap:5px 9px;margin-top:9px}
+ td,th{padding:4px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Find the 13 primes</h1>
+  <a href="https://lucronn.github.io/prime-grid/milestones/#square-clues">Try the longest-lasting 18 clues</a>
+  <a href="prime_thirteen_copies.html">Compare the eight matching lines</a>
+</header>
+<p class="intro">Each step adds 30,030. A circle means the column number has a square root modulo the row number. Select a teal cell to hide one clue and reveal a second line that fits.</p>
+<div class="actions">
+  <nav aria-label="Clue layout">
+    <button aria-pressed="true">18 clues</button>
+    <button aria-pressed="false">Four columns</button>
+    <button aria-pressed="false">Three crosshairs</button>
+  </nav>
+  <button id="extend" aria-pressed="false">First match beyond the grid</button>
+  <button id="restore" disabled>Restore all clues</button>
+</div>
+<div class="layout">
+<figure>
+  <div id="board" role="group" aria-label="Square comparisons on the original line, rows and columns 1 to 13"></div>
+  <figcaption class="legend">
+    <span><i class="chosen"></i>Clue</span>
+    <span><i class="lost">×</i>Hidden</span>
+    <span><i class="square"></i>Other square</span>
+    <span><i class="other"></i>Nonsquare</span>
+  </figcaption>
+</figure>
+<aside>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <h2 id="finding"></h2>
+    <p id="explain"></p>
+  </div>
+  <table aria-label="The thirteen positions in steps of 30,030">
+    <thead><tr><th style="text-align:left">Position</th><th>Original</th><th id="compare"></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div id="proof"></div>
+</aside>
+</div>
+<footer>
+  <p>The search covers all 536,477,785 positive starts whose last term is at most 536,838,145. Rival lines can contain composite numbers.</p>
+  <a href="prime_thirteen_clues.md">Proof, examples and code</a>
+</footer>
+</main>
+<script>
+"use strict";
+// Each record gives the row, column, a root on the original, a rival start
+// and a prime divisor that blocks a root on the rival.
+const examples = [[[1,4,71466,18066247,23],[1,12,12651719,12823,12823],[2,9,10503084,139300327,83],[3,10,14630338,29430127,29],[4,5,505181,7591783,53],[4,6,6208628,104694847,43],[5,8,8162583,258943,23],[6,13,2733858,99727,79],[7,2,1893416,11987407,359],[7,8,2981339,27600247,53],[8,9,879498,42320983,47],[9,12,1336655,12726367,43],[10,4,7342151,467743,421],[10,5,14100456,5083543,317],[11,12,6746650,4115263,23],[12,13,12015531,41383,331],[13,5,1457861,10804447,241],[13,6,6448898,371167,17]],[[1,7,14559214,38514103,47],[1,11,9920163,259244023,277],[1,12,12651719,370207,370207],[2,7,7095012,57456727,151],[2,9,10503084,139300327,83],[3,7,5897253,54046303,59],[3,9,4945495,38070367,449],[4,7,4847663,8541823,2579],[4,12,2606457,73811167,977],[5,11,4073852,9997783,241],[6,11,9292535,79282087,281],[6,12,11572298,179612767,23],[7,11,9151125,1212487,29],[8,9,879498,11925343,487],[8,11,6417612,35154703,17],[9,7,892268,95779927,19],[9,12,1336655,1491103,619],[10,12,1467536,12148783,67],[11,9,1991279,500289487,149],[11,12,6746650,195607,31],[12,9,253287,3942007,103],[12,11,5214529,74993383,3463],[13,9,311390,1216543,37],[13,11,8375922,13322167,19]],[[1,12,12651719,16434127,382189],[2,4,227441,16335367,23],[2,9,10503084,139300327,83],[3,12,1349038,3821887,19],[4,5,505181,4020943,37],[4,12,2606457,185895583,1579],[5,3,671965,39788167,2099],[5,11,4073852,47635927,2789],[6,12,11572298,5494207,17],[7,2,1893416,80010943,3583],[7,5,13953407,7844983,19],[8,2,457612,2594023,181],[8,12,13384837,2659303,19],[9,5,10422253,29749327,29],[9,12,1336655,174722623,23],[10,5,14100456,144632647,17],[10,12,1467536,14411263,43],[11,12,6746650,175327,19],[12,6,12575598,71137687,17],[12,13,12015531,100033807,19],[13,5,1457861,23148823,509],[13,12,155695,1216543,37]]];
+const boundaries = [[670239727,[3,4,5,6,8,9,10,11,12]],[790206583,[2,6,7,8,9,11]],[938027047,[1,4,12]]];
+const get = selector => document.querySelector(selector);
+const fmt = n => n.toLocaleString("en-US");
+const modes = Array.from(document.querySelectorAll("nav button"));
+const board = get("#board");
+const describe = [
+  "This is a shortest list among the 87 positive comparisons. Every choice of 17 leaves at least one rival.",
+  "Only columns 7, 9, 11 and 12 work as a group of four. Within them, 16 different lists of 24 clues work.",
+  "Only positions 2, 5 and 12 work as three crosshairs. Each includes its row and column. There are 166 shortest lists here."
+];
+const bands = [[], [7,9,11,12], [2,5,12]];
+const number = (i, start=14933623) => start + 30030*(i-1);
+let mode = 0;
+let hidden = null;
+
+function square(row, column) {
+  const p = number(row);
+  let x = number(column);
+  let y = 1;
+  // All intermediate products on the original line fit exactly in 53 bits.
+  for (let e=(p-1)/2; e; e=Math.floor(e/2)) {
+    if (e % 2) y = (x*y) % p;
+    x = (x*x) % p;
+  }
+  return y === 1;
+}
+
+function track(i, j) {
+  for (const tile of board.children) {
+    tile.classList.toggle("track", tile.dataset.row === String(i) || tile.dataset.col === String(j));
+  }
+}
+
+function show(index, extended=false) {
+  hidden = index;
+  const list = examples[mode];
+  const item = list[index];
+  const [row, col, root, witness, divisor] = item || [];
+  const [next, composites] = boundaries[mode];
+  const rival = extended ? next : witness;
+  get("#extend").setAttribute("aria-pressed", extended);
+  get("#extend").textContent = extended ? "Back to the original grid" : "First match beyond the grid";
+  get("#restore").disabled = !item;
+  for (const button of board.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", Number(button.dataset.index) === index);
+  }
+  get("#finding").textContent = item ? "A rival fits " + (list.length-1) + " clues" : list.length + " clues locate one line";
+  get("#explain").textContent = item
+    ? "With row " + row + ", column " + col + " hidden, the line starting at " + fmt(rival) + " passes every remaining clue. Select the same cell to restore it."
+    : describe[mode];
+  if (extended) {
+    get("#finding").textContent = "All " + list.length + " clues match again";
+    get("#explain").textContent = "Raise the grid limit to " + fmt(number(13, next)) + ". The first rival starts at " + fmt(next) + ". Gold marks its " + composites.length + " composite entries.";
+  }
+  get("#compare").textContent = rival ? "Rival" : "Offset";
+  get("tbody").replaceChildren();
+  for (let i=1; i<=13; i++) {
+    const tr = document.createElement("tr");
+    const label = document.createElement("th");
+    tr.className = i === row ? "row" : i === col ? "col" : "";
+    label.scope = "row";
+    label.textContent = (i === row ? "Row " : i === col ? "Column " : "") + i;
+    tr.append(label);
+    tr.insertCell().textContent = fmt(number(i));
+    const value = tr.insertCell();
+    value.textContent = rival ? fmt(number(i, rival)) : "+" + fmt(number(i, 0));
+    if (extended && composites.includes(i)) {
+      value.className = "composite";
+      value.setAttribute("aria-label", value.textContent + ", composite");
+    }
+    get("tbody").append(tr);
+  }
+  const proof = get("#proof");
+  proof.classList.toggle("active", Boolean(item));
+  proof.replaceChildren();
+  const lines = item ? [
+    "Original · " + fmt(root) + "² ≡ " + fmt(number(col)) + " (mod " + fmt(number(row)) + ").",
+    "Rival · " + fmt(divisor) + " divides " + fmt(number(row, rival)) + ". The column leaves remainder " + fmt(number(col, rival) % divisor) + ", a nonsquare modulo " + fmt(divisor) + "."
+  ] : [
+    "Try row 2, column 9. The line starting at 139,300,327 fails there and agrees on all 86 other positive comparisons."
+  ];
+  if (extended) {
+    lines[0] = [
+      "Only positions 1, 2, 7 and 13 are prime on this rival. It agrees on the 18 selected comparisons and fails 31 of the other positive ones.",
+      "Eight of the 16 shortest lists in these columns last this far. The rival passes all 28 positive comparisons in the four columns.",
+      "This is one of 21 shortest lists that last this far. The rival passes all 40 positive comparisons on the three crosshairs."
+    ][mode];
+  }
+  for (const line of lines) {
+    const p = document.createElement("p");
+    p.textContent = line;
+    proof.append(p);
+  }
+  track(row, col);
+}
+
+function render(next) {
+  mode = next;
+  modes.forEach((button, i) => button.setAttribute("aria-pressed", i === mode));
+  board.replaceChildren();
+  for (let i=0; i<=13; i++) {
+    for (let j=0; j<=13; j++) {
+      const index = examples[mode].findIndex(([r,c]) => r === i && c === j);
+      const tile = document.createElement(index >= 0 ? "button" : "span");
+      tile.dataset.row = i;
+      tile.dataset.col = j;
+      if (!i || !j) {
+        tile.className = "axis";
+        tile.textContent = i || j || "";
+      } else if (i === j) {
+        tile.className = "diagonal";
+      } else if (index >= 0) {
+        tile.className = "chosen";
+        tile.dataset.index = index;
+        tile.setAttribute("aria-label", "Hide clue at row " + i + ", column " + j);
+        tile.onclick = () => show(hidden === index ? null : index);
+        tile.onfocus = () => track(i, j);
+        tile.onblur = () => track(...(examples[mode][hidden] || []));
+      } else {
+        tile.className = square(i, j) ? "square" : "other";
+      }
+      if (bands[mode].includes(j) || (mode === 2 && bands[mode].includes(i))) tile.classList.add("band");
+      if (i && j) tile.onmouseenter = () => track(i,j);
+      board.append(tile);
+    }
+  }
+  show(null);
+}
+board.onmouseleave = () => track(...(examples[mode][hidden] || []));
+modes.forEach((button, i) => button.onclick = () => render(i));
+get("#restore").onclick = () => show(null);
+get("#extend").onclick = () => show(null, get("#extend").getAttribute("aria-pressed") !== "true");
+render(0);
+</script>
+</body>
+</html>

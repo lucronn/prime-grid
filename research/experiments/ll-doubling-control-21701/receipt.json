@@ -1,0 +1,18 @@
+{
+  "exponent": 21701,
+  "checked_mode": "LL-SAFE2",
+  "fault_step": 21697,
+  "xor_mask": 16,
+  "last_trusted_step": 21696,
+  "faulty_unchecked_endpoint_low64": "2FB1A19BB9F6DEF6",
+  "both_jacobi_symbols_passed_all_three_states": true,
+  "native_detected_fault": true,
+  "recovered_from_step": 21696,
+  "corrected_step": 21699,
+  "corrected_full_zero_bytes": 2713,
+  "corrected_sha256": "56f537f8e32fd5488120a0676910285ab79481f8355ff3c5f35f6739f6440302",
+  "fixture_sha256": "7e438c02d085b633183f4ef5146e9784915753e178939b09338ece4088144a15",
+  "native_log_sha256": "d67c35c29b0bd1e2b5a5d606c8fe31e745cef856a02027335a24d91049de2ba7",
+  "stock_binary_sha256": "c4a3315a45899d8548cd4e69c13328e124342c5bb012c6747a9636b934391e37",
+  "exit_with_aggregate_write_deferred": 0
+}

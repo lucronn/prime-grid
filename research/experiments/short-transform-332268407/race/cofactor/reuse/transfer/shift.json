@@ -1,0 +1,64 @@
+{
+  "archive": {
+    "sources": {
+      "all-prp.csv.gz": {
+        "rows": 2800,
+        "sha256": "dafc1f6d223f62a9fe5fa26df5330a41b461a2189710489e9e081b99cea527fb",
+        "url": "https://www.mersenne.org/report_prp/?exp_lo=332192807&exp_hi=1999999973&txt=2"
+      },
+      "all-prpcf.csv.gz": {
+        "rows": 6,
+        "sha256": "b0bd7711fc3777d74ac9cc44035421abae7392e9d284e9472cbd0280843f6ccc",
+        "url": "https://www.mersenne.org/report_prpcf/?exp_lo=332192807&exp_hi=1999999973&txt=2"
+      }
+    },
+    "raw_rows_by_type": {
+      "0": 2,
+      "1": 2763,
+      "4": 35,
+      "5": 6
+    },
+    "skipped_type_0": 2,
+    "retained_rows_with_error_codes": 84,
+    "type_5_also_type_1": 1,
+    "duplicate_rows": 138,
+    "unique_endpoints": 2666,
+    "by_mode_and_mask": {
+      "half_full": 11,
+      "half_masked": 18,
+      "standard_full": 2159,
+      "standard_masked": 478
+    },
+    "exponents": 2661,
+    "exponent_range": [
+      332192831,
+      1000000007
+    ]
+  },
+  "shifts": {
+    "smaller": {
+      "limit_range": [
+        209590338,
+        630929755
+      ],
+      "pairs": 311824764733,
+      "distinct_moduli": 311177322700,
+      "inversions": 143003,
+      "compatible": []
+    },
+    "larger": {
+      "limit": 128,
+      "pairs": 172480,
+      "distinct_moduli": 172160,
+      "coprime_to_three": 113219,
+      "compatible": []
+    },
+    "pairs": 311824937213,
+    "distinct_moduli": 311177494860
+  },
+  "controls": {
+    "inverse_lift_checks": 1030,
+    "direct_residues": 2881,
+    "masked_positive": 4
+  }
+}

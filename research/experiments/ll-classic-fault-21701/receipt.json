@@ -1,0 +1,44 @@
+{
+  "exponent": 21701,
+  "expected_classification": "prime",
+  "fault_step": 21697,
+  "xor_mask": 16,
+  "fixture_prior_confirmed_step": 21696,
+  "correct_control_confirmed_full_zero_bytes": 2713,
+  "corrupted_native_sha256": "7e48da2e2faa92d905a88015af59da3fb59b64803e513413e682b35857e07295",
+  "corrupted_checkpoint_crc_valid": true,
+  "jacobi_checks": [
+    [
+      21697,
+      [
+        -1,
+        1
+      ]
+    ],
+    [
+      21698,
+      [
+        -1,
+        1
+      ]
+    ],
+    [
+      21699,
+      [
+        -1,
+        1
+      ]
+    ]
+  ],
+  "observed_disposition": "composite",
+  "wrong_endpoint_low64": "2FB1A19BB9F6DEF6",
+  "both_native_results_agree": true,
+  "independent_run_started": false,
+  "archived_full_bytes": 2713,
+  "terminal_sha256": "ab8cdd54097f6e340c31a5e02d1e289f7cbb448e06fdc4decbd030e1ecd39582",
+  "supervisor_sha256": "54e2e264163a403b69ee08e6269139840bb0ea6e2556c249de0e51d5f0bbb003",
+  "stock_sha256": "c4a3315a45899d8548cd4e69c13328e124342c5bb012c6747a9636b934391e37",
+  "control_scope": "Small known prime, two updates after a simulated arithmetic error, isolated factor gate and CPU retirement",
+  "checked_utc": "2026-12-09T06:52:06+00:00",
+  "symbols_rechecked_utc": "2026-12-09T06:52:22+00:00"
+}

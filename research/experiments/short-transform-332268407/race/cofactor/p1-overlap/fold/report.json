@@ -1,0 +1,43 @@
+{
+  "binary": "75babc5e63f064a21bbc708ed4126277ebdeb44a355e1027a88975684ebc344b",
+  "compiler": "g++-13",
+  "archive": "47a89279adcda15e3023cda8db6e41f737c247e6214e45c604aa4f382c15aa3b",
+  "build_seconds": 83.39213020599999,
+  "trials": [],
+  "running": "340127537 stage 2",
+  "control": {
+    "hash": "2c79407ef66e7fff139c78950dd9645549c9d48407f12605e6b95399c9cecdab",
+    "log": "20261216 09:57:05  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261216 09:57:05  config: \n20261216 09:57:05  Using CARRY64\n20261216 09:57:05  FFT: 9M 1:512:9:1K:101 (36.04 bpw)\n20261216 09:57:05  Acquired the memory lock '/content/eff-mfaktc-band-732b44aa-e310-4fd3-ac2e-4a1059c3b74d/control/memlock-0'\n20261216 09:57:05  Stage 2 FFT 1:512:9:1K:101 (stage 1's)\n20261216 09:57:05  Stage 2 memory: free 13.80 GB - headroom 1.00 GB, no cap => budget 12.80 GB\n20261216 09:57:05  Stage 2 B1=15000 B2=15077: D=30 M=15 (L=1.00), 4 table buffers + 3 of 110 MB, k 500..503 (1 windows of 139811), 7 primes, 0 pairs (0.0% of the primes paired, 0 across sections), 15 multiplications (7 for the primes, 8 for the k steps); est. cost 434 (6 for the primes); the old plan would be D=210: ~7 multiplications, est. cost 348; plan 0.0s\n20261216 09:57:17  Stage 2 table of 4 built and checked in 12.17s\n20261216 09:57:23  Stage 2 done: 15 multiplications, 5s, 337613.2 us/mul, max ROE 0.000, ROE Z(15)=197171130.3 Max 0.000000 mean 0.000000 sd 0.000000 (0.000000, 0.000000), acc ffffffffffffffff, failed checks 0\n20261216 09:57:23  Released the memory lock '/content/eff-mfaktc-band-732b44aa-e310-4fd3-ac2e-4a1059c3b74d/control/memlock-0'\n",
+    "elapsed": 19.347817959000054
+  },
+  "replay": {
+    "p": 340124137,
+    "elapsed": 106.03582313100003,
+    "prefixes": [
+      "0ec2d75b792e288bd75d4be968afa8134a937b5b251fc7c1613378adcdcc75cd",
+      "872ea5ddc128fa60245d6c5b27b5778c35b3b6bdde3618631182b8eb7ea60276",
+      "9facf31e0412f429fb9741b99413de5f0cbd3fdbd5d860fa04a37ecc922810fc",
+      "4164c01913cd43983edcc201a7dd87426156e73c4e58ab659bf197420042504d"
+    ],
+    "log": "20261216 09:57:24  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261216 09:57:24  config: \n20261216 09:57:24  Using CARRY64\n20261216 09:57:24  FFT: 9M 1:512:9:1K:101 (36.04 bpw)\nQUEUED 2060\nQUEUED 4108\nQUEUED 6156\nQUEUED 8204\nQUEUED 10252\nQUEUED 12300\nQUEUED 14348\nROUND 0.00455991 0.00282569\nFOLD OK 14476 128 113 61 988ee25d5ebf5943\nCHECKED ONE 105.311869\n",
+    "sha256": "96528bd6b312c4d9239757273b159f8dee980bb85b0c1c9e3c969aa4f638aff2",
+    "power_sha256": "3754205ccc058e0bb349a4b53f0e04ebc76b4e11d3942581922eae845d10f523",
+    "low64": "988ee25d5ebf5943",
+    "matched_bytes": 42515518
+  },
+  "native": {
+    "p": 340127537,
+    "elapsed": 134.055204103,
+    "prefixes": [
+      "07bf324a1038f85d4a8f1bcb7f51c40293e739b74eedf3c3b8fc71934ee6a580",
+      "3d2a6a1ba6042fbfbe1fdd545ed501fc18cc373930f2a2fe6d593bb9d2e21b21",
+      "5df0ffb3077a9e772a6f12f173755b50ee1f83fc706cbcb0bb3eea2b9f5be6ae",
+      "6b033d0054be47b1bda9ec27d11d6b25dce95da0edd57a11679276477ec0d45a"
+    ],
+    "log": "20261216 09:59:11  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261216 09:59:11  config: \n20261216 09:59:11  Using CARRY64\n20261216 09:59:12  FFT: 9M 1:512:9:1K:101 (36.04 bpw)\n20261216 09:59:12  P-1 stage 1 B1=10000, 14475 iterations, Gerbicz check every 676 iterations (L=26), about 7.69% overhead\n20261216 09:59:20            27 0a762de7aa13e09b 291051 ETA 01:10:05; \n20261216 09:59:24            28 88b83d92f8119dd9 4736076 ETA 19:00:26; \n20261216 09:59:25            29 0984e573df25475c 307745 ETA 01:14:05; \n20261216 09:59:25            30 6f94faff2b280e96 317526 ETA 01:16:26; \n20261216 09:59:36  OK       677 29ea3bc1246b4778 9240.8 ETA 00:02:07\n20261216 09:59:41  OK      1353 1149996502104c9b 5476.4 ETA 00:01:11\n20261216 09:59:47  OK      2029 6655a71131ca5eef 5475.9 ETA 00:01:08\n20261216 09:59:52  OK      2705 6a7324999a6ffec1 5475.5 ETA 00:01:04\n20261216 09:59:57  OK      3381 483f1ec6d203ef91 5655.2 ETA 00:01:02\n20261216 10:00:02  OK      4057 f76b9d80e281621f 5658.2 ETA 00:00:58\n20261216 10:00:08  OK      4733 6ff94bdbda659fed 5839.4 ETA 00:00:56\n20261216 10:00:13  OK      5409 876fee7da90a2b43 5838.8 ETA 00:00:52\n20261216 10:00:18  OK      6085 3abc0f7400ca5d08 5655.2 ETA 00:00:47\n20261216 10:00:24  OK      6761 dc5e4be151722192 5655.9 ETA 00:00:43\n20261216 10:00:29  OK      7437 751b1fdfb84fd8a7 5658.6 ETA 00:00:39\n20261216 10:00:34  OK      8113 9dd508d37779fab6 5474.2 ETA 00:00:34\n20261216 10:00:39  OK      8789 5c6619d541a409a4 5474.9 ETA 00:00:31\n20261216 10:00:45  OK      9465 61658ca20ecc0b93 5473.5 ETA 00:00:27\n20261216 10:00:50  OK     10141 9bfe3beecab862b5 5472.9 ETA 00:00:23\n20261216 10:00:55  OK     10817 2f1462560f131f8e 5473.6 ETA 00:00:20\n20261216 10:01:00  OK     11493 a98cc51d93eeec0b 5474.5 ETA 00:00:16\n20261216 10:01:05  OK     12169 a456dbba777cb237 5476.0 ETA 00:00:12\n20261216 10:01:11  OK     12845 9add0a2b7649844a 5475.7 ETA 00:00:08\n20261216 10:01:16  OK     13521 88f1b5ab27145181 5656.8 ETA 00:00:05\n20261216 10:01:21  OK     14197 c794c46931096fc8 5656.2 ETA 00:00:01\n20261216 10:01:24  OK     14457 84e6b967520eb748 6551.7 ETA 00:00:00\n20261216 10:01:25  OK     14476 c7b61185e41cef10  186.2 ETA 00:00:00\nCHECKED ONE 133.013573\n",
+    "sha256": "b1fcbd4fb60bd159b47c9d6212c4938d735b597c51e64963a7b8d6c5fcb603cc",
+    "power_sha256": "62e892bd1f3a40efed071ca28adf6a2ce46fb61c5bb1c7245677c79afcc05af4",
+    "low64": "c7b61185e41cef10"
+  },
+  "progress": "4d/340127537/memlock-0'\n20261216 10:03:14  Stage 2 FFT 1:512:9:1K:101 (stage 1's)\n20261216 10:03:14  Stage 2 memory: free 13.80 GB - headroom 1.00 GB, no cap => budget 12.80 GB\n20261216 10:03:14  Stage 2 B1=10000 B2=160000: D=210 M=494 (L=4.70), 114 table buffers + 3 of 110 MB, k 48..762 (1 windows of 19973), 13454 primes, 5213 pairs (77.5% of the primes paired, 4086 across sections), 9671 multiplications (8241 for the primes, 1430 for the k steps); est. cost 10732 (8283 for the primes); the old plan would be D=840: ~11160 multiplications, est. cost 13138; plan 0.0s\n20261216 10:03:23  Stage 2 table of 114 built and checked in 8.60s\n"
+}

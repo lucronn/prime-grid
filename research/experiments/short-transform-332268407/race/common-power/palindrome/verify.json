@@ -1,0 +1,8 @@
+{
+  "palindromes": 8188,
+  "indices": 5790,
+  "primes": 1302,
+  "raw_nonprime_odd": 148,
+  "primitive_nonprime_odd": 1,
+  "full_words": 21840
+}

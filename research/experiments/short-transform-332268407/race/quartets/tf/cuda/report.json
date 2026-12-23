@@ -1,0 +1,12 @@
+{
+  "source": {
+    "quartet_tf.cu": "0de431b1239d9e3f84a52040a65555f738e63f5e5425cfc9f975a6c120b47468",
+    "quartet_tf_power.cuh": "49b4b5c5884f3d79895b67b5e26a3178fc4d99f68f219e23f518dfd58340bce6",
+    "colab_quartet.py": "6aa175df87a37fbe618656cbb187ca86346435166c950985715e59320e256677"
+  },
+  "compiler": "g++-13",
+  "build_seconds": 4.785407541000012,
+  "runtime_seconds": 0.6667551049999929,
+  "log": "CONTROLS 10\nCOMPARE 8355638 4178242 0.00355019 0.00267184\nCOMPARE 8355638 4178242 0.00352491 0.00262067\nFACTOR 14258339\n",
+  "resources": "ptxas info    : 7184 bytes gmem, 8 bytes cmem[4]\nptxas info    : Compiling entry function '_ZN42_GLOBAL__N__5638ba04_13_quartet_tf_cu_main6screenILi1EEEvPK5uint4jmjPjS4_PmPNS_6SampleE' for 'sm_75'\nptxas info    : Function properties for _ZN42_GLOBAL__N__5638ba04_13_quartet_tf_cu_main6screenILi1EEEvPK5uint4jmjPjS4_PmPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 30 registers, used 1 barriers, 17412 bytes smem, 416 bytes cmem[0]\nptxas info    : Compile time = 111.921 ms\nptxas info    : Compiling entry function '_ZN42_GLOBAL__N__5638ba04_13_quartet_tf_cu_main6screenILi0EEEvPK5uint4jmjPjS4_PmPNS_6SampleE' for 'sm_75'\nptxas info    : Function properties for _ZN42_GLOBAL__N__5638ba04_13_quartet_tf_cu_main6screenILi0EEEvPK5uint4jmjPjS4_PmPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 30 registers, used 1 barriers, 17412 bytes smem, 416 bytes cmem[0]\nptxas info    : Compile time = 44.255 ms\nptxas info    : Compiling entry function '_ZN42_GLOBAL__N__5638ba04_13_quartet_tf_cu_main6screenILi2EEEvPK5uint4jmjPjS4_PmPNS_6SampleE' for 'sm_75'\nptxas info    : Function properties for _ZN42_GLOBAL__N__5638ba04_13_quartet_tf_cu_main6screenILi2EEEvPK5uint4jmjPjS4_PmPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 30 registers, used 1 barriers, 17412 bytes smem, 416 bytes cmem[0]\nptxas info    : Compile time = 54.246 ms\n"
+}

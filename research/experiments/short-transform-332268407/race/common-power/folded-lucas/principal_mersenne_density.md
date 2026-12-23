@@ -1,0 +1,160 @@
+# How much can power-residue information change a Mersenne score?
+
+For this family of local scores, even access to all powers of every prime dividing \(p-1\) gives an upper estimate below **0.00281% in 13 tests**. This grants free trial screening through \(2^{376}\). It is a conditional bound on a model. The [experiments with actual divisors](principal_mersenne_nine.md) measure a different quantity.
+
+The proof assumes GRH for the number fields used below. Applying the resulting score to primality further assumes the random local model. The proof does not assign a probability to a fixed integer, exclude arbitrary learned predictors, or address information from a partial primality test. [Numerical replay and local checks](principal_mersenne_density.py)
+
+## Definition and scope
+
+Let \(332192807\le p\le10^9\) be prime, \(M=2^p-1,\ Z=\sqrt M\). Then \(10^8<\log Z<4\cdot10^8\), and \(\log M>99999999\log 10\). All logs are natural. Fix a set S of primes other than p and a positive integer or infinite cap \(a_\ell\) for each. The choices can depend on p and must be fixed across q for that p. At an odd prime q put
+\[
+g(q)=\prod_{\ell\in S}\ell^{\min(a_\ell,v_\ell(q-1))}.
+\]
+Model the base as a uniform element of the coset \(2(\mathbf F_q^\times)^g\). Its chance of having order p is
+\[
+\frac{\rho(q)}{q-1},\qquad
+\rho(q)=(p-1)g\, [p\mid q-1]\,[2^{(q-1)/g}=1\bmod q].
+\]
+Indeed all order-p elements lie in the g-th powers since \(p\nmid g\). Their coset contains two precisely under the second condition. If two itself has order p the conditions hold. At \(q=18p+1\), the quadratic and sixth-power examples give the two forecasts checked experimentally.
+
+Credit every prime through \(X=2^b\) as already screened. Define
+\[
+ C=\prod_{q\le Z}(1-1/q)^{-1}
+     \prod_{X<q\le Z}\left(1-\frac{\rho(q)}{q-1}\right).
+\]
+The heuristic per-input probability is \(C/\log M\). The results below are upper bounds on C. Increasing the free screening threshold increases C. The model includes no separate credit for P−1 or external evidence.
+
+## Numerical ceilings
+
+The first table uses \(p\le337224000\) and \(g=\gcd(m,q-1)\). All entries are rounded up. The ratio is relative to \(e^\gamma\log X\).
+
+| b | C at m = 2 | C at m = 6 | C at m = 60 | Ratio at m = 60 |
+| ---: | ---: | ---: | ---: | ---: |
+| 76 | 95.675 | 95.784 | 97.404 | 1.03814 |
+| 81 | 101.805 | 101.824 | 102.108 | 1.02110 |
+| 84 | 105.502 | 105.509 | 105.609 | 1.01839 |
+
+The second table allows arbitrary powers, \(p\le10^9\), and grants a larger free screen to simplify the proof. The last column uses the union bound \(13C/(99999999\log 10)\) for a fixed list of up to 13 tests. It requires no independence between those trials once the marginal estimates are assumed. The large screening depths are mathematical allowances.
+
+| Maximum size of S | Free b | Upper C | Upper modeled chance in 13 |
+| ---: | ---: | ---: | ---: |
+| 9 | 376 | 496.074 | 0.00281% |
+| \(2^{16}\) | 19,464 | 24,032 | 0.1357% |
+| \(2^{84}\) | 36,736 | 45,355 | 0.2561% |
+| \(2^{256}\) | 80,424 | 99,291 | 0.5606% |
+| \(2^{1024}\) | 275,496 | 340,119 | 1.921% |
+| \(2^{20000}\) | 5,095,400 | 6,290,555 | 35.516% |
+
+The product of the first ten primes exceeds \(10^9\), so the first line covers S equal to the prime divisors of \(p-1\). The [empirical divisor-count ranking](proth_recent_research.md) could encode correlations outside the model.
+
+The [saved T4 timing](../../broad-screen/cuda/summary.json) projects 26.1111 days per full pass from a measured prefix at \(p=337223773\). This gives 13 complete passes in 365 days. Under the separate [reference odds](packed_prefix.md) of one in 2,231,746.14 with independent tests, the median is 1,546,929 attempts or about 110,663 T4-years. Reserving two full passes for a proof and an independent check leaves 17.47 seconds per candidate for a perfect early filter at those odds. This is a budget calculation.
+
+## From field counts to the score
+
+Use \(76\le b\le5100000\). Write
+\[
+ f_A(t)=\frac{(1-A/t)_+}{t\log t}\quad(t>1),\qquad
+ F=f_X-2(1-X/Z) f_{Z/2}+(1-2X/Z)f_Z .
+\]
+The weight F vanishes outside \([X,Z]\) and lies between zero and \(1/(t\log t)\) inside. Its integral J satisfies
+\[
+ \log\frac{\log Z}{\log X}-\frac1{\log X}-\log\frac{\log Z}{\log(Z/2)}
+ \le J\le \log\frac{\log Z}{\log X}.
+\]
+For the lower bound keep the interval through \(Z/2\) and integrate the omitted \(X/(t^2\log t)\) to infinity. Suppose
+\[
+ \sum_q \rho(q)\log q\, F(q) \ \ge\ (1-c)J-\epsilon .
+\]
+Using \(\log(1-u)\le-u\), \(1/(q-1)>1/q\), and the [RH estimate for the Mertens product](construction_short.md#the-initial-product) at Z gives
+\[
+ \log C \le \gamma+\log\log X+\frac1{\log X}
+   +1.1\cdot10^{-7}+ c\log\frac{4\cdot10^8}{\log X}+\epsilon. \tag{1}
+\]
+The allowance covers the upper taper and the Mertens error.
+
+### Field estimate
+
+Use \(\rho_m\) for the formula with \(g=\gcd(m,q-1)\). For positive m and E prime to p, consider the algebra generated by primitive p-th and E-th roots of unity and a formal root of \(x^m-2\), with the three relations imposed separately. Normalize by \(\varphi(E)\), including \(E=1\). For \(q\nmid 2pmE\), the normalized number of degree-one primes across its field components equals
+\[
+ \rho_m(q)[E\mid q-1].
+\]
+In fact the separable reductions count the triples of roots modulo q. The normalized degree is \(D=m(p-1)\). The normalized sum of log absolute field discriminants is bounded by \(D\log(2pmE)\) using the discriminant of the tensor product order, the cyclotomic discriminants and \(|\mathrm{disc}(x^m-2)|=m^m2^{m-1}\). Every component contains \(\mathbf Q(\zeta_p)\).
+
+Let R be the number of field components. The normalized weighted degree-one count, using \(\log q\,F(q)\), differs from \(RJ/\varphi(E)\) by at most
+\[
+ B(m,E)=\frac{0.54\cdot1.001\,D\log(2pmE)}{\sqrt X\log X}. \tag{2}
+\]
+Here is a derivation to specify the dependence on degree and conductor. For a component K of degree n and absolute discriminant \(\Delta\), assume GRH for its Dedekind zeta function. The integrated prime-ideal count \(\psi_K^{(1)}(t)\) has the expansion
+\[
+ \frac{t^2}2-\sum_\rho\frac{t^{\rho+1}}{\rho(\rho+1)}
+     +\text{affine terms}+R_K(t).
+\]
+The sum of \(1/|\rho(\rho+1)|\) is at most \(0.5375\log\Delta-1.0355n+5.3879\). Differentiating the elementary series gives \(|R_K''(t)|\le n/(t-1)\) for our t. [Grenié and Molteni, Eq. (1.3a) and Lemmas 3.3 and 4.1](https://arxiv.org/pdf/1312.4465)
+
+Integrate against the distributional second derivative of F, including the jumps of its first derivative. The affine terms vanish. Absolute convergence of the weighted zero sum justifies termwise integration. For each ramp at A, integrating twice by parts for a single zero and inserting \(1/\log t=\int_0^\infty t^{-u}\,du\) gives the integral
+\[
+ \int_0^\infty\frac{A^{\rho-1-u}}{(1+u-\rho)(2+u-\rho)}\,du .
+\]
+Its modulus is bounded by \(1/(\sqrt A\log A\,|\rho(\rho+1)|)\) since \(\Re\rho=1/2\). The elementary remainder costs at most \(n/((A-1)\log A)\).
+
+Remove terms at powers \(q^j,\ j\ge2\). Each coefficient is at most \(n\log q\). For squares, \(q>\sqrt A>p\), and the residue degree in the p-th cyclotomic subfield divides two. Thus \(q=\pm1\bmod p\). Summing the two progressions with weight \(n/(2q^2)\) costs at most \(n(1/A+1/(p\sqrt A))\). For \(j\ge3\), sum \(n/(j q^j)\) starting above A. The integers through \(A^{1/3}\) cost at most \(2n A^{-2/3}/3\), and the larger integers cost at most \(n(A^{-2/3}/3+2/(3A))\) by geometric summation and integration.
+
+The remainder and higher-power costs combined, multiplied by \(\sqrt A\log A\), are below \(0.01n\) at \(2^{76}\) and decrease thereafter. The negative degree term absorbs them since \(n\ge p-1\). The two upper ramps add less than 0.001 times the lower ramp's error allowance because \(Z/2>2^{30}X\) and their absolute coefficients sum to at most three. Summing over components gives (2).
+
+For odd E the polynomial is Eisenstein at a prime over two in the cyclotomic field of conductor pE. Thus \(R=1\). In all cases \(R\le2\). Indeed a degree-r factor has constant term equal to \(2^{r/m}\) times a root of unity up to sign. Adjoining the m-th roots of unity puts \(2^{r/m}\) inside an abelian extension of the rationals. Its real field must be normal, which forces the reduced denominator of \(r/m\) to be at most two by Eisenstein and the nonreal conjugates for larger denominators. Hence \(r\ge m/2\). When \(m\mid E\), equality \(R=2\) occurs precisely for even m and \(8\mid E\), since \(\sqrt2\) has conductor eight and the field then contains all m-th roots of unity.
+
+### Fixed powers and nine unrestricted primes
+
+For fixed m in the first table take \(E=1,\ c=0,\ \epsilon=B(m,1)\).
+
+For at most nine primes, omit any \(\ell>Z\), choose \(d_\ell\) the largest power of \(\ell\) at most 4096, and set \(m=\prod\gcd(d_\ell,\ell^{a_\ell})\), interpreting an infinite cap as retaining \(d_\ell\). Then \(m\le2^{108}\). Except where \(E_\ell=\ell d_\ell\mid q-1\), the truncated and full weights coincide. Subtract \(\rho_m(q)[E_\ell\mid q-1]\) for each possible exception to get a pointwise lower bound. Empty exceptions may be omitted. When \(q=\ell>X\), the congruence fails and the field count is nonnegative, so subtracting that count is safe even at ramification. The loss is at most \(2/4096\) per prime by the component count and \(\varphi(E_\ell)=(\ell-1)d_\ell\). Use \(c=18/4096\), \(b=376\) and ten errors (2) bounded with \(\log E\le4\cdot10^8\).
+
+## Arbitrary sets of up to \(2^k\) primes
+
+Take \(16\le k\le20000,\ L=2^{k+60},\ Y=L^{32}\), and \(b=254(k+60)+160\). Omit primes larger than Z. Put \(T=S\cap[2,L]\). For each q partition by the exact T-part \(d=\prod_{\ell\in T}\ell^{v_\ell(q-1)}\). Keep only \(d\le Y\), with \(m_d\) the capped part of d. For this d start from \(\rho_{m_d}(q)[d\mid q-1]\).
+
+To enforce the exact valuations, exclude \(d\ell\mid q-1\) for every \(\ell\in T\). Use inclusion-exclusion through the odd order 63, a pointwise lower bound. Each term has \(E=dh\) with h a squarefree product of at most 63 primes of T. Also subtract the full weight on each event \(d\ell\mid q-1\) for \(\ell\in S\setminus T\). These additional subtractions cover every change due to the larger primes. The main terms are unramified on the support of F. As above, any ramified prime in a large-prime subtraction is harmless.
+
+### Main terms before truncation
+
+At fixed d, before the large-prime subtractions, the exact inclusion-exclusion coefficient of J is
+\[
+ \sum_{h\mid\prod_{\ell\in T}\ell}
+ \mu(h)\frac{1+[2\mid m_d,\ 8\mid dh]}{\varphi(dh)}.
+\]
+Without the extra indicator this is a probability distribution on d. Independently at each \(\ell\in T\) the mass of valuation zero is \((\ell-2)/(\ell-1)\), and that of valuation \(j\ge1\) is \(\ell^{-j}\), by subtraction of successive reciprocal totients. When two belongs to T, the indicator changes the mass at valuation two from 1/4 to zero and doubles every mass at valuation at least three. The total stays one and the altered measure is bounded by twice the original measure.
+
+For the original distribution put \(s=1/\log L\). At each prime, with \(a=\ell^s\),
+\[
+ \mathbb E\,a^{v_\ell(d)}
+ =1+\frac{\ell(a-1)}{(\ell-1)(\ell-a)}
+ \le 1+\frac{5(e-1)\log\ell}{\ell\log L}.
+\]
+The last step uses convexity and \(2/(1-2^{s-1})<5\). Also \(\sum_{\ell\le L}\log\ell/\ell\le2\log L\) by taking \(\log(L!)\) and using \(\lfloor L/\ell\rfloor\ge L/(2\ell)\). Thus \(\log\mathbb E d^s<18\). The altered mass above Y is at most \(2e^{-14}\).
+
+### Remaining costs
+
+Under RH the Mertens product through L is at most \(2\log L\). Write \(W=2e\log L,\ A=1+\log(2\log L)\). Then
+\[
+ \sum_{d\ \mathrm{supported\ on}\ T}\frac1{\varphi(d)}\le W,\qquad
+ \sum_{\ell\in T}\frac1{\ell-1}\le A .
+\]
+For the first inequality the Euler factors divided by the Mertens factors are \(1+1/(\ell(\ell-1))\). For the second use \(1/(\ell-1)=1/\ell+1/(\ell(\ell-1))\). Both use the telescoping sum over all integers at least two.
+
+Bonferroni bounds the difference between the odd truncation and exact exclusion by the order-64 terms, also for the limiting densities since these are averages of nonnegative splitting counts. Using \(\varphi(dh)\ge\varphi(d)\prod_{\ell\mid h}(\ell-1)\), the loss is at most \(2W A^{64}/64!\). The large-prime subtractions cost at most \(4W/2^{60}\) since there are at most \(2^k\) choices above L. Thus take
+\[
+ c=2e^{-14}+2W A^{64}/64!+4W/2^{60}<1.67\cdot10^{-6}.
+\]
+
+There are at most \(Y L^{63}\) distinct pairs \((d,h)\) because \(h\le L^{63}\), plus at most \(Y2^k\) large-prime subtractions. Each has \(m_d\le Y\) and \(\log(2pm_d E)<5\cdot10^8\). Since \(Y^2 L^{63}/\sqrt X=2^{-80}\), it suffices to use
+\[
+ \epsilon=\frac{0.54\cdot1.001\cdot2\cdot10^9\cdot(5\cdot10^8)}
+ {2^{80}\log X}.
+\]
+Substituting into (1) gives the second table.
+
+The replay uses 160-bit Arb intervals. It compares 360 exact inclusion-exclusion coefficients to the valuation law and directly enumerates cosets, roots and order-p elements in 1,314 small finite-field cases. These checks test the identities and numerical rounding. The extrapolation from local scores to actual prime frequency remains heuristic.
+
+~~~sh
+rtk proxy nice -n 19 env OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 uv run --offline --no-project --with python-flint==0.9.0 --with numpy==2.5.5 --python 3.12 python -B principal_mersenne_density.py
+~~~

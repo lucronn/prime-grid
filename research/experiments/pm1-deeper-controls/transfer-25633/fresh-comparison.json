@@ -1,0 +1,10 @@
+{
+  "exponent": 25633,
+  "B1": 10000,
+  "multiplier": 2010613104662,
+  "prmers_sha256_be": "343ecf6ceac1121ce75ee61982a5a987418f24eb1156f015495ba25b95510fe5",
+  "adjusted_sha256_be": "dad9fdaabce224d5ed513904d326ee564aae1c4eb8e34e557d43be3ee0405f79",
+  "residue_bytes": 3205,
+  "seconds": 0.011,
+  "status": "matched"
+}

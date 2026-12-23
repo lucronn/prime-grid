@@ -1,0 +1,103 @@
+{
+  "exponent": 332268407,
+  "origin": 15479,
+  "end": 15543,
+  "warmup": 8,
+  "measured": 64,
+  "drain_every": 8,
+  "trials": [
+    {
+      "method": "parity",
+      "wall_ms_per_square": 13.33669986
+    },
+    {
+      "method": "five",
+      "wall_ms_per_square": 16.76909441
+    },
+    {
+      "method": "three",
+      "wall_ms_per_square": 20.55365886
+    },
+    {
+      "method": "three",
+      "wall_ms_per_square": 20.56580925
+    },
+    {
+      "method": "five",
+      "wall_ms_per_square": 16.64699153
+    },
+    {
+      "method": "parity",
+      "wall_ms_per_square": 13.28955469
+    }
+  ],
+  "median_ms": {
+    "parity": 13.313127275,
+    "five": 16.70804297,
+    "three": 20.559734055
+  },
+  "time_relative_to_parity": {
+    "parity": 1.0,
+    "five": 1.2550051257584782,
+    "three": 1.544320401233451
+  },
+  "inputs": {
+    "gmp-15479.bin": "e8681b0ee171716f6293a33b3e8a7a6a0ee8ac2667f92ca306518c0e7002b4ed",
+    "gmp-15543.bin": "d5d254b842b173885fb0d96b83db743060ee528fa38741c13f3bfd4b784129e8"
+  },
+  "binaries": {
+    "parity": "2515d1c5dec9304850296217d7fd02daa3948072ebdc2d6668ab6f3392aae75a",
+    "five": "1d39a3bd3342e9c93b769062f84d9222afdc77758856df9a5e8ec817e887de8f",
+    "three": "0b4dd9f12c1a75d7b3d5640726627203ffe75d6fcbc39fc24c4e12ecb0b2be78"
+  },
+  "sha256": {
+    "parity/narrow/full/equal.cpp": "0b917610423a0b744292ac6ab947f4120c06ee5d296ec283cabbb9109959526f",
+    "parity/narrow/full/equal.mm": "a2b15bca21c54780fddcc31c1a60ad97a3c8d067e176a694329713abd7c123a1",
+    "parity/narrow/full/equal.py": "c533d1c5e6a2d71045f866513a8d547ab751409d8f315bb17bb98a3504de1235",
+    "parity/worker.cpp": "874b0e6756e54033aff52429a77afb38735b72a271012c6ce75b2e0bc1fcea61",
+    "parity/bundle.o": "d9967b02a003439b0e5838db4071eeca10778aa7323e929db61ee02c4c565db7",
+    "parity/narrow/full/timing.json": "1e26a3ade06253b6018f8881c2fc3e220ec621893ba83ce8850afb710ee7817f",
+    "parity/narrow/full/blocked/timing.json": "8b4e29aa4948e0239c79be141bcdc5ab2a5af63eb70ac8f134f312105b6db9dd",
+    "checked-prpll/build-metal/AllocTrac.o": "85541c86e227bc32a288e0dc2cd5cf840f55ab47f2c80abac2b37d836b1ff139",
+    "checked-prpll/build-metal/Args.o": "c34d98f1486d4381138bba550fa5cd795b4d7dc5fabe77db8149a1fba9d99149",
+    "checked-prpll/build-metal/CycleFile.o": "fed71843f763bd5184f314538a2f7bbffd5d3d944e773a33e5e4cda46c2c8af9",
+    "checked-prpll/build-metal/Event.o": "d5761719b3ed0a18cbf9ce921fde3fb816a77771e81740e65e6ac4f64979a83b",
+    "checked-prpll/build-metal/FFTConfig.o": "7a6a48dbcaad4a15fb24a91c7740f1756e32a9664b09064744bcb05708fb4e2a",
+    "checked-prpll/build-metal/File.o": "2878dd25b6499bdc21f326c4e00f4c7e8d1252d02d36cd9ca5f9e8da120364a8",
+    "checked-prpll/build-metal/Gcd.o": "c4bc5d908546ea2808271e3806327eff4a5bfb605eac2e8cf403c5ac25e20407",
+    "checked-prpll/build-metal/Gpu.o": "081be3be1db8afb80c93c1586beaa685dd7c8ae258b08d0a45be96c3de6981aa",
+    "checked-prpll/build-metal/Kernel.o": "3b85e4db99256163bcf302d1d9ff2b8e626b82029cb2666cf212a68215f416b5",
+    "checked-prpll/build-metal/KernelCompiler.o": "a9fe70bb6d3ca48e5098502c05e1549e0a837c2abda18111c3e32c3b4f83258f",
+    "checked-prpll/build-metal/Memlock.o": "5cbc86ee389e020b147dcdcc0d6ed8902de810126ca587d70160ba1917cadede",
+    "checked-prpll/build-metal/Pm1.o": "08b1c514023e471a1ceae5fffb95eee7284c7e8d73dc1d100b4e0310cc7ae5c7",
+    "checked-prpll/build-metal/Pm1Bounds.o": "d99741fe562614a3899a755be0e007f756999cd1dda0e4d0baba1ee779f19746",
+    "checked-prpll/build-metal/Pm1Prp.o": "7b59bbd974da7fb58c8a3624baa22e058baa4f663f027e9cd980990eaf726ea0",
+    "checked-prpll/build-metal/Primes.o": "350203aaf167ef7352dd198138040a64aa5a43441208415422bfc21d9ca40112",
+    "checked-prpll/build-metal/Profile.o": "ac14257fc87ab939fe30632de85e5f5e520276477b0b42b97da37093e13291f8",
+    "checked-prpll/build-metal/Proof.o": "69189068394f0c8511705e5f9e916a8f1113f1353911602369d5a6d05b9be563",
+    "checked-prpll/build-metal/Queue.o": "57f6a96e48b5b7e38d9825ddf068fb1994da460472f3db82b0be16c7947d6c18",
+    "checked-prpll/build-metal/Saver.o": "01c5f472dd6a46d7be016bba78979dfe9357ee12a1de12af37511dfb70f84f90",
+    "checked-prpll/build-metal/Signal.o": "50c98e4f76c723e35c5fae71a2794f970991bac0eddaf9ba21a2ea79e1dc5842",
+    "checked-prpll/build-metal/Stage2.o": "548103ab303eaf625799d0b3df47b662c5c29c1920b515a4bc3ad849f026f5b1",
+    "checked-prpll/build-metal/Task.o": "7b23e2f035996db18ec04d3bc309cee2f53aac8a466a3c4d3da377d0342a5ceb",
+    "checked-prpll/build-metal/TimeInfo.o": "f8aeb7f70c71e0151a8d02cba45ac43d615928b0a0be69aeda84b9149ccf381a",
+    "checked-prpll/build-metal/Trig.o": "9ded0cc7093a28d2285c34f1ae77954d64ce407368bc400f38ac1e78d9853fde",
+    "checked-prpll/build-metal/TrigBufCache.o": "a88cb3b6419b00e3a19152d8b0adabb5a02025aee84f04427602c94755b4df5b",
+    "checked-prpll/build-metal/TuneEntry.o": "986876f0165d1beba0544babeb68611615104bead0f598fa474bacc9b64b8dd6",
+    "checked-prpll/build-metal/Worktodo.o": "e3062d90ac30fcda5c8edc508f91315d377306619ec55ab70548ca02a787c657",
+    "checked-prpll/build-metal/clwrap.o": "4b7ac6fdbc081de7c1cb86bbe70d4252fc0bd0be67c8c5d8496e63bd97259b60",
+    "checked-prpll/build-metal/clwrap_metal.o": "b59dd86b4ebc32de15f2f1fbc1c7dc10d6980e3595a3af97b5921c93101129df",
+    "checked-prpll/build-metal/common.o": "6793a24f440e9261ad720494ed2f8e31326408d3d139a2ad92c23f99d7b00790",
+    "checked-prpll/build-metal/fs.o": "181a8ed99fa14a3e28c5a26dabe97ad4972df550b0592e71a89953e6594184e8",
+    "checked-prpll/build-metal/gpuid.o": "e20aa9dd7c5bdda5bc22e53f4faeab719da7fb60dff2219f9c7e2c293af83a55",
+    "checked-prpll/build-metal/log.o": "7b68614cc723408e0a85d905302c9df52246cbf5b733ec59fc6da74b5f180fd7",
+    "checked-prpll/build-metal/md5.o": "c1282adf93dea01ca243cde3afa8fbdbe45454bcea63084665ead6dbe75d8ba2",
+    "checked-prpll/build-metal/metal_preprocess.o": "300b60c8aaa569b8a25eebccd71fe01be73eacd4fdcf034e2869a0ca63a0a530",
+    "checked-prpll/build-metal/sha3.o": "8d6336c701a56fd46af3af89b31ffb1945da4758b965d09d27b19c6e74736a75",
+    "checked-prpll/build-metal/state.o": "45d9a954b1fff12b1244f096ffb57d282c807479000631770f7cf10a51558ec3",
+    "checked-prpll/build-metal/timeutil.o": "51534e60a11fc09eb399560183902b1a19926df7e49608ccfe87e94c0d43d54c",
+    "checked-prpll/build-metal/tune.o": "6ae95bd91551adf522b881146e74d2cf5dfeba8bf7b199b06f3eab830ef4d18b",
+    "checked-prpll/build-metal/version.o": "6cdf58af096b5030fa8015ab1a0a5a44bce0a754cb5b056444a12e44d6d0692a",
+    "parity/narrow/full/equal.log": "fdc7fd94e3a60eaf01270cc2d9e4f624f9a846aff7f2db97ccf70c707ff733d0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "p": 340120457,
+  "base": 3,
+  "b1": 15000,
+  "prime_count": 1754,
+  "exponent_bits": 21657,
+  "prp_word": "A334B08DDE7A8CAA",
+  "bytes_per_residue": 42515058,
+  "checks": [
+    {
+      "bits": 27,
+      "prefix": 124057021,
+      "low64": "59D47356E18BBB13",
+      "sha256_be": "7445e27c7cb3ce3cf73a1cdb26f14e71ba850613a91d3a6db6c194eb63edf37b"
+    },
+    {
+      "bits": 28,
+      "prefix": 248114042,
+      "low64": "99158402B89ED94D",
+      "sha256_be": "e95ff05297e44e29998c327e027c54fad2e2aefb1f59b3e635fde8f71ed7329d"
+    },
+    {
+      "bits": 29,
+      "prefix": 496228085,
+      "low64": "C55A4D413E16088D",
+      "sha256_be": "fb9f263e4fdc82db7390c510879e925c33cdd02b74d5b61ce09e6f6f41faf59e"
+    }
+  ]
+}

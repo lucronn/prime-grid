@@ -1,0 +1,7 @@
+PASS p=332268407 bound=2000000 shift=15543 bits=2885586 low64=6b10a3df50200000
+PASS width=2048 blocks=1409 exact_blocks=1409 checked_folds=1409 combined_mod_1000000007=779743256
+width3 events=721491 minimum_uses=95 first_copies=5636 captured_products=715855 fold_products=8454 combine_products=1408 products=725717 squares=1409 additional_operations=727126
+recoded events=567385 minimum_uses=53 first_copies=5636 captured_products=561749 fold_products=12681 combine_products=1408 products=575838 squares=11272 additional_operations=587110
+PASS width=8192 blocks=353 exact_blocks=353 checked_folds=353 combined_mod_1000000007=779743256
+width3 events=721491 minimum_uses=118 first_copies=1412 captured_products=720079 fold_products=2118 combine_products=352 products=722549 squares=353 additional_operations=722902
+recoded events=566222 minimum_uses=91 first_copies=1412 captured_products=564810 fold_products=3177 combine_products=352 products=568339 squares=2824 additional_operations=571163

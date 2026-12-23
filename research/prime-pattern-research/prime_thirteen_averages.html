@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight primes make thirteen</title>
+<style>
+:root {
+  --ink:#132d51; --muted:#496283; --rule:#cbd9ec; --blue:#154cbf;
+  --ice:#eaf3ff; --teal:#006959; --mint:#c6f1e8; --gold:#ffd355;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:#f5f9ff; color:var(--ink);
+  font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums
+}
+button,select { font:inherit; color:inherit; cursor:pointer }
+button { border:0; background:transparent; padding:0 }
+:focus-visible { outline:3px solid #cb5200; outline-offset:1px; z-index:5 }
+:disabled { cursor:default }
+[hidden] { display:none !important }
+main { width:min(1180px,100%); margin:auto; padding:34px 38px }
+header, .controls, nav, .line-head, .key, .rise-head, .navrow, .eq { display:flex; align-items:center }
+header, .controls, .line-head, .rise-head, .navrow { justify-content:space-between; gap:12px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(29px,3.8vw,46px); letter-spacing:-.045em; line-height:1.12 }
+h2 { font-size:19px; letter-spacing:-.025em }
+nav { border:1px solid #afc4df; border-radius:9px; background:white; padding:3px; gap:2px; flex-shrink:0 }
+nav button { padding:7px 15px; font-size:15px; font-weight:600; border-radius:6px }
+nav button[aria-pressed=true] { background:var(--ink); color:white }
+nav button[aria-pressed=false]:hover { background:var(--ice) }
+#intro { margin:11px 0 24px; color:var(--muted); max-width:880px; font-size:17px }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) 305px; gap:32px; align-items:start }
+.controls,.line-head { min-height:41px; margin-bottom:12px }
+select,.navrow button { background:white; border:1px solid #9fb6d4; font-size:15px; font-weight:550; border-radius:7px; padding:8px 10px }
+select { max-width:100% }
+.controls span,.line-head span,.navrow span, .rise-head span { color:var(--muted); font-size:14px }
+.matrix { display:grid; grid-template-columns:117px repeat(var(--cols),minmax(0,1fr)); gap:4px }
+.axis { display:grid; place-items:center; min-height:42px; color:var(--muted); font-size:clamp(13px,1.32vw,16px); font-weight:550 }
+.axis.active { color:var(--blue); font-weight:730; background:#deebff; border-radius:6px }
+.corner { font-size:14px; font-weight:500 }
+.cell {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:clamp(53px,calc(344px / var(--rows)),98px); border-radius:7px; gap:1px;
+  background:#dfeaff; color:#1849a0; border:1px solid #c2d6fc
+}
+.cell b { font-weight:650; font-size:clamp(22px,2.3vw,29px); line-height:1.15; letter-spacing:-.04em }
+.cell small { font-size:clamp(11px,1.12vw,14px) }
+.cell.twice { background:var(--mint); color:var(--teal); border-color:#9adaca }
+.cell.also { box-shadow:inset 0 0 0 3px var(--teal) }
+.cell:hover { border-color:var(--ink) }
+.cell[aria-pressed=true] { background:var(--gold); color:var(--ink); border-color:#b88704; box-shadow:none }
+.key { font-size:14px; gap:16px; color:var(--muted); margin:13px 0 0; flex-wrap:wrap }
+.key span { display:flex; align-items:center; gap:6px }
+.key i { width:13px; height:13px; border:1px solid #b5cff8; background:#dfeaff; border-radius:3px }
+.key .twice { background:var(--mint); border-color:#90cebd }
+.key .picked { background:var(--gold); border-color:#d8ac26 }
+.equation { border:1px solid var(--rule); border-radius:10px; background:white; margin-top:18px; padding:15px 18px 13px }
+.eq { justify-content:center; font-size:clamp(17px,2.05vw,25px); font-weight:600; letter-spacing:-.025em; gap:.25em }
+.eq output { display:block; font-weight:700; color:var(--blue) }
+.navrow { margin-top:12px; border-top:1px solid #dbe6f4; padding-top:11px; text-align:center }
+.navrow button { min-width:44px; padding:4px 10px; font-size:19px; line-height:1.25 }
+.navrow button:hover,select:hover { border-color:var(--blue); color:var(--blue) }
+.line { border:1px solid #becfe5; border-radius:10px; overflow:hidden; background:white }
+.row {
+  display:grid; grid-template-columns:40px 1fr 72px; align-items:center; text-align:left;
+  height:42px; width:100%; font-weight:600; gap:5px; padding:0 14px;
+}
+.row + .row { border-top:1px solid #dee7f3 }
+.index { text-align:left; color:var(--muted); font-size:14px; font-weight:500 }
+.dotset { display:flex; align-items:center; justify-content:flex-end; gap:3px }
+.dotset i { width:9px; height:9px; border-radius:2px; background:var(--blue) }
+.dotset.many i { background:var(--teal) }
+.row:hover:not(:disabled) { background:var(--ice) }
+.row[aria-pressed=true],.row[aria-pressed=true]:hover { background:var(--gold) }
+.row:disabled, .rise:disabled { color:#748299; background:#eef2f8 }
+.row:focus-visible { outline-offset:-3px }
+aside p, #note { color:var(--muted); font-size:14px; margin:11px 0 }
+#note { font-size:15px; line-height:1.52 }
+#traces { background:white; border:1px solid #bed0e6; border-radius:10px; overflow:hidden; position:relative }
+#plot { position:relative; display:grid; grid-template-columns:repeat(var(--n),1fr); padding:0 9px 6px 28px }
+#plot>* { height:26px; display:flex; align-items:center; justify-content:center; position:relative }
+#plot .axis { min-height:32px; font-size:14px; color:#264c79 }
+.pixel { border-top:1px solid #e3ebf6 }
+.pixel i { width:5px; height:5px; background:#c1cfe0; border-radius:50% }
+.pixel.prime i { width:11px; height:11px; background:var(--blue); border-radius:2px; z-index:1 }
+.pixel.prime.center i { background:var(--teal) }
+.pixel.prime.unused i { background:white; border:1px solid #83a1c8; width:9px; height:9px }
+.margin .pixel { height:22px !important }
+.pixel.extra { background:#dce6f444 }
+.pixel.extra small { font-weight:600; color:#536a8b }
+.pixel.active i { background:var(--gold); width:16px; height:16px; border:2px solid var(--ink); z-index:2 }
+.pixel small { position:absolute; left:-20px; font-size:12px; color:var(--muted) }
+canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.rise-head { margin:10px 0 6px; font-size:14px; font-weight:600 }
+.rise-head span { font-weight:400 }
+#rises { display:grid; grid-template-columns:repeat(13,1fr); gap:3px }
+.rise { border-radius:5px; background:#deebff; color:var(--blue); font-weight:600; padding:7px 0 }
+.rise:hover:not(:disabled) { box-shadow:inset 0 0 0 1px var(--blue) }
+.rise[aria-pressed=true] { background:var(--gold); color:var(--ink) }
+#related { color:var(--blue); font-weight:600; font-size:15px; text-underline-offset:3px }
+@media(max-width:1000px) {
+  main { padding:25px 20px }
+  .workspace { grid-template-columns:minmax(0,1fr) 240px; gap:20px }
+  .row { grid-template-columns:28px 1fr 62px; padding:0 10px; font-size:15px }
+  .matrix { grid-template-columns:98px repeat(var(--cols),minmax(0,1fr)) }
+}
+@media(max-width:840px) {
+  .workspace { display:block }
+  main { max-width:715px }
+  header { align-items:start; flex-direction:column-reverse }
+  #intro { margin:10px 0 18px }
+  .line-head { margin:18px 0 5px }
+  .row { grid-template-columns:43px 1fr 100px; height:36px; font-size:16px }
+  .axis { font-size:15px }
+  .cell small { font-size:14px }
+}
+@media(max-width:560px) {
+  main { padding:15px 13px 25px }
+  nav { width:100% }
+  nav button { flex:1; padding:6px }
+  #intro { font-size:15px; margin-bottom:14px }
+  .controls { flex-wrap:wrap; gap:6px; margin-bottom:5px }
+  select { width:100% }
+  .controls span { font-size:13px }
+  .matrix { grid-template-columns:83px repeat(var(--cols),minmax(0,1fr)); gap:3px }
+  .axis { font-size:13px; min-height:30px }
+  .axis.top { writing-mode:vertical-rl; transform:rotate(180deg); padding:5px 0; min-height:82px }
+  .corner { font-size:12px }
+  .cell { min-height:clamp(42px,calc(238px / var(--rows)),62px) }
+  .cell small { display:none }
+  .key { gap:11px; font-size:12px; margin-top:9px }
+  .equation { padding:10px; margin-top:12px }
+  .eq { font-size:clamp(14px,4vw,19px); flex-wrap:wrap }
+  .eq output { flex-basis:100%; text-align:center; font-size:20px }
+  .navrow { gap:4px; padding-top:8px; margin-top:6px }
+  .navrow span,.rise-head span { font-size:13px }
+  .rise { font-size:13px; min-height:35px }
+  #rises { gap:2px }
+  #plot .axis { font-size:12px }
+  .rise-head { flex-wrap:wrap; gap:3px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Eight primes make thirteen</h1>
+    <nav aria-label="Explore the line">
+      <button id="averageTab">Pair averages</button>
+      <button id="sideTab">Side columns</button>
+    </nav>
+  </header>
+  <p id="intro"></p>
+  <div class="workspace">
+    <section aria-label="Pattern explorer">
+      <div class="controls">
+        <select id="example" aria-label="Choose a prime pattern"></select>
+        <span id="summary"></span>
+      </div>
+      <div id="averages">
+        <div id="matrix" class="matrix"></div>
+        <div class="key">
+          <span><i></i>One pair</span><span><i class="twice"></i>Two pairs</span>
+          <span><i class="picked"></i>Selected pair</span>
+        </div>
+      </div>
+      <div id="sides" hidden>
+        <div id="traces"><canvas aria-hidden="true"></canvas><div id="plot"></div></div>
+        <div class="rise-head">Row rise <span>Right row minus middle row</span></div>
+        <div id="rises"></div>
+      </div>
+      <div class="equation">
+        <div class="eq" aria-live="polite"><span id="terms"></span><output></output></div>
+        <div class="navrow">
+          <button id="prev" aria-label="Previous pair">←</button>
+          <span id="position"></span>
+          <button id="next" aria-label="Next pair">→</button>
+        </div>
+      </div>
+      <p id="note"></p>
+      <a id="related" href="#perfect">Trace thirteen different rises</a>
+    </section>
+    <aside>
+      <div class="line-head"><h2>Original line</h2><span>Step 30,030</span></div>
+      <div class="line"></div>
+      <p id="legend"></p>
+    </aside>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = q => document.querySelector(q);
+const all = q => Array.from(document.querySelectorAll(q));
+const fmt = n => n.toLocaleString("en-US");
+const sign = n => n > 0 ? "+" + fmt(n) : fmt(n);
+const primes = Array.from({length:13}, (_, i) => 14933623 + 30030*i);
+const examples = [
+  {id:"eight", label:"4 × 4 · Closest eight primes",
+    rows:[14897983,14958043,15258343,15318403], cols:[14969263,15089383,15149443,15269563],
+    note:"The two input lists use eight primes outside the original line. Seven could supply at most twelve of these averages. Positions 4, 7 and 10 each have two pairs."},
+  {id:"five", label:"5 × 3 · First arrangement",
+    rows:[14811679,14991859,15172039,15232099,15412279], cols:[15055567,15115627,15175687],
+    note:"Two arrangements tie at this distance. Change to the second one to replace just the fourth input on the left."},
+  {id:"swap", label:"5 × 3 · Second arrangement",
+    rows:[14811679,14991859,15172039,15292159,15412279], cols:[15055567,15115627,15175687],
+    note:"Moving the fourth input from 15,232,099 to 15,292,159 shifts its three averages by one step. All thirteen positions still appear."},
+  {id:"seven", label:"7 × 2 · Two fixed primes",
+    rows:[14751157,14811217,14991397,15051457,15231637,15291697,15351757], cols:[15116089,15236209],
+    note:"Each prime on the left produces two averages exactly two rows apart. The two columns share just one of the thirteen results."}
+];
+const strips = [
+  {id:"perfect", label:"13 distinct rises · First arrangement", widths:[1824], pad:4, layout:1,
+    rises:[4,5,6,1,2,3,-2,-3,0,-1,-6,-5,-4],
+    note:"Five primes on the left and three on the right supply thirteen pairs. Each row and each rise occurs exactly once. The shaded rows extend the original line at each end. Outlined squares are unused primes."},
+  {id:"second", label:"13 distinct rises · Second arrangement", widths:[1824], pad:4, layout:2,
+    rises:[4,5,6,1,2,3,-2,-1,0,-3,-6,-5,-4],
+    note:"One left prime moves from row 11 to row 13. Rises −3 and −1 trade midpoints. The other eleven triples stay in place. Shaded rows extend the grid. Outlined squares are unused primes."},
+  {id:"closest", label:"Closest eight primes · ±5,610", widths:[5610], pad:1, layout:0,
+    note:"The sixteen averages from the 4 × 4 table cover all thirteen rises too. They need just one extra row at each end. Outlined squares are unused primes."},
+  {id:"six", label:"Original columns · ±6", widths:[6],
+    note:"Rows 2 and 4 have no triple. Rises −4 and −3 are missing. The end rows already supply both extreme rises."},
+  {id:"fan", label:"Fill the gaps · ±6 and ±654", widths:[6,654],
+    note:"Five triples meet at 14,964,307 on the right. Four fill the two missing rows and two missing rises. The columns are equally spaced on screen so the original ±6 marks stay visible."},
+  {id:"run", label:"Seven in a row · ±2,526", widths:[2526],
+    note:"The right prime in row 3 pairs with every other row on the left, giving seven consecutive midpoints. The left primes advance by 60,060."},
+  {id:"short", label:"14 triples · ±2,244 and ±2,436", widths:[2244,2436], short:true,
+    note:"These fourteen selected triples cover all thirteen rows and all thirteen rises. Both extreme rises must pass through the center, so thirteen triples cannot suffice."},
+  {id:"wide", label:"First complete pair · ±140,706", widths:[140706],
+    note:"This is the nearest single pair of columns covering the line and all rises. The large offsets cross grid rows. Each column label is an arithmetic displacement from its original row."},
+  {id:"optimal", label:"Fewest side primes · ±438,180", widths:[438180],
+    note:"At this spacing eight side primes can cover every row and rise using sixteen triples. A selection of nine side primes can do it with fourteen triples. All available triples are shown."},
+  {id:"opposite", label:"Two opposite corners · ±566,364", widths:[566364],
+    note:"Every other prime position on one side pairs with the two opposite corners. Their fourteen triples cover the thirteen original midpoints and all rises."}
+];
+const shortList = [[1,0],[2,-1],[3,2],[4,-3],[5,4],[6,-5],[7,-6],[7,6],[8,5],[9,-4],[10,3],[11,-2],[12,1],[13,0]];
+let current, pairs, selected, side;
+const cells = new Map();
+function prime(n) {
+  if (n < 2) return false;
+  for (let d=2; d*d<=n; d++) if (n%d === 0) return false;
+  return true;
+}
+function add(parent, kind, cls, text) {
+  const node = document.createElement(kind);
+  node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function pressed(node,value) { node.setAttribute("aria-pressed",String(value)); }
+function chooseNext(test) {
+  for (let j=1; j<=pairs.length; j++) {
+    const idx = (selected+j)%pairs.length;
+    if (test(pairs[idx])) return choose(idx);
+  }
+}
+function makeLine() {
+  $(".line").replaceChildren();
+  primes.forEach((p,i) => {
+    const n = pairs.filter(t => t.m === i).length;
+    const row = add($(".line"),"button","row");
+    row.disabled = n === 0;
+    row.setAttribute("aria-label","Row "+(i+1)+", "+fmt(p)+", "+n+" pairs");
+    add(row,"span","index",i+1);
+    add(row,"span","",fmt(p));
+    const dots = add(row,"span","dotset"+(n>1?" many":""));
+    for (let j=0;j<n;j++) add(dots,"i","");
+    row.onclick = () => chooseNext(t => t.m === i);
+  });
+  $("#legend").textContent = current.rises ?
+    "Each prime occurs exactly once as a midpoint. Select a row to trace its triple." :
+    "Each square counts one pair. Select a row again to cycle through its pairs.";
+}
+function matrix() {
+  const {rows,cols} = current;
+  const grid = $("#matrix");
+  grid.replaceChildren();
+  grid.style.setProperty("--cols",cols.length);
+  grid.style.setProperty("--rows",rows.length);
+  add(grid,"div","axis corner","Position");
+  cols.forEach(q => add(grid,"div","axis top",fmt(q)));
+  rows.forEach((p,i) => {
+    add(grid,"div","axis left",fmt(p));
+    cols.forEach((q,j) => {
+      const m = primes.indexOf((p+q)/2);
+      if (m < 0 || !prime(p) || !prime(q)) throw Error("Invalid prime pair");
+      const button = add(grid,"button","cell");
+      add(button,"b","",m+1);
+      add(button,"small","",fmt(primes[m]));
+      button.setAttribute("aria-label",fmt(p)+" and "+fmt(q)+" average to row "+(m+1)+", "+fmt(primes[m]));
+      const index = pairs.length;
+      button.onclick = () => choose(index);
+      pairs.push({p,q,m,i,j,button});
+    });
+  });
+  for (const t of pairs) t.button.classList.toggle("twice",pairs.filter(a => a.m === t.m).length === 2);
+  const inputs = [...rows,...cols];
+  const beyond = Math.max(primes[0]-Math.min(...inputs),Math.max(...inputs)-primes[12]);
+  $("#summary").textContent = "Farthest outside the interval · "+fmt(beyond);
+}
+function sideColumns() {
+  const plot = $("#plot");
+  const offsets = [...current.widths.map(w => -w).reverse(),0,...current.widths];
+  const pad = current.pad || 0;
+  const line = i => primes[0]+30030*i;
+  plot.classList.toggle("margin",pad>1);
+  plot.style.setProperty("--n",offsets.length);
+  plot.replaceChildren();
+  cells.clear();
+  offsets.forEach(x => add(plot,"div","axis",sign(x)));
+  for (let m=-pad; m<13+pad; m++) {
+    offsets.forEach((x,i) => {
+      const value = line(m)+x;
+      const isPrime = prime(value);
+      const pixel = add(plot,"div","pixel"+(isPrime?" prime":"")+(!x?" center":""));
+      pixel.classList.toggle("extra",m<0 || m>12);
+      pixel.title = fmt(value)+(isPrime?" prime":" composite");
+      if (!i) add(pixel,"small","",m+1);
+      add(pixel,"i","");
+      cells.set(value,pixel);
+    });
+  }
+  for (const h of current.widths) {
+    primes.forEach((center,m) => {
+      for (let k=-6;k<=6;k++) {
+        if (m-Math.abs(k)<-pad || m+Math.abs(k)>12+pad) continue;
+        const p=line(m-k)-h, q=line(m+k)+h;
+        if (current.rises && current.rises[m]!==k) continue;
+        if (current.layout!==undefined) {
+          const layout=examples[current.layout];
+          if (!layout.rows.includes(p) || !layout.cols.includes(q)) continue;
+        }
+        if (prime(p) && prime(q)) pairs.push({p,q,m,k,h});
+      }
+    });
+  }
+  if (current.short) pairs = shortList.map(([row,k]) => pairs.find(t => t.m === row-1 && t.k === k));
+  for (const [value,pixel] of cells) {
+    if (pairs.some(t => t.p===value || t.q===value || primes[t.m]===value)) {
+      pixel.style.cursor = "pointer";
+      pixel.onclick = () => chooseNext(t => t.p===value || t.q===value || primes[t.m]===value);
+    } else if (pad) pixel.classList.add("unused");
+  }
+  $("#rises").replaceChildren();
+  for (let k=-6;k<=6;k++) {
+    const button=add($("#rises"),"button","rise",sign(k));
+    button.disabled = !pairs.some(t => t.k===k);
+    button.setAttribute("aria-label","Row rise "+sign(k));
+    button.onclick = () => chooseNext(t => t.k===k);
+  }
+  const covered = new Set(pairs.map(t => t.m)).size;
+  const rises = new Set(pairs.map(t => t.k)).size;
+  $("#summary").textContent = pairs.length+" triples · "+covered+" rows · "+rises+" rises";
+}
+function draw() {
+  if (!side) return;
+  const canvas = $("canvas");
+  const box = canvas.getBoundingClientRect();
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(scale*box.width);
+  canvas.height = Math.round(scale*box.height);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale,scale);
+  function link(t,color,width) {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    for (const n of [t.p,t.q]) {
+      const rect = cells.get(n).getBoundingClientRect();
+      ctx.lineTo(rect.left-box.left+rect.width/2,rect.top-box.top+rect.height/2);
+    }
+    ctx.stroke();
+  }
+  const active = pairs[selected];
+  pairs.forEach(t => link(t,"#b7cbed",1.15));
+  pairs.filter(t => t.q===active.q).forEach(t => link(t,"#5081c9",1.85));
+  link(active,"#bd5200",3.2);
+}
+function choose(i) {
+  selected=(i+pairs.length)%pairs.length;
+  const t=pairs[selected];
+  all(".row").forEach((row,m) => pressed(row,m === t.m));
+  $("#terms").textContent = "("+fmt(t.p)+" + "+fmt(t.q)+") ÷ 2";
+  $("output").textContent = "= "+fmt(primes[t.m]);
+  if (side) {
+    cells.forEach((node,n) => node.classList.toggle("active",[t.p,t.q,primes[t.m]].includes(n)));
+    all(".rise").forEach((button,j) => pressed(button,j-6 === t.k));
+    $("#position").textContent = "Row "+(t.m+1)+" · Gap "+fmt(Math.abs(t.p-primes[t.m]));
+    draw();
+  } else {
+    pairs.forEach((pair,j) => {
+      pressed(pair.button,j===selected);
+      pair.button.classList.toggle("also",pair.m===t.m && j!==selected);
+    });
+    all(".left").forEach((node,k) => node.classList.toggle("active",t.i===k));
+    all(".top").forEach((node,k) => node.classList.toggle("active",t.j===k));
+    const count = pairs.filter(item => item.m === t.m).length;
+    $("#position").textContent = "Position "+(t.m+1)+" · "+count+(count>1?" pairs":" pair");
+  }
+}
+function loadExample() {
+  const id = location.hash.slice(1);
+  current = [...examples,...strips].find(e => e.id===id) || examples[0];
+  side = Boolean(current.widths);
+  pressed($("#averageTab"),!side);
+  pressed($("#sideTab"),side);
+  $("h1").textContent = side?"Triples through the line":current.id==="seven"?"Nine primes make thirteen":"Eight primes make thirteen";
+  $("#intro").textContent = side?
+    "Select a filled square or a row rise to trace three equally spaced primes. Dark blue lines share the right endpoint. Small dots mark composites.":
+    "Each cell averages the primes at its left and top. The large number gives its position on the original line. Select a cell to see the calculation.";
+  $("#example").replaceChildren();
+  for (const e of (side?strips:examples)) $("#example").add(new Option(e.label,e.id));
+  $("#example").value=current.id;
+  $("#averages").hidden = side;
+  $("#sides").hidden = !side;
+  $("#note").textContent = current.note;
+  $("#related").href = current.rises ? (current.id==="perfect"?"#second":"#perfect") : "#perfect";
+  $("#related").textContent = current.rises ? "Switch the fourth left prime" : "Trace thirteen different rises";
+  pairs=[];
+  if (side) sideColumns();
+  else matrix();
+  makeLine();
+  let start = pairs.findIndex(t => t.m === 6);
+  if (id==="fan") start = pairs.findIndex(t => t.k===-3 && t.h===654);
+  if (id==="run") start = pairs.findIndex(t => t.k===-4);
+  choose(Math.max(0,start));
+}
+$("#prev").onclick=() => choose(selected-1);
+$("#next").onclick=() => choose(selected+1);
+$("#example").onchange=e => { location.hash=e.target.value; };
+$("#averageTab").onclick=() => { if (side) location.hash=examples[current.layout ?? 0].id; };
+$("#sideTab").onclick=() => { if (!side) location.hash=({eight:"closest",five:"perfect",swap:"second"})[current.id] || "fan"; };
+window.addEventListener("hashchange",loadExample);
+window.addEventListener("resize",draw);
+loadExample();
+</script>
+</body>
+</html>

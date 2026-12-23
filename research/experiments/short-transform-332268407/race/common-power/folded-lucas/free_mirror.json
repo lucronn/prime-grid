@@ -1,0 +1,374 @@
+{
+  "prime_pairs": 103349,
+  "composites": [
+    {
+      "a": 3,
+      "b": 5,
+      "pairs": 225,
+      "ties": 29,
+      "correlation_sum": -2,
+      "best": 177,
+      "cap": "177"
+    },
+    {
+      "a": 3,
+      "b": 7,
+      "pairs": 441,
+      "ties": 41,
+      "correlation_sum": 0,
+      "best": 341,
+      "cap": "341"
+    },
+    {
+      "a": 3,
+      "b": 11,
+      "pairs": 1089,
+      "ties": 65,
+      "correlation_sum": -4,
+      "best": 837,
+      "cap": "837"
+    },
+    {
+      "a": 3,
+      "b": 13,
+      "pairs": 1521,
+      "ties": 77,
+      "correlation_sum": -2,
+      "best": 1161,
+      "cap": "1161"
+    },
+    {
+      "a": 3,
+      "b": 17,
+      "pairs": 2601,
+      "ties": 101,
+      "correlation_sum": -6,
+      "best": 1985,
+      "cap": "1985"
+    },
+    {
+      "a": 3,
+      "b": 19,
+      "pairs": 3249,
+      "ties": 113,
+      "correlation_sum": -4,
+      "best": 2469,
+      "cap": "2469"
+    },
+    {
+      "a": 3,
+      "b": 23,
+      "pairs": 4761,
+      "ties": 137,
+      "correlation_sum": -8,
+      "best": 3621,
+      "cap": "3621"
+    },
+    {
+      "a": 5,
+      "b": 7,
+      "pairs": 1225,
+      "ties": 69,
+      "correlation_sum": -2,
+      "best": 937,
+      "cap": "937"
+    },
+    {
+      "a": 5,
+      "b": 9,
+      "pairs": 2025,
+      "ties": 89,
+      "correlation_sum": -4,
+      "best": 1431,
+      "cap": "1545"
+    },
+    {
+      "a": 5,
+      "b": 11,
+      "pairs": 3025,
+      "ties": 109,
+      "correlation_sum": 2,
+      "best": 2297,
+      "cap": "2297"
+    },
+    {
+      "a": 5,
+      "b": 13,
+      "pairs": 4225,
+      "ties": 129,
+      "correlation_sum": 0,
+      "best": 3201,
+      "cap": "3201"
+    },
+    {
+      "a": 5,
+      "b": 17,
+      "pairs": 7225,
+      "ties": 169,
+      "correlation_sum": -4,
+      "best": 5465,
+      "cap": "5465"
+    },
+    {
+      "a": 5,
+      "b": 19,
+      "pairs": 9025,
+      "ties": 189,
+      "correlation_sum": -6,
+      "best": 6825,
+      "cap": "6825"
+    },
+    {
+      "a": 5,
+      "b": 21,
+      "pairs": 11025,
+      "ties": 209,
+      "correlation_sum": 0,
+      "best": 7437,
+      "cap": "8321"
+    },
+    {
+      "a": 5,
+      "b": 23,
+      "pairs": 13225,
+      "ties": 229,
+      "correlation_sum": -2,
+      "best": 9977,
+      "cap": "9977"
+    },
+    {
+      "a": 7,
+      "b": 9,
+      "pairs": 3969,
+      "ties": 125,
+      "correlation_sum": -2,
+      "best": 2799,
+      "cap": "3009"
+    },
+    {
+      "a": 7,
+      "b": 11,
+      "pairs": 5929,
+      "ties": 153,
+      "correlation_sum": 0,
+      "best": 4485,
+      "cap": "4485"
+    },
+    {
+      "a": 7,
+      "b": 13,
+      "pairs": 8281,
+      "ties": 181,
+      "correlation_sum": -6,
+      "best": 6265,
+      "cap": "6265"
+    },
+    {
+      "a": 7,
+      "b": 15,
+      "pairs": 11025,
+      "ties": 209,
+      "correlation_sum": 4,
+      "best": 7437,
+      "cap": "8325"
+    },
+    {
+      "a": 7,
+      "b": 17,
+      "pairs": 14161,
+      "ties": 237,
+      "correlation_sum": -2,
+      "best": 10681,
+      "cap": "10681"
+    },
+    {
+      "a": 7,
+      "b": 19,
+      "pairs": 17689,
+      "ties": 265,
+      "correlation_sum": 0,
+      "best": 13333,
+      "cap": "13333"
+    },
+    {
+      "a": 7,
+      "b": 23,
+      "pairs": 25921,
+      "ties": 321,
+      "correlation_sum": -4,
+      "best": 19525,
+      "cap": "19525"
+    },
+    {
+      "a": 9,
+      "b": 11,
+      "pairs": 9801,
+      "ties": 197,
+      "correlation_sum": -2,
+      "best": 6871,
+      "cap": "7401"
+    },
+    {
+      "a": 9,
+      "b": 13,
+      "pairs": 13689,
+      "ties": 233,
+      "correlation_sum": -4,
+      "best": 9615,
+      "cap": "10329"
+    },
+    {
+      "a": 9,
+      "b": 17,
+      "pairs": 23409,
+      "ties": 305,
+      "correlation_sum": -8,
+      "best": 16399,
+      "cap": "17649"
+    },
+    {
+      "a": 9,
+      "b": 19,
+      "pairs": 29241,
+      "ties": 341,
+      "correlation_sum": 6,
+      "best": 20463,
+      "cap": "22025"
+    },
+    {
+      "a": 9,
+      "b": 23,
+      "pairs": 42849,
+      "ties": 413,
+      "correlation_sum": 2,
+      "best": 29927,
+      "cap": "32241"
+    },
+    {
+      "a": 11,
+      "b": 13,
+      "pairs": 20449,
+      "ties": 285,
+      "correlation_sum": -2,
+      "best": 15409,
+      "cap": "15409"
+    },
+    {
+      "a": 11,
+      "b": 15,
+      "pairs": 27225,
+      "ties": 329,
+      "correlation_sum": 0,
+      "best": 18309,
+      "cap": "20501"
+    },
+    {
+      "a": 11,
+      "b": 17,
+      "pairs": 34969,
+      "ties": 373,
+      "correlation_sum": 2,
+      "best": 26321,
+      "cap": "26321"
+    },
+    {
+      "a": 11,
+      "b": 19,
+      "pairs": 43681,
+      "ties": 417,
+      "correlation_sum": -4,
+      "best": 32869,
+      "cap": "32869"
+    },
+    {
+      "a": 11,
+      "b": 21,
+      "pairs": 53361,
+      "ties": 461,
+      "correlation_sum": -10,
+      "best": 35813,
+      "cap": "40161"
+    },
+    {
+      "a": 11,
+      "b": 23,
+      "pairs": 64009,
+      "ties": 505,
+      "correlation_sum": 8,
+      "best": 48149,
+      "cap": "48149"
+    },
+    {
+      "a": 13,
+      "b": 15,
+      "pairs": 38025,
+      "ties": 389,
+      "correlation_sum": -2,
+      "best": 25649,
+      "cap": "28617"
+    },
+    {
+      "a": 13,
+      "b": 17,
+      "pairs": 48841,
+      "ties": 441,
+      "correlation_sum": -4,
+      "best": 36745,
+      "cap": "36745"
+    },
+    {
+      "a": 13,
+      "b": 19,
+      "pairs": 61009,
+      "ties": 493,
+      "correlation_sum": -6,
+      "best": 45889,
+      "cap": "45889"
+    },
+    {
+      "a": 13,
+      "b": 21,
+      "pairs": 74529,
+      "ties": 545,
+      "correlation_sum": 0,
+      "best": 50069,
+      "cap": "56033"
+    },
+    {
+      "a": 13,
+      "b": 23,
+      "pairs": 89401,
+      "ties": 597,
+      "correlation_sum": -2,
+      "best": 67201,
+      "cap": "67201"
+    }
+  ],
+  "adjacent": [
+    {
+      "n": 22663,
+      "units": 22360,
+      "best": 16448,
+      "matched_opposites": 10536
+    },
+    {
+      "n": 52447,
+      "units": 51976,
+      "best": 37992,
+      "matched_opposites": 24008
+    },
+    {
+      "n": 61279,
+      "units": 60784,
+      "best": 45212,
+      "matched_opposites": 29640
+    },
+    {
+      "n": 123679,
+      "units": 122976,
+      "best": 93252,
+      "matched_opposites": 63528
+    }
+  ],
+  "composite_pairs": 826350
+}

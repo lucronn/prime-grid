@@ -1,0 +1,27 @@
+{
+  "k": 83048208,
+  "length": 134217728,
+  "digits": [
+    100000015,
+    100000050
+  ],
+  "cutoff": 1048576,
+  "trial_primes": 82025,
+  "split_primes": 20450,
+  "progressions": 81800,
+  "survivors": 15205247,
+  "first": 3,
+  "last": 134217725,
+  "sha256": "e9f7431338625640dd4b9cbf75425faeea9757ebfb648bead1af3c9c22db8854",
+  "model": {
+    "inverse_survival": 24.692296376,
+    "median_tests_range": [
+      6463678,
+      6463681
+    ],
+    "seconds_each": 4.878954,
+    "doublings_each": 166096416,
+    "products_in_long_chain": 664385664,
+    "required_products_per_second": 136173802
+  }
+}

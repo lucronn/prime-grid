@@ -1,0 +1,22 @@
+{
+  "effort.json": {
+    "source": "https://www.mersenne.org/report_exponent_simple/?exp_lo=340125937&exp_hi=340125937&faclim=1&json=1",
+    "sha256": "19fcf970ca2525c7f2c9b4295adb682e01846f343a3c9e0ef3fbdc259a11e555",
+    "utc": "2026-12-16T09:37:37+00:00"
+  },
+  "prp.csv": {
+    "source": "https://www.mersenne.org/report_prp/?exp_lo=340125937&exp_hi=340125937&txt=2",
+    "sha256": "09ac147e29263f7611f02fbfe6cb13f37237827713280f8d90afacf11f3c22a3",
+    "utc": "2026-12-16T09:37:37+00:00"
+  },
+  "factors.html": {
+    "source": "https://www.mersenne.org/report_factors/?exp_lo=340125937&exp_hi=340125937&txt=1&dispdate=1",
+    "sha256": "87bf041bab6d433b7152f4c02d60b7c5af5f2b4abd24e4066a2945bcf2dfaac7",
+    "utc": "2026-12-16T09:37:38+00:00"
+  },
+  "history.html": {
+    "source": "https://www.mersenne.org/M340125937",
+    "sha256": "aac1153fb289c9a2fb4a11c70d72ed064857424062cca1ac3c4dc6d778d830b7",
+    "utc": "2026-12-16T09:37:38+00:00"
+  }
+}

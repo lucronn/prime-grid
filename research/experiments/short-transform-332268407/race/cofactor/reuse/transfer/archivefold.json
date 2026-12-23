@@ -1,0 +1,52 @@
+{
+  "proofs": [
+    {
+      "p": 1279,
+      "checksum": "f20fe6d7a88ea78e9435da5aafba28e19c82044fa2b65a02fc106e4aee751ee0",
+      "records": 2,
+      "projection": null,
+      "first_challenge": 5434038187990072830,
+      "c_squared_mod_p": 343,
+      "depth_floor": 505,
+      "midpoint_split_bits": 640
+    },
+    {
+      "p": 1283,
+      "checksum": "05a07c9d1b1c3462399500ed0e10f8ef96b2a597ddfbb7ae1253b790e6a7f9ba",
+      "records": 2,
+      "projection": null,
+      "first_challenge": 13537096366660705988,
+      "c_squared_mod_p": 225,
+      "depth_floor": 504,
+      "midpoint_split_bits": 641
+    },
+    {
+      "p": 2203,
+      "checksum": "43fbaa87d58ee353d16c0c8d4ad950960ae384b2c3f05b392a8a8212fdfbac6b",
+      "records": 8,
+      "projection": null,
+      "first_challenge": 722843992105530830,
+      "c_squared_mod_p": 89,
+      "depth_floor": 972,
+      "midpoint_split_bits": 1101
+    },
+    {
+      "p": 786433,
+      "checksum": "2d638a77c39017275df81a4573c72f4585726323f8f585ec966539c7f4cebc3f",
+      "records": 11,
+      "projection": 224919839,
+      "first_challenge": 8404570479434078080,
+      "c_squared_mod_p": 657301,
+      "depth_floor": 393071,
+      "midpoint_split_bits": 393217
+    }
+  ],
+  "layouts": {
+    "distinct": 2661,
+    "single_only": 1780,
+    "double_only": 359,
+    "both": 5,
+    "neither": 517
+  },
+  "signed_controls": 720
+}

@@ -1,0 +1,26 @@
+{
+  "shoup": {
+    "mixed_ms": 6.003724500000001,
+    "plain_ms": 6.139456166666666,
+    "mixed_median_ms": 6.0290075000000005,
+    "plain_median_ms": 6.1419,
+    "average_ms": 6.094445399004875,
+    "full_days": 23.460110691677027
+  },
+  "paired": {
+    "mixed_ms": 5.728327666666667,
+    "plain_ms": 5.856668833333334,
+    "mixed_median_ms": 5.7262255,
+    "plain_median_ms": 5.834964,
+    "average_ms": 5.814108872374015,
+    "full_days": 22.380976247917122
+  },
+  "relaxed": {
+    "mixed_ms": 5.754660666666666,
+    "plain_ms": 5.8930533333333335,
+    "mixed_median_ms": 5.763977,
+    "plain_median_ms": 5.8875845,
+    "average_ms": 5.847160135980007,
+    "full_days": 22.508204609471235
+  }
+}

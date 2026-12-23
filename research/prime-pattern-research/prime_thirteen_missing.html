@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven primes reveal thirteen · Missing primes</title>
+<style>
+:root{--ink:#132e46;--muted:#455f73;--ice:#f4f8fb;--mint:#bbe6de;--violet:#584497;--gold:#ffce64;--line:#bacddb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--ice);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:28px 30px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,30px);letter-spacing:-.035em;line-height:1.18}
+a{color:#00695a;text-underline-offset:3px}
+p{max-width:78ch}
+header,nav,.key,footer,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer,.line{justify-content:space-between}
+header a{font-size:14px}
+.lead{margin-top:9px;color:var(--muted)}
+button{cursor:pointer;font:inherit;color:inherit;font-size:14px;font-weight:620;padding:9px 13px;background:white;border:1px solid #a5bacb;border-radius:6px}
+button:hover{border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid #1763c0;outline-offset:2px;z-index:2}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav{margin:21px 0 18px;gap:5px}
+.layout{display:grid;grid-template-columns:minmax(0,550px) minmax(355px,1fr);gap:clamp(25px,5vw,62px);align-items:start}
+#grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.axis,.tile,.self{display:grid;place-items:center;aspect-ratio:1;min-width:0;width:100%;border-radius:12%}
+.axis{padding:0;font-size:14px}
+.axis:hover,.axis.tracking{color:var(--ink);background:var(--gold);border-color:#b68b29}
+.self:before{content:"";width:45%;border-top:2px solid #afc2d0;transform:rotate(-45deg)}
+.tile{position:relative;background:#e0eaf0}
+.yes{background:var(--mint);color:#006357}
+.no{background:var(--violet);color:white}
+.yes:before,.no:before{content:"";width:42%;aspect-ratio:1;border:2px solid currentColor;border-radius:50%;box-sizing:border-box}
+.no:before{width:25%;border:0;border-radius:1px;background:currentColor}
+.inferred{background:transparent;color:var(--violet);border:1px dashed #a7bccc}
+.yes.inferred{color:#006357}
+.tile.tracking{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tile.witness{background:var(--gold);color:var(--ink)}
+.key{gap:8px 15px;font-size:14px;color:var(--muted);margin-top:14px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:21px}
+aside{padding-top:3px}
+#explain{margin:10px 0 16px}
+#status,.note,#readout,.key,footer{color:var(--muted)}
+#status{font-size:15px;margin:0 0 8px;font-weight:550}
+#readout{font-size:14px;min-height:3em;margin-top:9px}
+#examples{border-block:1px solid var(--line);padding:16px 0;margin:18px 0}
+.ribbon{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin:6px 0 9px}
+.ribbon span{font-size:14px;text-align:center;font-weight:650;padding:6px 0;border-radius:3px;background:var(--ink);color:#fff}
+.ribbon .absent{color:#61788e;background:#e0eaf0}
+.ribbon .change{background:var(--gold);color:var(--ink)}
+.line{font-size:14px;font-weight:650}
+.note{font-size:14px;margin:9px 0 0}
+#next{margin-top:12px}
+#revealed{font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:13px;margin-top:15px;font-size:14px}
+footer p{max-width:70ch}
+[hidden]{display:none!important}
+@media(max-width:825px){
+  main{max-width:600px;padding:19px 15px}
+  .layout{display:flex;flex-direction:column;gap:10px}
+  figure,aside{width:100%}
+  nav{margin:15px 0 12px}
+  button{font-size:13px;padding:8px 10px}
+  #readout{min-height:auto}
+  #grid{gap:2px}
+  .lead{font-size:15px}
+  .key{font-size:13px;gap:6px 10px}
+  .key i{width:18px}
+}
+@media(max-width:430px){
+  main{padding:16px 10px}
+  .axis{font-size:11px}
+  .yes:before{border-width:1.5px}
+  .ribbon span{font-size:12px}
+  .ribbon{gap:2px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Seven primes reveal thirteen</h1><a href="prime_thirteen_residues.html">Original line</a></header>
+  <p class="lead">Hide a prime by selecting its number along either edge. Can the remaining square comparisons put every visible prime back in place and recover all 156 answers?</p>
+  <nav aria-label="Examples">
+    <button data-case="seven">Seven visible</button>
+    <button data-case="twins">Add 6</button>
+    <button data-case="break">Add 6 and 3</button>
+    <button data-case="closest">Closest six</button>
+    <button data-case="gap">Hide 2 and 12</button>
+    <button data-case="all">All thirteen</button>
+  </nav>
+  <div class="layout">
+    <figure>
+      <div id="grid" role="group" aria-label="Toggle a name on either axis"></div>
+      <figcaption>
+        <div class="key">
+          <span><i class="tile yes"></i>Square</span>
+          <span><i class="tile no"></i>Nonsquare</span>
+          <span id="missingKey"><i class="tile"></i>Hidden</span>
+          <span id="inferredKey" hidden><i class="tile inferred"></i>Recovered</span>
+          <span id="goldKey" hidden><i class="tile witness"></i>Breaks the tie</span>
+        </div>
+        <p id="readout">Each cell asks whether the column prime is a square modulo the row prime.</p>
+      </figcaption>
+    </figure>
+    <aside>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="status"></p>
+        <h2 id="headline"></h2>
+        <p id="explain"></p>
+      </div>
+      <button id="reveal">Recover hidden answers</button>
+      <section id="examples">
+        <p class="line">Original placement</p>
+        <div id="source" class="ribbon"></div>
+        <div id="other">
+          <p class="line" id="otherLabel">Another possible placement</p>
+          <div id="target" class="ribbon"></div>
+        </div>
+        <p id="why" class="note"></p>
+      </section>
+      <p id="revealed">Of the 1,716 ways to keep seven primes on this line, 37 give a unique result. No six do.</p>
+      <button id="next">Try another seven</button>
+      <p class="note" id="position"></p>
+    </aside>
+  </div>
+  <footer>
+    <p>The solver sees anonymous names and their answers. It tries all 512 possible patterns of a 13-prime progression and counts reversals once.</p>
+    <a href="prime_thirteen_missing.md">Proof and full census</a>
+    <a href="prime_thirteen_distance.html">Errors and shifts</a>
+    <a href="prime_thirteen_copies.html">Spot the composite</a>
+  </footer>
+</main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US');
+const names = Array.from({length:13}, (_,i) => i);
+const primes = names.map(i => 14933623 + 30030*i);
+const examples = {seven:5211,twins:5243,break:5247,closest:1+2+32+128+512+4096,gap:8191-2-2048,all:8191};
+const successful = [4279, 4399, 4503, 4519, 4663, 4695, 4775, 4835, 5211, 5263, 5319, 5331, 5391, 5451, 5511, 5655, 5703, 6311, 6325, 6439, 6443, 6471, 6501, 6563, 6709, 6739, 6741, 6981, 7221, 7269, 7437, 7473, 7497, 7561, 7699, 7701, 7777];
+const cells = names.map(() => []);
+const axes = names.map(() => []);
+const readout = 'Each cell asks whether the column prime is a square modulo the row prime.';
+
+// The nine bits are the independent square signs and step parameters in the proof.
+function table(bits) {
+  const [a,t,b,c,v2,v3,v5,v7,v11] = names.map(k => bits >> k & 1);
+  return names.map(i => {
+    const step = c + t*(i*a + i*(i+1)/2);
+    const two = v2 + b*i + t*i*(i-1)/2;
+    const three = v3 + i*t;
+    const gaps = [0,0,two,three,0,v5,two+three,v7+i*t,two,0,two+v5,v11+i*t,three];
+    return names.map(j => i === j ? 0 : (step + (j<i ? a+i*t : 0) + gaps[Math.abs(j-i)]) % 2);
+  });
+}
+const tables = Array.from({length:512}, (_,n) => table(n));
+function bit(q,p) {
+  let value = 1;
+  // Every product here is below 2^48.
+  for (let k = Math.floor(p/2); k; k >>= 1) {
+    if (k & 1) value = value*q % p;
+    q = q*q % p;
+  }
+  return Number(value !== 1);
+}
+const original = primes.map(p => primes.map(q => p === q ? 0 : bit(q,p)));
+const sourceIndex = tables.findIndex(t => t.every((row,i) => row.every((v,j) => v === original[i][j])));
+const fixed = tables.filter(t => t.every((row,i) => row.every((v,j) => v === t[12-i][12-j]))).length;
+const pair = (t,i,j) => t[i][j]*2 + t[j][i];
+const masks = names.map(i => names.map(j => {
+  const values = [0n,0n,0n,0n];
+  tables.forEach((t,c) => { values[pair(t,i,j)] |= 1n << BigInt(c); });
+  return values;
+}));
+
+// Intersect the possible table sets for each successive pair of assigned names.
+function solve(kept) {
+  if (!kept.length) return {placements:1, count:(512+fixed)/2};
+  if (kept.length === 1) return {placements:7, count:(13*512+fixed)/2};
+  const choices = kept.map(i => kept.map(j => pair(original,i,j)));
+  let placements = 0, count = 0, rival, firstTable, best = Infinity;
+  const image = [];
+  function place(depth, open, codes, moved) {
+    if (depth === kept.length) {
+      if (placements === 0) firstTable = tables[(codes & -codes).toString(2).length-1];
+      placements++;
+      for (let set = codes; set; set &= set-1n) count++;
+      // Prefer a second placement, then the one moving the fewest names.
+      const score = moved || 14;
+      if (score < best && (moved || codes & (codes-1n))) {
+        const same = 1n << BigInt(sourceIndex);
+        const options = moved ? codes : codes ^ same;
+        const code = options & same ? sourceIndex : (options & -options).toString(2).length-1;
+        rival = {image:image.slice(), code};
+        best = score;
+      }
+      return;
+    }
+    let slots = depth === 1 ? open & (8191 << image[0]) : open;
+    while (slots) {
+      const slot = slots & -slots;
+      slots ^= slot;
+      const j = 31 - Math.clz32(slot);
+      let next = codes;
+      for (let h = 0; h < depth && next; h++)
+        next &= masks[image[h]][j][choices[h][depth]];
+      if (!next) continue;
+      image[depth] = j;
+      place(depth+1, open ^ slot, next, moved + Number(j !== kept[depth]));
+    }
+  }
+  place(0,8191,(1n << 512n)-1n,0);
+  return {placements,count,rival,completion:count === 1 ? firstTable : null};
+}
+
+let visible = examples.seven, recovered = false, result;
+let browse = successful.indexOf(visible);
+const has = i => Boolean(visible & (1 << i));
+function focusRow(i,j) {
+  names.forEach(r => {
+    axes[r].forEach(b => b.classList.toggle('tracking', r === i || r === j));
+    names.forEach(c => cells[r][c].classList.toggle('tracking', r === i || c === j));
+  });
+  let message = readout;
+  if (i === j && i >= 0) message = 'Prime ' + (i+1) + ' is ' + fmt(primes[i]) + '. Select its number to ' + (has(i) ? 'hide' : 'show') + ' its row and column.';
+  if (i !== j) {
+    const known = has(i) && has(j);
+    message = 'Row ' + (i+1) + ', column ' + (j+1) + ' · ';
+    if (known || recovered) {
+      message += fmt(primes[j]) + (original[i][j] ? ' is a nonsquare' : ' is a square') + ' modulo ' + fmt(primes[i]) + '.';
+    } else message += 'This comparison is hidden.';
+  }
+  get('readout').textContent = message;
+}
+for (let i = -1; i < 13; i++) {
+  for (let j = -1; j < 13; j++) {
+    const axis = (i === -1) !== (j === -1);
+    const el = document.createElement(axis ? 'button' : 'span');
+    if (axis) {
+      const k = Math.max(i,j);
+      axes[k].push(el);
+      el.className = 'axis';
+      el.textContent = k+1;
+      el.onclick = () => choose(visible ^ (1 << k));
+      el.onfocus = el.onpointerenter = () => focusRow(k,k);
+      el.onblur = () => focusRow(-1,-1);
+    } else if (i >= 0) {
+      cells[i][j] = el;
+      el.onpointerenter = () => focusRow(i,j);
+    }
+    get('grid').append(el);
+  }
+}
+get('grid').onpointerleave = () => focusRow(-1,-1);
+
+function ribbon(id, kept, positions) {
+  const row = names.map(i => {
+    const slot = document.createElement('span');
+    const index = positions.indexOf(i);
+    slot.textContent = index === -1 ? '·' : kept[index]+1;
+    if (index === -1) slot.className = 'absent';
+    if (index !== -1 && i !== kept[index]) slot.className = 'change';
+    return slot;
+  });
+  get(id).replaceChildren(...row);
+}
+function paint() {
+  const witness = visible === examples.break;
+  names.forEach(i => {
+    axes[i].forEach((b,axis) => {
+      b.setAttribute('aria-pressed',has(i));
+      b.setAttribute('aria-label',(axis ? 'Row ' : 'Column ') + (i+1) + ', toggle prime ' + fmt(primes[i]));
+    });
+    names.forEach(j => {
+      const cell = cells[i][j];
+      if (i === j) {
+        cell.className = 'self';
+        return;
+      }
+      const known = has(i) && has(j);
+      cell.className = 'tile';
+      if (known || recovered) {
+        const answer = known ? original[i][j] : result.completion[i][j];
+        cell.classList.add(answer ? 'no' : 'yes');
+        if (!known) cell.classList.add('inferred');
+      }
+      if (witness && ((i === 2 && j === 5) || (i === 5 && j === 2))) cell.classList.add('witness');
+    });
+  });
+  get('missingKey').hidden = recovered || visible === 8191;
+  get('inferredKey').hidden = !recovered;
+  get('goldKey').hidden = !witness;
+  get('reveal').hidden = result.count !== 1 || visible === 8191;
+  get('reveal').textContent = recovered ? 'Return to visible answers' : 'Recover hidden answers';
+  focusRow(-1,-1);
+}
+
+function choose(mask) {
+  visible = mask;
+  recovered = false;
+  const kept = names.filter(has);
+  const n = kept.length;
+  result = solve(kept);
+  const {placements,count,rival} = result;
+  paint();
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed',examples[b.dataset.case] === mask));
+  get('status').textContent = n + ' visible primes · ' + n*(n-1) + ' of 156 answers shown';
+  get('headline').textContent = count === 1 ? 'One complete reconstruction' : fmt(count) + ' possible reconstructions';
+  const action = {
+    seven:'These seven names fix every position they occupy and all 114 hidden answers. Add prime 6 to see where a new name can fit.',
+    twins:'The first seven still fit exactly. The new name can go in slot 6 or slot 12. Only primes 3, 9 and 10 can tell those slots apart.',
+    break:'Primes 3 and 6 give nonsquares in both directions, marked in gold. With 12 both would be squares. That places 6 uniquely.',
+    closest:'The best six still allow two placements and two patterns for each. Swap 2 and 10 and all 30 visible answers stay the same.',
+    gap:'All eleven names have fixed positions. The two pairs eleven steps apart both lost an endpoint. Their four directed answers can all flip together.',
+    all:'The 13 names have a unique order up to reversal. Try hiding any one of the eleven interior primes.'
+  };
+  const preset = Object.keys(examples).find(key => examples[key] === mask);
+  let message = 'The visible names fit ' + fmt(placements) + ' placements. Each compatible full table counts separately.';
+  if (count === 1) message = 'The visible names have one placement up to reversal. All ' + (156-n*(n-1)) + ' hidden answers follow.';
+  else if (placements === 1) message = 'The visible names have one placement. More than one full table agrees with these answers.';
+  if (n < 2) message = 'There are no comparisons to read. Show at least two primes to compare them.';
+  get('explain').textContent = action[preset] || message;
+  ribbon('source',kept,kept);
+  get('other').hidden = !rival || placements === 1;
+  if (rival) ribbon('target',kept,rival.image);
+  let why = 'Dots mark hidden primes. The numbers label the visible primes so you can track their positions.';
+  if (rival && placements > 1) why = 'Gold marks names that can move without changing a single visible comparison.';
+  if (rival && placements === 1) {
+    const differences = names.flatMap(i => names.filter(j => original[i][j] !== tables[rival.code][i][j] && i < j)
+      .map(j => (i+1) + ' and ' + (j+1)));
+    why = 'One rival table changes the pairs ' + differences.join(', ') + '.';
+  }
+  get('why').textContent = why;
+  const index = successful.indexOf(mask);
+  if (index >= 0) browse = index;
+  get('position').textContent = index >= 0 ? 'Showing set ' + (index+1) + ' of 37' : '';
+}
+get('reveal').onclick = () => {
+  recovered = !recovered;
+  paint();
+  const n = names.filter(has).length;
+  get('status').textContent = recovered ? 'All 156 answers shown · dashed cells inferred' :
+    n + ' visible primes · ' + n*(n-1) + ' of 156 answers shown';
+};
+get('next').onclick = () => choose(successful[(browse+1) % successful.length]);
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => choose(examples[b.dataset.case]));
+choose(examples.seven);
+</script>
+</body>
+</html>

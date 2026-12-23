@@ -1,0 +1,421 @@
+{
+  "controls": [
+    {
+      "p": 5,
+      "factors": 1,
+      "local_products": 25,
+      "direct_half_matches": 25,
+      "p_divides_base": [
+        [
+          4,
+          5,
+          0
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 7,
+      "factors": 1,
+      "local_products": 27,
+      "direct_half_matches": 27,
+      "p_divides_base": [
+        [
+          3,
+          7,
+          6
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 11,
+      "factors": 2,
+      "local_products": 29,
+      "direct_half_matches": 1,
+      "p_divides_base": [
+        [
+          10,
+          11,
+          7
+        ]
+      ],
+      "composite_matches": [
+        [
+          23,
+          8388607,
+          1
+        ]
+      ]
+    },
+    {
+      "p": 13,
+      "factors": 1,
+      "local_products": 29,
+      "direct_half_matches": 29,
+      "p_divides_base": [
+        [
+          12,
+          13,
+          1
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 17,
+      "factors": 1,
+      "local_products": 30,
+      "direct_half_matches": 30,
+      "p_divides_base": [
+        [
+          8,
+          17,
+          9
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 19,
+      "factors": 1,
+      "local_products": 30,
+      "direct_half_matches": 30,
+      "p_divides_base": [
+        [
+          18,
+          57,
+          15
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 23,
+      "factors": 2,
+      "local_products": 30,
+      "direct_half_matches": 0,
+      "p_divides_base": [
+        [
+          11,
+          2047,
+          18
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 29,
+      "factors": 3,
+      "local_products": 30,
+      "direct_half_matches": 0,
+      "p_divides_base": [
+        [
+          28,
+          3277,
+          19
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 31,
+      "factors": 1,
+      "local_products": 30,
+      "direct_half_matches": 30,
+      "p_divides_base": [
+        [
+          5,
+          31,
+          11
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 37,
+      "factors": 2,
+      "local_products": 31,
+      "direct_half_matches": 0,
+      "p_divides_base": [],
+      "composite_matches": []
+    },
+    {
+      "p": 41,
+      "factors": 2,
+      "local_products": 31,
+      "direct_half_matches": 0,
+      "p_divides_base": [
+        [
+          20,
+          205,
+          23
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 43,
+      "factors": 3,
+      "local_products": 31,
+      "direct_half_matches": 0,
+      "p_divides_base": [
+        [
+          14,
+          43,
+          2
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 61,
+      "factors": 1,
+      "local_products": 31,
+      "direct_half_matches": 31,
+      "p_divides_base": [],
+      "composite_matches": []
+    },
+    {
+      "p": 89,
+      "factors": 1,
+      "local_products": 31,
+      "direct_half_matches": 31,
+      "p_divides_base": [
+        [
+          11,
+          2047,
+          61
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 107,
+      "factors": 1,
+      "local_products": 31,
+      "direct_half_matches": 31,
+      "p_divides_base": [],
+      "composite_matches": []
+    },
+    {
+      "p": 127,
+      "factors": 1,
+      "local_products": 31,
+      "direct_half_matches": 31,
+      "p_divides_base": [
+        [
+          7,
+          127,
+          46
+        ]
+      ],
+      "composite_matches": []
+    },
+    {
+      "p": 521,
+      "factors": 1,
+      "local_products": 31,
+      "direct_half_matches": 31,
+      "p_divides_base": [],
+      "composite_matches": []
+    }
+  ],
+  "target_columns": [
+    "d",
+    "base",
+    "phase",
+    "sign",
+    "half"
+  ],
+  "targets": {
+    "332268407": [
+      [
+        2,
+        3,
+        325639161,
+        -1,
+        328953784
+      ],
+      [
+        3,
+        7,
+        194565300,
+        1,
+        97282650
+      ],
+      [
+        4,
+        5,
+        259311005,
+        -1,
+        295789706
+      ],
+      [
+        5,
+        31,
+        122557019,
+        1,
+        227412713
+      ],
+      [
+        7,
+        127,
+        85217831,
+        1,
+        208743119
+      ],
+      [
+        8,
+        17,
+        12679617,
+        1,
+        172474012
+      ],
+      [
+        9,
+        73,
+        249085071,
+        1,
+        290676739
+      ],
+      [
+        10,
+        11,
+        182318542,
+        1,
+        91159271
+      ],
+      [
+        12,
+        13,
+        215714361,
+        -1,
+        273991384
+      ],
+      [
+        14,
+        43,
+        245361163,
+        -1,
+        288814785
+      ],
+      [
+        24,
+        241,
+        215816741,
+        1,
+        274042574
+      ]
+    ],
+    "337223773": [
+      [
+        2,
+        3,
+        131592750,
+        -1,
+        65796375
+      ],
+      [
+        3,
+        7,
+        223121928,
+        -1,
+        111560964
+      ],
+      [
+        4,
+        5,
+        71837304,
+        1,
+        35918652
+      ],
+      [
+        5,
+        31,
+        113961595,
+        -1,
+        225592684
+      ],
+      [
+        7,
+        127,
+        284011137,
+        -1,
+        310617455
+      ],
+      [
+        8,
+        17,
+        300845507,
+        -1,
+        319034640
+      ],
+      [
+        9,
+        73,
+        29337702,
+        1,
+        14668851
+      ],
+      [
+        10,
+        11,
+        4485095,
+        1,
+        170854434
+      ],
+      [
+        12,
+        13,
+        265139434,
+        1,
+        132569717
+      ],
+      [
+        14,
+        43,
+        221090527,
+        -1,
+        279157150
+      ],
+      [
+        24,
+        241,
+        6343120,
+        1,
+        3171560
+      ]
+    ]
+  },
+  "exceptional_indices": {
+    "checked": 109,
+    "nonunits": [
+      [
+        5,
+        5,
+        31
+      ],
+      [
+        5,
+        155,
+        31
+      ],
+      [
+        7,
+        7,
+        127
+      ],
+      [
+        11,
+        11,
+        2047
+      ],
+      [
+        11,
+        253,
+        23
+      ]
+    ]
+  }
+}

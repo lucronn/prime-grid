@@ -1,0 +1,37 @@
+{
+  "source_records": 317147,
+  "projected": 229219,
+  "projected_indices": 229006,
+  "projected_sha256": "cd40d34869fe6f5eb34c8ecb357bbc1c2045b59106821ae9ef204a169137f1e0",
+  "before": 12082520,
+  "before_sha256": "ac3fd29d51b07d52de8f19372c1719f34255d67aa6d9eb305299c972aaec574e",
+  "factor_records": 20826,
+  "certificate_sha256": "25464b993d66d39674077f095753356c7233c9af160641df2d8fd90b82d56599",
+  "eliminated": 20815,
+  "after": 12061705,
+  "after_sha256": "215b2346e68e9dc2acdae4f7fadb98866d11093c98c51c98ef790d96492158a3",
+  "examples": [
+    [
+      1162,
+      205662433
+    ],
+    [
+      12828,
+      160764493
+    ],
+    [
+      14970,
+      158312941
+    ],
+    [
+      20834,
+      158643703
+    ]
+  ],
+  "seconds": {
+    "transfer": 0.4090377499960596,
+    "original_bitmap": 3.956429792000563,
+    "apply": 0.07200324999575969,
+    "independent_checks": 0.9935095000109868
+  }
+}

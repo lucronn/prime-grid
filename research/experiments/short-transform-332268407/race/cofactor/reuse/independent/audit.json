@@ -1,0 +1,191 @@
+{
+  "sources": {
+    "http://www.prothsearch.com/fermat.html": "6b67e6261fa0754fa5970c19f0ff322c89e961db522c2e4bde8d1f23b1d63ef6",
+    "http://www.prothsearch.com/GFN03.html": "4cea6674fe97841d3f00377c95b882fa77296c0da0f04543d4725a2d95fbf30c",
+    "http://www.prothsearch.com/GFN05.html": "05e2e48ada71f283e1c59094cf1b47b268255b5980e929552e2fe3b6c7dcfea3",
+    "http://www.prothsearch.com/GFN06.html": "9aea203e0548d3a56a10f7803b545f6693739cb9eb1f14df719bf41ff8b0deb0",
+    "http://www.prothsearch.com/GFN07.html": "7738979fba71f85722f4ba2155b5dd883aa74f70fe5c997f486abbd2ca2c715a",
+    "http://www.prothsearch.com/GFN10.html": "4cd4ba4a92747cf8c482839518d09a87c115b3b29a4123acdf735f38382d18d8",
+    "http://www.prothsearch.com/GFN11.html": "ad5d6e063ee6f1b6048250beb57045e1a5e1316d8d61e35f2f91dd25e3dab995",
+    "http://www.prothsearch.com/GFN12.html": "606df961431e0552c901b031be36f392fe131e70b30a414a194beddac19f600b",
+    "http://www.prothsearch.com/Fermat-cofactor-study.html": "198741fccf940032bfc6ca3c471195ccef1b623d32162ed73709a105d65b968f",
+    "http://www.prothsearch.com/Results.txt": "c944ca3abf8af1086a4fe0e4da553c9da853bf4ca1e8ba988b19088450c1387b",
+    "http://www.primenumbers.net/prptop/prptop.php": "518a7e6a1700d5473efedd07d3c0384e0db84b465d368b64bfd97d1e03789fbb"
+  },
+  "cofactor_tables": [
+    {
+      "base": 2,
+      "eligible_from": 29,
+      "marked": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "eligible_marked": [
+        29,
+        30
+      ]
+    },
+    {
+      "base": 3,
+      "eligible_from": 28,
+      "marked": [
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        19,
+        21,
+        22
+      ],
+      "eligible_marked": []
+    },
+    {
+      "base": 5,
+      "eligible_from": 28,
+      "marked": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23
+      ],
+      "eligible_marked": []
+    },
+    {
+      "base": 6,
+      "eligible_from": 27,
+      "marked": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "eligible_marked": []
+    },
+    {
+      "base": 7,
+      "eligible_from": 27,
+      "marked": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "eligible_marked": []
+    },
+    {
+      "base": 10,
+      "eligible_from": 27,
+      "marked": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22
+      ],
+      "eligible_marked": []
+    },
+    {
+      "base": 11,
+      "eligible_from": 27,
+      "marked": [
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        19,
+        21,
+        22
+      ],
+      "eligible_marked": []
+    },
+    {
+      "base": 12,
+      "eligible_from": 27,
+      "marked": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "eligible_marked": []
+    }
+  ],
+  "fermat_factors": [
+    {
+      "m": 31,
+      "divisor": 46931635677864055013377,
+      "cofactor_digits": 646456971
+    },
+    {
+      "m": 32,
+      "divisor": 25409026523137,
+      "cofactor_digits": 1292913974
+    }
+  ],
+  "study_upper_index": 30,
+  "extra_factor_rows": 21,
+  "minimum_extra_factor_index": 390700,
+  "largest_listed_prp_digits": 8177207
+}

@@ -1,0 +1,112 @@
+{
+  "small": {
+    "inputs": 34,
+    "components": 98,
+    "prime_seeds": [
+      1,
+      25,
+      139,
+      157
+    ],
+    "nontrivial_local": 30,
+    "seed_7": [
+      {
+        "q": 73,
+        "multiplicity": 1,
+        "exponents": [
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "q": 102433,
+        "multiplicity": 1,
+        "exponents": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "q": 12838201,
+        "multiplicity": 1,
+        "exponents": [
+          2,
+          3,
+          1
+        ]
+      }
+    ],
+    "octic": [
+      {
+        "seed": 1,
+        "factors": [
+          {
+            "q": 3169,
+            "multiplicity": 1,
+            "exponents": [
+              6,
+              0,
+              0
+            ]
+          },
+          {
+            "q": 252527585116897,
+            "multiplicity": 1,
+            "exponents": [
+              2,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 7,
+        "factors": [
+          {
+            "q": 10406889744555808548652177,
+            "multiplicity": 1,
+            "exponents": [
+              6,
+              3,
+              1
+            ]
+          },
+          {
+            "q": 17489845455781195597433576591857,
+            "multiplicity": 1,
+            "exponents": [
+              2,
+              5,
+              7
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "target": {
+    "depth": 11,
+    "components": 55,
+    "seeds": 46,
+    "counts": {
+      "nontrivial_jacobi": 47,
+      "nontrivial_paired_jacobi": 44,
+      "nontrivial_quartic": 55,
+      "nontrivial_4096": 55
+    },
+    "sha256": "4d323fa331f4dfa2aba8068f0fdf4a5e263a5d813a87d2bd9f92d3ffed962c67",
+    "first": [
+      1200001,
+      805257217,
+      805208066,
+      253609509,
+      438819950,
+      3144,
+      2508,
+      1446
+    ]
+  }
+}

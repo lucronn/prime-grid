@@ -1,0 +1,361 @@
+{
+  "bounds": {
+    "p": 337223773,
+    "assumed_trial_bits": 84,
+    "max_distinct_prime_factors": 4014568,
+    "additive_tv_upper": {
+      "1": "2.28e-10",
+      "1000000000": "7.21e-6"
+    },
+    "walsh_log2_delta_upper": -14637,
+    "billion_copy_walsh_log2_tv_upper": -14622
+  },
+  "splits": 23,
+  "mask_pairs": 64722,
+  "walsh": [
+    {
+      "n": 7,
+      "copies": 1,
+      "signed": false,
+      "outputs": 4,
+      "tv": "0"
+    },
+    {
+      "n": 7,
+      "copies": 1,
+      "signed": true,
+      "outputs": 4,
+      "tv": "0"
+    },
+    {
+      "n": 15,
+      "copies": 1,
+      "signed": false,
+      "outputs": 8,
+      "tv": "1/2"
+    },
+    {
+      "n": 15,
+      "copies": 1,
+      "signed": true,
+      "outputs": 8,
+      "tv": "0"
+    },
+    {
+      "n": 31,
+      "copies": 1,
+      "signed": false,
+      "outputs": 16,
+      "tv": "0"
+    },
+    {
+      "n": 31,
+      "copies": 1,
+      "signed": true,
+      "outputs": 16,
+      "tv": "0"
+    },
+    {
+      "n": 63,
+      "copies": 1,
+      "signed": false,
+      "outputs": 32,
+      "tv": "1/4"
+    },
+    {
+      "n": 63,
+      "copies": 1,
+      "signed": true,
+      "outputs": 32,
+      "tv": "1/12"
+    },
+    {
+      "n": 127,
+      "copies": 1,
+      "signed": false,
+      "outputs": 64,
+      "tv": "0"
+    },
+    {
+      "n": 127,
+      "copies": 1,
+      "signed": true,
+      "outputs": 64,
+      "tv": "0"
+    },
+    {
+      "n": 255,
+      "copies": 1,
+      "signed": false,
+      "outputs": 128,
+      "tv": "11/64"
+    },
+    {
+      "n": 255,
+      "copies": 1,
+      "signed": true,
+      "outputs": 128,
+      "tv": "139/1024"
+    },
+    {
+      "n": 511,
+      "copies": 1,
+      "signed": false,
+      "outputs": 256,
+      "tv": "13/256"
+    },
+    {
+      "n": 511,
+      "copies": 1,
+      "signed": true,
+      "outputs": 256,
+      "tv": "239/6912"
+    },
+    {
+      "n": 1023,
+      "copies": 1,
+      "signed": false,
+      "outputs": 512,
+      "tv": "113/1280"
+    },
+    {
+      "n": 1023,
+      "copies": 1,
+      "signed": true,
+      "outputs": 512,
+      "tv": "1403/19200"
+    },
+    {
+      "n": 2047,
+      "copies": 1,
+      "signed": false,
+      "outputs": 1024,
+      "tv": "53/2816"
+    },
+    {
+      "n": 2047,
+      "copies": 1,
+      "signed": true,
+      "outputs": 1024,
+      "tv": "2095/123904"
+    },
+    {
+      "n": 7,
+      "copies": 2,
+      "signed": false,
+      "outputs": 16,
+      "tv": "0"
+    },
+    {
+      "n": 7,
+      "copies": 2,
+      "signed": true,
+      "outputs": 16,
+      "tv": "0"
+    },
+    {
+      "n": 15,
+      "copies": 2,
+      "signed": false,
+      "outputs": 64,
+      "tv": "3/4"
+    },
+    {
+      "n": 15,
+      "copies": 2,
+      "signed": true,
+      "outputs": 64,
+      "tv": "1/2"
+    },
+    {
+      "n": 31,
+      "copies": 2,
+      "signed": false,
+      "outputs": 256,
+      "tv": "0"
+    },
+    {
+      "n": 31,
+      "copies": 2,
+      "signed": true,
+      "outputs": 256,
+      "tv": "0"
+    },
+    {
+      "n": 63,
+      "copies": 2,
+      "signed": false,
+      "outputs": 1024,
+      "tv": "5/16"
+    },
+    {
+      "n": 63,
+      "copies": 2,
+      "signed": true,
+      "outputs": 1024,
+      "tv": "5/162"
+    }
+  ],
+  "additive": [
+    {
+      "n": 7,
+      "copies": 1,
+      "signed": false,
+      "outputs": 7,
+      "chi_square": "1/6",
+      "cap": "1/6"
+    },
+    {
+      "n": 7,
+      "copies": 1,
+      "signed": true,
+      "outputs": 7,
+      "chi_square": "1/6",
+      "cap": "1/6"
+    },
+    {
+      "n": 9,
+      "copies": 1,
+      "signed": false,
+      "outputs": 9,
+      "chi_square": "1/6",
+      "cap": "1/6"
+    },
+    {
+      "n": 9,
+      "copies": 1,
+      "signed": true,
+      "outputs": 9,
+      "chi_square": "1/6",
+      "cap": "1/6"
+    },
+    {
+      "n": 15,
+      "copies": 1,
+      "signed": false,
+      "outputs": 15,
+      "chi_square": "7/8",
+      "cap": "7/8"
+    },
+    {
+      "n": 15,
+      "copies": 1,
+      "signed": true,
+      "outputs": 15,
+      "chi_square": "7/8",
+      "cap": "7/8"
+    },
+    {
+      "n": 21,
+      "copies": 1,
+      "signed": false,
+      "outputs": 21,
+      "chi_square": "3/4",
+      "cap": "3/4"
+    },
+    {
+      "n": 21,
+      "copies": 1,
+      "signed": true,
+      "outputs": 21,
+      "chi_square": "7/36",
+      "cap": "3/4"
+    },
+    {
+      "n": 25,
+      "copies": 1,
+      "signed": false,
+      "outputs": 25,
+      "chi_square": "1/20",
+      "cap": "1/20"
+    },
+    {
+      "n": 25,
+      "copies": 1,
+      "signed": true,
+      "outputs": 25,
+      "chi_square": "1/20",
+      "cap": "1/20"
+    },
+    {
+      "n": 35,
+      "copies": 1,
+      "signed": false,
+      "outputs": 35,
+      "chi_square": "11/24",
+      "cap": "11/24"
+    },
+    {
+      "n": 35,
+      "copies": 1,
+      "signed": true,
+      "outputs": 35,
+      "chi_square": "7/72",
+      "cap": "11/24"
+    },
+    {
+      "n": 45,
+      "copies": 1,
+      "signed": false,
+      "outputs": 45,
+      "chi_square": "11/24",
+      "cap": "11/24"
+    },
+    {
+      "n": 45,
+      "copies": 1,
+      "signed": true,
+      "outputs": 45,
+      "chi_square": "7/72",
+      "cap": "11/24"
+    },
+    {
+      "n": 63,
+      "copies": 1,
+      "signed": false,
+      "outputs": 63,
+      "chi_square": "13/36",
+      "cap": "13/36"
+    },
+    {
+      "n": 63,
+      "copies": 1,
+      "signed": true,
+      "outputs": 63,
+      "chi_square": "7/108",
+      "cap": "13/36"
+    },
+    {
+      "n": 105,
+      "copies": 1,
+      "signed": false,
+      "outputs": 105,
+      "chi_square": "19/16",
+      "cap": "19/16"
+    },
+    {
+      "n": 105,
+      "copies": 1,
+      "signed": true,
+      "outputs": 105,
+      "chi_square": "19/144",
+      "cap": "19/16"
+    },
+    {
+      "n": 15,
+      "copies": 2,
+      "signed": false,
+      "outputs": 225,
+      "chi_square": "161/64",
+      "cap": "161/64"
+    },
+    {
+      "n": 15,
+      "copies": 2,
+      "signed": true,
+      "outputs": 225,
+      "chi_square": "57/64",
+      "cap": "161/64"
+    }
+  ]
+}

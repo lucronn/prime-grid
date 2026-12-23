@@ -1,0 +1,153 @@
+{
+  "candidates": [
+    {
+      "u": 1,
+      "k": 3,
+      "candidate": 37,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 1,
+      "k": 4,
+      "candidate": 29,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 1,
+      "k": 5,
+      "candidate": 13,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 2,
+      "k": 6,
+      "candidate": 341,
+      "bit": 0,
+      "representations": 0,
+      "prime": false
+    },
+    {
+      "u": 2,
+      "k": 7,
+      "candidate": 277,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 2,
+      "k": 8,
+      "candidate": 149,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 3,
+      "k": 9,
+      "candidate": 3133,
+      "bit": 0,
+      "representations": 2,
+      "prime": false
+    },
+    {
+      "u": 3,
+      "k": 10,
+      "candidate": 2621,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 3,
+      "k": 11,
+      "candidate": 1597,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 4,
+      "k": 12,
+      "candidate": 28709,
+      "bit": 0,
+      "representations": 0,
+      "prime": false
+    },
+    {
+      "u": 4,
+      "k": 13,
+      "candidate": 24613,
+      "bit": 0,
+      "representations": 0,
+      "prime": false
+    },
+    {
+      "u": 4,
+      "k": 14,
+      "candidate": 16421,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 4,
+      "k": 15,
+      "candidate": 37,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 5,
+      "k": 16,
+      "candidate": 229709,
+      "bit": 1,
+      "representations": 3,
+      "prime": false
+    },
+    {
+      "u": 5,
+      "k": 17,
+      "candidate": 164173,
+      "bit": 1,
+      "representations": 1,
+      "prime": true
+    },
+    {
+      "u": 5,
+      "k": 18,
+      "candidate": 33101,
+      "bit": 0,
+      "representations": 0,
+      "prime": false
+    }
+  ],
+  "positive": 11,
+  "actual_primes": 10,
+  "support": {
+    "first_steps": 125,
+    "second_at_k_4_to_15": [
+      1,
+      2,
+      2,
+      4,
+      5,
+      8,
+      11,
+      19,
+      26,
+      44,
+      61,
+      103
+    ],
+    "second_at_k_128": 83310315606458509778921,
+    "minimum_retained_log2": 166096398
+  }
+}

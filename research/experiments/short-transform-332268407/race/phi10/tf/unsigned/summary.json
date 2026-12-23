@@ -1,0 +1,51 @@
+{
+  "leader": 0,
+  "factors": [],
+  "other_hits": [],
+  "controls": 8,
+  "powers": 102666399508,
+  "audited": 2938,
+  "seconds": 54.31578037,
+  "candidates": [
+    {
+      "rank": 0,
+      "bits": 64,
+      "powers": 102666399508,
+      "audited": 2938
+    }
+  ],
+  "bands": [
+    {
+      "bits": 63,
+      "lo": 439804651111,
+      "hi": 879609302221,
+      "tested": [
+        0
+      ],
+      "kept": [
+        0
+      ],
+      "powers": 34222247020,
+      "audited": 1424,
+      "seconds": 17.48972176
+    },
+    {
+      "bits": 64,
+      "lo": 879609302221,
+      "hi": 1759218604442,
+      "tested": [
+        0
+      ],
+      "kept": [
+        0
+      ],
+      "powers": 68444152488,
+      "audited": 1514,
+      "seconds": 36.82605861
+    }
+  ],
+  "estimated_units": 0.02599443154335022,
+  "build_seconds": 3.8288014860000033,
+  "runtime_seconds": 58.642900766999986,
+  "release_count": 0
+}

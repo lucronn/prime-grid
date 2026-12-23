@@ -1,0 +1,61 @@
+{
+  "archive": {
+    "sources": {
+      "prp": {
+        "rows": 2800,
+        "exponents": 2656,
+        "sha256": "dafc1f6d223f62a9fe5fa26df5330a41b461a2189710489e9e081b99cea527fb"
+      },
+      "ll": {
+        "rows": 1072,
+        "exponents": 919,
+        "sha256": "7ea7ebe4001063b4cc87468b2c097ae4963a8380ebcc26f987b6a7029c46df2f",
+        "partially_masked": 811
+      },
+      "prpcf": {
+        "rows": 6,
+        "exponents": 6,
+        "sha256": "b0bd7711fc3777d74ac9cc44035421abae7392e9d284e9472cbd0280843f6ccc"
+      }
+    },
+    "parents": 3532,
+    "largest_p": 1000000007,
+    "bound": 285714287
+  },
+  "family": {
+    "m": 332192752,
+    "a": 59604644775390625,
+    "progression_size": 134217728,
+    "kept": 8697880,
+    "kept_sha256": "47f921c3a2897e016877e344bbec46c75bf904ee4ec637f04dd64c2ca9ce526b",
+    "sign_time": 332192751,
+    "required_order_v2": 332192752,
+    "gap": 46478465,
+    "max_lag": 46478464
+  },
+  "divisors": {
+    "minus": 54,
+    "plus": 40,
+    "equality_7s_2p_minus_1": [
+      [
+        11,
+        89
+      ]
+    ]
+  },
+  "maps": {
+    "possible": 68,
+    "impossible": 127
+  },
+  "collisions": {
+    "source_period": 60,
+    "tests": 18,
+    "prime_collisions": [
+      25601,
+      5324801,
+      11468801,
+      85196801,
+      26214401
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "attempt": "b901f6819d9845ad8fd0ec0797ec827a",
+  "calibration": "gfn-ring-probe-four",
+  "source": {
+    "gfn_ring_t4.py": "aee848c567e32e0ad23900a37693c683c9aa72fabb1c6bc8d96fa61b7071f36d",
+    "gfn_t4.py": "e241ae1e456c19234ee43dde665e845593218c00dc7bee97a97642b0fe135baa",
+    "gfn_ring_probe.cu": "f847b619a00b732f9d0921399a1dde86a22182959ad12b0a6555522f9031131a",
+    "gfn_ring_kernel.cuh": "053aac5a63cbc8bd10e3c35035653946debe499144260a3e8f0dfb8797d0fefc",
+    "gfn_dither_ntt.h": "a44e646f82fa394a42cefbc428c3dff618e29082c58a821c9acc6cb44cb9c02a",
+    "gfn_pair_transform.cuh": "4b6fcfb366118671817b116be543529794e68e5a10c3f653cb41d9f880ba5cb5",
+    "gfn_oriented.cuh": "9f41b8c526d2a673a5aa0cc997df79a964073fbb096007ec8c39b32460750a14",
+    "gfn_dither_carry.cuh": "8be9f69048907af767e935782104f7a112402fa33509c355671669bd99c6deb7",
+    "gfn_dither_plan.h": "0a2b1872109f4a134f5a812dee427a6e74b68e905923aef1b986cab1e74a40fd"
+  },
+  "version_seconds": 0.017032438999990518,
+  "version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "version_stderr": "",
+  "version_exit": 0,
+  "compiler": "g++-13",
+  "local_gmp": false,
+  "command": [
+    "nvcc",
+    "-ccbin",
+    "g++-13",
+    "-std=c++17",
+    "-O3",
+    "-arch=sm_75",
+    "-Xptxas=-v",
+    "-o",
+    "check",
+    "gfn_ring_probe.cu"
+  ],
+  "build_seconds": 9.686611959000004,
+  "build": "",
+  "build_stderr": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function '_ZN50_GLOBAL__N__becffba5_17_gfn_ring_probe_cu_a924b85510empty_gridEi' for 'sm_75'\nptxas info    : Function properties for _ZN50_GLOBAL__N__becffba5_17_gfn_ring_probe_cu_a924b85510empty_gridEi\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 11 registers, used 1 barriers, 356 bytes cmem[0]\nptxas info    : Compile time = 55.186 ms\nptxas info    : Compiling entry function '_ZN4ring8pipelineILi3EEEvPjS1_PKN14pair_transform4BankEPKt' for 'sm_75'\nptxas info    : Function properties for _ZN4ring8pipelineILi3EEEvPjS1_PKN14pair_transform4BankEPKt\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers, 32768 bytes smem, 384 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 231.558 ms\nptxas info    : Compiling entry function '_ZN4ring8pipelineILi1EEEvPjS1_PKN14pair_transform4BankEPKt' for 'sm_75'\nptxas info    : Function properties for _ZN4ring8pipelineILi1EEEvPjS1_PKN14pair_transform4BankEPKt\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers, 32768 bytes smem, 384 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 243.242 ms\nptxas info    : Compiling entry function '_ZN12dither_carry5carryILb1ELi3EEEvPKjPKhPKtPjPh' for 'sm_75'\nptxas info    : Function properties for _ZN12dither_carry5carryILb1ELi3EEEvPKjPKhPKtPjPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 59 registers, used 1 barriers, 15360 bytes smem, 392 bytes cmem[0]\nptxas info    : Compile time = 25.076 ms\nptxas info    : Compiling entry function '_ZN12dither_carry5carryILb1ELi1EEEvPKjPKhPKtPjPh' for 'sm_75'\nptxas info    : Function properties for _ZN12dither_carry5carryILb1ELi1EEEvPKjPKhPKtPjPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 59 registers, used 1 barriers, 15360 bytes smem, 392 bytes cmem[0]\nptxas info    : Compile time = 23.790 ms\nptxas info    : Compiling entry function '_ZN14pair_transform6detail7columnsILb1EEEvPjPKjPKNS_4BankE' for 'sm_75'\nptxas info    : Function properties for _ZN14pair_transform6detail7columnsILb1EEEvPjPKjPKNS_4BankE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 63 registers, used 1 barriers, 32768 bytes smem, 376 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 33.666 ms\nptxas info    : Compiling entry function '_ZN14pair_transform6detail7columnsILb0EEEvPjPKjPKNS_4BankE' for 'sm_75'\nptxas info    : Function properties for _ZN14pair_transform6detail7columnsILb0EEEvPjPKjPKNS_4BankE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 63 registers, used 1 barriers, 32768 bytes smem, 376 bytes cmem[0]\nptxas info    : Compile time = 34.210 ms\nptxas info    : Compiling entry function '_ZN14pair_transform6detail6middleEPjPKNS_4BankE' for 'sm_75'\nptxas info    : Function properties for _ZN14pair_transform6detail6middleEPjPKNS_4BankE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers, 16384 bytes smem, 368 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 109.581 ms\n",
+  "build_exit": 0,
+  "trial_seconds": 1.6688424839999811,
+  "trial": "DEVICE Tesla T4 7.5 40 1\nRESOURCE 1 75 64 32768 0 512 2 1\nRESOURCE 3 75 64 32768 0 512 2 1\nSYNC 2 8 129 1.460832000 1.415534884\nCHECK 1 23068672 9 4\nCHECK 3 23068672 9 4\nPASS RING PROBE\n",
+  "trial_stderr": "",
+  "trial_exit": 0
+}

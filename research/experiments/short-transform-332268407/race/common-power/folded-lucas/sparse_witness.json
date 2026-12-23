@@ -1,0 +1,147 @@
+{
+  "scale": {
+    "exponent": 337223773,
+    "sufficient_archived_weights": {
+      "4": 45,
+      "3": 6,
+      "5": 2
+    },
+    "reference_counts": {
+      "3": {
+        "log2_words_floor": 85,
+        "exact_weight_orbits": 75813246694227728
+      },
+      "4": {
+        "log2_words_floor": 112,
+        "exact_weight_orbits": 12783014205644016429111632
+      },
+      "5": {
+        "log2_words_floor": 139,
+        "exact_weight_orbits": 1724294450937481240900115680669616
+      }
+    },
+    "free_bits_for_13_trials": 9617859,
+    "screening": {
+      "word_weight": 871768,
+      "class_size_lower": 400709181,
+      "witness_bound": 1739028,
+      "half_limit": 869514,
+      "larger_positive_list_log2_floor": 8721884,
+      "pair_cover_log2_lower_floor": 8721875
+    },
+    "primality": {
+      "word_weight": 29223698,
+      "class_size_lower": 98379597,
+      "witness_bound": 53382364,
+      "half_limit": 26691182,
+      "larger_positive_list_log2_floor": 125669342,
+      "pair_cover_log2_lower_floor": 125669334
+    }
+  },
+  "small": {
+    "shortest_path_checks": 10914,
+    "distance_pairs": 507495,
+    "classes": 750,
+    "comparisons": 21,
+    "samples": [
+      {
+        "p": 11,
+        "t": 1,
+        "gcd": 1
+      },
+      {
+        "p": 11,
+        "t": 2,
+        "gcd": 2047
+      },
+      {
+        "p": 11,
+        "t": 3,
+        "gcd": 2047
+      },
+      {
+        "p": 23,
+        "t": 1,
+        "gcd": 1
+      },
+      {
+        "p": 23,
+        "t": 2,
+        "gcd": 47
+      },
+      {
+        "p": 23,
+        "t": 3,
+        "gcd": 47
+      }
+    ],
+    "decisions": [
+      {
+        "p": 5,
+        "t": 1,
+        "cap": 1,
+        "gcd": 1
+      },
+      {
+        "p": 7,
+        "t": 1,
+        "cap": 1,
+        "gcd": 1
+      },
+      {
+        "p": 11,
+        "t": 2,
+        "cap": 2,
+        "gcd": 2047
+      },
+      {
+        "p": 13,
+        "t": 2,
+        "cap": 2,
+        "gcd": 1
+      },
+      {
+        "p": 17,
+        "t": 2,
+        "cap": 2,
+        "gcd": 1
+      },
+      {
+        "p": 19,
+        "t": 3,
+        "cap": 3,
+        "gcd": 1
+      },
+      {
+        "p": 23,
+        "t": 3,
+        "cap": 3,
+        "gcd": 47
+      },
+      {
+        "p": 29,
+        "t": 3,
+        "cap": 3,
+        "gcd": 536870911
+      },
+      {
+        "p": 31,
+        "t": 4,
+        "cap": 4,
+        "gcd": 1
+      },
+      {
+        "p": 37,
+        "t": 4,
+        "cap": 4,
+        "gcd": 223
+      },
+      {
+        "p": 41,
+        "t": 5,
+        "cap": 5,
+        "gcd": 2199023255551
+      }
+    ]
+  }
+}

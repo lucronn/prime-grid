@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 13-prime spacing test</title>
+<style>
+:root {
+  --paper:#f7f9fc; --ink:#142957; --muted:#49617a; --line:#cbd9e6;
+  --teal:#00675e; --gold:#ffc545; --violet:#643394;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.46 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  font-variant-numeric:tabular-nums }
+main { max-width:1210px; margin:auto; padding:clamp(18px,3.2vw,42px) clamp(14px,3.3vw,40px) }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(30px,4.2vw,52px); letter-spacing:-.05em; line-height:1.07 }
+h2,summary { font-size:19px; letter-spacing:-.02em; font-weight:650; line-height:1.3 }
+p { color:var(--muted) }
+header p { max-width:86ch; margin-top:12px; font-size:clamp(15px,1.5vw,18px); text-wrap:pretty }
+strong { color:var(--ink) }
+button,select { font:inherit; cursor:pointer; color:inherit; background:white; border:1px solid var(--line) }
+button:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid var(--violet); outline-offset:2px; z-index:2 }
+button:hover,select:hover { border-color:var(--ink) }
+button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink) }
+article { display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(26px,4.4vw,58px); margin:28px 0 20px }
+figure { margin:0; min-width:0 }
+#matrix { display:grid; grid-template-columns:repeat(14,minmax(0,1fr)); gap:2px;
+  width:100%; aspect-ratio:1; margin-top:4px; touch-action:manipulation }
+#matrix > * { display:grid; place-items:center; padding:0; min-width:0; font-size:clamp(12px,1.25vw,16px); line-height:1 }
+#matrix > span { font-weight:650; color:var(--teal) }
+#matrix .cell { border:0; border-radius:2px; color:var(--ink); background:var(--shade) }
+#matrix .cross { box-shadow:inset 0 0 0 2px #a67ac5 }
+#matrix .active { background:var(--gold); font-weight:750 }
+#matrix .focus { background:var(--violet); color:white }
+#matrix .self { color:#7385a1; background:#e2e8f1 }
+#matrix .cell:focus-visible { outline-offset:-2px }
+figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; margin-top:10px; gap:6px; font-size:14px }
+#inspect { color:var(--violet); font-weight:600 }
+.axis { font-size:14px; color:var(--teal); font-weight:650; text-align:center }
+aside { min-width:0; padding-top:4px }
+.switch { display:flex; margin-bottom:16px }
+.switch button { flex:1; font-size:15px; padding:9px 4px; font-weight:600 }
+.switch button:first-child { border-radius:6px 0 0 6px }
+.switch button:last-child { border-radius:0 6px 6px 0 }
+label { display:flex; justify-content:space-between; gap:10px; align-items:center; font-weight:600 }
+select { padding:6px 12px; min-width:68px; border-radius:5px }
+#description { margin-top:10px; font-size:15px }
+#counts,.strip { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:2px; margin:9px 0 }
+#counts span,.strip span,.strip button { display:grid; place-items:center; padding:0; font-size:14px; min-width:0; height:30px }
+#counts span { background:#e1f1ef; font-weight:650; color:var(--teal) }
+#counts .empty { color:#5e7084; background:#e7edf4; font-weight:400 }
+#counts .single { color:white; background:var(--teal) }
+#counts .full { background:var(--ink); color:white }
+.strip { color:var(--muted); margin:0 }
+.strip span { height:20px; font-size:13px }
+.readout { border-block:1px solid var(--line); padding:18px 0 21px; margin:20px 0 }
+.score { display:flex; align-items:baseline; gap:12px; margin-bottom:2px }
+#number { font-size:clamp(44px,5vw,68px); line-height:1; font-weight:650; letter-spacing:-.06em; color:var(--teal) }
+.score strong { font-size:clamp(18px,2vw,23px); letter-spacing:-.03em }
+#summary { font-size:15px; margin:10px 0 16px }
+#shifts button { height:39px; color:var(--ink); border-radius:3px; font-weight:600 }
+#shifts button[aria-pressed=true] { color:var(--ink); background:var(--gold); border-color:#bd8006 }
+#totals { margin-top:6px }
+#totals span { color:var(--ink); font-weight:600; font-size:13px }
+#totals .picked { color:var(--violet); text-decoration:underline; text-underline-offset:3px }
+.caption { font-size:13px; margin:8px 0 }
+.how p { margin-top:8px; font-size:15px }
+details { border-top:1px solid var(--line); padding:15px 0 }
+summary { cursor:pointer }
+details p { margin-top:10px; max-width:76ch }
+#primes { color:var(--teal); line-height:1.8; font-weight:600 }
+#powers { display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; font-size:15px }
+dd { margin:0; overflow-wrap:anywhere }
+[hidden] { display:none }
+@media(max-width:860px) {
+  article { grid-template-columns:1fr; gap:18px; margin-top:20px }
+  main { max-width:630px }
+  aside { display:contents }
+  .controls { grid-row:1 }
+  .readout { grid-row:3; padding:10px 0 13px; margin:0 }
+  figure { grid-row:2 }
+  #description { min-height:0; font-size:14px }
+  #matrix > * { font-size:clamp(11px,3.4vw,16px) }
+  #matrix { gap:1px }
+  #counts span,.strip button,#totals span { font-size:clamp(11px,3.4vw,14px) }
+  #summary { margin:7px 0 12px; font-size:14px }
+  #powers { grid-template-columns:1fr; font-size:14px }
+  dt { font-weight:bold }
+}
+@media(max-width:520px) {
+  #choice:not([hidden]) + #description, .controls .caption, #remainders, #counts { display:none }
+  .axis { font-size:13px }
+  .switch { margin-bottom:10px }
+  figcaption { font-size:13px; gap:2px }
+  #inspect { min-height:19px }
+  article { gap:10px; margin-top:12px }
+  .readout { display:flex; flex-direction:column; gap:4px }
+  #summary { order:1; margin:0 }
+  .readout .caption { margin:5px 0 }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>The 13-prime spacing test</h1>
+  <p>The original 13 primes all leave remainder <strong>3</strong> modulo 13.
+  Any other set of 13 distinct primes matching their first four power sums must fit
+  one of <strong>12 patterns</strong>. The <a href="prime_thirteen_single.md">final search</a>
+  ruled out all twelve. Explore the spacing that each pattern would require.</p>
+</header>
+<article>
+  <figure>
+    <div class="axis">Starting remainder at left, ending remainder at top</div>
+    <div id="matrix" role="group" aria-label="Pair shifts modulo 13"></div>
+    <figcaption><span>Gold marks matches. Dashes exclude self-pairs.</span><span id="inspect"></span></figcaption>
+  </figure>
+  <aside>
+    <div class="controls">
+      <div class="switch">
+        <button id="original" aria-pressed="false">Original line</button>
+        <button id="possible" aria-pressed="true">Possible pattern</button>
+      </div>
+      <label id="choice">Remainder with one entry <select id="pivot"></select></label>
+      <p id="description"></p>
+      <p class="caption">Entries per remainder</p>
+      <div class="strip" id="remainders"></div>
+      <div id="counts"></div>
+    </div>
+    <div class="readout">
+      <div class="score" aria-live="polite"><output id="number"></output><strong id="match"></strong></div>
+      <p id="summary"></p>
+      <div id="shifts" class="strip" role="group" aria-label="Choose a shift"></div>
+      <div id="totals" class="strip"></div>
+      <p class="caption">Choose a shift above. The number below it counts ordered pairs.</p>
+    </div>
+    <section class="how">
+      <h2>How to read a square</h2>
+      <p>Count forward from the row remainder to the column remainder, wrapping from 12 to 0.
+      From 12 to 3 takes four steps. Select a square to highlight every pair with that shift.</p>
+      <p>Each entry gets its own row and column. Swapping two different entries counts as a second pair, even when they have the same remainder.</p>
+    </section>
+  </aside>
+</article>
+<details>
+  <summary>The original 13 primes and their four sums</summary>
+  <p>Start at 14,933,623 and add 30,030 twelve times.</p>
+  <p id="primes"></p>
+  <dl id="powers"></dl>
+</details>
+<details>
+  <summary>How the spacing test narrows the search to twelve patterns</summary>
+  <p>Two independent searches ruled out any different set with three or more primes in one remainder class modulo 13. The four sums then force six remainders to occur twice and one to occur once.</p>
+  <p>Call the single remainder <em>t</em>. Multiply 3, 6, 7, 8, 9 and 12 by <em>t</em> and take their remainders modulo 13 to find the six pairs. Remainder 0 is impossible because every eligible prime is larger than 13.</p>
+  <p>There are 13 × 12 = 156 ordered pairs of different entries. In each possible pattern every shift receives exactly 12. The original line puts all 156 at shift zero.</p>
+</details>
+</main>
+<script>
+const get = id => document.getElementById(id)
+const indices = Array.from({length:13}, (_, i) => i)
+const primes = indices.map(i => 14933623 + i * 30030)
+const form = new Intl.NumberFormat('en-US')
+const matrix = get('matrix')
+const pivot = get('pivot')
+let original = false
+let shift = 4
+let values = []
+let totals = []
+let cells = []
+let cursor = 1
+
+function element(tag, text, parent) {
+  const node = document.createElement(tag)
+  node.textContent = text
+  parent.append(node)
+  return node
+}
+
+get('primes').textContent = primes.map(n => form.format(n)).join('  ·  ')
+for (let k = 1; k <= 4; k++) {
+  const total = primes.reduce((sum, p) => sum + BigInt(p)**BigInt(k), 0n)
+  element('dt', ['Sum','Sum of squares','Sum of cubes','Sum of fourth powers'][k-1], get('powers'))
+  element('dd', form.format(total), get('powers'))
+}
+for (const d of indices) {
+  if (d) pivot.add(new Option(d,d))
+  element('span', d, get('remainders'))
+  element('span', '', get('counts'))
+  element('span', '', get('totals'))
+  const button = element('button', d, get('shifts'))
+  button.addEventListener('click', () => choose(d))
+}
+
+function choose(d) {
+  shift = d
+  for (const cell of cells) cell.classList.toggle('active', cell.delta === d)
+  for (const i of indices) {
+    const button = get('shifts').children[i]
+    button.setAttribute('aria-pressed', String(i === d))
+    button.setAttribute('aria-label', 'Shift '+i+', '+totals[i]+' ordered pairs')
+    const count = get('totals').children[i]
+    count.textContent = totals[i]
+    count.classList.toggle('picked', i === d)
+  }
+  get('number').textContent = totals[d]
+  get('match').textContent = 'ordered pairs at shift '+d
+  get('summary').textContent = original
+    ? 'Each entry starts at 3 and ends at 3. All 156 ordered pairs land at shift zero.'
+    : 'All 13 shifts have 12 matches each. Six pairs share a remainder and count in both directions at shift zero.'
+}
+
+function inspect(index) {
+  const row = Math.floor(index / 13)
+  const column = index % 13
+  for (const cell of cells) {
+    cell.classList.toggle('cross', index >= 0 && (cell.row === row || cell.column === column))
+  }
+  for (const label of matrix.querySelectorAll('[data-axis]')) {
+    label.classList.toggle('focus', +label.dataset.axis === (label.dataset.row ? row : column))
+  }
+  get('inspect').textContent = index < 0 ? '' :
+    values[row]+' → '+values[column]+'   ·   '+(row === column ? 'same entry' : 'shift '+cells[index].delta)
+}
+
+function buildGrid() {
+  matrix.replaceChildren()
+  cells = []
+  totals = indices.map(() => 0)
+  element('span', '', matrix)
+  for (const i of indices) element('span', values[i], matrix).dataset.axis = i
+  for (const i of indices) {
+    const label = element('span', values[i], matrix)
+    label.dataset.axis = i
+    label.dataset.row = 'yes'
+    for (const j of indices) {
+      const d = i === j ? null : (values[j] - values[i] + 13) % 13
+      const cell = element(d === null ? 'span' : 'button', d ?? '–', matrix)
+      const index = cells.length
+      cell.row = i
+      cell.column = j
+      cell.delta = d
+      cell.className = d === null ? 'self' : 'cell'
+      cells.push(cell)
+      cell.addEventListener('pointerenter', () => inspect(index))
+      if (d === null) continue
+      totals[d]++
+      cell.style.setProperty('--shade', 'hsl(175 43% '+(94-1.6*d)+'%)')
+      cell.setAttribute('aria-label', 'Entry '+(i+1)+' to '+(j+1)+', remainder '+values[i]+' to '+values[j]+', shift '+d)
+      cell.tabIndex = index === cursor ? 0 : -1
+      cell.addEventListener('focus', () => {
+        cells[cursor].tabIndex = -1
+        cursor = index
+        cell.tabIndex = 0
+        inspect(index)
+      })
+      cell.addEventListener('click', () => { inspect(index); choose(d) })
+    }
+  }
+  inspect(-1)
+}
+matrix.addEventListener('pointerleave', () => inspect(-1))
+matrix.addEventListener('focusout', () => inspect(-1))
+matrix.addEventListener('keydown', event => {
+  const movement = {ArrowLeft:[0,-1], ArrowRight:[0,1], ArrowUp:[-1,0], ArrowDown:[1,0]}[event.key]
+  if (!movement) return
+  event.preventDefault()
+  let {row, column} = cells[cursor]
+  do {
+    row = (row+movement[0]+13)%13
+    column = (column+movement[1]+13)%13
+  } while (row === column)
+  cells[13*row+column].focus()
+})
+
+function render(showOriginal) {
+  original = showOriginal
+  get('original').setAttribute('aria-pressed', String(original))
+  get('possible').setAttribute('aria-pressed', String(!original))
+  get('choice').hidden = original
+  const t = Number(pivot.value)
+  const twice = [3,6,7,8,9,12].map(r => r*t%13).sort((a,b) => a-b)
+  values = original ? primes.map(p => p%13) : [t,...twice,...twice].sort((a,b) => a-b)
+  get('description').textContent = original
+    ? 'The original step of 30,030 is divisible by 13, so every prime stays in the same column.'
+    : 'Remainder '+t+' appears once. Each of '+twice.slice(0,5).join(', ')+' and '+twice[5]+' appears twice.'
+  for (const i of indices) {
+    const count = values.filter(x => x === i).length
+    const box = get('counts').children[i]
+    box.className = count === 0 ? 'empty' : count === 1 ? 'single' : count === 13 ? 'full' : ''
+    box.textContent = count
+  }
+  buildGrid()
+  choose(shift)
+}
+pivot.addEventListener('change', () => render(false))
+get('original').addEventListener('click', () => render(true))
+get('possible').addEventListener('click', () => render(false))
+render(false)
+</script>
+</body>
+</html>

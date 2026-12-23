@@ -1,0 +1,201 @@
+{
+  "steps": "0 through 2p inclusive",
+  "counts": {
+    "factor_occurrences": 29,
+    "order_checks": 3276,
+    "jacobi_checks": 1020,
+    "zero_symbols": 298
+  },
+  "cases": [
+    {
+      "p": 3,
+      "prime_factors": [
+        7
+      ],
+      "zero_steps": [
+        1
+      ],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 5,
+      "prime_factors": [
+        31
+      ],
+      "zero_steps": [
+        3
+      ],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 7,
+      "prime_factors": [
+        127
+      ],
+      "zero_steps": [
+        5
+      ],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 9,
+      "prime_factors": [
+        7,
+        73
+      ],
+      "zero_steps": [],
+      "first_proper_gcd_with_trace": 1
+    },
+    {
+      "p": 11,
+      "prime_factors": [
+        23,
+        89
+      ],
+      "zero_steps": [],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 13,
+      "prime_factors": [
+        8191
+      ],
+      "zero_steps": [
+        11
+      ],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 15,
+      "prime_factors": [
+        7,
+        31,
+        151
+      ],
+      "zero_steps": [],
+      "first_proper_gcd_with_trace": 1
+    },
+    {
+      "p": 17,
+      "prime_factors": [
+        131071
+      ],
+      "zero_steps": [
+        15
+      ],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 19,
+      "prime_factors": [
+        524287
+      ],
+      "zero_steps": [
+        17
+      ],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 21,
+      "prime_factors": [
+        7,
+        7,
+        127,
+        337
+      ],
+      "zero_steps": [],
+      "first_proper_gcd_with_trace": 1
+    },
+    {
+      "p": 23,
+      "prime_factors": [
+        47,
+        178481
+      ],
+      "zero_steps": [],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 25,
+      "prime_factors": [
+        31,
+        601,
+        1801
+      ],
+      "zero_steps": [],
+      "first_proper_gcd_with_trace": 3
+    },
+    {
+      "p": 27,
+      "prime_factors": [
+        7,
+        73,
+        262657
+      ],
+      "zero_steps": [],
+      "first_proper_gcd_with_trace": 1
+    },
+    {
+      "p": 29,
+      "prime_factors": [
+        233,
+        1103,
+        2089
+      ],
+      "zero_steps": [],
+      "first_proper_gcd_with_trace": null
+    },
+    {
+      "p": 31,
+      "prime_factors": [
+        2147483647
+      ],
+      "zero_steps": [
+        29
+      ],
+      "first_proper_gcd_with_trace": null
+    }
+  ],
+  "proper_factor_controls": [
+    {
+      "modulus": 511,
+      "step": 2,
+      "trace": 194,
+      "offset": 2,
+      "gcd": 7,
+      "q": 7,
+      "legendre_3": -1,
+      "alpha_order": 8
+    },
+    {
+      "modulus": 511,
+      "step": 3,
+      "trace": 331,
+      "offset": -2,
+      "gcd": 7,
+      "q": 7,
+      "legendre_3": -1,
+      "alpha_order": 8
+    },
+    {
+      "modulus": 2097151,
+      "step": 2,
+      "trace": 194,
+      "offset": 2,
+      "gcd": 49,
+      "q": 7,
+      "legendre_3": -1,
+      "alpha_order": 8
+    },
+    {
+      "modulus": 281474976710655,
+      "step": 3,
+      "trace": 37634,
+      "offset": 2,
+      "gcd": 97,
+      "q": 97,
+      "legendre_3": 1,
+      "alpha_order": 16
+    }
+  ]
+}

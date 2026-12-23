@@ -1,0 +1,11 @@
+{
+  "t_max": 325058563,
+  "h_max": 384400,
+  "eligible_cofactors": 43253,
+  "primality_tests": 529,
+  "primes": 65,
+  "sha256": "b2e97bf14899654ea8da1079d49af905ef4257d5efdf84dd8281824c7e24ece6",
+  "min_prime": 80455139329,
+  "max_prime": 19157890740781057,
+  "hits": []
+}

@@ -1,0 +1,32 @@
+{
+  "p": 332268407,
+  "words": 16777216,
+  "narrow_digits": 3275913,
+  "wide_digits": 13501303,
+  "max_abs_coefficient": 7872689623060709376,
+  "largest_signed_field_value": 9223372034707292160,
+  "unsigned_M_minus_1_coefficient_zero": 29689614679119233026,
+  "abs_coefficient_zero_scaled_negative_test": 22267163385425559549,
+  "supported_scales": [
+    1,
+    3
+  ],
+  "split_carry_checks": 140,
+  "all_pairs_small_convolutions": [
+    {
+      "exponent": 3,
+      "words": 2,
+      "operand_pairs": 49
+    },
+    {
+      "exponent": 5,
+      "words": 4,
+      "operand_pairs": 961
+    },
+    {
+      "exponent": 7,
+      "words": 4,
+      "operand_pairs": 16129
+    }
+  ]
+}

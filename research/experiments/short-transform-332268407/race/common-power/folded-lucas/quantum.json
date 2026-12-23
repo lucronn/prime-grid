@@ -1,0 +1,166 @@
+{
+  "ideal_model": {
+    "survivors": 12082520,
+    "density_per_quadrillion_lower": 144762167,
+    "any_hit_ppb_lower": 826068181,
+    "grover_1126_ppb_lower": 499686284,
+    "upper_1126_ppb_ceiling": 499762594,
+    "grover_1127_ppb_lower": 500230917,
+    "minimum_queries": 1127,
+    "classical_trials": 4788179
+  },
+  "arithmetic": {
+    "full_residue_bits": 332192839,
+    "time_per_query_seconds": 27982,
+    "trace_updates": 748762584724,
+    "nanoseconds_per_update_floor": 42117,
+    "depth_each": 29,
+    "depth_all": 21714114956996,
+    "two_qubit_gates": 248733532067076939960,
+    "max_ns_per_layer_floor": 1452,
+    "stored_history_bits": 110352071652709073,
+    "influence_checks": 447,
+    "product_register_bits_lower": 4013726608991760,
+    "distinguishable_after": 28
+  },
+  "simulations": [
+    {
+      "height": 6,
+      "size": 8,
+      "prime_indices": [
+        2,
+        3,
+        5
+      ],
+      "probabilities": [
+        "3/8",
+        "27/32",
+        "3/128",
+        "507/512",
+        "243/2048"
+      ]
+    },
+    {
+      "height": 8,
+      "size": 8,
+      "prime_indices": [
+        0
+      ],
+      "probabilities": [
+        "1/8",
+        "25/32",
+        "121/128",
+        "169/512",
+        "25/2048"
+      ]
+    },
+    {
+      "height": 8,
+      "size": 16,
+      "prime_indices": [
+        0,
+        8,
+        13,
+        14
+      ],
+      "probabilities": [
+        "1/4",
+        "1",
+        "1/4",
+        "1/4",
+        "1"
+      ]
+    },
+    {
+      "height": 8,
+      "size": 32,
+      "prime_indices": [
+        0,
+        8,
+        13,
+        14,
+        18,
+        23,
+        25,
+        27,
+        29
+      ],
+      "probabilities": [
+        "9/32",
+        "2025/2048",
+        "15129/131072",
+        "4076361/8388608",
+        "484220025/536870912"
+      ]
+    },
+    {
+      "height": 10,
+      "size": 64,
+      "prime_indices": [
+        0,
+        5,
+        6,
+        13,
+        16,
+        17,
+        27,
+        30,
+        38,
+        42,
+        56,
+        61,
+        62
+      ],
+      "probabilities": [
+        "13/64",
+        "15925/16384",
+        "2174653/4194304",
+        "18378373/1073741824",
+        "210652221325/274877906944"
+      ]
+    },
+    {
+      "height": 12,
+      "size": 128,
+      "prime_indices": [
+        0,
+        3,
+        9,
+        10,
+        14,
+        17,
+        19,
+        23,
+        37,
+        38,
+        45,
+        49,
+        58,
+        63,
+        68,
+        72,
+        77,
+        79,
+        83,
+        87,
+        110,
+        113,
+        114,
+        115,
+        124
+      ],
+      "probabilities": [
+        "25/128",
+        "126025/131072",
+        "76125625/134217728",
+        "540330025/137438953472",
+        "96844395312025/140737488355328"
+      ]
+    }
+  ],
+  "combined_order": {
+    "blocks": 18,
+    "empty": 3,
+    "phase_checks": 288
+  }
+}

@@ -1,0 +1,200 @@
+# Raw bits required for a bucket of quartic-root tags
+
+For a bucket of \(N=2^m\) labels, \(m\ge5\), **\(4m+4\) raw bits
+are necessary and sufficient** under the counter model below. At
+\(m=22\) this is 92 bits. The lower bound permits a nonlinear joint
+decoder. With the count already supplied, the address information
+alone requires \(4m\) raw bits for \(m\ge3\).
+
+These bounds concern the information to accumulate on **one
+bucket**. They leave open other observables, shared information
+between buckets, and the cost of evaluating the
+[quartic-root sums](grid_axis_periods.md).
+
+## Counter model
+
+* Each root of \(x^4=1\bmod n_j\) adds the same vector \(w_j\) to a
+  product of finite cyclic counters. The vector may depend on the
+  label. The counters of moduli \(d_i\) have raw cost at least
+  \(\log_2\prod_i d_i\) bits.
+* All composite contributions must vanish, including a label with
+  16 roots in any position. Thus \(16w_j=0\). The
+  [root count](grid_axis_periods.md#five-tuple-totals) is \(4^{\omega(n_j)}\),
+  equal to four on primes and a multiple of 16 on composites of
+  the packed family.
+* Each of the \(2^N\) binary selections of prime positions must
+  give its count modulo four. Under a promise of at most two hits,
+  the decoder must also return the selected positions. The
+  guarantee is uniform over masks. No distribution of prime
+  positions is assumed.
+
+The effective tag of a prime is \(g_j=4w_j\). In a coordinate
+with \(e=v_2(d_i)\), its possible values form a subgroup of
+order \(2^{\max(0,\min(e,4)-2)}\). This follows by multiplying
+the subgroup killed by 16 by four. Thus the useful group lies in
+\[
+ G=(\mathbf Z/4)^a\times(\mathbf Z/2)^b,\qquad
+ \log_2|G|=2a+b,\qquad \text{raw cost}\ \ge4a+3b .
+\]
+Coordinates with \(e<3\) contribute nothing. Write \(G[2]\)
+for the kernel of doubling, of size \(2^{a+b}\).
+
+## Construction
+
+For \(m\ge1\) take \(K=\mathbf F_{2^m}\) with a binary basis
+\(b_1,\ldots,b_m\). On \(K^2\) use the two-coordinate Witt sum
+\[
+ (x,y)+(u,v)=(x+u,y+v+xu).
+\]
+This is an abelian group by expansion. Doubling gives \((0,x^2)\).
+The columns \((b_i,0)\) are a basis over \(\mathbf Z/4\):
+the low bits of the coefficients encode the first coordinate,
+and the squares \(b_i^2\) are a binary basis for the second.
+More explicitly, to encode the tag \((x,0)\) write
+\(x=\sum a_i b_i\). Set the high bits of its coefficients to
+the binary coordinates of
+\[
+              \sqrt{\sum_{i<j} a_i a_j b_i b_j}.
+\]
+The doubles from those high bits cancel the cross terms.
+
+Use one counter modulo 16 for each coefficient and one for the
+constant 1. Give every root these raw contributions. Dividing all
+totals by four gives the tag sum and count in \(\mathbf Z/4\)
+coordinates. With exactly one hit the first field coordinate gives
+the index. For two hits, the field coordinates are \(s=x+u\)
+and \(p=xu\). The two distinct roots of \(T^2+sT+p\) recover the
+indices. The count distinguishes a singleton from the pair
+consisting of that index and zero. Larger counts can imitate
+small masks, so a separate check is necessary for the promise.
+
+## Differences of tags
+
+Even when the count is supplied, distinct unordered pairs of
+different tags must have distinct sums. For any subset A of L tags,
+let \(D(A)\) be its set of nonzero ordered differences. Then
+\[
+            |D(A)|\ge L(L-1)-(|G[2]|-1)-2L.                 \tag{1}
+\]
+
+To see this, if \(a-b=c-d=g\ne0\), then \(a+d=b+c\). Distinct
+representations of the difference therefore require \(a=d\) or
+\(b=c\). View the representations as directed edges of translation
+by g. At order two only one unoriented edge is possible, because
+disjoint edges would contradict uniqueness. This loses at most one
+difference per nonzero involution. At order four the edges lie on
+disjoint four-cycles. At most two edges can pairwise meet. Two such
+edges give a three-term progression with distinct endpoints and
+some midpoint z. Its endpoints sum to \(2z\), so any fixed midpoint
+admits at most one unordered endpoint pair. The two orientations
+cost at most two repeated differences per midpoint. This proves (1).
+
+### Cost when the count is supplied
+
+Pair sums alone require \(|G|\ge\binom N2>N^2/4\) for \(m\ge3\).
+If the raw cost were below \(4m\), the inequalities
+\(2a+b\ge2m-1\) and \(4a+3b<4m\) force \(a=m-1,b=1\).
+This gives \(|G|=N^2/2,\ |G[2]|=N\). Applying (1) to all tags
+would require
+\[
+          N(N-1)\le N^2/2-1+(N-1)+2N,
+\]
+which fails for every \(N\ge8\).
+
+For \(m=2\), seven raw bits suffice given the count. Use normalized
+tags \((0,0),(1,0),(2,0),(0,1)\) in
+\(\mathbf Z/4\times\mathbf Z/2\), with raw counters modulo 16 and
+8. Their six pair sums differ. Fewer bits cannot hold the six sums
+in this model. At \(m=1\) one modulo-8 raw counter distinguishes
+the two singleton tags, and \(m=0\) needs just the supplied count.
+
+### Additive count
+
+A separate count modulo four adds four raw bits. More generally,
+suppose the count decoder on the subgroup generated by the tags is
+a homomorphism to \(\mathbf Z/4\). Each tag maps to 1, so a fixed
+tag \(g_0\) has order four with an odd entry in a \(\mathbf Z/4\)
+coordinate. Subtract \(g_0\) from every tag and project away its
+cyclic summand. This preserves distinct singleton and pair sums
+within each fixed size. Indeed the projection has kernel
+\(\langle g_0\rangle\), on which the count map is injective, and
+the translated tags have count zero. The quotient has type
+\((\mathbf Z/4)^{a-1}\times(\mathbf Z/2)^b\) by using the odd entry
+to eliminate that coordinate. The preceding lower bound now gives
+\(4m+4\) raw bits for \(m\ge3\).
+
+## Joint count, including nonlinear decoding
+
+Let \(N\ge32\). For each \(r=2,3,4,5\), fix \(r-2\) tags and add
+any two from the others. These sums differ within each size by
+pair uniqueness. They are disjoint across the four sizes because
+the counts differ modulo four. Hence
+\[
+             |G|\ge\sum_{i=0}^3\binom{N-i}{2}
+                   =2N^2-8N+10>N^2.
+\]
+If the raw cost were below \(4m+4\), then \(2a+b\ge2m+1\) and
+\(4a+3b<4m+4\) force \(a=m,b=1\). Thus \(|G|=2N^2\) and
+\(|G[2]|=2N\).
+
+Choose three tags whose doubles are independent over \(\mathbf F_2\).
+For existence, let \(c_y\) count the tags with double y. Tag pairs
+with equal doubles give nonzero involution differences, each usable
+by only one unordered pair. Thus
+\(\sum c_y^2\le N+2(2N-1)=5N-2\). Cauchy–Schwarz gives at least
+\(N^2/(5N-2)>4\) distinct doubles. Their span has dimension at least
+three.
+
+Remove these three anchors to get A with \(L=N-3\) tags. Write
+\(T_0=0,T_1,T_2,T_3\) for the successive partial sums of the
+anchors. The four doubles \(2T_s\) are distinct. Consider the four
+translates \(D(A)+T_s\). Each pair of translates intersects in at
+most \(4L\) elements:
+
+* An intersection requires \(a-b+T_s=c-d+T_t\) with \(s\ne t\).
+  If \(a\ne d\) and \(b\ne c\), the identity
+  \(a+d+T_s=b+c+T_t\) equates outputs for valid subsets of sizes
+  \(2+s\) and \(2+t\), forbidden by the count.
+* Both equalities \(a=d,\ b=c\) together would imply
+  \(2T_s=2T_t\) since the group has exponent four.
+* With \(a=d\), fixing a specifies the distinct endpoint sum
+  \(b+c=2a+T_s-T_t\). There are at most two ordered choices of
+  the endpoints and therefore at most \(2L\) such intersection
+  elements. The case \(b=c\) has the same bound.
+
+Applying (1) and subtracting the six pairwise intersections yields
+\[
+ |G|\ge4\big[L(L-1)-(2N-1)-2L\big]-6\cdot4L
+      =4N^2-68N+148>2N^2 .
+\]
+The excess at \(N=32\) is 20 and increases thereafter. This
+contradiction proves optimality.
+
+### Allowing the 514 recorded exclusions
+
+For each \(11\le m\le23\) the joint bound still holds after deleting
+any 514 or fewer labels. Keep \(N=2^m\) as the original size and
+write \(s=N-514\). Restrict the mask promise to any s survivors.
+The same four count classes give \(2s^2-8s+10>N^2\), so any
+smaller design still forces \(|G|=2N^2\) and \(|G[2]|=2N\).
+There are enough distinct doubles because
+\(s^2>4(s+4N-2)\). With \(L=s-3\), the union requires
+\(4L^2-36L-8N+4>2N^2\) elements. The replay verifies these three
+integer inequalities throughout the stated range. For \(m=22\)
+the required union still has at least 70,351,213,074,716 elements.
+
+## Checks
+
+The [replay](grid_axis_tag_bound.py) enumerated 3,740 translated
+tag sets containing zero and having distinct pair sums in four
+groups of orders 8 and 16. All satisfied (1). Three choices of
+anchors in the 32-tag Witt construction each gave 812 nonzero
+differences among the remaining 29 tags and 3,248 elements in the
+four translates. The script also checked the capacity inequalities
+through 23 index bits. At \(m=22\) the impossible smaller group has
+35,184,372,088,832 elements and the union bound requires at least
+70,368,458,965,140. The run used 0.034 CPU seconds on one thread.
+
+~~~sh
+rtk proxy nice -n 19 python3 -B -u grid_axis_tag_bound.py
+~~~

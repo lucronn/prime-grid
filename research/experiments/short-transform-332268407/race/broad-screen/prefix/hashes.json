@@ -1,0 +1,32 @@
+{
+  "exponent": 337223773,
+  "base": 3,
+  "width_bytes": 42152972,
+  "order": "big",
+  "rows": [
+    {
+      "i": 27,
+      "bits": 212730066,
+      "high64": "0000000000000000",
+      "low64": "2B149747A0000001",
+      "projected": false,
+      "sha256": "424ac52b2bfb0c2a690b2ba5edf0cb3c1b0ff006ec355791733ccacde384edd5"
+    },
+    {
+      "i": 28,
+      "bits": 337223771,
+      "high64": "30D85F8DEB91A2D4",
+      "low64": "2316A4FBB04DB286",
+      "projected": true,
+      "sha256": "6c059d291660cd5f9dbf974a280dbe8584a885c32316944d38ec98315fa7fbab"
+    },
+    {
+      "i": 29,
+      "bits": 337223773,
+      "high64": "F31F26B347391435",
+      "low64": "A2964DD8F56D4416",
+      "projected": true,
+      "sha256": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084"
+    }
+  ]
+}

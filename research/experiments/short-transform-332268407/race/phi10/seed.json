@@ -1,0 +1,20 @@
+{
+  "rank": 0,
+  "witness": 11,
+  "width": 41544060,
+  "byteorder": "big",
+  "residues": [
+    {
+      "step": 26,
+      "bits": 256970238,
+      "low64": "ddf1c4e253b8758b",
+      "sha256": "364063f4fd50762f2033b1abba28d152ccd4b61e8f5c320b7a3bd1a5a6f516dd"
+    },
+    {
+      "step": 27,
+      "bits": 332352478,
+      "low64": "84809527a9a29c2d",
+      "sha256": "c28ee5f774755c5f475977f2b6411815d5057b0970604aacc63111d482bc50c3"
+    }
+  ]
+}

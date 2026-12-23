@@ -1,0 +1,328 @@
+{
+  "p": 1000000007,
+  "b1": 11000000,
+  "b2": 2800010640,
+  "wheel": 4620,
+  "width": 8192,
+  "sample": {
+    "first": 590295806227,
+    "last": 595795806226,
+    "exception_count": 198123,
+    "exception_sum": 117495983614712369,
+    "blocks": 169438,
+    "positions": 1218224905,
+    "max_m": 212
+  },
+  "previous": {
+    "first": 2213609273350,
+    "last": 2361183224906,
+    "exception_count": 5321566,
+    "exception_sum": 12172530767044147770,
+    "blocks": 5126194,
+    "positions": 41306539644,
+    "max_m": 843
+  },
+  "slices": [
+    {
+      "first": 2361183224907,
+      "last": 2508757176463,
+      "exception_count": 5321621,
+      "exception_sum": 12957988009028257610,
+      "blocks": 5176842,
+      "positions": 41706348754,
+      "max_m": 895
+    },
+    {
+      "first": 2508757176464,
+      "last": 2656331128019,
+      "exception_count": 5321879,
+      "exception_sum": 13743987263940337656,
+      "blocks": 5228398,
+      "positions": 42081020456,
+      "max_m": 948
+    },
+    {
+      "first": 2656331128020,
+      "last": 2803905079576,
+      "exception_count": 5321958,
+      "exception_sum": 14529575629924297274,
+      "blocks": 5279992,
+      "positions": 42435581178,
+      "max_m": 1001
+    },
+    {
+      "first": 2803905079577,
+      "last": 2951479031133,
+      "exception_count": 5322046,
+      "exception_sum": 15315216308756502259,
+      "blocks": 5325477,
+      "positions": 42770706929,
+      "max_m": 1054
+    },
+    {
+      "first": 2951479031134,
+      "last": 3099052982689,
+      "exception_count": 5322166,
+      "exception_sum": 16100972356076727943,
+      "blocks": 5366542,
+      "positions": 43089036532,
+      "max_m": 1106
+    },
+    {
+      "first": 3099052982690,
+      "last": 3246626934246,
+      "exception_count": 5322285,
+      "exception_sum": 16886763989985168193,
+      "blocks": 5407885,
+      "positions": 43392389518,
+      "max_m": 1159
+    },
+    {
+      "first": 3246626934247,
+      "last": 3394200885803,
+      "exception_count": 5322232,
+      "exception_sum": 17672013394503276012,
+      "blocks": 5449564,
+      "positions": 43682505748,
+      "max_m": 1212
+    },
+    {
+      "first": 3394200885804,
+      "last": 3541774837359,
+      "exception_count": 5322585,
+      "exception_sum": 18458659509318868581,
+      "blocks": 5490445,
+      "positions": 43959277732,
+      "max_m": 1264
+    },
+    {
+      "first": 3541774837360,
+      "last": 3689348788916,
+      "exception_count": 5322427,
+      "exception_sum": 19243567370458484601,
+      "blocks": 5531559,
+      "positions": 44225183427,
+      "max_m": 1317
+    },
+    {
+      "first": 3689348788917,
+      "last": 3836922740473,
+      "exception_count": 5322663,
+      "exception_sum": 20029898337486694731,
+      "blocks": 5569236,
+      "positions": 44480721353,
+      "max_m": 1370
+    },
+    {
+      "first": 3836922740474,
+      "last": 3984496692029,
+      "exception_count": 5322635,
+      "exception_sum": 20815284733787597877,
+      "blocks": 5600709,
+      "positions": 44725449847,
+      "max_m": 1423
+    },
+    {
+      "first": 3984496692030,
+      "last": 4132070643586,
+      "exception_count": 5322800,
+      "exception_sum": 21601435292455132112,
+      "blocks": 5631378,
+      "positions": 44961526973,
+      "max_m": 1475
+    },
+    {
+      "first": 4132070643587,
+      "last": 4279644595143,
+      "exception_count": 5322863,
+      "exception_sum": 22387202035314246946,
+      "blocks": 5663019,
+      "positions": 45188945143,
+      "max_m": 1528
+    },
+    {
+      "first": 4279644595144,
+      "last": 4427218546699,
+      "exception_count": 5322766,
+      "exception_sum": 23172297193054619469,
+      "blocks": 5694123,
+      "positions": 45408398007,
+      "max_m": 1581
+    },
+    {
+      "first": 4427218546700,
+      "last": 4574792498256,
+      "exception_count": 5322864,
+      "exception_sum": 23958232875988321359,
+      "blocks": 5724928,
+      "positions": 45621440747,
+      "max_m": 1633
+    },
+    {
+      "first": 4574792498257,
+      "last": 4722366449813,
+      "exception_count": 5323068,
+      "exception_sum": 24744702730320881701,
+      "blocks": 5755914,
+      "positions": 45826421555,
+      "max_m": 1686
+    }
+  ],
+  "samples": [
+    {
+      "first": 2361183224907,
+      "last": 2366683224906,
+      "exception_count": 198333,
+      "exception_sum": 468846061589284878,
+      "blocks": 296017,
+      "positions": 1547632473,
+      "max_m": 845
+    },
+    {
+      "first": 2508757176464,
+      "last": 2514257176463,
+      "exception_count": 198425,
+      "exception_sum": 498345726302911995,
+      "blocks": 306182,
+      "positions": 1561686965,
+      "max_m": 897
+    },
+    {
+      "first": 2656331128020,
+      "last": 2661831128019,
+      "exception_count": 198354,
+      "exception_sum": 527439402845699241,
+      "blocks": 316702,
+      "positions": 1575410185,
+      "max_m": 950
+    },
+    {
+      "first": 2803905079577,
+      "last": 2809405079576,
+      "exception_count": 198333,
+      "exception_sum": 556652265470705838,
+      "blocks": 327136,
+      "positions": 1588031754,
+      "max_m": 1003
+    },
+    {
+      "first": 2951479031134,
+      "last": 2956979031133,
+      "exception_count": 198367,
+      "exception_sum": 586021738393216586,
+      "blocks": 338040,
+      "positions": 1600021195,
+      "max_m": 1056
+    },
+    {
+      "first": 3099052982690,
+      "last": 3104552982689,
+      "exception_count": 198347,
+      "exception_sum": 615233280782671126,
+      "blocks": 348421,
+      "positions": 1611975185,
+      "max_m": 1108
+    },
+    {
+      "first": 3246626934247,
+      "last": 3252126934246,
+      "exception_count": 198334,
+      "exception_sum": 644461910130909140,
+      "blocks": 358960,
+      "positions": 1622926915,
+      "max_m": 1161
+    },
+    {
+      "first": 3394200885804,
+      "last": 3399700885803,
+      "exception_count": 198442,
+      "exception_sum": 674097651626975458,
+      "blocks": 369337,
+      "positions": 1633577076,
+      "max_m": 1214
+    },
+    {
+      "first": 3541774837360,
+      "last": 3547274837359,
+      "exception_count": 198339,
+      "exception_sum": 703017489126598321,
+      "blocks": 379788,
+      "positions": 1643654453,
+      "max_m": 1266
+    },
+    {
+      "first": 3689348788917,
+      "last": 3694848788916,
+      "exception_count": 198333,
+      "exception_sum": 732264917645970472,
+      "blocks": 390063,
+      "positions": 1653043817,
+      "max_m": 1319
+    },
+    {
+      "first": 3836922740474,
+      "last": 3842422740473,
+      "exception_count": 198440,
+      "exception_sum": 761944735679956061,
+      "blocks": 401090,
+      "positions": 1662566936,
+      "max_m": 1372
+    },
+    {
+      "first": 3984496692030,
+      "last": 3989996692029,
+      "exception_count": 198399,
+      "exception_sum": 791065662040080693,
+      "blocks": 411202,
+      "positions": 1671383943,
+      "max_m": 1424
+    },
+    {
+      "first": 4132070643587,
+      "last": 4137570643586,
+      "exception_count": 198372,
+      "exception_sum": 820232503530056166,
+      "blocks": 421951,
+      "positions": 1680173401,
+      "max_m": 1477
+    },
+    {
+      "first": 4279644595144,
+      "last": 4285144595143,
+      "exception_count": 198433,
+      "exception_sum": 849768672656201151,
+      "blocks": 432320,
+      "positions": 1688492395,
+      "max_m": 1530
+    },
+    {
+      "first": 4427218546700,
+      "last": 4432718546699,
+      "exception_count": 198403,
+      "exception_sum": 878919174750604783,
+      "blocks": 442844,
+      "positions": 1696480776,
+      "max_m": 1583
+    },
+    {
+      "first": 4574792498257,
+      "last": 4580292498256,
+      "exception_count": 198460,
+      "exception_sum": 908459124088890409,
+      "blocks": 453502,
+      "positions": 1704308420,
+      "max_m": 1635
+    }
+  ],
+  "totals": {
+    "exception_count": 85158858,
+    "exception_sum": 301617797030399414324,
+    "blocks": 87896011,
+    "positions": 703554953899
+  },
+  "hashes": {
+    "controls.py": "c3b8d1bd8cefe9a2956e56f637a51e33a6d9783194b4ff46ed153076a92e74d7",
+    "pm1_complement.cpp": "180c4d887b1a7a4ab9e60389496efb70c03c708b398c9ce94f7235f5595210b9",
+    "result.json": "5db193caaf0091c5ee91bb075b407cff6cf3488a1ce046ac3a6ec8df24cbf53a"
+  }
+}

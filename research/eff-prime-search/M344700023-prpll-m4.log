@@ -1,0 +1,46 @@
+Source: https://github.com/preda/gpuowl/tree/4d0e75902d12e57dcea36f23b56bcfe364ad9df2
+Build: make -j2 CXX=/opt/homebrew/bin/g++-15 (ARM64). Source license: GNU GPL v3. Driver: Apple M4 OpenCL 1.2 1.0.
+Run time is wall time through process exit; initialization and errors are included.
+Initial stock run: macOS diagnostic reports SIGABRT; relevant faulting stack, innermost first: abort, AppleMetalOpenGLRenderer gldCreateComputeModule, OpenCL clCompileProgram, PRPLL KernelCompiler::compile.
+
+direct: -ll 344700023 -fft 1:1K:16:512:202 | seconds=0.594 | exit=-6
+20261208 22:33:34 344700023 Using CARRY64
+20261208 22:33:34 344700023 FFT: 16M 1:1K:16:512:202 (20.55 bpw)
+
+single: -ll 344700023 -fft 1:1K:16:512:202 | seconds=0.724 | exit=0
+Adaptation: host KernelCompiler::compile calls clBuildProgram in a single pass with -I pointing to the original src/cl include directory in place of clCompileProgram plus clLinkProgram.
+UNSUPPORTED (log once): buildComputeProgram: cl2Metal failed
+20261208 22:34:15 344700023 Using CARRY64
+20261208 22:34:15 344700023 FFT: 16M 1:1K:16:512:202 (20.55 bpw)
+src/cl/base.cl:378:22: error: implicit declaration of function 'get_enqueued_local_size' is invalid in OpenCL
+20261208 22:34:15 344700023 Building 'transpose.cl' returned -11 (BUILD_PROGRAM_FAILURE (-11))
+20261208 22:34:15  Exception "Can't compile transpose.cl"
+
+local-size: -ll 344700023 -fft 1:1K:16:512:202 | seconds=0.821 | exit=0
+Additional adaptation: in base.cl, halfBar uses get_local_size(0) for this uniform-work-group dispatch in place of OpenCL C 2.0 get_enqueued_local_size(0).
+UNSUPPORTED (log once): createKernel: newComputePipelineState failed
+20261208 22:34:27 344700023 Using CARRY64
+20261208 22:34:27 344700023 FFT: 16M 1:1K:16:512:202 (20.55 bpw)
+20261208 22:34:27 344700023 LL loaded @ 0 : 0000000000000004
+20261208 22:34:27  Exception gpu_error: INVALID_KERNEL (-48) fftP at src/clwrap.cpp:288 loadKernel
+
+small: -ll 6972593 -fft 1:256:2:256:000 -v | seconds=1.231 | exit=0
+UNSUPPORTED (log once): createKernel: newComputePipelineState failed
+20261208 22:34:43 6972593 Using CARRY64
+20261208 22:34:43 6972593 FFT: 256K 1:256:2:256:000 (26.60 bpw)
+20261208 22:34:44 6972593 Loaded transposeIn : 341ms
+20261208 22:34:44 6972593 Loaded readResidue -DREADRESIDUE=1: 233ms
+20261208 22:34:44 6972593 LL loaded @ 0 : 0000000000000004
+20261208 22:34:44  Exception gpu_error: INVALID_KERNEL (-48) fftP at src/clwrap.cpp:288 loadKernel
+
+target-cl12: -ll 344700023 -fft 1:1K:16:512:202 -v | seconds=1.525 | exit=0
+Same changes, requesting -cl-std=CL1.2 in the host kernel build options.
+UNSUPPORTED (log once): createKernel: newComputePipelineState failed
+20261208 22:35:14 344700023 Using CARRY64
+20261208 22:35:14 344700023 FFT: 16M 1:1K:16:512:202 (20.55 bpw)
+20261208 22:35:15 344700023 Loaded transposeIn : 145ms
+20261208 22:35:15 344700023 Loaded readResidue -DREADRESIDUE=1: 61ms
+20261208 22:35:15 344700023 LL loaded @ 0 : 0000000000000004
+20261208 22:35:15  Exception gpu_error: INVALID_KERNEL (-48) fftP at src/clwrap.cpp:288 loadKernel
+
+Elapsed across the five observed processes: 4.896 seconds. Completed LL iterations: 0.

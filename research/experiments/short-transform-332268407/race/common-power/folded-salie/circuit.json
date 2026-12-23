@@ -1,0 +1,112 @@
+{
+  "experiments": [
+    {
+      "n": 7,
+      "roots": 2,
+      "zero": "11/42",
+      "root_given_zero": "72/77",
+      "d_split": "0",
+      "classical_split": "0",
+      "extra_per_billion": 0
+    },
+    {
+      "n": 15,
+      "roots": 4,
+      "zero": "7/40",
+      "root_given_zero": "256/315",
+      "d_split": "1/2",
+      "classical_split": "8/15",
+      "extra_per_billion": 93333333
+    },
+    {
+      "n": 27,
+      "roots": 2,
+      "zero": "2/27",
+      "root_given_zero": "2/3",
+      "d_split": "16/27",
+      "classical_split": "16/27",
+      "extra_per_billion": 24691358
+    },
+    {
+      "n": 35,
+      "roots": 4,
+      "zero": "11/120",
+      "root_given_zero": "2304/2695",
+      "d_split": "3/7",
+      "classical_split": "16/35",
+      "extra_per_billion": 46938776
+    },
+    {
+      "n": 55,
+      "roots": 4,
+      "zero": "133/2200",
+      "root_given_zero": "1280/1463",
+      "d_split": "221/550",
+      "classical_split": "24/55",
+      "extra_per_billion": 37818182
+    },
+    {
+      "n": 63,
+      "roots": 4,
+      "zero": "11/189",
+      "root_given_zero": "48/77",
+      "d_split": "263/378",
+      "classical_split": "44/63",
+      "extra_per_billion": 19274376
+    },
+    {
+      "n": 75,
+      "roots": 4,
+      "zero": "1/25",
+      "root_given_zero": "32/45",
+      "d_split": "33/50",
+      "classical_split": "56/75",
+      "extra_per_billion": 45777778
+    },
+    {
+      "n": 99,
+      "roots": 4,
+      "zero": "19/495",
+      "root_given_zero": "400/627",
+      "d_split": "679/990",
+      "classical_split": "68/99",
+      "extra_per_billion": 10437710
+    },
+    {
+      "n": 143,
+      "roots": 4,
+      "zero": "437/17160",
+      "root_given_zero": "57600/62491",
+      "d_split": "7/26",
+      "classical_split": "40/143",
+      "extra_per_billion": 12802582
+    },
+    {
+      "n": 175,
+      "roots": 4,
+      "zero": "11/525",
+      "root_given_zero": "288/385",
+      "d_split": "563/1050",
+      "classical_split": "96/175",
+      "extra_per_billion": 13795918
+    },
+    {
+      "n": 231,
+      "roots": 8,
+      "zero": "19/840",
+      "root_given_zero": "12800/16093",
+      "d_split": "207/308",
+      "classical_split": "178/231",
+      "extra_per_billion": 41889207
+    }
+  ],
+  "probabilities": 129083,
+  "target": {
+    "max_distinct_primes": 12303438,
+    "zero_probability_below_two_to": -319889400,
+    "product_state_joint_exponent": -153792981,
+    "unit_product_state_joint_exponent": -307585962,
+    "survivors": 12082520,
+    "extra_split_upper_per_trillion": 7451
+  }
+}

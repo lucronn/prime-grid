@@ -1,0 +1,141 @@
+{
+  "fields": [
+    {
+      "p": 2,
+      "dimension": 2,
+      "count": 16,
+      "plain_max": 2,
+      "dyadic_max": 1,
+      "dyadic_bound": 1
+    },
+    {
+      "p": 2,
+      "dimension": 3,
+      "count": 512,
+      "plain_max": 3,
+      "dyadic_max": 2,
+      "dyadic_bound": 2
+    },
+    {
+      "p": 3,
+      "dimension": 2,
+      "count": 81,
+      "plain_max": 2,
+      "dyadic_max": 3,
+      "dyadic_bound": 3
+    },
+    {
+      "p": 5,
+      "dimension": 2,
+      "count": 625,
+      "plain_max": 2,
+      "dyadic_max": 3,
+      "dyadic_bound": 3
+    },
+    {
+      "p": 7,
+      "dimension": 2,
+      "count": 2401,
+      "plain_max": 2,
+      "dyadic_max": 4,
+      "dyadic_bound": 4
+    }
+  ],
+  "sharp_dyadic_tails": [
+    [
+      2,
+      32
+    ],
+    [
+      4,
+      33
+    ],
+    [
+      8,
+      34
+    ],
+    [
+      16,
+      35
+    ],
+    [
+      32,
+      36
+    ]
+  ],
+  "collision": {
+    "m": 36,
+    "later_m": "193347628144350762225110139953778884432807626733132610931004944101737125888146074995781255174670296417226352084944257689722077765415466898552330244671500289982859699985609764385382963708593771435454824469936383439807752610933557799103815319563794651283456000036",
+    "first": 1073741825,
+    "length": 8,
+    "survivors": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "prime_indices": [
+      0
+    ],
+    "old_prime_product": "73786976363557683199",
+    "fingerprints": [
+      234210120,
+      1
+    ],
+    "parities": [
+      1,
+      0
+    ],
+    "old_prime_divisors": 21,
+    "shared_observations": [
+      {
+        "p": 2,
+        "trace": 0,
+        "product": 0
+      },
+      {
+        "p": 3,
+        "trace": 2,
+        "product": 1
+      },
+      {
+        "p": 5,
+        "trace": 4,
+        "product": 1
+      },
+      {
+        "p": 7,
+        "trace": 2,
+        "product": 4
+      },
+      {
+        "p": 998244353,
+        "trace": 427854656,
+        "product": 612172731
+      },
+      {
+        "p": 1004535809,
+        "trace": 143993617,
+        "product": 28325259
+      },
+      {
+        "p": 2013265921,
+        "trace": 603341618,
+        "product": 937754518
+      },
+      {
+        "p": 2000000579,
+        "trace": 185565350,
+        "product": 338903954
+      }
+    ]
+  },
+  "target": {
+    "m": 332192808,
+    "observation_index": 332192806,
+    "plain_min_dimension": 332192807,
+    "dyadic_min_dimension_power_of_two": 332192776
+  }
+}

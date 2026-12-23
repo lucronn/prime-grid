@@ -1,0 +1,190 @@
+{
+  "baseline_sha256": "f2751d5f806ae0cc4c3a33b43bf5cbc59efb58e85bbdd8d991bf9dec48d683a8",
+  "reports": {
+    "all-prp.csv.gz": {
+      "url": "https://www.mersenne.org/report_prp/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "received": "2026-12-18T02:45:25+00:00",
+      "sha256": "45c5ad1aecfd3f29e4e8b7a9231524129ec3cf9a34ba21258d6265c9f7d5014e",
+      "patch": [
+        [
+          0,
+          1,
+          [
+            "2276 Verified PRP test results\n"
+          ]
+        ],
+        [
+          1805,
+          1805,
+          [
+            "346916881,Roland Clarkson,Manual testing,F1A59B07C39FF5CD,0,1,3,,gpuowl,2020-08-02 14:43:44\n",
+            "346916881,Kriesel,Manual testing,F1A59B07C39FF5CD,0,1,3,,Windows64;prpll;v8.0-688-gd50244d,2026-12-17 17:29:34\n"
+          ]
+        ],
+        [
+          2276,
+          2277,
+          [
+            "409 Unverified-Reliable PRP test results\n"
+          ]
+        ],
+        [
+          2280,
+          2280,
+          [
+            "332208731,Siarhei P. 😜,Manual testing,0F82BF809AF007__,34796204,1,3,,Windows 64-bit;Prime95;v30.19;build 13,2026-12-17 13:50:36\n"
+          ]
+        ],
+        [
+          2281,
+          2281,
+          [
+            "332208931,Siarhei P. 😜,Manual testing,60C31B8CFCF526__,0,1,3,,Windows64;prmers;v4.15.55-alpha,2026-12-17 19:31:29\n"
+          ]
+        ],
+        [
+          2681,
+          2682,
+          []
+        ]
+      ]
+    },
+    "all-ll.csv.gz": {
+      "url": "https://www.mersenne.org/report_ll/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "received": "2026-12-18T02:45:25+00:00",
+      "sha256": "7ea7ebe4001063b4cc87468b2c097ae4963a8380ebcc26f987b6a7029c46df2f",
+      "patch": []
+    },
+    "all-prpcf.csv.gz": {
+      "url": "https://www.mersenne.org/report_prpcf/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "received": "2026-12-18T02:45:26+00:00",
+      "sha256": "b0bd7711fc3777d74ac9cc44035421abae7392e9d284e9472cbd0280843f6ccc",
+      "patch": []
+    },
+    "tf-prp.csv.gz": {
+      "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=1&bits_hi=99&txt=1&download=1&prp=1",
+      "received": "2026-12-18T02:45:26+00:00",
+      "sha256": "9d1eafcff1f1384361c932cdbfca085c5091c3a11b89a1968c339f7d6e4395ff",
+      "patch": [
+        [
+          162,
+          162,
+          [
+            "332208731,81,1656000,124299630,20,,1xUnverified (Reliable)\r\n"
+          ]
+        ],
+        [
+          163,
+          163,
+          [
+            "332208931,81,2955000,56883750,20,,1xUnverified (Reliable)\r\n"
+          ]
+        ],
+        [
+          2194,
+          2195,
+          [
+            "346916881,82,16000000,480000000,20,,2xVerified\r\n"
+          ]
+        ]
+      ]
+    },
+    "tf-ll.csv.gz": {
+      "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=1&bits_hi=99&txt=1&download=1&ll=1",
+      "received": "2026-12-18T02:45:26+00:00",
+      "sha256": "8c270c5277d4040b35cdd1768f156e077602138cf2fd80042caa2d5a5db8c522",
+      "patch": []
+    }
+  },
+  "proofs": {
+    "332208731": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=332208731&exp_hi=332208731&f=j",
+      "received": "2026-12-18T02:45:27+00:00",
+      "sha256": "a5ae090d261113d214f9ac68d99d1b864269cd409af644475b589b06272acf2c",
+      "certificate": {
+        "cert_dt_received": null,
+        "cert_result_state": null,
+        "cert_shift_count": null,
+        "exponent": "332208731",
+        "num_known_factors": "0",
+        "proof_certification_complete": null,
+        "proof_filehash": "0d7081d94e6b0112e5f048df71603112",
+        "proof_filesize": "664417532",
+        "proof_num_squarings": "1297691",
+        "proof_partial_power": null,
+        "proof_power": "7",
+        "proof_prp": "0",
+        "proof_result_state": "2",
+        "proof_type3_res64": "8B98BB85727043__",
+        "proof_type5_res64": "0F82BF809AF007__",
+        "prp_PRP_result64": "0F82BF809AF007__",
+        "prp_PRP_result64_type": "1",
+        "prp_dt_received": "2026-12-17 13:50:36.227",
+        "prp_error_code": "00000000",
+        "prp_prp_base": "3",
+        "prp_result_state": "5",
+        "prp_shift_count": "34796204"
+      }
+    },
+    "332208931": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=332208931&exp_hi=332208931&f=j",
+      "received": "2026-12-18T02:45:27+00:00",
+      "sha256": "cd292fc285e60d270e6ce2c2d913a2c7557f87cfb86fc5837946a99940a58536",
+      "certificate": {
+        "cert_dt_received": null,
+        "cert_result_state": null,
+        "cert_shift_count": null,
+        "exponent": "332208931",
+        "num_known_factors": "0",
+        "proof_certification_complete": null,
+        "proof_filehash": "024b16075d22d2987071ffc8698107b6",
+        "proof_filesize": "332208994",
+        "proof_num_squarings": "2595383",
+        "proof_partial_power": null,
+        "proof_power": "7",
+        "proof_prp": "0",
+        "proof_result_state": "2",
+        "proof_type3_res64": "66DBF7F4E49E5A__",
+        "proof_type5_res64": "60C31B8CFCF526__",
+        "prp_PRP_result64": "60C31B8CFCF526__",
+        "prp_PRP_result64_type": "1",
+        "prp_dt_received": "2026-12-17 19:31:29.380",
+        "prp_error_code": "        ",
+        "prp_prp_base": "3",
+        "prp_result_state": "5",
+        "prp_shift_count": "0"
+      }
+    },
+    "346916881": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=346916881&exp_hi=346916881&f=j",
+      "received": "2026-12-18T02:45:27+00:00",
+      "sha256": "7fabf5d9ea5dd6c0b3c6008a7ab044c4b5f55345c6d55d238591e50f9d524402",
+      "certificate": {
+        "cert_dt_received": "2026-12-17 21:51:38.407",
+        "cert_result_state": "1",
+        "cert_sha3_hash": "25DFDEDE26ADEE55F6FA6FA61BC1F51CB7F07125DBD0F6CC0946688A3E7B711D",
+        "cert_shift_count": "317101258",
+        "exponent": "346916881",
+        "num_known_factors": "0",
+        "proof_certification_complete": null,
+        "proof_filehash": "044123d881cae140b3818cfebacc6f8a",
+        "proof_filesize": "477010780",
+        "proof_num_squarings": "338787",
+        "proof_partial_power": null,
+        "proof_power": "10",
+        "proof_prp": "0",
+        "proof_result_state": "3",
+        "proof_sha3_hash": "25DFDEDE26ADEE55F6FA6FA61BC1F51CB7F07125DBD0F6CC0946688A3E7B711D",
+        "proof_type3_res64": "7ED27345E09FA43B",
+        "proof_type5_res64": "F1A59B07C39FF5CD",
+        "prp_PRP_result64": "F1A59B07C39FF5CD",
+        "prp_PRP_result64_type": "1",
+        "prp_dt_received": "2026-12-17 17:29:34.427",
+        "prp_error_code": "        ",
+        "prp_prp_base": "3",
+        "prp_result_state": "1",
+        "prp_shift_count": "0"
+      }
+    }
+  }
+}

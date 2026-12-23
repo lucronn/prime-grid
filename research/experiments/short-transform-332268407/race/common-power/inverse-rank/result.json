@@ -1,0 +1,50 @@
+{
+  "bound": {
+    "m": 332192808,
+    "gap": 24576,
+    "high_zero_bits": 256,
+    "modulus_bits": 332168232,
+    "split": 110730946,
+    "trial_bound": 268435456,
+    "rank_exceeds_power": 7825
+  },
+  "matrices": [
+    {
+      "m": 300,
+      "ell": 16,
+      "h": 3,
+      "k": 1,
+      "bound": 97,
+      "raw": 437,
+      "rank": 55,
+      "entries": 3025
+    },
+    {
+      "m": 300,
+      "ell": 16,
+      "h": 3,
+      "k": 7,
+      "bound": 97,
+      "raw": 123,
+      "rank": 18,
+      "entries": 324
+    },
+    {
+      "m": 360,
+      "ell": 18,
+      "h": 6,
+      "k": 13,
+      "bound": 257,
+      "raw": 41,
+      "rank": 2,
+      "entries": 4
+    }
+  ],
+  "curve": {
+    "p": 1073741971,
+    "k": 128280337,
+    "residue": 1027712821,
+    "curve_power": 55365402,
+    "small_points": 257
+  }
+}

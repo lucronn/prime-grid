@@ -1,0 +1,17 @@
+{
+  "exponent": 332268407,
+  "full_weight_pairs": 16777216,
+  "widths": 16777216,
+  "product_terms": 16777216,
+  "original_setup_s": 6.516801,
+  "scaled_setup_s": 0.091159,
+  "measurements": 1,
+  "setup_speedup": 71.48828969163769,
+  "normalization": "s=(n/2)^(-1) modulo 2^64-2^32+1; (n/2)*s*s=s",
+  "square_check": "PASS scaled square 4151..4152: 332268407 bits match GMP, carry closed",
+  "gpu_probe_sha256": "7307652e234259e66dd5f4c79ed47ad6e2d194f949d43288ce81969a6346c98d",
+  "gmp_reference_sha256": "65a109498ba3899f2f4fdcf09e6ae4c77ada1fcc0be889f5f7c5665e6620825c",
+  "reference_input_sha256": "da486e370859f7b378e8b8a410904e6e6ec9bd7344afbb6851843501c5f2a541",
+  "cpu_square_input_step": 4151,
+  "cpu_square_output_step": 4152
+}

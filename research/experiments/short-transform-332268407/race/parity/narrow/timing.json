@@ -1,0 +1,104 @@
+{
+  "device": "DEVICE Apple M4",
+  "transform_length": 64,
+  "distinct_transforms": 128,
+  "points_per_dispatch": 1048576,
+  "dispatches_per_sample": 8,
+  "samples": 12,
+  "passes": {
+    "1": {
+      "mersenne61": {
+        "median_ms": 0.41376823,
+        "range_ms": [
+          0.39559896,
+          0.42919792
+        ],
+        "median_ratio": 1.0,
+        "wins": 0
+      },
+      "pair32": {
+        "median_ms": 0.418348955,
+        "range_ms": [
+          0.38841667,
+          0.42701563
+        ],
+        "median_ratio": 1.0031149869311236,
+        "wins": 8
+      },
+      "pair31": {
+        "median_ms": 0.401161455,
+        "range_ms": [
+          0.38610937,
+          0.43607812
+        ],
+        "median_ratio": 1.019240618961176,
+        "wins": 11
+      }
+    },
+    "2": {
+      "mersenne61": {
+        "median_ms": 0.747,
+        "range_ms": [
+          0.745125,
+          0.75055729
+        ],
+        "median_ratio": 1.0,
+        "wins": 0
+      },
+      "pair32": {
+        "median_ms": 0.5966484400000001,
+        "range_ms": [
+          0.59493229,
+          0.60115104
+        ],
+        "median_ratio": 1.2515393684108236,
+        "wins": 12
+      },
+      "pair31": {
+        "median_ms": 0.457882815,
+        "range_ms": [
+          0.45520313,
+          0.46810938
+        ],
+        "median_ratio": 1.6315690738869197,
+        "wins": 12
+      }
+    },
+    "4": {
+      "mersenne61": {
+        "median_ms": 1.3780312499999998,
+        "range_ms": [
+          1.37663542,
+          1.40168229
+        ],
+        "median_ratio": 1.0,
+        "wins": 0
+      },
+      "pair32": {
+        "median_ms": 1.0932864599999998,
+        "range_ms": [
+          1.09136458,
+          1.10407813
+        ],
+        "median_ratio": 1.2611192361165058,
+        "wins": 12
+      },
+      "pair31": {
+        "median_ms": 0.825872395,
+        "range_ms": [
+          0.82329687,
+          0.82853125
+        ],
+        "median_ratio": 1.6696339435541392,
+        "wins": 12
+      }
+    }
+  },
+  "sha256": {
+    "measure": "aacc0379f5842e5dc1846425f2f29d0ebcdc43610716208fc46204dfd0198ffd",
+    "measure.mm": "33b9ed5c68138d4bf4375318a7322cf4bd2ee71d3f62aed590515dd9f5aaa380",
+    "butterfly.metal": "c63f52b2cb6085bcd7f129dff251d33971d4b379edb408ec74df8c2b4c7cda5b",
+    "timing.log": "77599157c454971f6f1a364a6718c610f7949f02f5369a87619c1b23c436836a",
+    "run.py": "e5212df61016cf35a4a3d0a62142aa9a44de27f120d06bb105492a0b1873aed7"
+  }
+}

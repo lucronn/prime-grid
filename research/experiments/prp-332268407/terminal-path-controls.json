@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-09T07:39:06+00:00",
+  "controls": [
+    {
+      "exponent": 1283,
+      "stock_status": "C",
+      "proof_verified": true,
+      "initial_disposition": "verified_fermat_composite",
+      "independent_LL_from_seed4": {
+        "step": 1281,
+        "zero": false,
+        "res64": "B1B97600F4C17A1A"
+      }
+    },
+    {
+      "exponent": 1279,
+      "stock_status": "P",
+      "proof_verified": true,
+      "initial_disposition": "possible_prime_pending_independent_LL",
+      "independent_LL_from_seed4": {
+        "step": 1277,
+        "zero": true,
+        "res64": "0000000000000000"
+      }
+    }
+  ]
+}

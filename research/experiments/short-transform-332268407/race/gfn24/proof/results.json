@@ -1,0 +1,87 @@
+{
+  "sources": {
+    "gfn24/proof/measure.mm": "5d67192adeff2c92ffbe84e0e81f99618407b1dff3bddf88ad09aa78c4316fb4",
+    "gfn24/proof/transform.metal": "f8b7d5ac72d7b88c80a9745811ef54ff5a92ddf4072184aab77c1f7b5c8035f4",
+    "gfn24/proof/carry.metal": "5b9ef6e3165d3398ebb9eea40dd2d604b03a087c60b381ff61a3db3b7315d3b0",
+    "gfn24/proof/validate.py": "2ffa984f1adede1c0ecd534958f4d88c2d30cf011e62a3dbe9caeb9c0f6ef3c4",
+    "phi6/measure.mm": "a251ab9b3f47a0952187a7fe50992c6955f634a80e55e56a7f9f33fc18c42fe9",
+    "phi6/sieve.py": "d97c8bf4b4e1425449db817e7240ed30bfcd5e8b309cc679ec45d67d0cf44c58",
+    "gfn24/family.py": "0bea198891600dbccfde33e500888f3b0cf353f8bd0ca0dfc3602e8735ab93ea",
+    "gfn24/screen.py": "eb56025f96a7435aaae8975634746aec6530b0c1485a862c0f5fea5ea72be979"
+  },
+  "runs": {
+    "stress": {
+      "raw": [
+        "DEVICE Apple M4",
+        "PASS dense 1 16777216",
+        "PASS dense 3 16777216",
+        "PASS parity injection"
+      ],
+      "wall_seconds": 0.8406317910012149
+    },
+    "oracle": {
+      "raw": [
+        "DEVICE Apple M4",
+        "PASS GMP 27 253256417 332312272",
+        "DIGITS27 67319885667c39e986155dd4a3d7478cfd89867653e494fc48a4bfb49fbeef69"
+      ],
+      "wall_seconds": 4.778672083997662
+    },
+    "forward": {
+      "raw": [
+        "DEVICE Apple M4",
+        "DIGITS27 67319885667c39e986155dd4a3d7478cfd89867653e494fc48a4bfb49fbeef69",
+        "BENCH prefix 30 22.72934245",
+        "DIGITS91 2942004766a624dae3de74243802054887fbd2e321e79b47aa40e2553192834e",
+        "BENCH pure 0 22.89648633",
+        "PURE64 72efc64f2de227c152bb31c8a9c95c72864f23faa615612c0d52db68fe20ff2e"
+      ],
+      "wall_seconds": 3.8088215420029883
+    },
+    "reverse": {
+      "raw": [
+        "DEVICE Apple M4",
+        "DIGITS27 67319885667c39e986155dd4a3d7478cfd89867653e494fc48a4bfb49fbeef69",
+        "BENCH pure 0 23.00611133",
+        "PURE64 72efc64f2de227c152bb31c8a9c95c72864f23faa615612c0d52db68fe20ff2e",
+        "BENCH prefix 30 23.02177344",
+        "DIGITS91 2942004766a624dae3de74243802054887fbd2e321e79b47aa40e2553192834e"
+      ],
+      "wall_seconds": 3.832907374999195
+    }
+  },
+  "binary": "2905f733d862917dd93018f83a423176324b61b50384178fd4cf0fbc98fb91b6",
+  "summary": {
+    "B": 917504,
+    "length": 16777216,
+    "digits": 100035962,
+    "through_56_sha256": "faaaa31788434999dbc1f0cbd325b5ad40baad1b34b8b269dd9fb1f7d167e19b",
+    "product": 4255901651992313857,
+    "coefficient_limit": 3531206947413950464,
+    "correction": 20,
+    "first_27_exponent": 253256417,
+    "prefix_steps": 47099599,
+    "pure_steps": 285212671,
+    "triples_next64": 30,
+    "rounds_ms": {
+      "prefix": [
+        22.72934245,
+        23.02177344
+      ],
+      "pure": [
+        22.89648633,
+        23.00611133
+      ]
+    },
+    "mean_ms": {
+      "prefix": 22.875557945,
+      "pure": 22.95129883
+    },
+    "projection_days": 88.23415333720183,
+    "confirmed_prefix_digits_sha256": "67319885667c39e986155dd4a3d7478cfd89867653e494fc48a4bfb49fbeef69",
+    "replay_hashes": {
+      "DIGITS91": "2942004766a624dae3de74243802054887fbd2e321e79b47aa40e2553192834e",
+      "PURE64": "72efc64f2de227c152bb31c8a9c95c72864f23faa615612c0d52db68fe20ff2e"
+    }
+  }
+}

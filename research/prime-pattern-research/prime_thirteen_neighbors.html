@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thirteen primes · The side columns</title>
+<style>
+:root {
+  --ink:#0b253b; --muted:#496377; --tile:#e8eff4; --side:#8be2d1;
+  --shared:#d2b7ff; --gold:#ffc86b;
+}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:#f8fbfd; font:16px/1.44 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  font-variant-numeric:tabular-nums}
+main {max-width:1060px; margin:auto; padding:30px 35px}
+header,.browse,.legend {display:flex; align-items:center; gap:12px}
+header {justify-content:space-between; margin:0 0 22px; flex-wrap:wrap}
+h1,h2 {letter-spacing:-.035em; line-height:1.1; margin:0; text-wrap:balance}
+h1 {font-size:clamp(29px,4vw,42px)}
+h2 {font-size:26px}
+p {color:var(--muted); margin:8px 0}
+button,select {font:inherit; cursor:pointer; color:inherit; border:0; background:transparent; border-radius:0; padding:0}
+button:focus-visible,select:focus-visible,a:focus-visible {outline:3px solid #0671ba; outline-offset:2px; z-index:2}
+select {min-width:0; border:1px solid #95aebe; border-radius:6px; background:white; padding:9px; font-weight:550}
+#choice {max-width:100%; font-size:15px}
+section {display:grid; grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr); gap:42px}
+figure {margin:0}
+.line {display:grid; grid-template-columns:32px repeat(3,minmax(0,1fr)); gap:3px; align-items:stretch}
+.line>* {display:grid; place-items:center; min-height:35px}
+.line span,.legend {font-size:14px; color:var(--muted)}
+.line:first-child {margin-bottom:5px}
+.line:first-child span {font-weight:550}
+.line button {background:var(--tile); font-size:clamp(14px,1.65vw,18px); color:#53697a}
+.line button.prime {background:var(--side); color:var(--ink); font-weight:660}
+.line button.original {background:var(--ink); color:var(--gold)}
+.line button.shared {background:var(--shared); color:var(--ink)}
+.line button[aria-pressed="true"],.line button:hover {outline:2px solid #027794; outline-offset:-3px}
+.line button.original[aria-pressed="true"],.line button.original:hover {outline-color:var(--gold)}
+.line+.line {margin-top:3px}
+.legend {flex-wrap:wrap; gap:4px 16px; margin:14px 0 0}
+.legend i {display:inline-block; width:12px; height:12px; vertical-align:-1px; background:var(--tile); margin-right:6px}
+.legend .side {background:var(--side)}
+.legend .original {background:var(--ink)}
+.legend .shared {background:var(--shared)}
+#inspector {background:var(--ink); color:white; margin:12px 0 0; padding:12px 16px; min-height:48px; border-radius:6px}
+aside {padding-top:38px; min-width:0}
+#caption {font-size:17px}
+#count {margin:19px 0 5px; color:var(--ink); font-weight:600}
+#strip {display:grid; grid-template-columns:repeat(13,1fr); gap:3px}
+#strip span {display:grid; place-items:center; border-radius:3px; min-height:31px; font-size:14px; font-weight:600; background:var(--side)}
+#strip .dual {background:#b7d9f4}
+#strip .miss {background:var(--tile)}
+#key {font-size:14px; margin-top:5px}
+#compare {font-size:15px; color:var(--ink); margin-top:15px}
+.link,a {color:#00685e; text-decoration:underline; text-underline-offset:3px; font-weight:570}
+#compare label {display:flex; align-items:baseline; gap:6px; cursor:pointer}
+input {accent-color:#00695d; margin:0; width:15px; height:15px}
+#switch {margin:6px 0 0 21px}
+.explore {margin-top:24px; padding-top:20px; border-top:1px solid #c7d7e1}
+.explore label {display:block; font-weight:600; margin-bottom:8px}
+.browse {gap:7px}
+.browse select {flex:1}
+.browse button {border-radius:6px; color:white; background:var(--ink); padding:9px 12px}
+.browse button:disabled {opacity:.35; cursor:default}
+.browse button:not(:disabled):hover {background:#02675e}
+.explore p,footer {font-size:14px}
+footer {color:var(--muted); margin-top:22px}
+@media(max-width:850px){
+  main {max-width:630px; padding:19px 16px}
+  section {grid-template-columns:minmax(0,1fr); gap:21px}
+  aside {padding:0}
+  header {margin-bottom:8px; gap:13px}
+  #choice {width:100%}
+  .line {grid-template-columns:23px repeat(3,minmax(0,1fr)); gap:2px}
+  .line button {font-size:clamp(11px,3.45vw,17px)}
+  .line span {font-size:12px}
+  .line>* {min-height:31px}
+  .line+.line {margin-top:2px}
+  #inspector {font-size:14px; padding:11px 10px; min-height:42px}
+  .legend {font-size:13px; gap:4px 11px}
+  .legend i {width:10px; height:10px; margin-right:4px}
+}
+</style>
+<main>
+<header>
+  <h1>The 13-prime line</h1>
+  <select id="choice" aria-label="Choose a spacing pattern">
+    <optgroup label="First prime 14,933,623">
+    <option value="1223634">Three left, three right</option>
+    <option value="1313724">Three rows farther out</option>
+    <option value="235656">Closest symmetric pair</option>
+    <option value="8235504">One right, two left</option>
+    <option value="14875764">One left, two right</option>
+    <option value="7566">Misses row 12</option>
+    <option value="8814">Misses row 13</option>
+    <option value="pair">Closest pair with unequal shifts</option>
+    <option value="all">All 159 symmetric solutions</option>
+    </optgroup>
+    <optgroup label="First prime 276,728,119">
+      <option value="12456708">Six pairs swap rows</option>
+      <option value="13988238">After the swap</option>
+      <option value="rotations">All 9 three-left, three-right shifts</option>
+    </optgroup>
+  </select>
+</header>
+<section>
+  <figure>
+    <div id="grid" aria-label="The original thirteen primes with both shifted columns"></div>
+    <figcaption class="legend">
+      <span><i class="original"></i>Original prime</span><span><i class="side"></i>Side prime</span>
+      <span id="sharedKey" hidden><i class="shared"></i>Shared prime</span><span><i></i>Composite</span>
+    </figcaption>
+    <p id="inspector" aria-live="polite"></p>
+  </figure>
+  <aside>
+    <h2 id="heading"></h2>
+    <p id="caption"></p>
+    <p id="count"></p>
+    <div id="strip" aria-label="Prime side in row order"></div>
+    <p id="key"></p>
+    <div id="compare" hidden>
+      <label><input type="checkbox" id="mark" checked><span id="match"></span></label>
+      <button id="switch" class="link"></button>
+    </div>
+    <div class="explore">
+      <label id="browseLabel" for="distance"></label>
+      <div class="browse">
+        <button id="prev">Prev</button>
+        <select id="distance"></select>
+        <button id="next">Next</button>
+      </div>
+      <p id="position"></p>
+      <p id="spacing"></p>
+    </div>
+  </aside>
+</section>
+<footer>Every value is checked here by trial division. The search required 39 distinct positive integers.
+  <a id="proof" href="prime_thirteen_neighbors.md">Counts and proof</a>
+  · <a href="prime_thirteen_swaps.html#original-2">Trace twelve primes between rows</a></footer>
+</main>
+<script>
+"use strict";
+const distances = [
+  235656, 694170, 705810, 1097214, 1148220, 1223634, 1247046, 1313724, 1337136, 1367166,
+  1657554, 1939566, 2132904, 2199996, 2533434, 2592636, 2673420, 2950380, 3053994, 3198234,
+  3263694, 3649950, 4173180, 4287690, 4295484, 4347750, 4486044, 4573824, 4792836, 4829700,
+  4877334, 5029926, 5349714, 5352780, 5357124, 5561760, 5567334, 5709690, 5756034, 5861916,
+  5888460, 6335760, 6506580, 6562944, 6625326, 6626430, 6656460, 6753300, 6804384, 6826086,
+  6938550, 7322706, 7499874, 7559040, 7583076, 7718196, 7941654, 7979646, 7995414, 8235504,
+  8290374, 8350740, 8469846, 8778966, 8806416, 8840706, 8880936, 8942646, 9001104, 9002706,
+  9076206, 9143856, 9279486, 9323556, 9369576, 9413946, 9655374, 9961914, 9981990, 10129596,
+  10287906, 10340526, 10348320, 10384314, 10491516, 10565976, 10719120, 10776606, 10788330, 10974036,
+  10992804, 11067204, 11089074, 11098686, 11111736, 11435220, 11542230, 11613000, 11630280, 11638014,
+  11782470, 11786394, 11799420, 11843154, 11903214, 12058746, 12150930, 12175086, 12265176, 12296154,
+  12336654, 12502794, 12609456, 12906174, 12966234, 12997974, 13007694, 13105470, 13105950, 13126260,
+  13194924, 13271616, 13279500, 13335294, 13456656, 13541664, 13568814, 13591866, 13618116, 13633140,
+  13683960, 13745406, 13811526, 13869444, 13885896, 13888584, 13925166, 14015406, 14129766, 14181636,
+  14218716, 14288970, 14340936, 14391846, 14484060, 14600436, 14604786, 14685420, 14692524, 14707974,
+  14781000, 14785674, 14799180, 14875764, 14880450, 14884104, 14910480, 14915706, 14918886
+];
+const rotations = [12456708,13988238,46193580,56700882,57784062,89856300,195599892,197131422,218042952];
+const notes = {
+  12456708: ["Six pairs swap rows", "Start on the right, then take three left and three right in turn. Pick a shared prime and switch distances to follow it. Only row 1 gets a new prime."],
+  13988238: ["After the swap", "Each row changes sides. Rows 2–4 trade primes with 5–7, and rows 8–10 with 11–13. Row 1 trades 289,184,827 for 262,739,881. Every row still has exactly one side prime."],
+  1223634: ["Three left, three right", "Exactly one side is prime in each row. This is the only one of the 17 such distances whose sides repeat within six rows. The pattern continues once more with 14,100,379 on the left."],
+  1313724: ["The same primes move three rows", "Adding 90,090 to the distance moves left values down three rows and right values up three. Follow three right, then three left. Rows 1 and 12 also have a second choice."],
+  235656: ["The closest symmetric pair", "This is the first distance that gives every row a prime on at least one side. Rows 8, 9 and 10 have primes on both sides."],
+  8235504: ["One right, two left", "Choose the left prime on row 3. The three-row repeat runs through all thirteen rows. Only two distances allow a repeat this short."],
+  14875764: ["One left, two right", "Start on the left and take the next two on the right. Six rows have a second prime to choose from. Sixteen values also occur three rows away on another solution."],
+  7566: ["One blank on row 12", "This is the first symmetric distance that reaches twelve rows. At row 12 the left number is divisible by 41 and the right by 233."],
+  8814: ["One blank on row 13", "This is the only other distance within 15,014 that reaches twelve rows. Again the left miss is divisible by 41. The right miss is divisible by 23."],
+  pair: ["Two unequal shifts", "Subtract 230 or add 94. This is the only pair that reaches every row within 230 places. Rows 5, 7 and 12 have both choices."]
+};
+const byId = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const choice = byId("choice"), distance = byId("distance"), mark = byId("mark");
+let current;
+function factor(n) {
+  if (n % 2 === 0) return 2;
+  for (let p = 3; p*p <= n; p += 2) if (n % p === 0) return p;
+  return n;
+}
+function board(id) {
+  const [first, step] = rotations.includes(Number(id)) ? [276728119,510510] : [14933623,30030];
+  const shifts = id === "pair" ? [-230,0,94] : [-Number(id),0,Number(id)];
+  return Array.from({length:13}, (_,i) => shifts.map(x => {
+    const n = first + step*i + x;
+    return {n, divisor:factor(n), row:i+1};
+  }));
+}
+const isPrime = cell => cell.divisor === cell.n;
+const matches = new Map();
+function indexMatches(list) {
+  const previous = new Map();
+  for (const d of list) {
+    const common = new Map();
+    for (const [left,,right] of board(d)) {
+      for (const cell of [left,right].filter(isPrime)) {
+        const seen = previous.get(cell.n) || [];
+        for (const other of seen) common.set(other,(common.get(other)||0)+1);
+        seen.push(d);
+        previous.set(cell.n,seen);
+      }
+    }
+    for (const [other,count] of common) {
+      for (const [x,y] of [[d,other],[other,d]]) {
+        if (!matches.has(x) || matches.get(x).count < count) matches.set(x,{other:y,count});
+      }
+    }
+  }
+}
+indexMatches(distances);
+indexMatches(rotations);
+function inspect(button, message) {
+  byId("grid").querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+  button.setAttribute("aria-pressed","true");
+  byId("inspector").textContent = message;
+}
+let activeList;
+function show(id, follow) {
+  current = String(id);
+  const d = Number(id), second = rotations.includes(d);
+  const list = second ? rotations : distances;
+  if (activeList !== list) {
+    distance.replaceChildren(...list.map(x => new Option(fmt(x), String(x))));
+    activeList = list;
+  }
+  const index = list.indexOf(d);
+  choice.value = Object.hasOwn(notes,current) ? current : (second ? "rotations" : "all");
+  distance.selectedIndex = index;
+  byId("prev").disabled = index <= 0;
+  byId("next").disabled = index === list.length-1;
+  byId("browseLabel").textContent = second ? "Browse all 9 three-left, three-right shifts" : "Browse all 159 symmetric solutions";
+  byId("spacing").textContent = second
+    ? "Each row adds 510,510. These are all the distances in the original grid where a rotation of three left, three right works."
+    : "Each row adds 30,030. The two outside columns subtract and add the selected shifts to the middle prime.";
+  byId("proof").href = second ? "prime_thirteen_phases.md" : "prime_thirteen_neighbors.md";
+  byId("position").textContent = index < 0 ? "Choose a full symmetric solution above." :
+    "Distance "+(index+1)+" of "+list.length+" in increasing order.";
+  const [title, detail] = notes[current] || ["A shift of "+fmt(d),
+    "Read the strip from row 1 to row 13. Each mark shows where another prime occurs at this distance."];
+  byId("heading").textContent = title;
+  byId("caption").textContent = detail;
+  const match = matches.get(d), shared = new Map();
+  byId("compare").hidden = !match;
+  byId("sharedKey").hidden = !match || !mark.checked;
+  if (match) {
+    byId("match").textContent = "Highlight "+match.count+" side primes shared with "+fmt(match.other);
+    byId("switch").textContent = "Switch to "+fmt(match.other);
+    byId("switch").onclick = () => {
+      const selected = byId("grid").querySelector('.shared[aria-pressed="true"]');
+      show(match.other, selected?.textContent);
+    };
+    if (mark.checked) {
+      for (const [l,,r] of board(match.other)) for (const cell of [l,r]) shared.set(cell.n,cell.row);
+    }
+  }
+  const grid = byId("grid"), strip = byId("strip");
+  grid.replaceChildren();
+  strip.replaceChildren();
+  const top = document.createElement("div");
+  top.className = "line";
+  for (const name of ["", current === "pair" ? "−230" : "−"+fmt(d), "Original", current === "pair" ? "+94" : "+"+fmt(d)]) {
+    const label = document.createElement("span");
+    label.textContent = name;
+    top.append(label);
+  }
+  grid.append(top);
+  let covered = 0, both = 0;
+  const rows = board(current);
+  const cycle = "LLLRRR";
+  const phase = second ? [0,1,2,3,4,5].find(j =>
+    rows.every(([l,,r],i) => isPrime(cycle[(j+i)%6] === "L" ? l : r))
+  ) : undefined;
+  for (const cells of rows) {
+    const [left,center,right] = cells;
+    const side = isPrime(left) ? (isPrime(right) ? "LR" : "L") : (isPrime(right) ? "R" : "–");
+    if (side !== "–") covered++;
+    if (side === "LR") both++;
+    const tag = document.createElement("span");
+    tag.textContent = second ? cycle[(phase+center.row-1)%6] : side;
+    tag.className = side === "LR" ? "dual" : side === "–" ? "miss" : "";
+    strip.append(tag);
+    const line = document.createElement("div");
+    line.className = "line";
+    const row = document.createElement("span");
+    row.textContent = center.row;
+    line.append(row);
+    for (const cell of cells) {
+      const button = document.createElement("button");
+      const {n, divisor} = cell;
+      button.textContent = fmt(n);
+      let message = "Row "+cell.row+"   ·   "+fmt(n);
+      if (isPrime(cell)) {
+        button.classList.add("prime");
+        if (cell === center) button.classList.add("original");
+        message += " is prime";
+        if (shared.has(n)) {
+          button.classList.add("shared");
+          message += "   ·   Also on row "+shared.get(n)+" at "+fmt(match.other);
+        }
+      } else {
+        message += " = "+fmt(divisor)+" × "+fmt(n/divisor);
+      }
+      button.setAttribute("aria-label",message);
+      button.setAttribute("aria-pressed","false");
+      button.addEventListener("click",()=>inspect(button,message));
+      button.addEventListener("focus",()=>inspect(button,message));
+      line.append(button);
+    }
+    grid.append(line);
+  }
+  byId("count").textContent = covered+" of 13 rows covered";
+  const dual = second ? ". Blue marks a row where both sides are prime." : ", LR both sides";
+  byId("key").textContent = "L left, R right"+(both ? dual : "")+(covered < 13 ? ", – neither side" : "");
+  byId("inspector").textContent = "Select a number to check its primality or see a factor.";
+  if (follow) {
+    const same = Array.from(grid.querySelectorAll(".shared")).find(b => b.textContent === follow);
+    same?.click();
+  }
+  history.replaceState(null, "", "#"+current);
+}
+choice.onchange = () => {
+  if (choice.value === "all") show(distances[0]);
+  else if (choice.value === "rotations") show(rotations[0]);
+  else show(choice.value);
+};
+distance.onchange = () => show(distance.value);
+byId("prev").onclick = () => show(activeList[distance.selectedIndex-1]);
+byId("next").onclick = () => show(activeList[distance.selectedIndex+1]);
+mark.onchange = () => show(current);
+function readHash() {
+  const val = location.hash.slice(1);
+  const known = [...distances,...rotations].some(d => String(d) === val);
+  show(Object.hasOwn(notes,val) || known ? val : "1223634");
+}
+window.addEventListener("hashchange",readHash);
+readHash();
+</script>
+</html>

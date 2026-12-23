@@ -1,0 +1,81 @@
+{
+  "distinct_parents": 3532,
+  "unfactored": 3476,
+  "unfactored_prp": 2625,
+  "unique_complement_controls": {
+    "cases": 3145,
+    "hits": 970
+  },
+  "first_half_bits": {
+    "all_minimum_size_scenario": 36600,
+    "tf_only_upper": 85359,
+    "tf_only_lower": 85698,
+    "tf_only_prp_upper": 115236
+  },
+  "rows": [
+    {
+      "bits": 128,
+      "all_minimum_size_scenario": 0.0024210063161459964,
+      "tf_only_lower": 0.0006568833891785195,
+      "tf_only_upper": 0.0006640642028624225,
+      "tf_only_prp_upper": 0.0004948204811278453,
+      "eligible_parents": 3475
+    },
+    {
+      "bits": 256,
+      "all_minimum_size_scenario": 0.00483615301616856,
+      "tf_only_lower": 0.0019226963534145823,
+      "tf_only_upper": 0.0019326138311918564,
+      "tf_only_prp_upper": 0.0014408193340500466,
+      "eligible_parents": 3475
+    },
+    {
+      "bits": 1024,
+      "all_minimum_size_scenario": 0.019204772858240942,
+      "tf_only_lower": 0.009553267969331054,
+      "tf_only_upper": 0.009585464058767538,
+      "tf_only_prp_upper": 0.0071531221613013295,
+      "eligible_parents": 3475
+    },
+    {
+      "bits": 4096,
+      "all_minimum_size_scenario": 0.07463493939009828,
+      "tf_only_lower": 0.039213100218315505,
+      "tf_only_upper": 0.03933061871328088,
+      "tf_only_prp_upper": 0.029503545531073396,
+      "eligible_parents": 3475
+    },
+    {
+      "bits": 16384,
+      "all_minimum_size_scenario": 0.2667569563209034,
+      "tf_only_lower": 0.14517110675762465,
+      "tf_only_upper": 0.1455751335550421,
+      "tf_only_prp_upper": 0.11164781657584821,
+      "eligible_parents": 3475
+    },
+    {
+      "bits": 32768,
+      "all_minimum_size_scenario": 0.4623692946976397,
+      "tf_only_lower": 0.2603465872370904,
+      "tf_only_upper": 0.2610259301082713,
+      "tf_only_prp_upper": 0.20480876569173934,
+      "eligible_parents": 3475
+    },
+    {
+      "bits": 65536,
+      "all_minimum_size_scenario": 0.7109847457418688,
+      "tf_only_lower": 0.4264031238099639,
+      "tf_only_upper": 0.4273994966918387,
+      "tf_only_prp_upper": 0.3491296647549442,
+      "eligible_parents": 3475
+    },
+    {
+      "bits": 131072,
+      "all_minimum_size_scenario": 0.916506625906874,
+      "tf_only_lower": 0.6197222711497146,
+      "tf_only_upper": 0.6209288498242203,
+      "tf_only_prp_upper": 0.5367261806698155,
+      "eligible_parents": 3475
+    }
+  ]
+}

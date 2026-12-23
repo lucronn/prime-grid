@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "screen.cu": "c9ca0962be4ab4aa6eb529b1e1ca916316848182afee8335ddde7d0a91cd6c6b",
+    "phi10_power.cuh": "495caf1b6f0769164fcaaf1d419189aa1aa3719140faf471b67bdb650d842bd6",
+    "quartet_tf_power.cuh": "49b4b5c5884f3d79895b67b5e26a3178fc4d99f68f219e23f518dfd58340bce6",
+    "common.cuh": "9fc811a8cb6dc2e1e78cd8ee239f7400b8242ddee14669e984644bf37b099609",
+    "inputs.h": "3384fcbf384ae62f36dcd3e33682a5e0e05a5eb93d6253a671d83d25940a6fcb",
+    "remote.py": "75ffa50ac2771f3e3f2f4c2cfb67af10ba1e978c813ec448232dc06d770ffcc2"
+  },
+  "cpu": {
+    "cases": 11671,
+    "known_factors": 7,
+    "scheduled_bases": 27,
+    "wide_cases": 1479,
+    "target_cases": 4644,
+    "header_sha256": "495caf1b6f0769164fcaaf1d419189aa1aa3719140faf471b67bdb650d842bd6",
+    "quartet_sha256": "49b4b5c5884f3d79895b67b5e26a3178fc4d99f68f219e23f518dfd58340bce6",
+    "output_sha256": "5f576d991bfc19d62b4bdb6f2e3419fb3cb3ed3a7e6691545c215d8d48e5882b"
+  }
+}

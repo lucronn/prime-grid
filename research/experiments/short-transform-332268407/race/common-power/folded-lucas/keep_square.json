@@ -1,0 +1,245 @@
+{
+  "examples": [
+    {
+      "n": 15,
+      "factors": [
+        3,
+        5
+      ],
+      "fibers_used": 2,
+      "outcomes": 30,
+      "joint_tv": "0.400000000000",
+      "decoded_root": 4,
+      "bit_queries": 3,
+      "phase_target_mass": "0.711111111111",
+      "phase_factor_mass": "0.853333333333"
+    },
+    {
+      "n": 21,
+      "factors": [
+        3,
+        7
+      ],
+      "fibers_used": 3,
+      "outcomes": 63,
+      "joint_tv": "0.404474247973",
+      "decoded_root": 8,
+      "bit_queries": 4,
+      "phase_target_mass": "0.656610782006",
+      "phase_factor_mass": "0.725623582766"
+    },
+    {
+      "n": 33,
+      "factors": [
+        3,
+        11
+      ],
+      "fibers_used": 5,
+      "outcomes": 165,
+      "joint_tv": "0.405000428222",
+      "decoded_root": 10,
+      "bit_queries": 5,
+      "phase_target_mass": "0.681604236028",
+      "phase_factor_mass": "0.822773186410"
+    },
+    {
+      "n": 35,
+      "factors": [
+        5,
+        7
+      ],
+      "fibers_used": 6,
+      "outcomes": 210,
+      "joint_tv": "0.402171755046",
+      "decoded_root": 6,
+      "bit_queries": 5,
+      "phase_target_mass": "0.673831888596",
+      "phase_factor_mass": "0.731428571429"
+    },
+    {
+      "n": 39,
+      "factors": [
+        3,
+        13
+      ],
+      "fibers_used": 6,
+      "outcomes": 234,
+      "joint_tv": "0.405489309988",
+      "decoded_root": 14,
+      "bit_queries": 5,
+      "phase_target_mass": "0.657777223039",
+      "phase_factor_mass": "0.757396449704"
+    },
+    {
+      "n": 51,
+      "factors": [
+        3,
+        17
+      ],
+      "fibers_used": 8,
+      "outcomes": 408,
+      "joint_tv": "0.405606364441",
+      "decoded_root": 16,
+      "bit_queries": 5,
+      "phase_target_mass": "0.674956665659",
+      "phase_factor_mass": "0.811995386390"
+    },
+    {
+      "n": 55,
+      "factors": [
+        5,
+        11
+      ],
+      "fibers_used": 10,
+      "outcomes": 550,
+      "joint_tv": "0.405355725756",
+      "decoded_root": 21,
+      "bit_queries": 5,
+      "phase_target_mass": "0.659664021187",
+      "phase_factor_mass": "0.698181818182"
+    },
+    {
+      "n": 65,
+      "factors": [
+        5,
+        13
+      ],
+      "fibers_used": 12,
+      "outcomes": 780,
+      "joint_tv": "0.404772151818",
+      "decoded_root": 14,
+      "bit_queries": 6,
+      "phase_target_mass": "0.657128352916",
+      "phase_factor_mass": "0.727100591716"
+    },
+    {
+      "n": 77,
+      "factors": [
+        7,
+        11
+      ],
+      "fibers_used": 15,
+      "outcomes": 1155,
+      "joint_tv": "0.405010378756",
+      "decoded_root": 34,
+      "bit_queries": 6,
+      "phase_target_mass": "0.656165578324",
+      "phase_factor_mass": "0.701636026311"
+    },
+    {
+      "n": 91,
+      "factors": [
+        7,
+        13
+      ],
+      "fibers_used": 18,
+      "outcomes": 1638,
+      "joint_tv": "0.405357831978",
+      "decoded_root": 27,
+      "bit_queries": 6,
+      "phase_target_mass": "0.663189821996",
+      "phase_factor_mass": "0.695568168096"
+    },
+    {
+      "n": 143,
+      "factors": [
+        11,
+        13
+      ],
+      "fibers_used": 30,
+      "outcomes": 4290,
+      "joint_tv": "0.404414223405",
+      "decoded_root": 12,
+      "bit_queries": 7,
+      "phase_target_mass": "0.660329560597",
+      "phase_factor_mass": "0.685412489608"
+    },
+    {
+      "n": 187,
+      "factors": [
+        11,
+        17
+      ],
+      "fibers_used": 40,
+      "outcomes": 7480,
+      "joint_tv": "0.405254460653",
+      "decoded_root": 67,
+      "bit_queries": 7,
+      "phase_target_mass": "0.656977470672",
+      "phase_factor_mass": "0.680831593697"
+    },
+    {
+      "n": 511,
+      "factors": [
+        7,
+        73
+      ],
+      "fibers_used": 108,
+      "outcomes": 55188,
+      "joint_tv": "0.405302455456",
+      "decoded_root": 218,
+      "bit_queries": 8,
+      "phase_target_mass": "0.657305621959",
+      "phase_factor_mass": "0.692399309133"
+    },
+    {
+      "n": 2047,
+      "factors": [
+        23,
+        89
+      ],
+      "fibers_used": 1,
+      "outcomes": 2047,
+      "joint_tv": "0.405284783616",
+      "decoded_root": 622,
+      "bit_queries": 10,
+      "phase_target_mass": "0.657049838273",
+      "phase_factor_mass": "0.669354678967"
+    }
+  ],
+  "total_outcomes": 74238,
+  "continuum_tv": "0.405284734569",
+  "bits": [
+    {
+      "p": 4,
+      "n": 15,
+      "gauss_checks": 30,
+      "bit_rotation_checks": 60,
+      "full_tv": "0.400000000000",
+      "best_fixed_bit_tv": {
+        "1": "0.241202265917",
+        "2": "0.349071198500"
+      }
+    },
+    {
+      "p": 9,
+      "n": 511,
+      "gauss_checks": 1022,
+      "bit_rotation_checks": 4599,
+      "full_tv": "0.405302455456",
+      "best_fixed_bit_tv": {
+        "1": "0.054477943217",
+        "2": "0.076700869601"
+      }
+    },
+    {
+      "p": 11,
+      "n": 2047,
+      "gauss_checks": 4094,
+      "bit_rotation_checks": 22517,
+      "full_tv": "0.405284783616",
+      "best_fixed_bit_tv": {
+        "1": "0.026654913902",
+        "2": "0.035408902838"
+      }
+    }
+  ],
+  "bounds": {
+    "p": 337223773,
+    "adaptive_bit_log2_gap_below": {
+      "64": -2632696,
+      "1024": -134951,
+      "2048": -22924
+    }
+  }
+}

@@ -1,0 +1,14 @@
+20261215 19:36:56  device 0, OpenCL Metal (Version 27.3 (Build 26C5047e)), Apple M4, unique id ''
+20261215 19:36:56  config: 
+20261215 19:36:56  Using CARRY64
+20261215 19:36:56  FFT: 8M 1:512:8:1K:101 (39.61 bpw)
+20261215 19:36:56  Warning: 1:512:8:1K:101 (max 328414016) may be too small for 332268407
+SAMPLE 0 72.18971 corrections=0
+SAMPLE 1 13.19503 corrections=0
+SAMPLE 2 13.35463 corrections=0
+SAMPLE 3 13.17454 corrections=0
+SAMPLE 4 13.19440 corrections=0
+SAMPLE 5 13.23788 corrections=0
+SAMPLE 6 13.27804 corrections=0
+SAMPLE 7 49.36335 corrections=0
+UNCORRECTED MATCH 0

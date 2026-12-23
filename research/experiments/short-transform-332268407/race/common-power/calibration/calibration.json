@@ -1,0 +1,852 @@
+{
+  "seed": 227611,
+  "source": "9a6397a42c53ee1054ec9ec544dd7461991efd4fa01a2e0ed5091dadba77df24",
+  "small": {
+    "width": 14,
+    "limit": 1024,
+    "stride": 1,
+    "actual_control_phases": [
+      0
+    ],
+    "total": {
+      "inputs": 40,
+      "survivors": 61493,
+      "primes": 4354,
+      "expected": 4305.760158416752,
+      "ratio": 1.011203559838081,
+      "independent_z": 0.7671068162314114,
+      "cluster_se": 0.013828141134192663,
+      "cluster_95": [
+        0.9832335032192198,
+        1.0391736164569423
+      ]
+    },
+    "rows": [
+      {
+        "m": 100,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1527,
+        "primes": 239,
+        "expected": 223.29838836106805,
+        "variance": 190.6409393115537,
+        "mask_hash": "016707daea929ed681e2ab4fb25baf350ac93bb4a07289c3bc35c80d606390e5"
+      },
+      {
+        "m": 120,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1534,
+        "primes": 206,
+        "expected": 200.72418129590307,
+        "variance": 174.45724128378285,
+        "mask_hash": "f7abaff12c4cccaf0fe30be64c95bc205bc94a6143c0633f61e2632d037d09f8"
+      },
+      {
+        "m": 128,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1561,
+        "primes": 203,
+        "expected": 196.05780162941832,
+        "variance": 171.43147998759963,
+        "mask_hash": "d99ec0f9e385acdcdd7f21ee2b2a259dc6999b830697c3a5a995f1ef2a84f5e2"
+      },
+      {
+        "m": 144,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1548,
+        "primes": 198,
+        "expected": 179.90720936046367,
+        "variance": 158.99709765477826,
+        "mask_hash": "f30567e6eecfbaf1f428c6d8d09f4c568e7d00588c026b366ca237e6e59c0b01"
+      },
+      {
+        "m": 156,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1528,
+        "primes": 155,
+        "expected": 168.19423701612428,
+        "variance": 149.67922857493977,
+        "mask_hash": "b39498a6deb1ebecdf0b60afe93f287de3b6c9cfc3cfbb1d2e37d9bbec74215e"
+      },
+      {
+        "m": 162,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1526,
+        "primes": 161,
+        "expected": 163.60342080610465,
+        "variance": 146.06239149037017,
+        "mask_hash": "7798128cbc657e4bf83369c786f6efb3482ff93c12c3f72b630ea17b74fd0046"
+      },
+      {
+        "m": 168,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1539,
+        "primes": 180,
+        "expected": 160.82238039337636,
+        "variance": 144.01592957486812,
+        "mask_hash": "1b08199e347d4eee51fdb15c62a57cdd259ca97ce72ae898d9d9c49345276d15"
+      },
+      {
+        "m": 184,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1522,
+        "primes": 156,
+        "expected": 149.11958210522295,
+        "variance": 134.5087169464068,
+        "mask_hash": "c19bc9e4959b1dc35c74131b6da2583d46cacf5d5c05413a62846a8d20f6a2b5"
+      },
+      {
+        "m": 200,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1551,
+        "primes": 143,
+        "expected": 142.94160246760322,
+        "variance": 129.76742421495638,
+        "mask_hash": "b6401742f0d725732eaf818d742a373f2050d6a1abdba51bb0b183f74e7b54be"
+      },
+      {
+        "m": 204,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1582,
+        "primes": 146,
+        "expected": 143.69235889053726,
+        "variance": 130.64030668306063,
+        "mask_hash": "d630f76e4b1e065f47c3845b75d250368117ca937a3f513e294caeb537279453"
+      },
+      {
+        "m": 210,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1522,
+        "primes": 139,
+        "expected": 135.27477240315218,
+        "variance": 123.25112324310817,
+        "mask_hash": "4ac8a9dadfd5f38cff41a3ac349408efe197508a6f56045edb177ffc3847c816"
+      },
+      {
+        "m": 224,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1567,
+        "primes": 141,
+        "expected": 132.64496863799258,
+        "variance": 121.41630737995902,
+        "mask_hash": "0cd31af49db0b37629819bb3946603c452fe8c018e018284f048e47b867f0387"
+      },
+      {
+        "m": 238,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1528,
+        "primes": 122,
+        "expected": 123.4890175609763,
+        "variance": 113.50862267285166,
+        "mask_hash": "48702644749b32cea944dc0a283a59ae4b7af2879176251896bb88b168986a95"
+      },
+      {
+        "m": 258,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1509,
+        "primes": 113,
+        "expected": 114.50362104913539,
+        "variance": 105.81479667617408,
+        "mask_hash": "9d8dbe75e77a8dbc1ea37d77feee7a9ebaf9c63b7ea020067798fd5c324d4954"
+      },
+      {
+        "m": 272,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1598,
+        "primes": 119,
+        "expected": 116.31133188225424,
+        "variance": 107.8453325852128,
+        "mask_hash": "4583ee92e71578178fce38b9e566ed022015743dc1d5ecac9e34315a30db6c13"
+      },
+      {
+        "m": 286,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1526,
+        "primes": 101,
+        "expected": 106.71781128484001,
+        "variance": 99.25454122284148,
+        "mask_hash": "43be1232bfe601f0ce0ab10990e98c18da74929592745dbf27f5b7bd8167a6be"
+      },
+      {
+        "m": 306,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1549,
+        "primes": 112,
+        "expected": 102.57266925035789,
+        "variance": 95.78030444068156,
+        "mask_hash": "2c929c94de6abfd7eb63581eb3020d85ca046cafe847f9afe499c5b2b29eea09"
+      },
+      {
+        "m": 316,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1576,
+        "primes": 94,
+        "expected": 101.67075398295827,
+        "variance": 95.1116380555812,
+        "mask_hash": "867477e20612acce3000ef97672cfbec00f33c2a520796b587c3fc868e1c8384"
+      },
+      {
+        "m": 332,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1591,
+        "primes": 109,
+        "expected": 98.55872682945972,
+        "variance": 92.45312371446441,
+        "mask_hash": "6c96fb45615dfcbb7551da2716c37225f0f89196987c47bc21d5a67c965627fc"
+      },
+      {
+        "m": 346,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1566,
+        "primes": 91,
+        "expected": 93.73318966986143,
+        "variance": 88.12267866624232,
+        "mask_hash": "e70fd51ad8a66777947d495e1a09042af0023a08be3ab18b6401b04527b65e31"
+      },
+      {
+        "m": 356,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1548,
+        "primes": 69,
+        "expected": 90.49690781547748,
+        "variance": 85.2063197812102,
+        "mask_hash": "01f55fd48454efca9d54d92341ae84f3c6f4c756be5df9c783e620533343b00c"
+      },
+      {
+        "m": 366,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1511,
+        "primes": 91,
+        "expected": 86.30096098316787,
+        "variance": 81.37179012521194,
+        "mask_hash": "1511d483b22b0095324d4314b55f6a6b466b7f911e7146e4dc03e92db4ff0b87"
+      },
+      {
+        "m": 378,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1543,
+        "primes": 97,
+        "expected": 85.77422881034512,
+        "variance": 81.00603274829932,
+        "mask_hash": "70385d1ea19f5f03a78a9f367846af4dbe7f747b9fa5450d22e2774231d6d6e5"
+      },
+      {
+        "m": 388,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1522,
+        "primes": 89,
+        "expected": 82.75882084247546,
+        "variance": 78.2587402589788,
+        "mask_hash": "c1328afe2a47152aac5fb414f15b22b76647511801aa5f52ee034a5c75d356d6"
+      },
+      {
+        "m": 392,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1530,
+        "primes": 82,
+        "expected": 82.47374419907678,
+        "variance": 78.02798571108843,
+        "mask_hash": "fa0f8b37bd92b08f7f152c03dabd2aebf1c8bdb5fbeb4ecf75adc79c91d4a75a"
+      },
+      {
+        "m": 410,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1535,
+        "primes": 76,
+        "expected": 79.65076487159575,
+        "variance": 75.5176518862259,
+        "mask_hash": "428a72337adb52fb62261bf0e17e611d78c2e30864d15623694d47e6d1b0a5aa"
+      },
+      {
+        "m": 424,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1552,
+        "primes": 76,
+        "expected": 78.2409441263636,
+        "variance": 74.29653986445432,
+        "mask_hash": "64c0945fd66ba09e461fa64bf4f0421fcd5b171f5144bc23c435be39c36cfb36"
+      },
+      {
+        "m": 442,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1517,
+        "primes": 59,
+        "expected": 73.80443063886999,
+        "variance": 70.21368757913957,
+        "mask_hash": "033126dda103625dfe46a7988d88b973d05db7d9efc438200a44e0295b53f452"
+      },
+      {
+        "m": 452,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1542,
+        "primes": 90,
+        "expected": 73.57914822025035,
+        "variance": 70.06815598646065,
+        "mask_hash": "c6adb07fc2b51bdf5a0b5c8a7c5a5c0921a030943b632f2341470a0978de0466"
+      },
+      {
+        "m": 460,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1569,
+        "primes": 78,
+        "expected": 73.73704793789969,
+        "variance": 70.27164823267589,
+        "mask_hash": "fff4607d72e53515e059bd2319148da51e7dda7659df62340e346892a8703eea"
+      },
+      {
+        "m": 472,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1549,
+        "primes": 82,
+        "expected": 71.18600010340955,
+        "variance": 67.91453758237718,
+        "mask_hash": "80768bf53b33629e6bda8d2f84c87b0937f079f95ee74ca4e24a117ddae65639"
+      },
+      {
+        "m": 480,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1503,
+        "primes": 73,
+        "expected": 68.07052852223663,
+        "variance": 64.98759912140696,
+        "mask_hash": "cd49320c6976d072be6c22729bd406176cb4c6c63e8fae10d4cebd5161688ad1"
+      },
+      {
+        "m": 484,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1520,
+        "primes": 58,
+        "expected": 68.34957367112955,
+        "variance": 65.27607943779977,
+        "mask_hash": "c71bcf78c30e008a36ded61c06640948bdca5051baf599501d9740d89a5957ad"
+      },
+      {
+        "m": 492,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1552,
+        "primes": 57,
+        "expected": 68.78906481353629,
+        "variance": 65.7401085769021,
+        "mask_hash": "28361e936a41f657bcfed705d30a35b8f93ebc24bf38f57d2c7db431cfbd7e4e"
+      },
+      {
+        "m": 502,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1539,
+        "primes": 57,
+        "expected": 67.03181234515972,
+        "variance": 64.11218392852636,
+        "mask_hash": "d9deb5e0bf42b0f9ce388b51a7b54bea0373e70cddedf36c71c0ccf3d2bb4343"
+      },
+      {
+        "m": 522,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1466,
+        "primes": 45,
+        "expected": 61.68863575934641,
+        "variance": 59.0927845875214,
+        "mask_hash": "9e23ccf786a18e0c7c954c5ff3a88299dcb73ab7a5d15ae3dd93adf8a4f2a0f6"
+      },
+      {
+        "m": 536,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1547,
+        "primes": 70,
+        "expected": 63.592566064712585,
+        "variance": 60.97844478406067,
+        "mask_hash": "4f9bd4f016775a424a092a6866646cabc8c3ab92b2bd5268ae6cd17ca3ce45eb"
+      },
+      {
+        "m": 556,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1498,
+        "primes": 61,
+        "expected": 59.61319021956552,
+        "variance": 57.240853501717346,
+        "mask_hash": "7695655d2c8dfedd01258b0933a9c89512ccee89bedaa865fa5d5e55fd432efa"
+      },
+      {
+        "m": 562,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1485,
+        "primes": 56,
+        "expected": 58.53781900347972,
+        "variance": 56.23027504218708,
+        "mask_hash": "5cb7d3b622f91eb0e90b18df09604f29cc8cbc30fa127da7e2b560455e142a14"
+      },
+      {
+        "m": 578,
+        "phase": 0,
+        "eligible": 6828,
+        "survivors": 1515,
+        "primes": 60,
+        "expected": 58.245944591844676,
+        "variance": 56.00659571892624,
+        "mask_hash": "933600215fcb966e1ca6cc57a26e440f1b8b7ed0c1be09f323a4af468d260bd2"
+      }
+    ]
+  },
+  "matched_cuts": {
+    "width": 27,
+    "limit": 1048576,
+    "stride": 2048,
+    "actual_control_phases": [
+      0,
+      614,
+      2047
+    ],
+    "total": {
+      "inputs": 40,
+      "survivors": 170381,
+      "primes": 22132,
+      "expected": 22044.830366383034,
+      "ratio": 1.0039541984296643,
+      "independent_z": 0.6364428757974825,
+      "cluster_se": 0.004562465350025365,
+      "cluster_95": [
+        0.9947257408283561,
+        1.0131826560309725
+      ]
+    },
+    "rows": [
+      {
+        "m": 100,
+        "phase": 1930,
+        "eligible": 37217,
+        "survivors": 4266,
+        "primes": 1151,
+        "expected": 1116.642729628313,
+        "variance": 824.3348953348989,
+        "mask_hash": "d9008048ba20ca6f9838302161abb0ee9db211828f13e55e02e076526ae27ab2"
+      },
+      {
+        "m": 120,
+        "phase": 1066,
+        "eligible": 37240,
+        "survivors": 4358,
+        "primes": 1031,
+        "expected": 1028.5293929511547,
+        "variance": 785.7728707396504,
+        "mask_hash": "5028031b3323f6784c46a61a00aa4543ebb58960f8e8e43b70e769370613ef8b"
+      },
+      {
+        "m": 128,
+        "phase": 1304,
+        "eligible": 37163,
+        "survivors": 4211,
+        "primes": 955,
+        "expected": 956.203194491494,
+        "variance": 739.0638187304684,
+        "mask_hash": "7541cb14d92073cd5d8cf12feb6ca75b8b8773848e098c3fc56ba1a43ec63b53"
+      },
+      {
+        "m": 144,
+        "phase": 417,
+        "eligible": 37169,
+        "survivors": 4236,
+        "primes": 912,
+        "expected": 894.3950554177768,
+        "variance": 705.5420744303792,
+        "mask_hash": "cd07325ca6b35c231c4ab7bc86339b38cc321df6cc611ca5019bb95d5add0669"
+      },
+      {
+        "m": 156,
+        "phase": 2043,
+        "eligible": 37243,
+        "survivors": 4277,
+        "primes": 841,
+        "expected": 857.8715617372146,
+        "variance": 685.7939651133896,
+        "mask_hash": "14392f44f88d4d11244e89a45fe0322f5b909d0b0c086b7e208a09d1c88c8207"
+      },
+      {
+        "m": 162,
+        "phase": 1879,
+        "eligible": 37174,
+        "survivors": 4159,
+        "primes": 821,
+        "expected": 814.022205136788,
+        "variance": 654.6905643099025,
+        "mask_hash": "63922ebcd66196abf7f194027f8e12d231f745f442de20e1f7bc914d1a38ef4a"
+      },
+      {
+        "m": 168,
+        "phase": 1681,
+        "eligible": 37272,
+        "survivors": 4337,
+        "primes": 843,
+        "expected": 828.5131245684133,
+        "variance": 670.2328885770833,
+        "mask_hash": "775657481ba829157b5fe5603e1385919c12478ab6957ca5b9db18c81479a29d"
+      },
+      {
+        "m": 184,
+        "phase": 1008,
+        "eligible": 37245,
+        "survivors": 4271,
+        "primes": 780,
+        "expected": 767.171526370446,
+        "variance": 629.3647189931112,
+        "mask_hash": "3b52a01f927bff4cb7327ae9fc2f43c4789b4f84955bd775a0303f7587ca789d"
+      },
+      {
+        "m": 200,
+        "phase": 81,
+        "eligible": 37269,
+        "survivors": 4292,
+        "primes": 672,
+        "expected": 727.4547282927922,
+        "variance": 604.1537650929872,
+        "mask_hash": "e917fc1db69a9e4f19c71bf4a3f65abe1311842d05ab7f389ad878f5fba4f5f6"
+      },
+      {
+        "m": 204,
+        "phase": 1989,
+        "eligible": 37180,
+        "survivors": 4366,
+        "primes": 723,
+        "expected": 729.6594722815958,
+        "variance": 607.7129273339725,
+        "mask_hash": "c18400182b6f120126dc151bced06c8fcaf9c0228ae52398e8da6794919d59ff"
+      },
+      {
+        "m": 210,
+        "phase": 975,
+        "eligible": 37181,
+        "survivors": 4281,
+        "primes": 716,
+        "expected": 700.8456675479088,
+        "variance": 586.1064675847808,
+        "mask_hash": "10ca8f6f52f6c939105a3941c8265c8d25066bcde103ddfb7bf3a84b80cf064a"
+      },
+      {
+        "m": 224,
+        "phase": 453,
+        "eligible": 37231,
+        "survivors": 4331,
+        "primes": 682,
+        "expected": 676.7714310008556,
+        "variance": 571.014800743092,
+        "mask_hash": "912639248e1112062652178ac5e738690bc968c13425c8e838f786ee9895aa41"
+      },
+      {
+        "m": 238,
+        "phase": 733,
+        "eligible": 37199,
+        "survivors": 4200,
+        "primes": 621,
+        "expected": 627.7927139096746,
+        "variance": 533.9513791741946,
+        "mask_hash": "bbc4cd5341c370a54222bcd7158a1faeb23476d16e990ee921a240dbcfefaf48"
+      },
+      {
+        "m": 258,
+        "phase": 883,
+        "eligible": 37318,
+        "survivors": 4199,
+        "primes": 604,
+        "expected": 590.8941060285181,
+        "variance": 507.7400977164178,
+        "mask_hash": "ec0e80544e55bd1a057d66e02d3259033da9a4b5c7ccadcc137dc78cad7d4a0f"
+      },
+      {
+        "m": 272,
+        "phase": 877,
+        "eligible": 37264,
+        "survivors": 4293,
+        "primes": 585,
+        "expected": 580.352092110183,
+        "variance": 501.89528803906416,
+        "mask_hash": "fff99d633dbd443aed406a1346b6e12333815fde1e93bff22ab3c7d1f8ec5ea4"
+      },
+      {
+        "m": 286,
+        "phase": 1595,
+        "eligible": 37122,
+        "survivors": 4243,
+        "primes": 564,
+        "expected": 551.8491473825525,
+        "variance": 480.073768182665,
+        "mask_hash": "6d2863400830faece16c0feea8783340f751d8a3c1e1e3ce17fe4dd7b2ff698b"
+      },
+      {
+        "m": 306,
+        "phase": 600,
+        "eligible": 37202,
+        "survivors": 4202,
+        "primes": 514,
+        "expected": 518.4658484873961,
+        "variance": 454.49360934630795,
+        "mask_hash": "ddd089164182a0f7a43700eb04edb071cf713531eb53a456da7005923f6a35aa"
+      },
+      {
+        "m": 316,
+        "phase": 1323,
+        "eligible": 37158,
+        "survivors": 4228,
+        "primes": 485,
+        "expected": 508.62206444059063,
+        "variance": 447.4346666816694,
+        "mask_hash": "93708813006782fc194fa2a99879ddce55b3fa5cd6bd82c87f4038247a0befb6"
+      },
+      {
+        "m": 332,
+        "phase": 892,
+        "eligible": 37221,
+        "survivors": 4293,
+        "primes": 502,
+        "expected": 496.5704305809866,
+        "variance": 439.1314023027816,
+        "mask_hash": "0d9f11919d2d779bfa2c0d51a2770a72743ff0e0753703c4bd7cf59be4da04c9"
+      },
+      {
+        "m": 346,
+        "phase": 567,
+        "eligible": 37183,
+        "survivors": 4240,
+        "primes": 487,
+        "expected": 474.4789089375718,
+        "variance": 421.3814527048575,
+        "mask_hash": "154b7740689a09d4694bc4fac6cbb391ad2f7e78fc2cd868fb3de2d973046189"
+      },
+      {
+        "m": 356,
+        "phase": 57,
+        "eligible": 37193,
+        "survivors": 4199,
+        "primes": 469,
+        "expected": 459.18442091474697,
+        "variance": 408.96939175325906,
+        "mask_hash": "53d8ef16ea7e88bab6c5c501389520e342ab871a545aacc3355b1c51d6c30bda"
+      },
+      {
+        "m": 366,
+        "phase": 328,
+        "eligible": 37242,
+        "survivors": 4135,
+        "primes": 452,
+        "expected": 442.1443998231968,
+        "variance": 394.8664696798622,
+        "mask_hash": "49b88766f918312970e4e20c7e8c9b583c81ec07d6d25245567062656dc1269f"
+      },
+      {
+        "m": 378,
+        "phase": 817,
+        "eligible": 37221,
+        "survivors": 4329,
+        "primes": 445,
+        "expected": 450.83459641948065,
+        "variance": 403.8828284106088,
+        "mask_hash": "2941c25e874f778f5530e209cf4ead4a9020917d1c25a3d8d12850f02cd322dd"
+      },
+      {
+        "m": 388,
+        "phase": 1940,
+        "eligible": 37167,
+        "survivors": 4246,
+        "primes": 429,
+        "expected": 432.8254384164948,
+        "variance": 388.70394534201836,
+        "mask_hash": "5fdf5d3dc8915ba0415c9ff0e34f95157103540a8da3dd8ca991bdff2e4d61a3"
+      },
+      {
+        "m": 392,
+        "phase": 1933,
+        "eligible": 37272,
+        "survivors": 4303,
+        "primes": 467,
+        "expected": 434.97223854293645,
+        "variance": 391.0022341082858,
+        "mask_hash": "f17cd3b7ce0ef8b3dabbee707901ef8866ba23466cbaa4bb85578eb5240731ec"
+      },
+      {
+        "m": 410,
+        "phase": 184,
+        "eligible": 37233,
+        "survivors": 4189,
+        "primes": 410,
+        "expected": 408.0071399319486,
+        "variance": 368.2669779694186,
+        "mask_hash": "c235f404bee0cb59c37b598bbc9123a6c349d199ae0a4bec28e95b6051a1d6a1"
+      },
+      {
+        "m": 424,
+        "phase": 329,
+        "eligible": 37235,
+        "survivors": 4272,
+        "primes": 396,
+        "expected": 404.6060101555443,
+        "variance": 366.28495845498117,
+        "mask_hash": "0d0a1aa8d9d5b6367010d0b22b737d42d3e1de040f1b00972bd404abac6cfcb6"
+      },
+      {
+        "m": 442,
+        "phase": 878,
+        "eligible": 37201,
+        "survivors": 4331,
+        "primes": 382,
+        "expected": 396.1502898802648,
+        "variance": 359.9146707971002,
+        "mask_hash": "e27a28fc99506491d73ab87e6d5e341d76a0712d2162ef77a6c62e69645c36a2"
+      },
+      {
+        "m": 452,
+        "phase": 1657,
+        "eligible": 37164,
+        "survivors": 4228,
+        "primes": 390,
+        "expected": 379.53872495680577,
+        "variance": 345.4680280016013,
+        "mask_hash": "65f0a73c11c0d678a2ef3882fc3188b9633120bdfc23fe122682c75b9f9ea0b4"
+      },
+      {
+        "m": 460,
+        "phase": 533,
+        "eligible": 37340,
+        "survivors": 4231,
+        "primes": 369,
+        "expected": 374.209348846001,
+        "variance": 341.1122482553474,
+        "mask_hash": "280ece8e1a48400b8871d2da343e684ffa16d744a2a2ca5865c9f35f025b1d34"
+      },
+      {
+        "m": 472,
+        "phase": 1399,
+        "eligible": 37237,
+        "survivors": 4223,
+        "primes": 367,
+        "expected": 365.4077593887859,
+        "variance": 333.78950591728733,
+        "mask_hash": "5c5a1769d037cae0897616496d88aa4222c8dd1d53e113ceae36c9f11108300e"
+      },
+      {
+        "m": 480,
+        "phase": 531,
+        "eligible": 37165,
+        "survivors": 4154,
+        "primes": 352,
+        "expected": 354.3598905038888,
+        "variance": 324.13073404706927,
+        "mask_hash": "86b05b914f8a366a2ebea1f23b307e189b0590877c9d98f995a3c023400c6e6a"
+      },
+      {
+        "m": 484,
+        "phase": 1857,
+        "eligible": 37244,
+        "survivors": 4221,
+        "primes": 348,
+        "expected": 357.5240837856033,
+        "variance": 327.2411079484873,
+        "mask_hash": "a621c824a2803bb85f0b2b3f92a1b92ba3b2a24873c14dba2a43323e14161c7a"
+      },
+      {
+        "m": 492,
+        "phase": 1085,
+        "eligible": 37175,
+        "survivors": 4238,
+        "primes": 374,
+        "expected": 353.9996138754133,
+        "variance": 324.42984416904073,
+        "mask_hash": "cd30562042539aacc4e905428418f9ad42266e788d82ade48fe7457093f4e871"
+      },
+      {
+        "m": 502,
+        "phase": 582,
+        "eligible": 37262,
+        "survivors": 4273,
+        "primes": 375,
+        "expected": 350.80880908657593,
+        "variance": 322.0075745019646,
+        "mask_hash": "41fc3954188dcb594f0d5ebe20d4a7a034ab4f3ef7687e48255c11cbc4a9f07e"
+      },
+      {
+        "m": 522,
+        "phase": 463,
+        "eligible": 37251,
+        "survivors": 4280,
+        "primes": 348,
+        "expected": 339.79109768280443,
+        "variance": 312.8147525644764,
+        "mask_hash": "e80997a1dd2a869d0c69d499a28257b4cc7cb75b9fa9bd6669608d28addcdaba"
+      },
+      {
+        "m": 536,
+        "phase": 1882,
+        "eligible": 37272,
+        "survivors": 4367,
+        "primes": 334,
+        "expected": 338.86945133615063,
+        "variance": 312.5737676312019,
+        "mask_hash": "c1d8e379d1db4afd1a3379f6a6621295526aa0dfc782d50dcb99bbe40dbc4186"
+      },
+      {
+        "m": 556,
+        "phase": 1712,
+        "eligible": 37244,
+        "survivors": 4312,
+        "primes": 335,
+        "expected": 324.1249447271621,
+        "variance": 299.76093799317476,
+        "mask_hash": "7fee2a717b0036ada0386c939433c90dcd5d5c10c0d6dfe585316172d1ad28ce"
+      },
+      {
+        "m": 562,
+        "phase": 229,
+        "eligible": 37175,
+        "survivors": 4341,
+        "primes": 311,
+        "expected": 323.26674342223276,
+        "variance": 299.19349351432606,
+        "mask_hash": "95527d0af4c1c86d18cd2a0c77d09d8d9ced21c63402ce43da520155f502efa9"
+      },
+      {
+        "m": 578,
+        "phase": 1074,
+        "eligible": 37148,
+        "survivors": 4226,
+        "primes": 290,
+        "expected": 307.09996338477134,
+        "variance": 284.78312966055915,
+        "mask_hash": "935008e78f9ad344ce15f79adc13f8c11147ddb95170da048b83e96b586c2254"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+POWER 6b10a3df50200000 of 2885586 bits
+[GPU memory plan] regs=6 reg=0.75 GiB root=0.1875 GiB weight=0.00012207 GiB carry=0.03125 GiB width=0.015625 GiB total=0.984497 GiB before driver overhead | device=17.76 GiB | max-alloc=3.33 GiB
+[GPU memory alloc] allocating carry...
+[GPU memory alloc] carry OK
+[GPU memory alloc] allocating root...
+[GPU memory alloc] root OK
+[GPU memory alloc] allocating weight...
+[GPU memory alloc] weight OK
+[GPU memory alloc] allocating digit_width...
+[GPU memory alloc] digit_width OK
+ARITHMETIC 1 8 204.50537
+ARITHMETIC 1 8 186.01608
+ARITHMETIC 1 8 185.96963
+ARITHMETIC 1 8 199.57596
+ARITHMETIC 1 8 205.60908
+ARITHMETIC 1 8 198.68475
+ARITHMETIC 1 8 197.99367
+ARITHMETIC 1 8 193.19229
+PASS baseline residue
+STREAM 8 0 229.90708
+STREAM 16 0 209.36900
+STREAM 24 0 202.36363
+STREAM 32 0 193.29517
+STREAM 40 1 225.25279
+STREAM 48 2 239.45533
+STREAM 56 1 222.80408
+STREAM 64 3 260.96542
+BUCKET 1 register 5 weight 4010020000200000
+BUCKET 2 register 2 weight 100000800000000
+BUCKET 3 register 1 weight 800200010000000
+BUCKET 4 register 4 weight 4100000000
+PASS collected residue
+PASS collected Gerbicz product
+PASS bucket fold equals ordinary binary powering
+PASS all checks at 15607

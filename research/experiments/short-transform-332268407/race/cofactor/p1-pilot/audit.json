@@ -1,0 +1,105 @@
+{
+  "gpu": {
+    "p": 340120457,
+    "b1": 15000,
+    "b2": 180000,
+    "checked_blocks": 23,
+    "prefixes": 3,
+    "stage_one_seconds": 178.325376,
+    "stage_two_seconds": 88.362409,
+    "n_mul": 10555,
+    "plan": {
+      "d": 210,
+      "m": 494,
+      "table_size": 114,
+      "primes": 14588,
+      "differences": 8981,
+      "pairs": 5607,
+      "cross_pairs": 4398,
+      "controls": 7,
+      "historical_hits": [
+        335067959,
+        335068417,
+        335069381,
+        335081063,
+        335088227,
+        335088463,
+        335097563
+      ],
+      "schedule_sha256": "2ba2b8eedf3f1a94f7f5c5ec9f235779e038e4b6f3eb8193d4e32e4f6f621e37"
+    },
+    "x": {
+      "sha256": "892e3c2d0086b67a6e8c29d51f5de96e4b114cd39708bc87116d80c81aba27e2",
+      "low64": "2f8ad3b7885b51c1"
+    },
+    "acc": {
+      "sha256": "92fa3363d02b6568321f6020dcd055445e84b89a881c737e9eea945de1185bc6",
+      "low64": "29e06c35c41ff1be"
+    },
+    "control_seconds": 18.922731838000004,
+    "gpu_job_seconds": 268.79575770199995
+  },
+  "gcd": {
+    "p": 340120457,
+    "gcd": "1",
+    "seconds": 156.96881175199997,
+    "acc": "92fa3363d02b6568321f6020dcd055445e84b89a881c737e9eea945de1185bc6",
+    "gmp": "6.3.0"
+  },
+  "comparison": {
+    "previous": {
+      "p": 332268407,
+      "odds_denominator": 2349674.011200298,
+      "tests_for_half": 1628670,
+      "test_days": 25.899215646851246,
+      "t4_years_for_half": 115565.13848645813,
+      "full_tests_per_year": 14,
+      "discovery_probability_per_year": 5.958256849484233e-06
+    },
+    "previous_in_second_session": {
+      "p": 332268407,
+      "odds_denominator": 2349674.011200298,
+      "tests_for_half": 1628670,
+      "test_days": 27.9270635775992,
+      "t4_years_for_half": 124613.61818336573,
+      "full_tests_per_year": 13,
+      "discovery_probability_per_year": 5.532668251846848e-06
+    },
+    "current": {
+      "p": 337223773,
+      "odds_denominator": 2231746.1413538274,
+      "tests_for_half": 1546929,
+      "test_days": 26.111121194537183,
+      "t4_years_for_half": 110663.1523242307,
+      "full_tests_per_year": 13,
+      "discovery_probability_per_year": 5.825019615340164e-06
+    },
+    "time_saved_vs_previous": 0.042417516445081294,
+    "time_saved_within_session": 0.11194976971623827
+  },
+  "timing": {
+    "projected_gpu": 253.6730077263388,
+    "measured_gpu": 266.687785,
+    "projected_gcd": 233.94400000000002,
+    "measured_gcd": 156.96881175199997,
+    "serial_seconds": 423.656596752,
+    "factor_model": 0.005745654691477808,
+    "residual_tf76_chance": 0.055993888792111646,
+    "residual_all_chance": 0.08595424550349928,
+    "joint_prime_proxy": 2.2866618080717796e-09,
+    "remaining_joint_proxy": 3.6687492215104163e-08,
+    "factor_hours_if_replicable": 20.481980610707083
+  },
+  "elapsed_seconds": 539.5936419963837,
+  "estimated_units": 0.1978510020653407,
+  "released": true,
+  "build_seconds": 83.624623157,
+  "files": {
+    "report.json": "55ae121b808563e7cf9fe2849f67d7e2e5dd8115ee6d45ae8c6e4eb643ff0191",
+    "gcd.json": "0fa344800a3d512a1f5dbdc105a50fb2908ed537b14d59a280b096397b47907e",
+    "budget.json": "38e03a6ded459bd2683f1eca41c25a01d39e9077d69715a87d85dafd6f1073b0",
+    "driver.cpp": "bb59ae8e2bbe7fef762921b5ac5d9081ccc2717d8852b03e2b1562332d48e7be",
+    "factor.py": "8fab39c9ed56bdabc094a52adec915079b289a10ea1b657014f9e85e20446406",
+    "coverage.py": "9c289dd63693828927190e3bcc2f4d199692bb6fdfdd166f2832160380325216"
+  }
+}

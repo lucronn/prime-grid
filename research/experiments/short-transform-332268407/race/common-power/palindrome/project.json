@@ -1,0 +1,312 @@
+{
+  "heights": [
+    166096402,
+    332192808
+  ],
+  "projections": [
+    {
+      "modulus": 3,
+      "states": 15,
+      "degree": 2,
+      "relation": "0x4",
+      "odd_residues": [
+        [],
+        []
+      ],
+      "full_start": 6,
+      "full_period": 1
+    },
+    {
+      "modulus": 5,
+      "states": 65,
+      "degree": 3,
+      "relation": "0xc",
+      "odd_residues": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "full_start": 6,
+      "full_period": 8
+    },
+    {
+      "modulus": 7,
+      "states": 168,
+      "degree": 4,
+      "relation": "0x14",
+      "odd_residues": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          4,
+          5,
+          6
+        ]
+      ],
+      "full_start": 6,
+      "full_period": 24
+    },
+    {
+      "modulus": 9,
+      "states": 405,
+      "degree": 5,
+      "relation": "0x28",
+      "odd_residues": [
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          2,
+          3,
+          4,
+          6,
+          7,
+          8
+        ]
+      ],
+      "full_start": 6,
+      "full_period": 24
+    },
+    {
+      "modulus": 11,
+      "states": 671,
+      "degree": 6,
+      "relation": "0x50",
+      "odd_residues": [
+        [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          1,
+          3,
+          6,
+          7,
+          8,
+          10
+        ]
+      ],
+      "full_start": 9,
+      "full_period": 40
+    },
+    {
+      "modulus": 13,
+      "states": 1105,
+      "degree": 7,
+      "relation": "0x9c",
+      "odd_residues": [
+        [
+          1,
+          2,
+          3,
+          7,
+          10,
+          11
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          10,
+          12
+        ]
+      ],
+      "full_start": 6,
+      "full_period": 168
+    },
+    {
+      "modulus": 17,
+      "states": 2448,
+      "degree": 10,
+      "relation": "0x47c",
+      "odd_residues": [
+        [
+          1,
+          2,
+          4,
+          5,
+          7,
+          14,
+          15,
+          16
+        ],
+        [
+          1,
+          3,
+          4,
+          6,
+          9,
+          10,
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "modulus": 19,
+      "states": 3439,
+      "degree": 12,
+      "relation": "0x1a68",
+      "odd_residues": [
+        [
+          0,
+          4,
+          10,
+          13,
+          16,
+          18
+        ],
+        [
+          0,
+          1,
+          4,
+          7,
+          8,
+          12,
+          14,
+          15,
+          16,
+          17
+        ]
+      ]
+    },
+    {
+      "modulus": 23,
+      "states": 6072,
+      "degree": 14,
+      "relation": "0x70c4",
+      "odd_residues": [
+        [
+          5,
+          6,
+          7,
+          8,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18
+        ],
+        [
+          0,
+          4,
+          8,
+          9,
+          10,
+          11,
+          15,
+          17,
+          18,
+          22
+        ]
+      ]
+    },
+    {
+      "modulus": 29,
+      "states": 12209,
+      "degree": 26,
+      "relation": "0x47b675c",
+      "odd_residues": [
+        [
+          1,
+          3,
+          6,
+          7,
+          12,
+          14,
+          18,
+          26,
+          27,
+          28
+        ],
+        [
+          0,
+          1,
+          5,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          17,
+          19,
+          21,
+          25,
+          26
+        ]
+      ]
+    },
+    {
+      "modulus": 31,
+      "states": 14880,
+      "degree": 22,
+      "relation": "0x631364",
+      "odd_residues": [
+        [
+          1,
+          2,
+          4,
+          7,
+          8,
+          9,
+          11,
+          12,
+          15,
+          16,
+          17,
+          20,
+          21,
+          23,
+          24,
+          26,
+          27,
+          28
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          16,
+          17,
+          19,
+          20,
+          21,
+          23,
+          24,
+          26,
+          28,
+          30
+        ]
+      ]
+    }
+  ]
+}

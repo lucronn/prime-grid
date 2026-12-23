@@ -1,0 +1,266 @@
+{
+  "controls": 426,
+  "uniform": {
+    "signed": 10066555,
+    "word": 2089285,
+    "sqrt2": 1038113
+  },
+  "archive": [
+    {
+      "p": 332196427,
+      "D": 3,
+      "signed": {
+        "through": 10066555,
+        "first_index_outside_bound": 18455357
+      },
+      "word": {
+        "through": 2089285,
+        "first_index_outside_bound": 18455357
+      },
+      "sqrt2": {
+        "through": 1038113,
+        "first_index_outside_bound": 18455357
+      }
+    },
+    {
+      "p": 332221009,
+      "D": -1,
+      "signed": {
+        "through": 10381903,
+        "first_index_outside_bound": 11865036
+      },
+      "word": {
+        "through": 2102664,
+        "first_index_outside_bound": 2966259
+      },
+      "sqrt2": {
+        "through": 1044719,
+        "first_index_outside_bound": 1977506
+      }
+    },
+    {
+      "p": 332247361,
+      "D": -3,
+      "signed": {
+        "through": 10068099,
+        "first_index_outside_bound": 10382730
+      },
+      "word": {
+        "through": 2089605,
+        "first_index_outside_bound": 2768728
+      },
+      "sqrt2": {
+        "through": 1038272,
+        "first_index_outside_bound": 1038273
+      }
+    },
+    {
+      "p": 332250749,
+      "D": -1,
+      "signed": {
+        "through": 10382830,
+        "first_index_outside_bound": 83062687
+      },
+      "word": {
+        "through": 2102851,
+        "first_index_outside_bound": 2339794
+      },
+      "sqrt2": {
+        "through": 1044813,
+        "first_index_outside_bound": 1169897
+      }
+    },
+    {
+      "p": 332268133,
+      "D": -1,
+      "signed": {
+        "through": 10383376,
+        "first_index_outside_bound": 11866719
+      },
+      "word": {
+        "through": 2102962,
+        "first_index_outside_bound": 3955573
+      },
+      "sqrt2": {
+        "through": 1044868,
+        "first_index_outside_bound": 3955573
+      }
+    },
+    {
+      "p": 332305537,
+      "D": -3,
+      "signed": {
+        "through": 10069862,
+        "first_index_outside_bound": 10384548
+      },
+      "word": {
+        "through": 2089971,
+        "first_index_outside_bound": 2596137
+      },
+      "sqrt2": {
+        "through": 1038454,
+        "first_index_outside_bound": 1730758
+      }
+    },
+    {
+      "p": 332313089,
+      "D": -1,
+      "signed": {
+        "through": 10384781,
+        "first_index_outside_bound": 10384784
+      },
+      "word": {
+        "through": 2103246,
+        "first_index_outside_bound": 2596196
+      },
+      "sqrt2": {
+        "through": 1045009,
+        "first_index_outside_bound": 1298098
+      }
+    },
+    {
+      "p": 332333819,
+      "D": -1,
+      "signed": {
+        "through": 10385429,
+        "first_index_outside_bound": 166166909
+      },
+      "word": {
+        "through": 2103378,
+        "first_index_outside_bound": 2340379
+      },
+      "sqrt2": {
+        "through": 1045074,
+        "first_index_outside_bound": 2340379
+      }
+    },
+    {
+      "p": 332379847,
+      "D": 3,
+      "signed": {
+        "through": 10072114,
+        "first_index_outside_bound": 11461374
+      },
+      "word": {
+        "through": 2090438,
+        "first_index_outside_bound": 3820458
+      },
+      "sqrt2": {
+        "through": 1038686,
+        "first_index_outside_bound": 1273486
+      }
+    },
+    {
+      "p": 332401787,
+      "D": 3,
+      "signed": {
+        "through": 10072778,
+        "first_index_outside_bound": 166200893
+      },
+      "word": {
+        "through": 2090576,
+        "first_index_outside_bound": 166200893
+      },
+      "sqrt2": {
+        "through": 1038755,
+        "first_index_outside_bound": 166200893
+      }
+    },
+    {
+      "p": 332501137,
+      "D": -3,
+      "signed": {
+        "through": 10075789,
+        "first_index_outside_bound": 10075792
+      },
+      "word": {
+        "through": 2091201,
+        "first_index_outside_bound": 2518948
+      },
+      "sqrt2": {
+        "through": 1039065,
+        "first_index_outside_bound": 1259474
+      }
+    },
+    {
+      "p": 333009373,
+      "D": -1,
+      "signed": {
+        "through": 10406540,
+        "first_index_outside_bound": 27750781
+      },
+      "word": {
+        "through": 2107653,
+        "first_index_outside_bound": 2581468
+      },
+      "sqrt2": {
+        "through": 1047199,
+        "first_index_outside_bound": 1290734
+      }
+    },
+    {
+      "p": 333068807,
+      "D": -1,
+      "signed": {
+        "through": 10408397,
+        "first_index_outside_bound": 23790629
+      },
+      "word": {
+        "through": 2108029,
+        "first_index_outside_bound": 2822617
+      },
+      "sqrt2": {
+        "through": 1047385,
+        "first_index_outside_bound": 1238174
+      }
+    },
+    {
+      "p": 333260407,
+      "D": -3,
+      "signed": {
+        "through": 10098797,
+        "first_index_outside_bound": 12342978
+      },
+      "word": {
+        "through": 2095976,
+        "first_index_outside_bound": 2583414
+      },
+      "sqrt2": {
+        "through": 1041438,
+        "first_index_outside_bound": 1291707
+      }
+    },
+    {
+      "p": 336168817,
+      "D": 3,
+      "signed": {
+        "through": 10186931,
+        "first_index_outside_bound": 14007034
+      },
+      "word": {
+        "through": 2114268,
+        "first_index_outside_bound": 2384176
+      },
+      "sqrt2": {
+        "through": 1050527,
+        "first_index_outside_bound": 1192088
+      }
+    },
+    {
+      "p": 337641659,
+      "D": -1,
+      "signed": {
+        "through": 10551297,
+        "first_index_outside_bound": 19861274
+      },
+      "word": {
+        "through": 2136971,
+        "first_index_outside_bound": 9930637
+      },
+      "sqrt2": {
+        "through": 1061765,
+        "first_index_outside_bound": 9930637
+      }
+    }
+  ]
+}

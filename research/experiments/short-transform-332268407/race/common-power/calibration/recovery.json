@@ -1,0 +1,26 @@
+{
+  "small": {
+    "predicted_one_or_two": 2144.5064241707482,
+    "groups": 3566,
+    "empty": 1013,
+    "one": 1304,
+    "two": 835,
+    "three_or_more": 414,
+    "overload_rejected": 362,
+    "overload_aliased": 52,
+    "observed_fraction": 0.599831744251262,
+    "predicted_fraction": 0.6013758901207931
+  },
+  "matched_cuts": {
+    "predicted_one_or_two": 11722.90210280784,
+    "groups": 18917,
+    "empty": 5361,
+    "one": 7325,
+    "two": 4334,
+    "three_or_more": 1897,
+    "overload_rejected": 1726,
+    "overload_aliased": 171,
+    "observed_fraction": 0.6163239414283449,
+    "predicted_fraction": 0.6197019666336016
+  }
+}

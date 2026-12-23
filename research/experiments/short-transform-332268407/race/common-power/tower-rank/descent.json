@@ -1,0 +1,242 @@
+[
+  {
+    "m": 8,
+    "stop": 4,
+    "cases": [
+      {
+        "u": [
+          1
+        ],
+        "lower": 4,
+        "observed": 17
+      },
+      {
+        "u": [
+          3
+        ],
+        "lower": 4,
+        "observed": 84
+      },
+      {
+        "u": [
+          5
+        ],
+        "lower": 4,
+        "observed": 216
+      },
+      {
+        "u": [
+          1,
+          3
+        ],
+        "lower": 8,
+        "observed": 97
+      },
+      {
+        "u": [
+          1,
+          5
+        ],
+        "lower": 8,
+        "observed": 223
+      },
+      {
+        "u": [
+          3,
+          5
+        ],
+        "lower": 8,
+        "observed": 232
+      },
+      {
+        "u": [
+          1,
+          3,
+          5
+        ],
+        "lower": 12,
+        "observed": 243
+      }
+    ]
+  },
+  {
+    "m": 9,
+    "stop": 4,
+    "cases": [
+      {
+        "u": [
+          1
+        ],
+        "lower": 8,
+        "observed": 43
+      },
+      {
+        "u": [
+          3
+        ],
+        "lower": 8,
+        "observed": 309
+      },
+      {
+        "u": [
+          5
+        ],
+        "lower": 8,
+        "observed": 820
+      },
+      {
+        "u": [
+          1,
+          3
+        ],
+        "lower": 16,
+        "observed": 320
+      },
+      {
+        "u": [
+          1,
+          5
+        ],
+        "lower": 16,
+        "observed": 833
+      },
+      {
+        "u": [
+          3,
+          5
+        ],
+        "lower": 16,
+        "observed": 815
+      },
+      {
+        "u": [
+          1,
+          3,
+          5
+        ],
+        "lower": 24,
+        "observed": 836
+      }
+    ]
+  },
+  {
+    "m": 10,
+    "stop": 5,
+    "cases": [
+      {
+        "u": [
+          1
+        ],
+        "lower": 8,
+        "observed": 52
+      },
+      {
+        "u": [
+          3
+        ],
+        "lower": 8,
+        "observed": 403
+      },
+      {
+        "u": [
+          5
+        ],
+        "lower": 8,
+        "observed": 1087
+      },
+      {
+        "u": [
+          1,
+          3
+        ],
+        "lower": 16,
+        "observed": 429
+      },
+      {
+        "u": [
+          1,
+          5
+        ],
+        "lower": 16,
+        "observed": 1099
+      },
+      {
+        "u": [
+          3,
+          5
+        ],
+        "lower": 16,
+        "observed": 1092
+      },
+      {
+        "u": [
+          1,
+          3,
+          5
+        ],
+        "lower": 24,
+        "observed": 1126
+      }
+    ]
+  },
+  {
+    "m": 11,
+    "stop": 5,
+    "cases": [
+      {
+        "u": [
+          1
+        ],
+        "lower": 16,
+        "observed": 163
+      },
+      {
+        "u": [
+          3
+        ],
+        "lower": 16,
+        "observed": 1539
+      },
+      {
+        "u": [
+          5
+        ],
+        "lower": 16,
+        "observed": 4115
+      },
+      {
+        "u": [
+          1,
+          3
+        ],
+        "lower": 32,
+        "observed": 1574
+      },
+      {
+        "u": [
+          1,
+          5
+        ],
+        "lower": 32,
+        "observed": 4148
+      },
+      {
+        "u": [
+          3,
+          5
+        ],
+        "lower": 32,
+        "observed": 4082
+      },
+      {
+        "u": [
+          1,
+          3,
+          5
+        ],
+        "lower": 48,
+        "observed": 4155
+      }
+    ]
+  }
+]

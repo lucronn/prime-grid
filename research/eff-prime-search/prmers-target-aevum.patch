@@ -1,0 +1,64 @@
+diff --git a/third_party/aevum/src/OpenCLSourceBuilder.cpp b/third_party/aevum/src/OpenCLSourceBuilder.cpp
+index abb20cc..581a04d 100644
+--- a/third_party/aevum/src/OpenCLSourceBuilder.cpp
++++ b/third_party/aevum/src/OpenCLSourceBuilder.cpp
+@@ -50,21 +50,30 @@ bool quotedInclude(std::string_view line, std::string& includeName) {
+ std::string expand(
+     std::string_view name,
+     const std::vector<std::pair<std::string, std::string>>& files,
+-    std::unordered_set<std::string>& onceFiles,
+     std::unordered_set<std::string>& active) {
+   const std::string* source = findSource(name, files);
+   if (!source) throw std::runtime_error("Bundled OpenCL source not found: " + std::string(name));
+ 
+   const bool pragmaOnce = containsPragmaOnce(*source);
+-  if (pragmaOnce && onceFiles.contains(std::string(name))) return {};
+   if (active.contains(std::string(name))) {
++    if (pragmaOnce) return {};
+     throw std::runtime_error("Recursive bundled OpenCL include: " + std::string(name));
+   }
+-  if (pragmaOnce) onceFiles.insert(std::string(name));
+   active.insert(std::string(name));
+ 
+   std::string out;
+   out.reserve(source->size() + 128);
++  if (pragmaOnce) {
++    // The OpenCL preprocessor decides which conditional include branch is active.
++    // Encode the full filename to keep guards distinct, including punctuation.
++    static constexpr char hex[] = "0123456789ABCDEF";
++    std::string guard = "AEVUM_BUNDLED_ONCE_";
++    for (unsigned char c : name) {
++      guard += hex[c >> 4];
++      guard += hex[c & 15];
++    }
++    out += "\n#ifndef " + guard + "\n#define " + guard + "\n";
++  }
+   out += "\n#line 1 \"" + std::string(name) + "\"\n";
+ 
+   size_t begin = 0;
+@@ -80,7 +89,7 @@ std::string expand(
+     if (trimmed == "#pragma once") {
+       out += "// #pragma once expanded by Aevum\n";
+     } else if (quotedInclude(line, includeName) && findSource(includeName, files)) {
+-      out += expand(includeName, files, onceFiles, active);
++      out += expand(includeName, files, active);
+       out += "\n#line " + std::to_string(lineNumber + 1) + " \"" + std::string(name) + "\"\n";
+     } else {
+       out.append(line.data(), line.size());
+@@ -92,6 +101,7 @@ std::string expand(
+     ++lineNumber;
+   }
+ 
++  if (pragmaOnce) out += "\n#endif\n";
+   active.erase(std::string(name));
+   return out;
+ }
+@@ -101,7 +111,6 @@ std::string expand(
+ std::string buildMonolithicOpenCLSource(
+     std::string_view rootFile,
+     const std::vector<std::pair<std::string, std::string>>& files) {
+-  std::unordered_set<std::string> onceFiles;
+   std::unordered_set<std::string> active;
+-  return expand(rootFile, files, onceFiles, active);
++  return expand(rootFile, files, active);
+ }

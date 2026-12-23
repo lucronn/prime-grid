@@ -1,0 +1,42 @@
+{
+  "euler": {
+    "uniform": 109,
+    "uniform_with_repeated_factors": 39,
+    "mixed": 10116,
+    "split_by_local_order": 10116,
+    "mixed_failures": 9998
+  },
+  "norms": {
+    "nonzero_frobenius_norms": 40,
+    "simultaneous_norms": 40
+  },
+  "depth": {
+    "minimum_euler_depth": 332192740,
+    "minimum_divided_depth": 332192718,
+    "input_height_bits": 18446744073709551616
+  },
+  "checked_nonzero_coefficients": 445,
+  "family": {
+    "survivors": 5262410,
+    "ledger_sha256": "fffdd545a7ac681b608bd737af198056fcef6ed0bd15612f4c21d86a20684ec9",
+    "degree": 4194304,
+    "threshold": 415730390,
+    "integer_width": 207865173,
+    "integer_bytes": 108981215821824,
+    "quotient_width": 138576775,
+    "quotient_bytes_per_vector": 72654140211200,
+    "prefix_power": 268435456,
+    "prefix_bits": 1117103400681507,
+    "traffic": {
+      "states": 167772138,
+      "blocks": 5412004,
+      "annual_bytes": 10091520000000000000,
+      "joint_bytes": 589806775952574775296,
+      "joint_years": 58.445781800221845,
+      "minimum_bytes_per_rejection": 110660501372928,
+      "maximum_rejections_per_year": 91193,
+      "heuristic_half": 2938201,
+      "years_for_half_rejections": 32.21940756144153
+    }
+  }
+}

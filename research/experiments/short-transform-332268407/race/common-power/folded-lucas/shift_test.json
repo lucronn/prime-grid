@@ -1,0 +1,180 @@
+{
+  "result": {
+    "examples": [
+      {
+        "n": 1279,
+        "prime": true,
+        "shifts": 40,
+        "pairs": 51160,
+        "root_agrees": 639,
+        "passes": {
+          "root": 48760,
+          "one_less_squaring": 25556,
+          "input": 26376,
+          "square": 25584,
+          "jacobi": 25568,
+          "inverse": 24968
+        }
+      },
+      {
+        "n": 5119,
+        "prime": true,
+        "shifts": 160,
+        "pairs": 819040,
+        "root_agrees": 2559,
+        "passes": {
+          "root": 780640,
+          "one_less_squaring": 408584,
+          "input": 412832,
+          "square": 409176,
+          "jacobi": 408760,
+          "inverse": 409812
+        }
+      },
+      {
+        "n": 13567,
+        "prime": true,
+        "shifts": 424,
+        "pairs": 5752408,
+        "root_agrees": 6783,
+        "passes": {
+          "root": 5482744,
+          "one_less_squaring": 2876972,
+          "input": 2884048,
+          "square": 2877484,
+          "jacobi": 2878216,
+          "inverse": 2879020
+        }
+      },
+      {
+        "n": 20479,
+        "prime": true,
+        "shifts": 640,
+        "pairs": 13106560,
+        "root_agrees": 10239,
+        "passes": {
+          "root": 12492160,
+          "one_less_squaring": 6549428,
+          "input": 6565212,
+          "square": 6550988,
+          "jacobi": 6549324,
+          "inverse": 6555692
+        }
+      },
+      {
+        "n": 21247,
+        "prime": true,
+        "shifts": 664,
+        "pairs": 14108008,
+        "root_agrees": 10623,
+        "passes": {
+          "root": 13446664,
+          "one_less_squaring": 7056356,
+          "input": 7066184,
+          "square": 7053808,
+          "jacobi": 7056704,
+          "inverse": 7052724
+        }
+      },
+      {
+        "n": 35839,
+        "prime": true,
+        "shifts": 1120,
+        "pairs": 40139680,
+        "root_agrees": 17919,
+        "passes": {
+          "root": 38258080,
+          "one_less_squaring": 20071732,
+          "input": 20093396,
+          "square": 20065452,
+          "jacobi": 20064444,
+          "inverse": 20074944
+        }
+      },
+      {
+        "n": 27263,
+        "prime": false,
+        "shifts": 852,
+        "pairs": 23228076,
+        "root_agrees": 13643,
+        "passes": {
+          "root": 11608248,
+          "one_less_squaring": 11602480,
+          "input": 11633168,
+          "square": 11614416,
+          "jacobi": 11625368,
+          "inverse": 11609952
+        }
+      },
+      {
+        "n": 60031,
+        "prime": false,
+        "shifts": 1876,
+        "pairs": 112618156,
+        "root_agrees": 29987,
+        "passes": {
+          "root": 56310536,
+          "one_less_squaring": 56354192,
+          "input": 56343588,
+          "square": 56321340,
+          "jacobi": 56312380,
+          "inverse": 56286832
+        }
+      }
+    ],
+    "reduced_walks": [
+      {
+        "p": "1/2",
+        "accept_ppm": 0,
+        "timeout_ppm": 0,
+        "reject_ppm": 999999,
+        "mean_millipairs": 4230
+      },
+      {
+        "p": "94/125",
+        "accept_ppm": 11,
+        "timeout_ppm": 0,
+        "reject_ppm": 999988,
+        "mean_millipairs": 12477
+      },
+      {
+        "p": "19/20",
+        "accept_ppm": 932090,
+        "timeout_ppm": 39,
+        "reject_ppm": 67870,
+        "mean_millipairs": 73248
+      },
+      {
+        "p": "99/100",
+        "accept_ppm": 998305,
+        "timeout_ppm": 0,
+        "reject_ppm": 1694,
+        "mean_millipairs": 52064
+      }
+    ],
+    "budget": {
+      "candidates": 7000000,
+      "round_limit": 4096,
+      "reject_at": -10,
+      "accept_at": 487,
+      "composite_pass_cap": "94/125",
+      "dyadic_upper": "385/512",
+      "uniform_prime_min": "19/20",
+      "any_false_pass_exponent": -105,
+      "prime_timeout_exponent_decimal": -12,
+      "prime_retention_ppb_floor": 838494417,
+      "mean_millipairs_ceiling": 16261,
+      "pair_cap": 125000000,
+      "overrun_ppb_ceiling": 3733413,
+      "modeled_hit_ppb_floor": 636993755,
+      "modeled_success_ppb_floor": 530382294,
+      "microseconds_per_pair_floor": 216191,
+      "degree_exponent": 4000000,
+      "interval_queries": 2700000,
+      "symbol_queries": 160000000,
+      "interval_error_exponent": -96418,
+      "symbol_error_exponent": -2096387
+    }
+  },
+  "seconds": 0.46711358400352765
+}

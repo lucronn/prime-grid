@@ -1,0 +1,55 @@
+{
+  "p": 1000000007,
+  "prior_prp": "7F7891AA9317B6E5",
+  "b1": 11000000,
+  "b2": 2800010640,
+  "trials": [
+    {
+      "first": 147573951557,
+      "last": 295147903113,
+      "tested": 2739171492,
+      "seconds": 7.869683291999536,
+      "sampled_gmp": 18183,
+      "exception_powers": 5309863,
+      "exception_seconds": 0.0938577,
+      "controls": 5,
+      "hits": [],
+      "billion_k_window_sieve_ratio": 2.5382751412102853
+    },
+    {
+      "first": 295147903114,
+      "last": 590295806226,
+      "tested": 6404334724,
+      "seconds": 18.380942583000433,
+      "sampled_gmp": 26475,
+      "exception_powers": 10629987,
+      "exception_seconds": 0.171753,
+      "controls": 7,
+      "hits": [],
+      "billion_k_window_sieve_ratio": 2.4710299494104553
+    }
+  ],
+  "seconds": 26.25062587499997,
+  "powers": 9143506216,
+  "arithmetic_checks": 82480,
+  "factor_estimates": [
+    {
+      "from_bits": 70,
+      "to_bits": 71,
+      "probability": 0.003293627134854367,
+      "quarter_bit_probability": 0.0032956955646691512
+    },
+    {
+      "from_bits": 70,
+      "to_bits": 72,
+      "probability": 0.006877041243574758,
+      "quarter_bit_probability": 0.006881084899106016
+    },
+    {
+      "from_bits": 70,
+      "to_bits": 77,
+      "probability": 0.02848656835682624,
+      "quarter_bit_probability": 0.028499216637568936
+    }
+  ]
+}

@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equal sums through cubes · 13 primes</title>
+<style>
+:root {
+  --ink: #12244a;
+  --muted: #475f82;
+  --blue: #174ecd;
+  --red: #be411a;
+  --purple: #7136ac;
+  --wash: #f1f6fc;
+  --rule: #cfdeed;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; background: var(--wash); color: var(--ink);
+  font: 16px/1.45 Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { width: min(1190px, 100%); margin: auto; padding: 32px 34px }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(30px, 3.7vw, 47px); line-height: 1.07; letter-spacing: -.043em }
+h2 { font-size: 19px; letter-spacing: -.02em }
+button, select, input { color: inherit; font: inherit; cursor: pointer; accent-color: var(--blue) }
+button, select {
+  border: 1px solid #afc2db; background: white; border-radius: 7px;
+  font-weight: 550; font-size: 14px; min-height: 37px; padding: 6px 11px;
+}
+button:hover:not(:disabled), select:hover { color: var(--blue); border-color: var(--blue) }
+button:disabled { opacity: .52; cursor: default }
+:focus-visible { outline: 3px solid #ea952c; outline-offset: 2px }
+select { min-width: 240px; font-size: 15px; height: 42px }
+#finding { color: var(--muted); margin: 11px 0 23px; max-width: 920px; font-size: 17px }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.57fr) minmax(355px, 1fr); gap: 34px }
+.mode, .nav, .tools, .legend, .stat, .value, .status, .row, .cell { display: flex; align-items: center }
+.mode { gap: 7px; margin-bottom: 11px }
+.mode button { flex: 1 1 auto; white-space: nowrap; padding: 6px }
+.mode button[aria-pressed=true] { background: var(--ink); color: white; border-color: var(--ink) }
+.sheet { border: 1px solid #b7c9df; border-radius: 12px; overflow: hidden; background: white }
+.row { width: 100%; border: 0; border-radius: 0; padding: 0; background: transparent; min-height: 0; position: relative }
+.row:not(.axis) { border-top: 1px solid #dce6f2; height: clamp(31px, 4.45vh, 43px); cursor: pointer }
+.row:focus-visible { outline-offset: -3px; z-index: 2 }
+.row.selected { background: #e0ebff; box-shadow: inset 4px 0 var(--blue) }
+.row.exchanged .label { text-decoration: underline 3px #e49608; text-underline-offset: 3px }
+.row.partner .cell .mark.a, .row.partner .cell .mark.b {
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #f2bb4a;
+}
+.row.partner .cell .mark.shared { outline-color: #df9b12 }
+.cell.pivot .mark { outline: 2px solid var(--ink); outline-offset: 2px }
+.label { width: 109px; text-align: right; padding: 0 11px 0 5px; font-size: 14px; flex: none }
+.strip { align-self: stretch; display: flex; align-items: stretch; flex: 1; position: relative }
+.cell { flex: 1; border-left: 1px solid #e4ecf6; justify-content: center }
+.cell.guide { background: #e5eefc }
+.selected .cell.guide { background: #cfdffe }
+.cell.middle { background: #f2ecfe }
+.selected .cell.middle { background: #e4d8fb }
+.cell.ray { box-shadow: inset 0 0 0 1.5px #748db3 }
+.axis { background: #e7eff9; height: 33px; color: var(--muted); font-size: 13px; font-weight: 550 }
+.axis .label { font-size: 13px }
+.mark { width: 8px; height: 8px; background: #9ab1cc; display: inline-block; flex: none; vertical-align: middle }
+.mark.a, .mark.b, .mark.shared { width: 17px; height: 17px; z-index: 1 }
+.mark.a { background: var(--blue); border-radius: 2px }
+.mark.b { background: var(--red); border-radius: 100% }
+.mark.spine, .mark.shared { transform: rotate(45deg); background: var(--purple) }
+.mark.spine { width: 10px; height: 10px }
+.mark.shared { width: 16px; height: 16px; border: 2px solid white; outline: 2px solid var(--purple) }
+.track {
+  border-left: 1px solid var(--rule); align-items: center;
+  background: linear-gradient(90deg, transparent calc(50% - .55px), #98afca 50%, transparent calc(50% + .55px));
+}
+.track .mark { position: absolute; margin-left: -6px; height: 12px; width: 12px }
+.track .a { top: 12% }
+.track .b { bottom: 12% }
+.track .span { position: absolute; height: 2px; background: #a9bee3 }
+.ticks { padding: 0 8px; display: flex; justify-content: space-between; align-items: center }
+.legend { gap: 10px 17px; flex-wrap: wrap; color: var(--muted); font-size: 14px; margin-top: 12px }
+.legend span { display: inline-flex; gap: 7px; align-items: center }
+.legend .mark { scale: .78 }
+#caption, #inspect, .hint, details { color: var(--muted); font-size: 14px }
+#caption { margin: 10px 0 0; min-height: 40px }
+#inspect { min-height: 22px; margin-top: 3px; font-weight: 550 }
+aside { min-width: 0 }
+.status, .nav, .stat, .tools { justify-content: space-between; gap: 7px }
+.nav { justify-content: center; gap: 8px }
+.nav button { font-size: 19px; padding: 1px; width: 37px }
+input[type=range] { width: 100%; margin: 12px 0 10px; display: block }
+.value { display: grid; grid-template-columns: 24px 1fr 104px; gap: 6px; font-size: 17px; padding: 3px 0 }
+.value strong { letter-spacing: -.022em; font-size: 22px }
+.value .gap { font-size: 15px; text-align: right; color: var(--muted) }
+.value .mark { margin: auto }
+.value.a, .blue { color: var(--blue) }
+.value.b, .red { color: var(--red) }
+.value.spine { color: var(--purple) }
+.value.spine strong { font-size: 18px; font-weight: 550 }
+.value + .value { margin-top: 2px }
+.block { border-top: 1px solid #c1d3e7; padding-top: 16px; margin-top: 17px }
+.block h2 { margin-bottom: 7px }
+.stat { font-size: 14px; padding: 4px 0 }
+.stat strong { text-align: right; letter-spacing: -.01em; font-size: 16px; overflow-wrap: anywhere }
+.hint { margin: 6px 0 10px }
+.tools { flex-wrap: wrap }
+#split { font-size: 14px; text-align: center; min-width: 84px; font-weight: 600 }
+#restore { background: var(--blue); color: #fff; border-color: var(--blue) }
+#restore:hover:not(:disabled) { background: #123d9f; color: white }
+.switch button { color: white; border-color: var(--blue); background: var(--blue); min-height: 40px }
+.switch button:hover { background: #123d9f }
+.switch { display: flex; align-items: center; gap: 14px; margin-bottom: 16px }
+.switch[hidden] { display: none }
+.switch span { color: var(--muted); font-size: 14px }
+details { margin-top: 20px; max-width: 830px }
+summary { cursor: pointer; color: var(--blue); font-weight: 550 }
+details p { margin: 10px 0 }
+@media(max-width: 970px) {
+  main { padding: 20px }
+  .workspace { gap: 20px; grid-template-columns: minmax(0, 1.4fr) minmax(316px, 1fr) }
+  .label { width: 89px; font-size: 13px; padding-right: 8px }
+  .mode button { font-size: 13px }
+}
+@media(max-width: 805px) {
+  main { width: min(645px, 100%); padding: 20px 13px }
+  .workspace { display: flex; flex-direction: column; gap: 13px }
+  header { flex-wrap: wrap; gap: 13px }
+  select { width: 100%; height: 39px }
+  #finding { margin: 10px 0 15px; font-size: 15px }
+  .axis { height: 29px }
+  .row:not(.axis) { height: clamp(24px, 6.9vw, 35px) }
+  .mode { gap: 4px; margin-bottom: 8px }
+  .switch { gap: 10px; margin-bottom: 12px }
+  .switch span { font-size: 13px }
+  .switch button { flex-shrink: 0 }
+  .label { font-size: 12px; width: 82px; padding-right: 6px }
+  .axis, .axis .label { font-size: 11px }
+  .legend { margin-top: 9px; gap: 6px 12px; font-size: 13px }
+  .mark { width: 6px; height: 6px }
+  .mark.spine { width: 8px; height: 8px }
+  .mark.a, .mark.b { width: 13px; height: 13px }
+  .mark.shared { width: 12px; height: 12px }
+  .track .mark { width: 10px; height: 10px; margin-left: -5px }
+  #caption { margin-top: 6px; min-height: 0 }
+  #caption, #inspect { font-size: 13px }
+  aside { border-top: 1px solid #c1d3e7; padding-top: 12px }
+}
+@media(max-width: 415px) {
+  .label { font-size: 11px; width: 74px }
+  .stat strong { font-size: 14px }
+  .mode button { font-size: 12px; padding: 4px 3px }
+  .track .a { top: 6% }
+  .track .b { bottom: 6% }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Paths through 13&nbsp;primes</h1>
+    <select aria-label="Prime pattern" id="example"></select>
+  </header>
+  <p id="finding" aria-live="polite"></p>
+  <div class="switch" id="switch" hidden>
+    <button id="swap">Swap six rows</button>
+    <span id="swapped" aria-live="polite"></span>
+  </div>
+  <div class="switch" id="spacing" hidden>
+    <button id="resize"></button>
+    <span>Keep the same paths and change the distances. Use True gaps to see the spacing.</span>
+  </div>
+  <div class="workspace">
+    <section aria-label="Prime grid">
+      <div class="mode" role="group" aria-label="Horizontal coordinate">
+        <button data-mode="rank" aria-pressed="true">Columns</button>
+        <button data-mode="fall" aria-pressed="false">↘ Diagonals</button>
+        <button data-mode="rise" aria-pressed="false">↗ Diagonals</button>
+        <button data-mode="gaps" aria-pressed="false">True gaps</button>
+      </div>
+      <div id="board" class="sheet"></div>
+      <div class="legend">
+        <span><i class="mark a"></i>Group A</span>
+        <span><i class="mark b"></i>Group B</span>
+        <span><i class="mark shared"></i>Shared</span>
+        <span id="originKey"><i class="mark spine"></i>Original line</span>
+        <span id="primeKey"><i class="mark"></i>Other prime</span>
+      </div>
+      <p id="caption"></p>
+      <p id="inspect" aria-live="polite"></p>
+    </section>
+    <aside>
+      <div class="status">
+        <h2 id="rowTitle"></h2>
+        <div class="nav">
+          <button id="up" aria-label="Previous row">↑</button>
+          <button id="down" aria-label="Next row">↓</button>
+        </div>
+      </div>
+      <input type="range" min="1" max="13" step="1" aria-label="Inspect row" id="slider" value="1">
+      <div id="values"></div>
+      <section class="block">
+        <h2>Compare the two groups</h2>
+        <div id="totals"></div>
+        <p class="hint" id="comparison"></p>
+      </section>
+      <section class="block">
+        <h2>Regroup the 24 outer primes</h2>
+        <p class="hint" id="partitionNote"></p>
+        <div class="tools">
+          <div class="nav">
+            <button id="back" aria-label="Previous equal-sum split">‹</button>
+            <span id="split" aria-live="polite"></span>
+            <button id="next" aria-label="Next equal-sum split">›</button>
+          </div>
+          <button id="restore" disabled>Restore paths</button>
+        </div>
+        <p class="hint" id="coverage"></p>
+      </section>
+    </aside>
+  </div>
+  <details>
+    <summary>How the grid and the search work</summary>
+    <p id="formula"></p>
+    <p>Each path uses all 13 rows and all 13 selected columns. On a board that wraps at the edges,
+    the diagonals are numbered by column minus row and column plus row, modulo 13.
+    Each path visits every diagonal in both directions exactly once. Switch to a diagonal view to
+    line up cells with the same diagonal number. The two paths meet only at the middle prime.</p>
+    <p>The first search tried every mirrored pair through the middle with six distinct positive
+    offsets below 15,015 and their negatives. For larger offsets, each value still belongs
+    to its chosen center even when it crosses display rows. All 169 values on each board shown here are distinct.</p>
+    <p>On the original line the nearest match with separate rotation centers reaches 125,880.
+    The nearest board with two matching pairs reaches 910,860. Across all possible positive prime
+    values on that line, no six distances support three matching pairs. These counts use reflected
+    paths through the middle, with equal sums, squared sums and cubed sums.</p>
+    <p>With offsets below 15,015 across 596 starting lines, 505 of 16,005,035 pairs have equal sums of squares. Of these,
+    43 also agree through cubes. The line starting at 4,943 accounts for 30 of those 43.
+    All counts describe the searched grids.</p>
+  </details>
+</main>
+<script>
+'use strict';
+const original = {first: 14933623, step: 30030};
+const early = {first: 4943, step: 60060};
+const squarePath = [5,-3,1,-4,4,-5,0,2,6,-2,-6,-1,3];
+const examples = [
+  {
+    ...original, title: 'Four equal paths', id: 'double', population: 72,
+    description: 'The same 24 outer primes split into two paths in two ways. All four paths have identical sums, sums of squares and sums of cubes. This is the closest board with both solutions.',
+    widths: [35640, 84540, 224064, 667080, 704280, 910860],
+    path: [1,3,5,-6,-4,-2,0,2,4,6,-5,-3,-1],
+    alternate: [-1,-3,5,-6,4,-2,0,2,-4,6,-5,3,1]
+  },
+  {
+    ...original, title: 'Separate rotation centers', id: 'pivots', population: 77,
+    description: 'The paths agree through cubes. A half-turn around the middle misses both paths. On the wrapped grid, each path turns around its own marked point in row 4.',
+    widths: [20364, 55986, 80370, 93846, 120246, 125880],
+    path: [4,-2,-6,2,-3,6,0,3,-5,-1,5,-4,1], pivot: -3
+  },
+  {
+    ...original, title: 'Equal cubes · original line', id: 'closest-cubes', population: 69,
+    description: 'Only one mirrored pair agrees through cubes within 20,436 of the center column. The two primes in each outer row average to the original prime.',
+    widths: [150, 2646, 5610, 8484, 18984, 20436],
+    path: [-1,-3,5,-6,4,-2,0,2,-4,6,-5,3,1]
+  },
+  {
+    ...original, title: 'Equal squares · narrow', id: 'narrow', population: 72,
+    description: 'Keep all offsets below 15,015. Only one of 23,868 mirrored pairs on this line has equal sums of squares. The two side primes in each outer row average to the original prime.',
+    widths: [396, 5694, 6300, 8490, 8730, 9594],
+    path: squarePath, pivot: -3
+  },
+  {
+    ...original, title: 'Same path · wider gaps', id: 'wide', population: 77,
+    description: 'Widen the gaps on the equal-square path. At 4,259,730 the sums of cubes agree too. Exactly 22 boards with 169 distinct cells work for this ordering.',
+    widths: [10854, 142986, 1274154, 1277304, 1277976, 4259730],
+    path: squarePath, pivot: -3
+  },
+  {
+    ...original, title: 'Reversed row order', id: 'reverse', population: 80,
+    description: 'Turning the equal-square pattern upside down gives 22 boards with equal sums through cubes and 169 distinct cells. The closest one reaches 6,868,926.',
+    widths: [10434, 120894, 2021940, 2036136, 2040786, 6868926],
+    path: [...squarePath].reverse().map(j => -j), pivot: 3
+  },
+  {
+    ...original, title: 'Closest paths', population: 73,
+    description: 'Four boards fit within 1,824 of the center column. This one holds the most primes of those four. Reducing the radius by one rules out every path pair.',
+    widths: [564, 654, 834, 1254, 1344, 1824],
+    path: [-3,3,6,4,-4,-2,0,2,-6,5,-5,1,-1]
+  },
+  {
+    ...original, title: 'Four original corners', population: 76,
+    description: 'Keeping the bottom pair at ±6 forces the top pair at ±6. The closest such paths reach 13,236. One advances two selected columns per row, wrapping at the edges.',
+    widths: [6, 2646, 4584, 6300, 6384, 13236],
+    path: [1,3,5,-6,-4,-2,0,2,4,6,-5,-3,-1]
+  },
+  {
+    ...original, title: 'Most primes on selected columns', population: 93,
+    description: 'This is the only one of the 21,454 eligible boards on the original line with 93 prime cells. The 13 columns have unequal spacing.',
+    widths: [3660, 5520, 7770, 10854, 12774, 13824],
+    path: [1,-2,6,2,-6,-3,0,3,-5,4,-1,-4,5]
+  },
+  {
+    ...original, title: 'Equal cubes · six-column steps', population: 77,
+    description: 'Advance six selected columns per row, wrapping at the edges. This is the closest pair with a constant step in column rank that agrees through cubes. Its radius is 24,984.',
+    widths: [9594, 10524, 10980, 10986, 15750, 24984],
+    path: [3,-4,2,-5,1,-6,0,6,-1,5,-2,4,-3]
+  },
+  {
+    ...original, title: 'Equal cubes · all four corners', population: 79,
+    description: 'Keep all four corners from the original picture and match through cubes. Both paths step two selected columns at a time in opposite directions. The smallest radius is 46,470.',
+    widths: [6, 17034, 17856, 26964, 30264, 46470],
+    path: [1,3,5,-6,-4,-2,0,2,4,6,-5,-3,-1]
+  },
+  {
+    ...early, title: 'Equal cubes · line starting at 4,943', population: 86,
+    description: 'On a different line, these paths agree through cubes. Each prime pairs with the prime half a turn away to give twice the shared center.',
+    widths: [360, 1020, 4620, 4674, 5304, 12036],
+    path: [1,3,5,-6,-4,-2,0,2,4,6,-5,-3,-1]
+  },
+  {
+    ...early, title: 'Two solutions · line starting at 4,943', population: 82,
+    description: 'The only ambiguous split among 505 square matches. Switch to split 2. Both sums still match, but the two new groups repeat diagonals.',
+    widths: [2940, 4200, 5400, 8880, 11160, 14280],
+    path: [1,4,-2,-6,3,-3,0,5,-5,2,-1,6,-4]
+  },
+  {
+    ...original, title: 'Rotation centers · row 11', population: 79,
+    description: 'The second pair with separate rotation centers reaches 169,644. Both paths turn around points in row 11. Their sums agree through cubes.',
+    widths: [82536, 106344, 122604, 143784, 155064, 169644],
+    path: [2,-6,-2,6,1,-4,0,5,3,-5,-3,-1,4], pivot: 4
+  },
+  {
+    ...original, title: 'Rotation centers · reversed sides', population: 68,
+    description: 'In the third pair, the blue path turns around the point on the left in row 4. The two paths reach 177,906 and agree through cubes.',
+    widths: [24336, 62994, 76686, 84540, 102474, 177906],
+    path: [-4,1,3,-2,6,-5,0,4,-1,-6,2,-3,5], pivot: -3
+  }
+];
+const el = id => document.getElementById(id);
+const number = n => n.toLocaleString('en-US');
+const signed = x => x ? (x < 0 ? '−' : '+') + number(Math.abs(x)) : '0';
+const range = Array.from({length:13}, (_,i) => i-6);
+const wrap = x => ((x+6)%13+13)%13-6;
+const magnitude = n => n < 0n ? -n : n;
+let pattern, rows, pairs, partitions, membership;
+let mode = 'rank', current = 0, index = 0, pinned = null;
+function prime(n) {
+  for (let i = 2; i*i <= n; i++) if (n%i === 0) return false;
+  return n >= 2;
+}
+function assert(ok) {
+  if (!ok) throw new Error('Prime pattern verification failed');
+}
+function coordinate(cell) {
+  if (mode === 'fall') return wrap(cell.j - cell.i);
+  if (mode === 'rise') return wrap(cell.j + cell.i);
+  return cell.j;
+}
+function category(cell) {
+  if (cell.i === 0 && cell.j === 0) return 'shared';
+  if (cell.j === 0) return 'spine';
+  if (!cell.onPath) return '';
+  return membership.has(cell.n) ? 'a' : 'b';
+}
+function mark(style) {
+  return '<i aria-hidden="true" class="mark '+style+'"></i>';
+}
+function sums(group, power) {
+  return group.reduce((sum, n) => sum + BigInt(n)**BigInt(power), 0n);
+}
+// Split the 24 values into two computational halves. Index every subset
+// by size and sum, fixing one value to keep each unordered split once.
+function subsets(values) {
+  const out = [{values: [], total: 0}];
+  for (const n of values) {
+    const length = out.length;
+    for (let i = 0; i < length; i++) {
+      out.push({values: [...out[i].values, n], total: out[i].total + n});
+    }
+  }
+  return out;
+}
+function equalSplits(first, second) {
+  const pool = [...first, ...second];
+  const needed = Number(sums(first, 1)) - first[0];
+  const table = new Map();
+  const splits = [];
+  const whole = sums(pool, 2);
+  const wholeCubes = sums(pool, 3);
+  for (const {values, total} of subsets(second)) {
+    const k = total * 13 + values.length;
+    if (!table.has(k)) table.set(k, []);
+    table.get(k).push(values);
+  }
+  for (const {values, total} of subsets(first.slice(1))) {
+    const k = (needed - total) * 13 + 11 - values.length;
+    for (const other of table.get(k) || []) {
+      const chosen = [first[0], ...values, ...other];
+      const gap = magnitude(2n*sums(chosen, 2) - whole);
+      const cubic = gap === 0n && 2n*sums(chosen, 3) === wholeCubes;
+      splits.push({chosen: new Set(chosen), gap, cubic, original: other.length === 0});
+    }
+  }
+  splits.sort((a,b) => Number(b.original)-Number(a.original) ||
+    Number(b.cubic)-Number(a.cubic) || Number(a.gap-b.gap));
+  assert(splits[0].original);
+  return splits;
+}
+function choose() {
+  const previous = pattern;
+  pattern = examples[el('example').selectedIndex];
+  const {first, step, widths, path, description, population} = pattern;
+  const columns = [-1, 1].flatMap(sign => widths.map(h => sign*h)).concat(0).sort((a,b) => a-b);
+  rows = range.map((i,r) => {
+    const p = first + r*step;
+    return columns.map((x,k) => {
+      const j = k-6;
+      const n = p + x;
+      const onPath = Math.abs(j) === Math.abs(path[r]);
+      const isPrime = prime(n);
+      if (onPath || j === 0) assert(isPrime);
+      return {i,j,n,x,isPrime,onPath};
+    });
+  });
+  assert(rows.flat().filter(c => c.isPrime).length === population);
+  assert(new Set(rows.flat().map(c => c.n)).size === 169);
+  for (const route of [path, pattern.alternate].filter(Boolean)) {
+    for (const dir of [-1, 0, 1]) assert(new Set(route.map((j,r) => wrap(j+dir*r))).size === 13);
+  }
+  pairs = rows.map((cells,r) => [cells[6+path[r]], cells[6-path[r]]]);
+  const values = which => pairs.filter((_, r) => r !== 6).map(pair => pair[which].n);
+  partitions = equalSplits(values(0), values(1));
+  if (pattern.alternate) {
+    const other = pattern.alternate.flatMap((j,r) => j ? [rows[r][6+j].n] : []);
+    assert(pattern.alternate.every((j,r) => Math.abs(j) === Math.abs(path[r])));
+    assert(partitions.filter(p => p.cubic).length === 2);
+    // Orient both solutions the same way in row 8, so the same six rows move.
+    assert(other.every(n => !partitions[1].chosen.has(n)));
+    partitions[1].chosen = new Set(other);
+  }
+  if (pattern.pivot !== undefined) {
+    const i = pattern.pivot;
+    assert(range.every(r => wrap(path[6+wrap(2*i-r)]+path[6+r]) === wrap(2*path[6+i])));
+    assert(partitions[0].cubic === (pattern.id !== 'narrow'));
+  }
+  el('spacing').hidden = path !== squarePath;
+  el('resize').textContent = pattern.id === 'narrow' ? 'Widen gaps' : 'Narrow gaps';
+  el('title').textContent = (pattern.alternate ? 'Four' : 'Two')+' paths through 13 primes';
+  el('finding').textContent = description;
+  el('formula').textContent = 'The first center prime is '+number(first)+'. Moving down a row adds '+
+    number(step)+'. From each row’s center, move left or right by '+widths.map(number).join(', ')+'.';
+  if (path !== squarePath || previous?.path !== squarePath) {
+    current = pattern.pivot !== undefined ? 1 : 0;
+  }
+  changeSplit(0);
+}
+function changeSplit(next) {
+  index = (next+partitions.length)%partitions.length;
+  membership = partitions[index].chosen;
+  el('switch').hidden = !pattern.alternate || index > 1;
+  if (!el('switch').hidden) {
+    el('swap').textContent = index ? 'Swap back' : 'Swap six rows';
+    el('swapped').textContent = 'Pair '+(index+1)+' of 2 · The underlined rows switch sides.';
+  }
+  const a = [...membership, rows[6][6].n];
+  const b = pairs.flat().filter(c => category(c) === 'b').map(c => c.n).concat(rows[6][6].n);
+  assert(a.length === 13 && b.length === 13 && sums(a,1) === sums(b,1));
+  const squaresA = sums(a,2), squaresB = sums(b,2);
+  const gap = magnitude(squaresA - squaresB);
+  assert(gap === partitions[index].gap);
+  const cubeGap = magnitude(sums(a,3) - sums(b,3));
+  function stat(title, n, color='') {
+    return '<div class="stat"><span>'+title+'</span><strong class="'+color+'">'+number(n)+'</strong></div>';
+  }
+  el('totals').innerHTML = stat('Each sum',sums(a,1)) + stat('A · squares',squaresA,'blue') +
+    stat('B · squares',squaresB,'red') + (cubeGap ? stat('Square gap',gap) : stat('Each cube sum',sums(a,3)));
+  el('comparison').textContent = gap ? 'The ordinary sums agree. The squared sums differ.' :
+    (cubeGap ? 'The squared sums agree. The cubes differ by '+number(cubeGap)+'.' :
+      'The sums agree through cubes. The fourth-power sums differ by '+number(magnitude(sums(a,4)-sums(b,4)))+'.');
+  const matched = partitions.filter(p => !p.gap).length;
+  const cubicMatches = partitions.filter(p => p.cubic).length;
+  const balanced = matched === 0 ? 'Every split gives different squared sums.' :
+    matched === 1 ? 'Only one balances the squares.' :
+    matched === 2 ? 'Two also balance the squares.' :
+    number(matched)+' also balance the squares. '+number(cubicMatches)+' of those balance the cubes.';
+  el('partitionNote').textContent = 'Keep the middle prime in both groups. The other 24 split into equal sums '+
+    number(partitions.length)+' ways. '+balanced;
+  el('split').textContent = (index+1)+' of '+partitions.length;
+  el('restore').disabled = index === 0;
+  const counts = ['a','b'].map(key => {
+    const cells = rows.flat().filter(c => category(c) === key || category(c) === 'shared');
+    return [c => c.i, c => c.j, c => wrap(c.j-c.i), c => wrap(c.j+c.i)]
+      .map(get => new Set(cells.map(get)).size);
+  });
+  const report = (c) => c[0]+' rows, '+c[1]+' columns, '+c[2]+' ↘ and '+c[3]+' ↗ diagonals';
+  el('coverage').textContent = counts[0].join() === counts[1].join() ?
+    'Each group covers '+report(counts[0])+'.' : 'A covers '+report(counts[0])+'. B covers '+report(counts[1])+'.';
+  draw();
+}
+function draw() {
+  const gaps = mode === 'gaps';
+  const radius = pattern.widths[5];
+  const board = el('board');
+  const axis = document.createElement('div');
+  axis.className = 'row axis';
+  axis.innerHTML = '<span class="label">Center</span>' + (gaps ?
+    '<div class="strip ticks"><span>'+signed(-radius)+'</span><span>0</span><span>'+signed(radius)+'</span></div>' :
+    '<div class="strip">'+range.map(j => '<span class="cell">'+signed(j)+'</span>').join('')+'</div>');
+  board.replaceChildren(axis);
+  rows.forEach((cells,r) => {
+    const row = document.createElement('button');
+    row.className = 'row';
+    if (pattern.alternate && index < 2 && pattern.path[r] !== pattern.alternate[r]) {
+      row.classList.add('exchanged');
+    }
+    row.setAttribute('aria-label','Inspect row '+(r+1)+', center '+number(cells[6].n));
+    row.innerHTML = '<span class="label">'+number(cells[6].n)+'</span><span class="strip"></span>';
+    const strip = row.lastChild;
+    if (gaps) {
+      strip.classList.add('track');
+      const distance = Math.abs(pairs[r][0].x);
+      const half = 46*distance/radius;
+      strip.innerHTML = '<i class="span" style="left:'+(50-half)+'%;width:'+2*half+'%"></i>';
+      for (const cell of new Set(pairs[r])) {
+        const dot = document.createElement('i');
+        dot.className = 'mark '+category(cell);
+        dot.style.left = (50+46*cell.x/radius)+'%';
+        dot.title = number(cell.n)+' ('+signed(cell.x)+')';
+        strip.append(dot);
+      }
+    } else {
+      for (const c of [...cells].sort((a,b) => coordinate(a)-coordinate(b))) {
+        const tile = document.createElement('span');
+        tile.className = 'cell'+(c.j === 0 ? ' middle' : '');
+        if (index === 0 && c.i === pattern.pivot && c.onPath) tile.classList.add('pivot');
+        tile.dataset.col = coordinate(c);
+        tile.dataset.row = c.i;
+        if (c.isPrime) tile.innerHTML = mark(category(c));
+        const detail = number(c.n)+' · '+(c.isPrime ? 'prime' : 'composite')+' · offset '+signed(c.x);
+        tile.title = detail;
+        tile.addEventListener('pointerenter', () => showGuide(r,coordinate(c),detail));
+        strip.append(tile);
+      }
+    }
+    row.addEventListener('click', event => {
+      const cell = event.target.closest('[data-col]');
+      inspect(r, cell ? {col: Number(cell.dataset.col), text: cell.title} : null);
+    });
+    row.addEventListener('keydown', event => {
+      if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      inspect(r+(event.key === 'ArrowUp' ? -1 : 1));
+      board.children[current+1].focus();
+    });
+    board.append(row);
+  });
+  el('primeKey').style.display = el('originKey').style.display = gaps ? 'none' : '';
+  const hint = {
+    rank: 'Columns run from −6 to +6 in order of their actual offsets. Hover over a cell or choose a row to inspect it.',
+    fall: 'Each column now aligns a wrapped ↘ diagonal. Its number is column minus row, modulo 13.',
+    rise: 'Each column now aligns a wrapped ↗ diagonal. Its number is column plus row, modulo 13.',
+    gaps: 'Horizontal distance is proportional to the offset. A and B sit slightly above and below each row’s midpoint to show close pairs.'
+  };
+  const wider = radius >= pattern.step/2 ? 'Offsets cross the original row boundary. ' : '';
+  const turning = !gaps && index === 0 && pattern.pivot !== undefined;
+  const help = turning ? 'Dark rings mark the rotation centers. Select a row to see its half-turn partners in gold.' : hint[mode];
+  el('caption').textContent = (gaps ? '' : pattern.population+' primes in 169 cells. ')+wider+help;
+  inspect(current);
+}
+function showGuide(row, col, text) {
+  for (const tile of document.querySelectorAll('[data-col]')) {
+    const sameColumn = Number(tile.dataset.col) === col;
+    const dx = Number(tile.dataset.col)-col;
+    const dy = Number(tile.dataset.row)-(row-6);
+    tile.classList.toggle('guide', sameColumn || dy === 0);
+    tile.classList.toggle('ray', col !== null && mode === 'rank' && (wrap(dx+dy) === 0 || wrap(dx-dy) === 0));
+  }
+  el('inspect').textContent = text;
+}
+function inspect(r, selected = null) {
+  current = (r+13)%13;
+  pinned = selected;
+  const cells = rows[current];
+  const center = cells[6];
+  const pair = pairs[current];
+  el('slider').value = current+1;
+  el('rowTitle').textContent = 'Row '+(current+1)+' of 13';
+  [...el('board').children].forEach((row,i) => {
+    if (!i) return;
+    row.classList.toggle('selected',i === current+1);
+    const rotate = mode !== 'gaps' && index === 0 && pattern.pivot !== undefined;
+    row.classList.toggle('partner', rotate && i === 7+wrap(2*pattern.pivot-(current-6)));
+    row.setAttribute('aria-pressed',i === current+1);
+  });
+  const entry = (cell, label) => {
+    const k = category(cell);
+    return '<div class="value '+k+'">'+mark(k)+'<strong>'+number(cell.n)+'</strong><span class="gap">'+label+'</span></div>';
+  };
+  const sorted = [...pair].sort((a,b) => a.n-b.n);
+  el('values').innerHTML = current === 6 ? entry(center,'Shared') :
+    entry(sorted[0],signed(sorted[0].x))+entry(center,'Center')+entry(sorted[1],signed(sorted[1].x));
+  if (pinned) {
+    showGuide(current, pinned.col, pinned.text);
+    return;
+  }
+  showGuide(current, null, current === 6 ? 'Both paths meet at '+number(center.n)+'.' :
+    'The row’s two side primes differ by '+number(2*Math.abs(pair[0].x))+'.');
+}
+el('board').addEventListener('pointerleave', () => inspect(current, pinned));
+el('slider').addEventListener('input', e => inspect(Number(e.target.value)-1));
+el('up').onclick = () => inspect(current-1);
+el('down').onclick = () => inspect(current+1);
+el('back').onclick = () => changeSplit(index-1);
+el('next').onclick = () => changeSplit(index+1);
+el('swap').onclick = () => changeSplit(1-index);
+el('resize').onclick = () => { location.hash = pattern.id === 'narrow' ? 'wide' : 'narrow'; };
+el('restore').onclick = () => changeSplit(0);
+document.querySelectorAll('[data-mode]').forEach(btn => {
+  btn.onclick = () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed',b === btn));
+    draw();
+  };
+});
+examples.forEach(e => el('example').add(new Option(e.title)));
+function openExample() {
+  const key = location.hash.slice(1);
+  const choice = examples.findIndex((e,i) => (e.id || 'example-'+i) === key);
+  el('example').selectedIndex = Math.max(0,choice);
+  choose();
+}
+el('example').onchange = () => {
+  const i = el('example').selectedIndex;
+  location.hash = examples[i].id || 'example-'+i;
+};
+window.addEventListener('hashchange', openExample);
+openExample();
+</script>
+</body>
+</html>

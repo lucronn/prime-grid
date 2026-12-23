@@ -1,0 +1,10 @@
+{
+  "exponent": 1279,
+  "proof_power": 1,
+  "sha256": "f20fe6d7a88ea78e9435da5aafba28e19c82044fa2b65a02fc106e4aee751ee0",
+  "proof_verified": true,
+  "final_verifier_squarings": 640,
+  "base3_fermat_test_passed": true,
+  "normalized_res64": "0000000000000001",
+  "tampering_controls_rejected": true
+}

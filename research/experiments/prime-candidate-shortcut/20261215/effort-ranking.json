@@ -1,0 +1,106 @@
+{
+  "report_sha256": "b53f111083a7e9e99c30ccf1cfe12aa6dbe3e2d9893a94ddc03920a3f0bd4461",
+  "pm1_source_sha256": "146349fe406fc92ddf97416dc865a82c24d108e6ee33ce0b8ffbaf4c2b467b60",
+  "prime_exponents_in_interval": 170943,
+  "rows": 60057,
+  "depths": {
+    "81": 7118,
+    "82": 51,
+    "80": 2981,
+    "79": 6139,
+    "83": 47,
+    "78": 2906,
+    "77": 17848,
+    "84": 2,
+    "85": 1,
+    "76": 22964
+  },
+  "steps_from_seed": 20054999762487,
+  "expected_primes": 0.023861758941921385,
+  "chance_at_least_one_independent": 0.023579322775572873,
+  "with_pm1": 1796,
+  "same_deep_screen": 628,
+  "current_rank": 635,
+  "current": {
+    "exponent": 332268407,
+    "digits": 100022758,
+    "tf_bits": 82,
+    "b1": 100000,
+    "b2": 1000000,
+    "pm1_rejection": 0.007648628788347045,
+    "odds_denominator": 2349674.011200298,
+    "coefficient_bound": 7872689623060709376,
+    "relative_chance_per_day": 1.0
+  },
+  "best_tf_only": {
+    "exponent": 333992471,
+    "digits": 100541753,
+    "tf_bits": 85,
+    "b1": 0,
+    "b2": 0,
+    "pm1_rejection": 0.0,
+    "odds_denominator": 2295067.6930996543,
+    "coefficient_bound": 8583552086509092864,
+    "relative_chance_per_day": 1.0185080976521776
+  },
+  "top": [
+    {
+      "exponent": 335064503,
+      "digits": 100864466,
+      "tf_bits": 81,
+      "b1": 3000000,
+      "b2": 3001777350,
+      "pm1_rejection": 0.07050822021626368,
+      "odds_denominator": 2247098.427819629,
+      "coefficient_bound": 9025570079121604608,
+      "relative_chance_per_day": 1.0369221365163712
+    },
+    {
+      "exponent": 335064511,
+      "digits": 100864469,
+      "tf_bits": 81,
+      "b1": 3000000,
+      "b2": 3001777350,
+      "pm1_rejection": 0.07050822037740745,
+      "odds_denominator": 2247098.4810817773,
+      "coefficient_bound": 9025573377664876544,
+      "relative_chance_per_day": 1.0369220871810358
+    },
+    {
+      "exponent": 335064547,
+      "digits": 100864480,
+      "tf_bits": 81,
+      "b1": 3000000,
+      "b2": 3001777350,
+      "pm1_rejection": 0.07050822110255428,
+      "odds_denominator": 2247098.7207614407,
+      "coefficient_bound": 9025588221109600256,
+      "relative_chance_per_day": 1.0369218651720724
+    },
+    {
+      "exponent": 335064559,
+      "digits": 100864483,
+      "tf_bits": 81,
+      "b1": 3000000,
+      "b2": 3001777350,
+      "pm1_rejection": 0.07050822134426993,
+      "odds_denominator": 2247098.800654662,
+      "coefficient_bound": 9025593168924508160,
+      "relative_chance_per_day": 1.0369217911691007
+    },
+    {
+      "exponent": 335064617,
+      "digits": 100864501,
+      "tf_bits": 81,
+      "b1": 3000000,
+      "b2": 3001777350,
+      "pm1_rejection": 0.07050822251256206,
+      "odds_denominator": 2247099.18680523,
+      "coefficient_bound": 9025617083363229696,
+      "relative_chance_per_day": 1.036921433488181
+    }
+  ],
+  "source": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=335544234&bits_lo=76&bits_hi=95&assigned=-1&ll=-1&prp=-1&pm1=0&txt=1",
+  "downloaded_utc": "2026-12-15T23:11:10Z",
+  "input": "opencsv-332192807-335544234-b76-95-a-1-pm0.csv.gz"
+}

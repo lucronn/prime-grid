@@ -1,0 +1,144 @@
+{
+  "sha256": "d618cbd5c4c3c270e8bdf5e2bdb7ddfdf18aefb84743a22f8ea9b11eb7e88a79",
+  "cases": [
+    {
+      "p": 332196427,
+      "shift": 95918067,
+      "word": "793630809406CE67",
+      "lower_log2_C": 332196337,
+      "guaranteed_combined_bits": 166098109
+    },
+    {
+      "p": 332221009,
+      "shift": 0,
+      "word": "7CA1EB33D7A1F6AC",
+      "lower_log2_C": 332220927,
+      "guaranteed_combined_bits": 166110404
+    },
+    {
+      "p": 332247361,
+      "shift": 290363023,
+      "word": "ECF1377898EF30A8",
+      "lower_log2_C": 332247279,
+      "guaranteed_combined_bits": 166123580
+    },
+    {
+      "p": 332250749,
+      "shift": 213079337,
+      "word": "D23EDE84EB5FC256",
+      "lower_log2_C": 332250589,
+      "guaranteed_combined_bits": 166125235
+    },
+    {
+      "p": 332268133,
+      "shift": 187221341,
+      "word": "F10CD0794C88E16A",
+      "lower_log2_C": 332268054,
+      "guaranteed_combined_bits": 166133967
+    },
+    {
+      "p": 332305537,
+      "shift": 305579337,
+      "word": "76C0B6A21ECAB02E",
+      "lower_log2_C": 332305454,
+      "guaranteed_combined_bits": 166152667
+    },
+    {
+      "p": 332313089,
+      "shift": 5347893,
+      "word": "B0C9C6959642F578",
+      "lower_log2_C": 332313007,
+      "guaranteed_combined_bits": 166156444
+    },
+    {
+      "p": 332333819,
+      "shift": 185881856,
+      "word": "8976CA5133CBA1BD",
+      "lower_log2_C": 332333738,
+      "guaranteed_combined_bits": 166166809
+    },
+    {
+      "p": 332379847,
+      "shift": 191449199,
+      "word": "3AC9462C429A4658",
+      "lower_log2_C": 332379768,
+      "guaranteed_combined_bits": 166189824
+    },
+    {
+      "p": 332401787,
+      "shift": 323300869,
+      "word": "5659096DE5DCC1A5",
+      "lower_log2_C": 332401705,
+      "guaranteed_combined_bits": 166200793
+    },
+    {
+      "p": 332501137,
+      "shift": 208166584,
+      "word": "5097EDB64BDD9A20",
+      "lower_log2_C": 332501056,
+      "guaranteed_combined_bits": 166250468
+    },
+    {
+      "p": 333009373,
+      "shift": 306856414,
+      "word": "F0D9340007C601F4",
+      "lower_log2_C": 333009291,
+      "guaranteed_combined_bits": 166504586
+    },
+    {
+      "p": 333068807,
+      "shift": 128941589,
+      "word": "BB18601CB886F6A1",
+      "lower_log2_C": 333068728,
+      "guaranteed_combined_bits": 166534304
+    },
+    {
+      "p": 333260407,
+      "shift": 199774270,
+      "word": "037C05D0B6800C47",
+      "lower_log2_C": 333260328,
+      "guaranteed_combined_bits": 166630104
+    },
+    {
+      "p": 336168817,
+      "shift": 332010367,
+      "word": "6785562F44CEA549",
+      "lower_log2_C": 336168737,
+      "guaranteed_combined_bits": 168084309
+    },
+    {
+      "p": 337641659,
+      "shift": 65390972,
+      "word": "B98BA8D60C393097",
+      "lower_log2_C": 337641520,
+      "guaranteed_combined_bits": 168820700
+    }
+  ],
+  "guaranteed_all": 166098109,
+  "controls": [
+    {
+      "p": 11,
+      "f": 23,
+      "C": 89,
+      "comparisons": 128
+    },
+    {
+      "p": 11,
+      "f": 1,
+      "C": 2047,
+      "comparisons": 128
+    },
+    {
+      "p": 29,
+      "f": 256999,
+      "C": 2089,
+      "comparisons": 128
+    },
+    {
+      "p": 29,
+      "f": 486737,
+      "C": 1103,
+      "comparisons": 128
+    }
+  ]
+}

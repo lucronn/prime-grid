@@ -1,0 +1,1325 @@
+{
+  "targets": [
+    340120457,
+    340124137,
+    340125937,
+    340127537,
+    340129457,
+    340132417,
+    340134017,
+    340134857,
+    340135097,
+    340135297,
+    340135417
+  ],
+  "grid_size": 123,
+  "optimistic_best": {
+    "b1": 7500,
+    "b2": 120000,
+    "prime_orders": 10351,
+    "min_items": 5176,
+    "min_products": 5175,
+    "min_steps": 10781,
+    "min_gpu_seconds": 294.14892398751215,
+    "upper_factors_per_day": 1.0038237694584833
+  },
+  "comparisons": [
+    {
+      "b1": 7500,
+      "b2": 60000,
+      "slots": "reference",
+      "overlapped_minutes": 55.50202715264194,
+      "modeled_factors_per_day": 0.8116458802870937,
+      "rate_ceiling_ratio": 1.2367755370154936
+    },
+    {
+      "b1": 7500,
+      "b2": 60000,
+      "slots": "24",
+      "overlapped_minutes": 55.181112589845036,
+      "modeled_factors_per_day": 0.8163661363782363,
+      "rate_ceiling_ratio": 1.2296244598188413
+    },
+    {
+      "b1": 7500,
+      "b2": 60000,
+      "slots": "48",
+      "overlapped_minutes": 53.48361679274077,
+      "modeled_factors_per_day": 0.8422764649704567,
+      "rate_ceiling_ratio": 1.1917984310456697
+    },
+    {
+      "b1": 7500,
+      "b2": 60000,
+      "slots": "96",
+      "overlapped_minutes": 51.82436248128243,
+      "modeled_factors_per_day": 0.8692435281243328,
+      "rate_ceiling_ratio": 1.1548245537410555
+    },
+    {
+      "b1": 15000,
+      "b2": 180000,
+      "slots": "reference",
+      "overlapped_minutes": 123.95769739782476,
+      "modeled_factors_per_day": 0.7342160833275815,
+      "rate_ceiling_ratio": 1.367204821922448
+    },
+    {
+      "b1": 15000,
+      "b2": 180000,
+      "slots": "24",
+      "overlapped_minutes": 122.70054454051764,
+      "modeled_factors_per_day": 0.741738640382993,
+      "rate_ceiling_ratio": 1.353338918598287
+    },
+    {
+      "b1": 15000,
+      "b2": 180000,
+      "slots": "48",
+      "overlapped_minutes": 117.72906140235598,
+      "modeled_factors_per_day": 0.7730609077965104,
+      "rate_ceiling_ratio": 1.2985054079629075
+    },
+    {
+      "b1": 15000,
+      "b2": 180000,
+      "slots": "96",
+      "overlapped_minutes": 112.30857985976216,
+      "modeled_factors_per_day": 0.8103720587989025,
+      "rate_ceiling_ratio": 1.2387196208940203
+    }
+  ],
+  "unit": "modeled factors per 24h at the measured Mac costs, extrapolated from eleven jobs",
+  "rows": [
+    {
+      "b1": 1000,
+      "b2": 1000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 1439,
+      "min_gpu_seconds": 24.552301028473003,
+      "upper_factors_per_day": 0.06986360680170287
+    },
+    {
+      "b1": 1000,
+      "b2": 2000,
+      "prime_orders": 135,
+      "min_items": 68,
+      "min_products": 67,
+      "min_steps": 1439,
+      "min_gpu_seconds": 25.979082275973003,
+      "upper_factors_per_day": 0.17314711288973675
+    },
+    {
+      "b1": 1000,
+      "b2": 4000,
+      "prime_orders": 382,
+      "min_items": 191,
+      "min_products": 190,
+      "min_steps": 1439,
+      "min_gpu_seconds": 28.598397103473005,
+      "upper_factors_per_day": 0.2807984053454929
+    },
+    {
+      "b1": 1000,
+      "b2": 8000,
+      "prime_orders": 839,
+      "min_items": 420,
+      "min_products": 419,
+      "min_steps": 1439,
+      "min_gpu_seconds": 33.475007635973,
+      "upper_factors_per_day": 0.3805203641833001
+    },
+    {
+      "b1": 1000,
+      "b2": 12000,
+      "prime_orders": 1270,
+      "min_items": 635,
+      "min_products": 634,
+      "min_steps": 1439,
+      "min_gpu_seconds": 38.053484773473,
+      "upper_factors_per_day": 0.4276465720572362
+    },
+    {
+      "b1": 1000,
+      "b2": 16000,
+      "prime_orders": 1694,
+      "min_items": 847,
+      "min_products": 846,
+      "min_steps": 1439,
+      "min_gpu_seconds": 42.56807618347301,
+      "upper_factors_per_day": 0.4521169212810534
+    },
+    {
+      "b1": 1000,
+      "b2": 24000,
+      "prime_orders": 2500,
+      "min_items": 1250,
+      "min_products": 1249,
+      "min_steps": 1439,
+      "min_gpu_seconds": 51.150058910973,
+      "upper_factors_per_day": 0.4723950019938689
+    },
+    {
+      "b1": 1000,
+      "b2": 32000,
+      "prime_orders": 3264,
+      "min_items": 1632,
+      "min_products": 1631,
+      "min_steps": 1439,
+      "min_gpu_seconds": 59.28484154597301,
+      "upper_factors_per_day": 0.4757496844135366
+    },
+    {
+      "b1": 1000,
+      "b2": 48000,
+      "prime_orders": 4778,
+      "min_items": 2389,
+      "min_products": 2388,
+      "min_steps": 1439,
+      "min_gpu_seconds": 75.405340118473,
+      "upper_factors_per_day": 0.46163928354859185
+    },
+    {
+      "b1": 1000,
+      "b2": 64000,
+      "prime_orders": 6245,
+      "min_items": 3123,
+      "min_products": 3122,
+      "min_steps": 1439,
+      "min_gpu_seconds": 91.03604811347302,
+      "upper_factors_per_day": 0.44060013722474456
+    },
+    {
+      "b1": 1000,
+      "b2": 100000,
+      "prime_orders": 9424,
+      "min_items": 4712,
+      "min_products": 4711,
+      "min_steps": 1439,
+      "min_gpu_seconds": 124.874188445973,
+      "upper_factors_per_day": 0.39491823142428295
+    },
+    {
+      "b1": 2000,
+      "b2": 2000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 2878,
+      "min_gpu_seconds": 49.10460205694601,
+      "upper_factors_per_day": 0.16234709171854153
+    },
+    {
+      "b1": 2000,
+      "b2": 4000,
+      "prime_orders": 247,
+      "min_items": 124,
+      "min_products": 123,
+      "min_steps": 2878,
+      "min_gpu_seconds": 51.723916884446005,
+      "upper_factors_per_day": 0.34461513735456
+    },
+    {
+      "b1": 2000,
+      "b2": 8000,
+      "prime_orders": 704,
+      "min_items": 352,
+      "min_products": 351,
+      "min_steps": 2878,
+      "min_gpu_seconds": 56.579232174446005,
+      "upper_factors_per_day": 0.5232586404938105
+    },
+    {
+      "b1": 2000,
+      "b2": 16000,
+      "prime_orders": 1559,
+      "min_items": 780,
+      "min_products": 779,
+      "min_steps": 2878,
+      "min_gpu_seconds": 65.693595964446,
+      "upper_factors_per_day": 0.6725830693296403
+    },
+    {
+      "b1": 2000,
+      "b2": 24000,
+      "prime_orders": 2365,
+      "min_items": 1183,
+      "min_products": 1182,
+      "min_steps": 2878,
+      "min_gpu_seconds": 74.27557869194601,
+      "upper_factors_per_day": 0.7327828705176668
+    },
+    {
+      "b1": 2000,
+      "b2": 32000,
+      "prime_orders": 3129,
+      "min_items": 1565,
+      "min_products": 1564,
+      "min_steps": 2878,
+      "min_gpu_seconds": 82.410361326946,
+      "upper_factors_per_day": 0.7595951986902797
+    },
+    {
+      "b1": 2000,
+      "b2": 48000,
+      "prime_orders": 4643,
+      "min_items": 2322,
+      "min_products": 2321,
+      "min_steps": 2878,
+      "min_gpu_seconds": 98.53085989944601,
+      "upper_factors_per_day": 0.76734520697723
+    },
+    {
+      "b1": 2000,
+      "b2": 64000,
+      "prime_orders": 6110,
+      "min_items": 3055,
+      "min_products": 3054,
+      "min_steps": 2878,
+      "min_gpu_seconds": 114.14027265194602,
+      "upper_factors_per_day": 0.7527743551518187
+    },
+    {
+      "b1": 2000,
+      "b2": 96000,
+      "prime_orders": 8949,
+      "min_items": 4475,
+      "min_products": 4474,
+      "min_steps": 2878,
+      "min_gpu_seconds": 144.379517001946,
+      "upper_factors_per_day": 0.7064707071020199
+    },
+    {
+      "b1": 2000,
+      "b2": 128000,
+      "prime_orders": 11684,
+      "min_items": 5842,
+      "min_products": 5841,
+      "min_steps": 2878,
+      "min_gpu_seconds": 173.490113499446,
+      "upper_factors_per_day": 0.6596695818560135
+    },
+    {
+      "b1": 2000,
+      "b2": 200000,
+      "prime_orders": 17681,
+      "min_items": 8841,
+      "min_products": 8840,
+      "min_steps": 2878,
+      "min_gpu_seconds": 237.35454575694604,
+      "upper_factors_per_day": 0.5706343256807055
+    },
+    {
+      "b1": 3000,
+      "b2": 3000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 4331,
+      "min_gpu_seconds": 73.89577189320124,
+      "upper_factors_per_day": 0.22306903948979162
+    },
+    {
+      "b1": 3000,
+      "b2": 6000,
+      "prime_orders": 353,
+      "min_items": 177,
+      "min_products": 176,
+      "min_steps": 4331,
+      "min_gpu_seconds": 77.64373457320124,
+      "upper_factors_per_day": 0.44037230564590907
+    },
+    {
+      "b1": 3000,
+      "b2": 12000,
+      "prime_orders": 1008,
+      "min_items": 504,
+      "min_products": 503,
+      "min_steps": 4331,
+      "min_gpu_seconds": 84.60727887070124,
+      "upper_factors_per_day": 0.6476648944531792
+    },
+    {
+      "b1": 3000,
+      "b2": 24000,
+      "prime_orders": 2238,
+      "min_items": 1119,
+      "min_products": 1118,
+      "min_steps": 4331,
+      "min_gpu_seconds": 97.70385300820125,
+      "upper_factors_per_day": 0.8125323909735997
+    },
+    {
+      "b1": 3000,
+      "b2": 36000,
+      "prime_orders": 3394,
+      "min_items": 1697,
+      "min_products": 1696,
+      "min_steps": 4331,
+      "min_gpu_seconds": 110.01250317320125,
+      "upper_factors_per_day": 0.8738077671110175
+    },
+    {
+      "b1": 3000,
+      "b2": 48000,
+      "prime_orders": 4516,
+      "min_items": 2258,
+      "min_products": 2257,
+      "min_steps": 4331,
+      "min_gpu_seconds": 121.95913421570125,
+      "upper_factors_per_day": 0.8958639309235501
+    },
+    {
+      "b1": 3000,
+      "b2": 72000,
+      "prime_orders": 6698,
+      "min_items": 3349,
+      "min_products": 3348,
+      "min_steps": 4331,
+      "min_gpu_seconds": 145.19224378320126,
+      "upper_factors_per_day": 0.8929839139761133
+    },
+    {
+      "b1": 3000,
+      "b2": 96000,
+      "prime_orders": 8822,
+      "min_items": 4411,
+      "min_products": 4410,
+      "min_steps": 4331,
+      "min_gpu_seconds": 167.80779131820125,
+      "upper_factors_per_day": 0.8672261018214554
+    },
+    {
+      "b1": 3000,
+      "b2": 144000,
+      "prime_orders": 12913,
+      "min_items": 6457,
+      "min_products": 6456,
+      "min_steps": 4331,
+      "min_gpu_seconds": 211.37785747320126,
+      "upper_factors_per_day": 0.8034297378491982
+    },
+    {
+      "b1": 3000,
+      "b2": 192000,
+      "prime_orders": 16896,
+      "min_items": 8448,
+      "min_products": 8447,
+      "min_steps": 4331,
+      "min_gpu_seconds": 253.77668529070127,
+      "upper_factors_per_day": 0.7423932804322652
+    },
+    {
+      "b1": 3000,
+      "b2": 300000,
+      "prime_orders": 25567,
+      "min_items": 12784,
+      "min_products": 12783,
+      "min_steps": 4331,
+      "min_gpu_seconds": 346.1128567707013,
+      "upper_factors_per_day": 0.6335967067805427
+    },
+    {
+      "b1": 5000,
+      "b2": 5000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 7211,
+      "min_gpu_seconds": 123.03449806554471,
+      "upper_factors_per_day": 0.2907305219129366
+    },
+    {
+      "b1": 5000,
+      "b2": 10000,
+      "prime_orders": 560,
+      "min_items": 280,
+      "min_products": 279,
+      "min_steps": 7211,
+      "min_gpu_seconds": 128.97587072304472,
+      "upper_factors_per_day": 0.5309607346009723
+    },
+    {
+      "b1": 5000,
+      "b2": 20000,
+      "prime_orders": 1593,
+      "min_items": 797,
+      "min_products": 796,
+      "min_steps": 7211,
+      "min_gpu_seconds": 139.98551109554472,
+      "upper_factors_per_day": 0.7535561086208097
+    },
+    {
+      "b1": 5000,
+      "b2": 40000,
+      "prime_orders": 3534,
+      "min_items": 1767,
+      "min_products": 1766,
+      "min_steps": 7211,
+      "min_gpu_seconds": 160.64189632054473,
+      "upper_factors_per_day": 0.9217414296747793
+    },
+    {
+      "b1": 5000,
+      "b2": 60000,
+      "prime_orders": 5388,
+      "min_items": 2694,
+      "min_products": 2693,
+      "min_steps": 7211,
+      "min_gpu_seconds": 180.3825861180447,
+      "upper_factors_per_day": 0.9766983492476886
+    },
+    {
+      "b1": 5000,
+      "b2": 80000,
+      "prime_orders": 7168,
+      "min_items": 3584,
+      "min_products": 3583,
+      "min_steps": 7211,
+      "min_gpu_seconds": 199.3353519430447,
+      "upper_factors_per_day": 0.9918834366633482
+    },
+    {
+      "b1": 5000,
+      "b2": 120000,
+      "prime_orders": 10632,
+      "min_items": 5316,
+      "min_products": 5315,
+      "min_steps": 7211,
+      "min_gpu_seconds": 236.2187119530447,
+      "upper_factors_per_day": 0.9758155853555077
+    },
+    {
+      "b1": 5000,
+      "b2": 160000,
+      "prime_orders": 14014,
+      "min_items": 7007,
+      "min_products": 7006,
+      "min_steps": 7211,
+      "min_gpu_seconds": 272.2289670205447,
+      "upper_factors_per_day": 0.9386788615644082
+    },
+    {
+      "b1": 5000,
+      "b2": 240000,
+      "prime_orders": 20552,
+      "min_items": 10276,
+      "min_products": 10275,
+      "min_steps": 7211,
+      "min_gpu_seconds": 341.84311475304474,
+      "upper_factors_per_day": 0.8577890457933707
+    },
+    {
+      "b1": 5000,
+      "b2": 320000,
+      "prime_orders": 26939,
+      "min_items": 13470,
+      "min_products": 13469,
+      "min_steps": 7211,
+      "min_gpu_seconds": 409.86011929804476,
+      "upper_factors_per_day": 0.7848102357772759
+    },
+    {
+      "b1": 5000,
+      "b2": 500000,
+      "prime_orders": 40869,
+      "min_items": 20435,
+      "min_products": 20434,
+      "min_steps": 7211,
+      "min_gpu_seconds": 558.1814833105448,
+      "upper_factors_per_day": 0.6599332583973687
+    },
+    {
+      "b1": 7500,
+      "b2": 7500,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 10781,
+      "min_gpu_seconds": 183.94604405001212,
+      "upper_factors_per_day": 0.3289087036188553
+    },
+    {
+      "b1": 7500,
+      "b2": 15000,
+      "prime_orders": 804,
+      "min_items": 402,
+      "min_products": 401,
+      "min_steps": 10781,
+      "min_gpu_seconds": 192.48543629251213,
+      "upper_factors_per_day": 0.5695694120784859
+    },
+    {
+      "b1": 7500,
+      "b2": 30000,
+      "prime_orders": 2295,
+      "min_items": 1148,
+      "min_products": 1147,
+      "min_steps": 10781,
+      "min_gpu_seconds": 208.37168719751213,
+      "upper_factors_per_day": 0.7880129381200757
+    },
+    {
+      "b1": 7500,
+      "b2": 60000,
+      "prime_orders": 5107,
+      "min_items": 2554,
+      "min_products": 2553,
+      "min_steps": 10781,
+      "min_gpu_seconds": 238.31279815251213,
+      "upper_factors_per_day": 0.9465936474322212
+    },
+    {
+      "b1": 7500,
+      "b2": 90000,
+      "prime_orders": 7763,
+      "min_items": 3882,
+      "min_products": 3881,
+      "min_steps": 10781,
+      "min_gpu_seconds": 266.5928801925121,
+      "upper_factors_per_day": 0.9949487174759806
+    },
+    {
+      "b1": 7500,
+      "b2": 120000,
+      "prime_orders": 10351,
+      "min_items": 5176,
+      "min_products": 5175,
+      "min_steps": 10781,
+      "min_gpu_seconds": 294.14892398751215,
+      "upper_factors_per_day": 1.0038237694584833
+    },
+    {
+      "b1": 7500,
+      "b2": 180000,
+      "prime_orders": 15392,
+      "min_items": 7696,
+      "min_products": 7695,
+      "min_steps": 10781,
+      "min_gpu_seconds": 347.81293508751213,
+      "upper_factors_per_day": 0.9786842925549792
+    },
+    {
+      "b1": 7500,
+      "b2": 240000,
+      "prime_orders": 20271,
+      "min_items": 10136,
+      "min_products": 10135,
+      "min_steps": 10781,
+      "min_gpu_seconds": 399.77332678751213,
+      "upper_factors_per_day": 0.9365740792069874
+    },
+    {
+      "b1": 7500,
+      "b2": 360000,
+      "prime_orders": 29807,
+      "min_items": 14904,
+      "min_products": 14903,
+      "min_steps": 10781,
+      "min_gpu_seconds": 501.30904302751213,
+      "upper_factors_per_day": 0.8481544765923951
+    },
+    {
+      "b1": 7500,
+      "b2": 480000,
+      "prime_orders": 39055,
+      "min_items": 19528,
+      "min_products": 19527,
+      "min_steps": 10781,
+      "min_gpu_seconds": 599.7782443475121,
+      "upper_factors_per_day": 0.7721610597586956
+    },
+    {
+      "b1": 7500,
+      "b2": 750000,
+      "prime_orders": 59288,
+      "min_items": 29644,
+      "min_products": 29643,
+      "min_steps": 10781,
+      "min_gpu_seconds": 815.2009174775122,
+      "upper_factors_per_day": 0.644033450489442
+    },
+    {
+      "b1": 10000,
+      "b2": 10000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 14447,
+      "min_gpu_seconds": 246.49554757355767,
+      "upper_factors_per_day": 0.34293340987847637
+    },
+    {
+      "b1": 10000,
+      "b2": 20000,
+      "prime_orders": 1033,
+      "min_items": 517,
+      "min_products": 516,
+      "min_steps": 14447,
+      "min_gpu_seconds": 257.4838927035577,
+      "upper_factors_per_day": 0.5740876128322014
+    },
+    {
+      "b1": 10000,
+      "b2": 40000,
+      "prime_orders": 2974,
+      "min_items": 1487,
+      "min_products": 1486,
+      "min_steps": 14447,
+      "min_gpu_seconds": 278.1402779285577,
+      "upper_factors_per_day": 0.781385643944028
+    },
+    {
+      "b1": 10000,
+      "b2": 80000,
+      "prime_orders": 6608,
+      "min_items": 3304,
+      "min_products": 3303,
+      "min_steps": 14447,
+      "min_gpu_seconds": 316.83373355105766,
+      "upper_factors_per_day": 0.9293807291332301
+    },
+    {
+      "b1": 10000,
+      "b2": 120000,
+      "prime_orders": 10072,
+      "min_items": 5036,
+      "min_products": 5035,
+      "min_steps": 14447,
+      "min_gpu_seconds": 353.7170935610577,
+      "upper_factors_per_day": 0.9717376174448439
+    },
+    {
+      "b1": 10000,
+      "b2": 160000,
+      "prime_orders": 13454,
+      "min_items": 6727,
+      "min_products": 6726,
+      "min_steps": 14447,
+      "min_gpu_seconds": 389.7273486285577,
+      "upper_factors_per_day": 0.9768954219473586
+    },
+    {
+      "b1": 10000,
+      "b2": 240000,
+      "prime_orders": 19992,
+      "min_items": 9996,
+      "min_products": 9995,
+      "min_steps": 14447,
+      "min_gpu_seconds": 459.3414963610577,
+      "upper_factors_per_day": 0.9489444519698148
+    },
+    {
+      "b1": 10000,
+      "b2": 320000,
+      "prime_orders": 26379,
+      "min_items": 13190,
+      "min_products": 13189,
+      "min_steps": 14447,
+      "min_gpu_seconds": 527.3585009060577,
+      "upper_factors_per_day": 0.9049258708761893
+    },
+    {
+      "b1": 10000,
+      "b2": 480000,
+      "prime_orders": 38776,
+      "min_items": 19388,
+      "min_products": 19387,
+      "min_steps": 14447,
+      "min_gpu_seconds": 659.3464139210577,
+      "upper_factors_per_day": 0.816739522370959
+    },
+    {
+      "b1": 10000,
+      "b2": 640000,
+      "prime_orders": 50845,
+      "min_items": 25423,
+      "min_products": 25422,
+      "min_steps": 14447,
+      "min_gpu_seconds": 787.8632024085578,
+      "upper_factors_per_day": 0.7413747399728572
+    },
+    {
+      "b1": 10000,
+      "b2": 1000000,
+      "prime_orders": 77269,
+      "min_items": 38635,
+      "min_products": 38634,
+      "min_steps": 14447,
+      "min_gpu_seconds": 1069.2159463185578,
+      "upper_factors_per_day": 0.6155852358265196
+    },
+    {
+      "b1": 15000,
+      "b2": 15000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 21628,
+      "min_gpu_seconds": 369.0181839081405,
+      "upper_factors_per_day": 0.3498858395712013
+    },
+    {
+      "b1": 15000,
+      "b2": 30000,
+      "prime_orders": 1491,
+      "min_items": 746,
+      "min_products": 745,
+      "min_steps": 21628,
+      "min_gpu_seconds": 384.8831395706405,
+      "upper_factors_per_day": 0.5606479982955188
+    },
+    {
+      "b1": 15000,
+      "b2": 60000,
+      "prime_orders": 4303,
+      "min_items": 2152,
+      "min_products": 2151,
+      "min_steps": 21628,
+      "min_gpu_seconds": 414.8242505256405,
+      "upper_factors_per_day": 0.746728706192785
+    },
+    {
+      "b1": 15000,
+      "b2": 120000,
+      "prime_orders": 9547,
+      "min_items": 4774,
+      "min_products": 4773,
+      "min_steps": 21628,
+      "min_gpu_seconds": 470.6603763606405,
+      "upper_factors_per_day": 0.8762159127962699
+    },
+    {
+      "b1": 15000,
+      "b2": 180000,
+      "prime_orders": 14588,
+      "min_items": 7294,
+      "min_products": 7293,
+      "min_steps": 21628,
+      "min_gpu_seconds": 524.3243874606405,
+      "upper_factors_per_day": 0.9098908506383704
+    },
+    {
+      "b1": 15000,
+      "b2": 240000,
+      "prime_orders": 19467,
+      "min_items": 9734,
+      "min_products": 9733,
+      "min_steps": 21628,
+      "min_gpu_seconds": 576.2847791606405,
+      "upper_factors_per_day": 0.9114124852708295
+    },
+    {
+      "b1": 15000,
+      "b2": 360000,
+      "prime_orders": 29003,
+      "min_items": 14502,
+      "min_products": 14501,
+      "min_steps": 21628,
+      "min_gpu_seconds": 677.8204954006405,
+      "upper_factors_per_day": 0.8799390650996
+    },
+    {
+      "b1": 15000,
+      "b2": 480000,
+      "prime_orders": 38251,
+      "min_items": 19126,
+      "min_products": 19125,
+      "min_steps": 21628,
+      "min_gpu_seconds": 776.2896967206404,
+      "upper_factors_per_day": 0.8364907283770022
+    },
+    {
+      "b1": 15000,
+      "b2": 720000,
+      "prime_orders": 56275,
+      "min_items": 28138,
+      "min_products": 28137,
+      "min_steps": 21628,
+      "min_gpu_seconds": 968.2024221306406,
+      "upper_factors_per_day": 0.7512027695436295
+    },
+    {
+      "b1": 15000,
+      "b2": 960000,
+      "prime_orders": 73864,
+      "min_items": 36932,
+      "min_products": 36931,
+      "min_steps": 21628,
+      "min_gpu_seconds": 1155.4727846756405,
+      "upper_factors_per_day": 0.6793658871690488
+    },
+    {
+      "b1": 15000,
+      "b2": 1500000,
+      "prime_orders": 112401,
+      "min_items": 56201,
+      "min_products": 56200,
+      "min_steps": 21628,
+      "min_gpu_seconds": 1565.8108124081405,
+      "upper_factors_per_day": 0.5608761075503599
+    },
+    {
+      "b1": 20000,
+      "b2": 20000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 28821,
+      "min_gpu_seconds": 491.745564935108,
+      "upper_factors_per_day": 0.3446316015737506
+    },
+    {
+      "b1": 20000,
+      "b2": 40000,
+      "prime_orders": 1941,
+      "min_items": 971,
+      "min_products": 970,
+      "min_steps": 28821,
+      "min_gpu_seconds": 512.401950160108,
+      "upper_factors_per_day": 0.536912016280401
+    },
+    {
+      "b1": 20000,
+      "b2": 80000,
+      "prime_orders": 5575,
+      "min_items": 2788,
+      "min_products": 2787,
+      "min_steps": 28821,
+      "min_gpu_seconds": 551.095405782608,
+      "upper_factors_per_day": 0.7054639119428662
+    },
+    {
+      "b1": 20000,
+      "b2": 160000,
+      "prime_orders": 12421,
+      "min_items": 6211,
+      "min_products": 6210,
+      "min_steps": 28821,
+      "min_gpu_seconds": 623.989020860108,
+      "upper_factors_per_day": 0.820246580227955
+    },
+    {
+      "b1": 20000,
+      "b2": 240000,
+      "prime_orders": 18959,
+      "min_items": 9480,
+      "min_products": 9479,
+      "min_steps": 28821,
+      "min_gpu_seconds": 693.603168592608,
+      "upper_factors_per_day": 0.8488376304259123
+    },
+    {
+      "b1": 20000,
+      "b2": 320000,
+      "prime_orders": 25346,
+      "min_items": 12673,
+      "min_products": 12672,
+      "min_steps": 28821,
+      "min_gpu_seconds": 761.598877895108,
+      "upper_factors_per_day": 0.8478824785725733
+    },
+    {
+      "b1": 20000,
+      "b2": 480000,
+      "prime_orders": 37743,
+      "min_items": 18872,
+      "min_products": 18871,
+      "min_steps": 28821,
+      "min_gpu_seconds": 893.608086152608,
+      "upper_factors_per_day": 0.8164627300457331
+    },
+    {
+      "b1": 20000,
+      "b2": 640000,
+      "prime_orders": 49812,
+      "min_items": 24906,
+      "min_products": 24905,
+      "min_steps": 28821,
+      "min_gpu_seconds": 1022.103579397608,
+      "upper_factors_per_day": 0.7745136340186545
+    },
+    {
+      "b1": 20000,
+      "b2": 960000,
+      "prime_orders": 73356,
+      "min_items": 36678,
+      "min_products": 36677,
+      "min_steps": 28821,
+      "min_gpu_seconds": 1272.7911741076082,
+      "upper_factors_per_day": 0.6934707229803942
+    },
+    {
+      "b1": 20000,
+      "b2": 1280000,
+      "prime_orders": 96348,
+      "min_items": 48174,
+      "min_products": 48173,
+      "min_steps": 28821,
+      "min_gpu_seconds": 1517.6012818876081,
+      "upper_factors_per_day": 0.6257950762350115
+    },
+    {
+      "b1": 20000,
+      "b2": 2000000,
+      "prime_orders": 146671,
+      "min_items": 73336,
+      "min_products": 73335,
+      "min_steps": 28821,
+      "min_gpu_seconds": 2053.4321736726083,
+      "upper_factors_per_day": 0.5151026324497371
+    },
+    {
+      "b1": 30000,
+      "b2": 30000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 43226,
+      "min_gpu_seconds": 737.524506085319,
+      "upper_factors_per_day": 0.32578133818955407
+    },
+    {
+      "b1": 30000,
+      "b2": 60000,
+      "prime_orders": 2812,
+      "min_items": 1406,
+      "min_products": 1405,
+      "min_steps": 43226,
+      "min_gpu_seconds": 767.444321797819,
+      "upper_factors_per_day": 0.48977854012021793
+    },
+    {
+      "b1": 30000,
+      "b2": 120000,
+      "prime_orders": 8056,
+      "min_items": 4028,
+      "min_products": 4027,
+      "min_steps": 43226,
+      "min_gpu_seconds": 823.280447632819,
+      "upper_factors_per_day": 0.6321736050318263
+    },
+    {
+      "b1": 30000,
+      "b2": 240000,
+      "prime_orders": 17976,
+      "min_items": 8988,
+      "min_products": 8987,
+      "min_steps": 43226,
+      "min_gpu_seconds": 928.904850432819,
+      "upper_factors_per_day": 0.7270534357940869
+    },
+    {
+      "b1": 30000,
+      "b2": 360000,
+      "prime_orders": 27512,
+      "min_items": 13756,
+      "min_products": 13755,
+      "min_steps": 43226,
+      "min_gpu_seconds": 1030.440566672819,
+      "upper_factors_per_day": 0.7485377681303027
+    },
+    {
+      "b1": 30000,
+      "b2": 480000,
+      "prime_orders": 36760,
+      "min_items": 18380,
+      "min_products": 18379,
+      "min_steps": 43226,
+      "min_gpu_seconds": 1128.909767992819,
+      "upper_factors_per_day": 0.7458268109687081
+    },
+    {
+      "b1": 30000,
+      "b2": 720000,
+      "prime_orders": 54784,
+      "min_items": 27392,
+      "min_products": 27391,
+      "min_steps": 43226,
+      "min_gpu_seconds": 1320.822493402819,
+      "upper_factors_per_day": 0.715661532316175
+    },
+    {
+      "b1": 30000,
+      "b2": 960000,
+      "prime_orders": 72373,
+      "min_items": 36187,
+      "min_products": 36186,
+      "min_steps": 43226,
+      "min_gpu_seconds": 1508.114151190319,
+      "upper_factors_per_day": 0.6771569935332306
+    },
+    {
+      "b1": 30000,
+      "b2": 1440000,
+      "prime_orders": 106683,
+      "min_items": 53342,
+      "min_products": 53341,
+      "min_steps": 43226,
+      "min_gpu_seconds": 1873.4340362778191,
+      "upper_factors_per_day": 0.6042496844648076
+    },
+    {
+      "b1": 30000,
+      "b2": 1920000,
+      "prime_orders": 140169,
+      "min_items": 70085,
+      "min_products": 70084,
+      "min_steps": 43226,
+      "min_gpu_seconds": 2229.980281455319,
+      "upper_factors_per_day": 0.5440627116935652
+    },
+    {
+      "b1": 50000,
+      "b2": 50000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 72115,
+      "min_gpu_seconds": 1230.4302909439407,
+      "upper_factors_per_day": 0.2890094225858461
+    },
+    {
+      "b1": 50000,
+      "b2": 100000,
+      "prime_orders": 4459,
+      "min_items": 2230,
+      "min_products": 2229,
+      "min_steps": 72115,
+      "min_gpu_seconds": 1277.8973864764407,
+      "upper_factors_per_day": 0.41788081113335734
+    },
+    {
+      "b1": 50000,
+      "b2": 200000,
+      "prime_orders": 12851,
+      "min_items": 6426,
+      "min_products": 6425,
+      "min_steps": 72115,
+      "min_gpu_seconds": 1367.2522240064407,
+      "upper_factors_per_day": 0.5283720510471817
+    },
+    {
+      "b1": 50000,
+      "b2": 400000,
+      "prime_orders": 28727,
+      "min_items": 14364,
+      "min_products": 14363,
+      "min_steps": 72115,
+      "min_gpu_seconds": 1536.2938589714408,
+      "upper_factors_per_day": 0.6001142711437645
+    },
+    {
+      "b1": 50000,
+      "b2": 600000,
+      "prime_orders": 43965,
+      "min_items": 21983,
+      "min_products": 21982,
+      "min_steps": 72115,
+      "min_gpu_seconds": 1698.5423115789408,
+      "upper_factors_per_day": 0.6148097553265676
+    },
+    {
+      "b1": 50000,
+      "b2": 800000,
+      "prime_orders": 58818,
+      "min_items": 29409,
+      "min_products": 29408,
+      "min_steps": 72115,
+      "min_gpu_seconds": 1856.6807823839408,
+      "upper_factors_per_day": 0.6106138886524914
+    },
+    {
+      "b1": 50000,
+      "b2": 1200000,
+      "prime_orders": 87805,
+      "min_items": 43903,
+      "min_products": 43902,
+      "min_steps": 72115,
+      "min_gpu_seconds": 2165.3340271789407,
+      "upper_factors_per_day": 0.5835456596760952
+    },
+    {
+      "b1": 50000,
+      "b2": 1600000,
+      "prime_orders": 115994,
+      "min_items": 57997,
+      "min_products": 57996,
+      "min_steps": 72115,
+      "min_gpu_seconds": 2465.469174973941,
+      "upper_factors_per_day": 0.5509794224250051
+    },
+    {
+      "b1": 75000,
+      "b2": 75000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 108187,
+      "min_gpu_seconds": 1845.8928362525426,
+      "upper_factors_per_day": 0.2547423934623051
+    },
+    {
+      "b1": 75000,
+      "b2": 150000,
+      "prime_orders": 6455,
+      "min_items": 3228,
+      "min_products": 3227,
+      "min_steps": 108187,
+      "min_gpu_seconds": 1914.6125838000426,
+      "upper_factors_per_day": 0.35833388417740725
+    },
+    {
+      "b1": 75000,
+      "b2": 300000,
+      "prime_orders": 18604,
+      "min_items": 9302,
+      "min_products": 9301,
+      "min_steps": 108187,
+      "min_gpu_seconds": 2043.9598867450427,
+      "upper_factors_per_day": 0.4463584168894723
+    },
+    {
+      "b1": 75000,
+      "b2": 600000,
+      "prime_orders": 41705,
+      "min_items": 20853,
+      "min_products": 20852,
+      "min_steps": 108187,
+      "min_gpu_seconds": 2289.9412328625426,
+      "upper_factors_per_day": 0.5021775157439847
+    },
+    {
+      "b1": 75000,
+      "b2": 900000,
+      "prime_orders": 63881,
+      "min_items": 31941,
+      "min_products": 31940,
+      "min_steps": 108187,
+      "min_gpu_seconds": 2526.0628817025427,
+      "upper_factors_per_day": 0.5124886002640379
+    },
+    {
+      "b1": 75000,
+      "b2": 1200000,
+      "prime_orders": 85545,
+      "min_items": 42773,
+      "min_products": 42772,
+      "min_steps": 108187,
+      "min_gpu_seconds": 2756.7329484625425,
+      "upper_factors_per_day": 0.5077856040309824
+    },
+    {
+      "b1": 75000,
+      "b2": 1800000,
+      "prime_orders": 127679,
+      "min_items": 63840,
+      "min_products": 63839,
+      "min_steps": 108187,
+      "min_gpu_seconds": 3205.3598222100427,
+      "upper_factors_per_day": 0.4841720211309981
+    },
+    {
+      "b1": 100000,
+      "b2": 100000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 144345,
+      "min_gpu_seconds": 2462.8227185232354,
+      "upper_factors_per_day": 0.22940086360982018
+    },
+    {
+      "b1": 100000,
+      "b2": 200000,
+      "prime_orders": 8392,
+      "min_items": 4196,
+      "min_products": 4195,
+      "min_steps": 144345,
+      "min_gpu_seconds": 2552.1562608107356,
+      "upper_factors_per_day": 0.31690721302837876
+    },
+    {
+      "b1": 100000,
+      "b2": 400000,
+      "prime_orders": 24268,
+      "min_items": 12134,
+      "min_products": 12133,
+      "min_steps": 144345,
+      "min_gpu_seconds": 2721.1978957757356,
+      "upper_factors_per_day": 0.3906783830092616
+    },
+    {
+      "b1": 100000,
+      "b2": 800000,
+      "prime_orders": 54359,
+      "min_items": 27180,
+      "min_products": 27179,
+      "min_steps": 144345,
+      "min_gpu_seconds": 3041.6061144307355,
+      "upper_factors_per_day": 0.4368622385398871
+    },
+    {
+      "b1": 100000,
+      "b2": 1200000,
+      "prime_orders": 83346,
+      "min_items": 41673,
+      "min_products": 41672,
+      "min_steps": 144345,
+      "min_gpu_seconds": 3350.2380639832354,
+      "upper_factors_per_day": 0.444666793856847
+    },
+    {
+      "b1": 100000,
+      "b2": 1600000,
+      "prime_orders": 111535,
+      "min_items": 55768,
+      "min_products": 55767,
+      "min_steps": 144345,
+      "min_gpu_seconds": 3650.3945070207355,
+      "upper_factors_per_day": 0.44010100794598483
+    },
+    {
+      "b1": 200000,
+      "b2": 200000,
+      "prime_orders": 0,
+      "min_items": 0,
+      "min_products": 0,
+      "min_steps": 288579,
+      "min_gpu_seconds": 4923.7515486419115,
+      "upper_factors_per_day": 0.1709537598578293
+    },
+    {
+      "b1": 200000,
+      "b2": 400000,
+      "prime_orders": 15876,
+      "min_items": 7938,
+      "min_products": 7937,
+      "min_steps": 288579,
+      "min_gpu_seconds": 5092.771888364412,
+      "upper_factors_per_day": 0.22702148893236074
+    },
+    {
+      "b1": 200000,
+      "b2": 800000,
+      "prime_orders": 45967,
+      "min_items": 22984,
+      "min_products": 22983,
+      "min_steps": 288579,
+      "min_gpu_seconds": 5413.1801070194115,
+      "upper_factors_per_day": 0.27354921531317616
+    },
+    {
+      "b1": 200000,
+      "b2": 1600000,
+      "prime_orders": 103143,
+      "min_items": 51572,
+      "min_products": 51571,
+      "min_steps": 288579,
+      "min_gpu_seconds": 6021.968499609412,
+      "upper_factors_per_day": 0.30159386750405887
+    }
+  ]
+}

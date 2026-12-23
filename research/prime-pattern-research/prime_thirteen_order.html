@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081322">
+<title>Two diagonals and thirteen primes · Prime Grid</title>
+<style>
+:root {
+  color-scheme: dark;
+  --paper: #081322;
+  --grid: #182c43;
+  --ink: #edf5ff;
+  --muted: #afc5df;
+  --mint: #4ce7c7;
+  --gold: #ffbf66;
+  --iris: #c3adff;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1160px; margin: auto; padding: clamp(16px,4vw,54px) }
+header { margin-bottom: clamp(16px,2.3vw,28px) }
+h1, h2, figure, p { margin: 0 }
+h1 { font-weight: 650; font-size: clamp(30px,4.4vw,56px); letter-spacing: -.05em; line-height: 1.09 }
+header p { margin-top: .7rem; color: var(--muted); font-size: clamp(15px,1.5vw,18px); max-width: 76ch }
+.layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(22px,4vw,58px); align-items: center }
+figure, .controls { min-width: 0 }
+button, select, input { color: inherit; font: inherit; cursor: pointer }
+button { background: transparent; border: 0; padding: 0 }
+button:disabled { opacity: .42; cursor: default }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid white; outline-offset: 3px }
+#plot {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  grid-template-rows: repeat(14, 1fr);
+  aspect-ratio: 1;
+}
+.tick { display: grid; place-items: center; font: 500 clamp(10px,1.2vw,14px) var(--mono); color: var(--muted) }
+.tick.middle { color: white; background: var(--grid) }
+#field {
+  grid-area: 2/2/15/15;
+  display: grid;
+  grid-template-columns: repeat(13,1fr);
+  grid-template-rows: repeat(13,1fr);
+  isolation: isolate;
+  position: relative;
+}
+.cell { position: relative; background: var(--grid); margin: 1px }
+.cell.center { background: #294664 }
+.cell.mark::after, .cell.missing::after {
+  content: ""; position: absolute; inset: 22%; z-index: 2;
+  background: #83a2c6; box-shadow: 0 0 0 2px var(--paper);
+}
+.cell.endpoint::after { background: var(--mint); inset: 18% }
+.cell.missing::after { background: var(--paper); border: 2px solid var(--iris) }
+.cell.added::after { background: var(--gold); transform: rotate(45deg); inset: 23% }
+.cell.selected::after { outline: 2px solid white; outline-offset: 2px }
+button.cell:hover, button.cell:focus-visible { background: #436686; z-index: 4 }
+.link {
+  position: absolute;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--mint);
+  transform-origin: center left;
+  z-index: 1;
+  pointer-events: none;
+}
+.link.changed { background: repeating-linear-gradient(to right, var(--gold) 0 6px, transparent 6px 10px) }
+figcaption { margin-top: 13px; display: flex; gap: 5px 16px; flex-wrap: wrap; justify-content: center; font-size: 13px; color: var(--muted) }
+.key { display: inline-flex; align-items: center; gap: 6px }
+.key i { width: 10px; height: 10px; background: #83a2c6 }
+.key .endpoint { background: var(--mint) }
+.key .missing { border: 2px solid var(--iris); background: transparent }
+.key .added { background: var(--gold); transform: rotate(45deg) }
+#inspect { text-align: center; margin-top: 12px; color: var(--muted); font-size: 14px }
+#number { display: block; font: 500 clamp(14px,1.6vw,18px)/1.5 var(--mono); color: var(--ink) }
+.controls { display: grid; gap: 23px }
+.shortcuts, .diagonals { display: grid; grid-template-columns: 1fr 1fr; gap: 7px }
+.shortcuts button, .browse button, select { border: 1px solid #405d7c; border-radius: 5px; min-height: 43px }
+.shortcuts button { color: var(--muted); font-weight: 550; font-size: 15px }
+.shortcuts [aria-pressed=true] { background: var(--grid); border-color: var(--ink); color: var(--ink) }
+.shortcuts button:enabled:hover, .browse button:enabled:hover, .diagonals button:hover { background: #233c58; color: white }
+.browse { display: grid; grid-template-columns: 42px minmax(0,1fr) 42px; gap: 7px; margin: 9px 0 }
+.browse button { font-size: 22px }
+select { background: #11243a; padding: 0 8px; width: 100%; font-size: 15px }
+#summary, #comparison { color: var(--muted); font-size: 15px }
+#summary { min-height: 3em }
+h2 { font-size: 17px; font-weight: 600; margin-bottom: 9px }
+.diagonals { margin-bottom: 8px; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.diagonals span { display: block }
+.link.secondary { opacity: .45 }
+.diagonals button { font-size: 14px; line-height: 1.45; text-align: left; padding: 10px 12px; border-top: 3px solid #405d7c; color: var(--muted) }
+.diagonals b { display: block; font-weight: 550; font-size: clamp(23px,2.5vw,32px); letter-spacing: -.04em; color: var(--ink) }
+.diagonals [aria-pressed=true] { border-color: var(--mint); background: #103039 }
+.diagonals [aria-pressed=true] b, .diagonals [aria-pressed=true] { color: var(--mint) }
+#filters { padding-top: 17px; border-top: 1px solid #324962 }
+#filters label { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer }
+input { width: 19px; height: 19px; margin: 0; accent-color: var(--mint) }
+#total { display: block; font-size: 17px; font-weight: 560; margin-top: 8px; color: var(--mint) }
+footer { border-top: 1px solid #263c55; margin-top: 24px; padding-top: 16px; font-size: 14px; color: var(--muted) }
+@media (max-width: 830px) {
+  main { max-width: 570px }
+  .layout { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .controls { display: contents }
+  .choose { grid-row: 1 }
+  #summary { min-height: 0; font-size: 14px }
+  .tick { font-size: clamp(10px,2.55vw,14px) }
+  .cell.selected::after { outline-width: 1px }
+  figcaption { font-size: 12px; gap: 5px 11px }
+  #inspect { margin-top: 8px }
+}
+@media (max-width: 370px) {
+  main { padding: 12px }
+  .tick { font-size: 9px }
+  select, .shortcuts button, .diagonals button { font-size: 13px }
+  .diagonals button { padding: 6px }
+  .diagonals b { font-size: 20px }
+  #filters label { font-size: 14px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Two diagonals pin down the 13 rows</h1>
+    <p>Shuffle the rows of the prime square. Exactly 252 arrangements keep the pair counts at all 12 vertical distances. Only the original places every mark on a prime.</p>
+  </header>
+  <div class="layout">
+    <figure>
+      <div id="plot">
+        <div id="field" role="group" aria-label="Compare marks with the original prime square. Use the arrow keys to inspect marks."></div>
+      </div>
+      <figcaption>
+        <span class="key"><i></i>Prime</span>
+        <span class="key"><i class="endpoint"></i>Prime in pair</span>
+        <span class="key"><i class="missing"></i>Missing prime</span>
+        <span class="key"><i class="added"></i>Added composite</span>
+      </figcaption>
+      <div id="inspect" aria-live="polite">
+        <span id="position"></span>
+        <output id="number"></output>
+      </div>
+    </figure>
+    <div class="controls">
+      <section class="choose" aria-label="Compare arrangements">
+        <div class="shortcuts">
+          <button id="original">Original</button>
+          <button id="swap">Swap rows 4 and 7</button>
+        </div>
+        <div class="browse">
+          <button id="prev" aria-label="Previous arrangement">←</button>
+          <select id="order" aria-label="Matching arrangements"></select>
+          <button id="next" aria-label="Next arrangement">→</button>
+        </div>
+        <p id="summary" aria-live="polite"></p>
+      </section>
+      <section aria-labelledby="show">
+        <h2 id="show">Show diagonal pairs</h2>
+        <div class="diagonals">
+          <button data-gap="60054"><b></b><span>2 down</span>6 left</button>
+          <button data-gap="90086"><b></b><span>3 down</span>4 left</button>
+          <button data-gap="120116"><b></b><span>4 down</span>4 left</button>
+        </div>
+        <p id="comparison"></p>
+      </section>
+      <section id="filters" aria-labelledby="filter-title">
+        <h2 id="filter-title">Match the original counts</h2>
+        <label><input type="checkbox" id="first">8 pairs exactly 60,054 apart</label>
+        <label><input type="checkbox" id="second">8 pairs exactly 90,086 apart</label>
+        <label><input type="checkbox" id="third">8 pairs exactly 120,116 apart</label>
+        <output id="total" aria-live="polite"></output>
+      </section>
+    </div>
+  </div>
+  <footer><a href="prime_thirteen_triplets.html" style="color:var(--mint)">Explore all 58 copies of the six pairs</a>.
+    Row 1 starts at 14,933,623 in the center column. Each row adds 30,030 and each column adds 1.
+    The shuffles move whole rows of marks while the numbers stay fixed. Select a mark to check its value.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const format = n => n.toLocaleString("en-US");
+const signed = n => n > 0 ? "+" + n : String(n);
+const value = (r, c) => 14933623 + 30030*r + c - 6;
+
+function divisor(n) {
+  for (let d = 2; d*d <= n; d++) if (n % d === 0) return d;
+  return null;
+}
+
+const cells = [];
+const original = [];
+for (let r = 0; r < 13; r++) {
+  let mask = 0;
+  for (let c = 0; c < 13; c++) {
+    const n = value(r,c);
+    const factor = divisor(n);
+    cells.push({r, c, n, factor});
+    if (!factor) mask |= 1 << c;
+  }
+  original.push(mask);
+}
+
+// The 252 "Order" records from prime_thirteen_order.cpp. Letters A through I
+// index the distinct row masks by first appearance in the original square.
+const types = [...new Set(original)];
+const encoded = `
+ABBCHFEGGDICI ABBEHGCDFCIGI ABBFCHGGDEICI ABCBDECFGHIGI ABCCDEBFGHIGI ABCFEGCHDBIGI ABDEBGCGIFHCI
+ABDECHBFIGGCI ABDEHIGBFCGCI ABEGCDFBCHIGI ABGCIHCFBEDGI ABIDGGCHFEBCI ABIECBCFDGGHI ABIECCBFDGGHI
+ABIEHDGGFCBCI ABIGDECFGBCHI ACBDFGGBECIHI ACBEBHFDGCIGI ACBEFDBCGHIGI ACBGBGHFIEDCI ACCGDFBEGBIHI
+ACDEIBCFBGHGI ACFBCIBGDEHGI ACGBECBIGFDHI ACGHIBCGBEFDI ACGHIFCEBBDGI ACHGIGBFBEDCI ACIBFCHDGEBGI
+ADGCIHBGBCFEI AECHDIBICBGGF AEGDCCBBIGFHI AEGGCDBBICFHI AEGHBCCDIBFGI AEIBBCHGFDCGI AEIBGHBGDFCCI
+AFEGCCHDGBIBI AFIBBCDGCHGEI AFIBCBDGCHGEI AFIBCGDBCHGEI AFIHGCDECGBBI AGBCDHCFGEIBI AGDEFCHICBGBI
+AGEHDGBFCCIBI AGGEHBCIFCDBI AGIBHCBFDGCEI AGIBHDGCCFEBI AGICCHGEFDBBI AGICEHGCFDBBI AGICFCEGHDBBI
+AGICHCEGFDBBI AGICHECGFDBBI AGIECDGHFCBBI AGIHBBFDCGCEI AGIIBCEGDCHBF AHCBBDGGFEICI AHCIGGCEIBDBF
+AHGGCFBEIBDCI AHIGFCBEGDBCI CAEBBFGGDIHIC CAEHBFGBDIGIC CBAIGBDGIHFEC CBBHAEGGDICIF CBCBIEGAHDGIF
+CBCEDGAHIGBIF CBCGDHAGIEBIF CBFEGGDHAIBIC CBGDIHBIAGFEC CDBIIHAGBEFGC CEAICHDGIBGBF CEAIICGDBHGBF
+CEBIAHGDIBFGC CEBIIHBDAGFGC CEBIIHDGBAFGC CECBIHABDIGGF CEDIGBIBAHCGF CEFBAIGHDIBGC CEFBIDGHAIBGC
+CEFGAIBHIDGBC CEFHDGIBBIAGC CEFHIGDBGIABC CEGGIHABDICBF CGAIBBIGDHFEC CGBHGEIBCDAIF CGBIAHGDIBFEC
+CGBIDHGIABFEC CGEBBDAHGIFIC CGFABGDHIIBEC CGFBBDAHGIEIC CGFBIDGHAIBEC CGFEBBIGAHDIC CGFEBGAHIIBDC
+CGFGADBHIIBEC CGGBEADBFIHIC CGHBGDIAFEBIC CHAGDBIICGBEF CHBGBAIGDECIF CHBGBAIGEDCIF CHCGDEAGIBBIF
+CHGBDIAGBICEF CIBEFAIDGBHGC CIBIAHDGGEFBC CIDHAGIBBEFGC CIEIGHADBBFGC CIFIGHADBBEGC CIGDIBBGAHCEF
+CIGIAHBGDBCEF CIGIDBGFBHEAC CIHEBCBAGGDIF CIHECAGBGBDIF CIHIDGGFBBEAC CIHIFBDAEBGGC FBCIDBAHIGGEC
+FBDBIECGGICHA FBGBIGDHCIAEC FBGHBDGCIIAEC FBHCDGECBIIGA FEBGCIIBDGAHC FECBDGBHAIGIC FECHAGBBIDGIC
+FECIBGAIDBGHC FGCHABIBGIDEC FGGBCIBIDHCEA FGGIDBAHIBCEC FIADCBIEGHBGC FIBBIGAEDGCHC FIBEIGAHDGCBC
+FIBGIHAGDECBC FICDEGIABGBHC FICEDGIABGBHC FICIDGGEAHBBC FIDBGBGACEHIC FIDGGABCBEHIC FIGDHAGEIBCBC
+GCCDIBAIFEBHG GCCEBAIBDFIHG GCFDIBAICEBHG GCIECDAIFBBHG GDBBEAICIHCFG GDBEICAHBCFIG GDIBBAEICHCFG
+GDIHCAEICBBFG GFBBCIEACHIDG GFBCDIACIEBHG GFCECABBIDIHG GFCHCIEABBIDG GFCHICIAEBBDG GFICCIADBEBHG
+GHBBFIADCEICG GHBEBDAICCIFG GHBECIABIDFCG GHBEFIABIDCCG GHBEICAIDCBFG GHIDIBBACECFG GHIFDBIABECCG
+GIFCBHACIEBDG IBAECFHDGBCGI IBAHGECFDCBGI IBBCFHGDCEIGA IBBDFCGHECIGA IBBDFEGHCCIGA IBBDFGCEHCIGA
+IBBDFGECHCIGA IBBDHGECFCIGA IBBFHECGDCAGI IBBGCEDCGHIFA IBCDEGCHFBAGI IBCDFGCHEBAGI IBCECGGHDBAFI
+IBDCFICBHEGGA IBEFCCGDHBIGA IBGBCIHCFEDGA IBHGGDCBCEAFI IBIBGDHCCGEFA IBICCFBGDHEGA IBIEGFCHDCBGA
+ICABEHFGBCGDI ICACBBFDGEHGI ICAEGDFCBBHGI ICAHBBCGDFEGI ICBCFGGDHEIBA ICBDGEBCFGIHA ICBEFHCGGDIBA
+ICCFDGBHGBIEA ICDBIEBFCGGHA ICDCHABBEFGGI ICDEBFBGIGHCA ICDEGBGABCHFI ICDEIFHGBGBCA ICGCBBHAGDEFI
+ICGCFBGIHEDBA ICGCGAHBBDEFI ICGGIFBHCEDBA ICGHACBGBDEFI ICHDFGCEBBAGI ICHFIGCGBEDBA ICHGCDFBBEAGI
+ICIDGGEFHCBBA ICIEDGGHCFBBA ICIEFGGDBBCHA IDFEBGCBIHGCA IDGCBGFHEBACI IECGCDFBBHIGA IECGDFBCHBIGA
+IEFCBGBHICGDA IEGHCBDGCBIFA IEGHCGDBCBIFA IEGHCGDCBBIFA IFABDHGGCECBI IFAECBCDGGHBI IFDGBCCEABGHI
+IFEDBBHAGCGCI IFEDBGBCAHGCI IFEDGAHBBCGCI IFHCBAGBGEDCI IGABBECGFDHCI IGABEHCGFDCBI IGABFHCGEDCBI
+IGACBDGCBEFHI IGACDGCEHFBBI IGAEBBFDCGHCI IGBCDFCEGHABI IGBEGDHCFBICA IGCBGDHFCEABI IGCDFGHCBBIEA
+IGDBBECFIHGCA IGDEBFCHICGBA IGEFDGCBBHACI IGFBIDCCBHGEA IGFEBCGDBCAHI IGGFEBBAHCDCI IGHBBCFDGEACI
+IGHEDGBICBFCA IGHEGDFBBCACI IGHGBFCBIEDCA IGIBDHCGEFCBA IGICFDCGHEBBA IGICGDFHBEBCA IGIHCBFDCGEBA
+IGIHGCBDFEBCA IGIHGFBEDCCBA IGIHGFCEDBCBA IHACBDGCBEFGI IHCBGFCEDGIBA IHDFGIBCEBGCA IHFCIBBDCGGEA
+IHFEBCGDBCAGI IHFGIBBCCDGEA IHGBAECCBGDFI IHGGDFBCCEIBA IHGGDFCBCEIBA IHIBGEBFDGCCA IHICEBGGFDBCA
+`.trim().split(/\s+/);
+const diagonals = [...document.querySelectorAll("[data-gap]")];
+const filters = [$("first"), $("second"), $("third")];
+const gaps = diagonals.map(button => Number(button.dataset.gap));
+const orders = encoded.map(code => {
+  const rows = [...code].map(ch => types[ch.charCodeAt(0)-65]);
+  const marks = cells.filter(({r,c}) => rows[r] & (1 << c));
+  const values = new Set(marks.map(cell => cell.n));
+  const moved = marks.filter(cell => cell.factor).length;
+  const pairs = gaps.map(gap => marks.filter(cell => values.has(cell.n+gap)));
+  return {marks, moved, pairs};
+}).sort((a,b) => a.moved - b.moved);
+
+const startWithSwap = location.hash === "#swap";
+let current = orders[startWithSwap ? 1 : 0];
+let matching = orders;
+let diagonal = startWithSwap ? 0 : 2;
+let selected = null;
+
+function tick(text, row, column) {
+  const el = document.createElement("span");
+  el.className = text === "0" ? "tick middle" : "tick";
+  el.style.gridArea = row + "/" + column;
+  el.textContent = text;
+  $("plot").append(el);
+}
+
+for (let i = 0; i < 13; i++) {
+  tick(signed(i-6), 1, i+2);
+  tick(i+1, i+2, 1);
+}
+
+function inspect(cell) {
+  if (selected) {
+    selected.el.classList.remove("selected");
+    selected.el.tabIndex = -1;
+  }
+  selected = cell;
+  cell.el.classList.add("selected");
+  cell.el.tabIndex = 0;
+  $("position").textContent = cell.position;
+  $("number").textContent = cell.description;
+}
+
+function moveFocus(event, cell) {
+  const backward = event.key === "ArrowLeft" || event.key === "ArrowUp";
+  if (!backward && event.key !== "ArrowRight" && event.key !== "ArrowDown") return;
+  event.preventDefault();
+  const vertical = event.key === "ArrowUp" || event.key === "ArrowDown";
+  const choices = cells.filter(other => other.el && (vertical ? other.c === cell.c : other.r === cell.r));
+  const i = choices.indexOf(cell);
+  choices[(i + (backward ? -1 : 1) + choices.length) % choices.length].el.focus();
+}
+
+function drawCell(cell) {
+  const {r,c,n,factor} = cell;
+  const marked = current.marks.includes(cell);
+  const active = marked || !factor;
+  const el = document.createElement(active ? "button" : "span");
+  el.className = c === 6 ? "cell center" : "cell";
+  $("field").append(el);
+  cell.el = active ? el : null;
+  if (!active) return;
+  el.classList.add(marked ? "mark" : "missing");
+  if (factor) el.classList.add("added");
+  const label = factor ? "Added composite" : marked ? "Prime" : "Missing prime";
+  cell.position = label + " · Row " + (r+1) + ", column " + signed(c-6);
+  cell.description = format(n);
+  if (factor) cell.description += " = " + format(factor) + " × " + format(n/factor);
+  el.title = cell.position + " · " + cell.description;
+  el.setAttribute("aria-label", el.title);
+  el.tabIndex = -1;
+  el.onclick = el.onfocus = () => inspect(cell);
+  el.onkeydown = event => moveFocus(event,cell);
+}
+
+function connect(a,b) {
+  const edge = document.createElement("span");
+  const dx = b.c-a.c, dy = b.r-a.r;
+  const scale = n => (100*n/13) + "%";
+  edge.className = a.factor || b.factor ? "link changed" : "link";
+  if (current === orders[0] && diagonal === 2 && a.c !== 10) edge.classList.add("secondary");
+  edge.style.left = scale(a.c+.5);
+  edge.style.top = scale(a.r+.5);
+  edge.style.width = scale(Math.hypot(dx,dy));
+  edge.style.transform = "rotate(" + Math.atan2(dy,dx) + "rad)";
+  a.el.classList.add("endpoint");
+  b.el.classList.add("endpoint");
+  $("field").append(edge);
+}
+
+function draw(keepSelection = false) {
+  const previous = selected;
+  selected = null;
+  $("field").replaceChildren();
+  cells.forEach(drawCell);
+  for (const a of current.pairs[diagonal]) {
+    const b = current.marks.find(cell => cell.n === a.n+gaps[diagonal]);
+    connect(a,b);
+  }
+  const extra = current.marks.find(cell => cell.factor);
+  inspect(keepSelection && previous ? previous : extra || cells[6*13+6]);
+  $("original").setAttribute("aria-pressed", current === orders[0]);
+  $("swap").setAttribute("aria-pressed", current === orders[1]);
+  $("order").selectedIndex = matching.indexOf(current);
+  if (current.moved === 0 && diagonal === 2) {
+    $("summary").textContent = "Follow the three bright diagonals from rows 2, 3 and 4 in column +4. All three repeat five rows lower, starting on rows 7, 8 and 9.";
+  } else if (current.moved === 0) {
+    $("summary").textContent = "All 35 marks land on primes, including the 13 in the center column.";
+  } else if (current.moved === 1) {
+    $("summary").textContent = "One mark moves from row 7 to row 4 in column −2. Even the vertical counts in each individual column stay the same.";
+  } else {
+    $("summary").textContent = (35-current.moved) + " marks still land on primes. The other " +
+      current.moved + " land on composites. Dashed lines touch a composite.";
+  }
+  diagonals.forEach((button,i) => {
+    const count = current.pairs[i].length;
+    button.querySelector("b").textContent = count + (count === 1 ? " pair" : " pairs");
+    button.setAttribute("aria-pressed", i === diagonal);
+  });
+  const delta = current.pairs[diagonal].length-8;
+  const message = delta === 0 ? "Matches the original" : Math.abs(delta) + (delta > 0 ? " more" : " fewer") + " than the original";
+  $("comparison").textContent = "Gap " + format(gaps[diagonal]) + " · " + message;
+}
+
+function filter() {
+  matching = orders.filter(order => filters.every((filter,i) => !filter.checked || order.pairs[i].length === 8));
+  if (!matching.includes(current)) current = matching[0];
+  const options = matching.map((order,i) => {
+    const prefix = (i+1) + " / " + matching.length + " · ";
+    const name = order.moved === 0 ? "Original" : order.moved === 1 ? "1 mark moved" : order.moved + " marks moved";
+    return new Option(prefix + name, String(i));
+  });
+  $("order").replaceChildren(...options);
+  $("prev").disabled = $("next").disabled = matching.length === 1;
+  $("swap").disabled = !matching.includes(orders[1]);
+  let message = matching.length + " of 252 arrangements match";
+  if (matching.length === 1) message = "Only the original remains";
+  if (matching.length === 252) message = "The first two counts together identify the original.";
+  $("total").textContent = message;
+  draw();
+}
+
+function step(delta) {
+  const index = matching.indexOf(current);
+  current = matching[(index+delta+matching.length) % matching.length];
+  draw();
+}
+
+$("original").onclick = () => { current = orders[0]; draw(); };
+$("swap").onclick = () => { current = orders[1]; draw(); };
+$("order").onchange = event => { current = matching[event.target.selectedIndex]; draw(); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+diagonals.forEach((button,i) => {
+  button.onclick = () => { diagonal = i; draw(true); };
+});
+filters.forEach((filterBox,i) => {
+  filterBox.onchange = () => {
+    if (filterBox.checked) diagonal = i;
+    filter();
+  };
+});
+filter();
+</script>
+</body>
+</html>

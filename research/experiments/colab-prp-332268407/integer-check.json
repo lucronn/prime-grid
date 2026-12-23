@@ -1,0 +1,10 @@
+{
+  "hashes": {
+    "x-15415.bin": "ebd15e44842f09caac963b20673f5e2cebf481ce9b2290b8ba2167afe45bdde5",
+    "x-15479.bin": "e8681b0ee171716f6293a33b3e8a7a6a0ee8ac2667f92ca306518c0e7002b4ed",
+    "d-15415.bin": "97696d8528bc8309756b1bf8258c2685cbc65ddb3f87d31b2dcc593b3799617f",
+    "d-15479.bin": "d83c71e8f31490d7566d24dc5d4494ee8038d90ad9ffe458227312d96e4ad8b4"
+  },
+  "log": "[GPU memory plan] regs=4 reg=0.5 GiB root=0.375 GiB weight=0.25 GiB carry=0.03125 GiB width=0.015625 GiB total=1.17188 GiB before driver overhead | device=14.5632 GiB | max-alloc=3.64079 GiB\n[GPU memory alloc] allocating carry...\n[GPU memory alloc] carry OK\n[GPU memory alloc] allocating root...\n[GPU memory alloc] root OK\n[GPU memory alloc] allocating weight...\n[GPU memory alloc] weight OK\n[GPU memory alloc] allocating digit_width...\n[GPU memory alloc] digit_width OK\nPASS restored residue\nPASS restored Gerbicz product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 15415..15479\n",
+  "source_sha256": "3b1cc68d5b2e151a55ce5971eaa95d8e2e2cbc60617403a24da98c3692969e56"
+}

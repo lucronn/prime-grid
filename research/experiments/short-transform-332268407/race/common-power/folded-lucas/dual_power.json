@@ -1,0 +1,170 @@
+{
+  "result": {
+    "controls": {
+      "pair_energies": 43,
+      "exact_eighth_moments": 10,
+      "inverse_points": 1019,
+      "newton_coefficients": 6869,
+      "triple_energies": 5,
+      "exact_sixth_moments": 3
+    },
+    "benchmark": {
+      "width": 332192839,
+      "first_skip": 1,
+      "last_skip": 332192806,
+      "original_plus_stop": {
+        "phase_log2_max": -23728057,
+        "queries": 780000,
+        "pass_excess_log2_max": -656065
+      },
+      "any_two_labels": {
+        "phase_log2_max": -44938,
+        "queries": 1400,
+        "pass_excess_log2_max": -5827
+      },
+      "orbit_constant_bits": 2456,
+      "orbit_exponent": 7392
+    },
+    "readouts": [
+      {
+        "p": 1279,
+        "pairs": 51160,
+        "root": 48760,
+        "original_plus_stop": {
+          "label_pairs": 6,
+          "hits": 26504,
+          "exponents": [
+            2,
+            20
+          ],
+          "mask": 172
+        },
+        "two_stops": {
+          "label_pairs": 15,
+          "hits": 26608,
+          "exponents": [
+            40,
+            160
+          ],
+          "mask": 226
+        }
+      },
+      {
+        "p": 5119,
+        "pairs": 819040,
+        "root": 780640,
+        "original_plus_stop": {
+          "label_pairs": 8,
+          "hits": 413672,
+          "exponents": [
+            2,
+            20
+          ],
+          "mask": 184
+        },
+        "two_stops": {
+          "label_pairs": 28,
+          "hits": 411652,
+          "exponents": [
+            10,
+            640
+          ],
+          "mask": 228
+        }
+      },
+      {
+        "p": 13567,
+        "pairs": 5752408,
+        "root": 5482744,
+        "original_plus_stop": {
+          "label_pairs": 6,
+          "hits": 2884196,
+          "exponents": [
+            2,
+            424
+          ],
+          "mask": 46
+        },
+        "two_stops": {
+          "label_pairs": 15,
+          "hits": 2883032,
+          "exponents": [
+            424,
+            848
+          ],
+          "mask": 172
+        }
+      },
+      {
+        "p": 20479,
+        "pairs": 13106560,
+        "root": 12492160,
+        "original_plus_stop": {
+          "label_pairs": 10,
+          "hits": 6568544,
+          "exponents": [
+            2,
+            20
+          ],
+          "mask": 184
+        },
+        "two_stops": {
+          "label_pairs": 45,
+          "hits": 6566512,
+          "exponents": [
+            20,
+            40
+          ],
+          "mask": 240
+        }
+      },
+      {
+        "p": 21247,
+        "pairs": 14108008,
+        "root": 13446664,
+        "original_plus_stop": {
+          "label_pairs": 6,
+          "hits": 7069316,
+          "exponents": [
+            2,
+            166
+          ],
+          "mask": 172
+        },
+        "two_stops": {
+          "label_pairs": 15,
+          "hits": 7064164,
+          "exponents": [
+            664,
+            5312
+          ],
+          "mask": 216
+        }
+      },
+      {
+        "p": 35839,
+        "pairs": 40139680,
+        "root": 38258080,
+        "original_plus_stop": {
+          "label_pairs": 8,
+          "hits": 20096116,
+          "exponents": [
+            2,
+            280
+          ],
+          "mask": 58
+        },
+        "two_stops": {
+          "label_pairs": 28,
+          "hits": 20091752,
+          "exponents": [
+            70,
+            560
+          ],
+          "mask": 60
+        }
+      }
+    ]
+  },
+  "seconds": 5.334908083998016
+}

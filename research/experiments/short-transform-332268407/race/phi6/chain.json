@@ -1,0 +1,67 @@
+{
+  "device": "Apple M4",
+  "sets_of_field_checks": 12288,
+  "guard_flags": 0,
+  "wall_ms_per_square_steps_8_to_24": 22.96708594,
+  "checks": {
+    "26": {
+      "bytes": 29019816,
+      "big_endian_sha256": "a0fe670090227218c1072188abf67134167683af8e8dde60ca5e5d26282fb84e"
+    },
+    "27": {
+      "bytes": 42467328,
+      "big_endian_sha256": "b3507a6870c51c2e05b2e635b9ec82da145f16dde9e68ee9ce29c0a136a3c32c"
+    },
+    "28": {
+      "bytes": 42467328,
+      "big_endian_sha256": "ff769d4f71a1350dc48b9ecc67a3088ebdeec7563ad0cd3682198c2e6ad26ca0"
+    }
+  },
+  "candidate": {
+    "m": 169869312,
+    "a": 21,
+    "b": 4,
+    "digits": 102271517,
+    "order": 1019215872,
+    "k_step": 2,
+    "first_index": 169869311,
+    "final_index": 339738623
+  },
+  "bounds": {
+    "input_bound": 34376515584,
+    "raw_bound": "16728515013414151126259859456",
+    "modulus_product": "64963573155333675642110607359",
+    "first_carry": 243431932371664896,
+    "second_carry": 7084802,
+    "output_bound": 34373907972
+  },
+  "raw": [
+    "DEVICE Apple M4",
+    "PASS field 4076863487 4096",
+    "PASS field 4020240383 4096",
+    "PASS field 3963617279 4096",
+    "STEPS 0 1 35.70933333 56.77329200 0",
+    "STEPS 1 7 23.10055357 23.22794043 0",
+    "STEPS 8 8 22.76900000 22.82133850 0",
+    "STEPS 16 8 23.06739583 23.11283338 0",
+    "STEPS 24 2 22.98368750 23.17537500 0",
+    "PASS GMP 26 29019816 a0fe670090227218c1072188abf67134167683af8e8dde60ca5e5d26282fb84e",
+    "STEPS 26 1 32.64495833 33.37675000 0",
+    "PASS GMP 27 42467328 b3507a6870c51c2e05b2e635b9ec82da145f16dde9e68ee9ce29c0a136a3c32c",
+    "STEPS 27 1 32.66879167 33.38437500 0",
+    "PASS GMP 28 42467328 ff769d4f71a1350dc48b9ecc67a3088ebdeec7563ad0cd3682198c2e6ad26ca0"
+  ],
+  "seconds": 4.069448624999495,
+  "sha256": {
+    "measure.mm": "a251ab9b3f47a0952187a7fe50992c6955f634a80e55e56a7f9f33fc18c42fe9",
+    "field.metal": "239f12c14af7a438db524d9df4fe69da6cb3c5da044af25153d8be53e9d46a6d",
+    "transform.metal": "0ec4e03f66fcb92b8921067386c551bb00db9a197bfd0c99bbd710ea7e954124",
+    "carry.metal": "bce4aee8dbef2fdbcee8924dea2def93bf80be9ea44e198d54c9b862951a841b",
+    "values.h": "00da331636421c5e4a937c5257185e5a2be0627b9e5982ba16a660e6af3d79d2",
+    "measure": "fbac8c1ad6f15eeaa64cc627558d02aa15adc2c4135fb18058c524f866ccecd9",
+    "validate.py": "7db625c86dcaf3c1b2a914ad560cdf95028461c2c8fe9f70166e925200da5e0b",
+    "sieve.py": "d97c8bf4b4e1425449db817e7240ed30bfcd5e8b309cc679ec45d67d0cf44c58",
+    "criterion.py": "0b0cd8707550ea7af520bf4678b9a35f2f476606794c4696a186131a01687437",
+    "through62.json": "29fe2d28cdbc536fe72d9737d4931ea71d1d9d8d18a41d735126159e7ba62764"
+  }
+}

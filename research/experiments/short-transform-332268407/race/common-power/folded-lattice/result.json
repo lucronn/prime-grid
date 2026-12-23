@@ -1,0 +1,57 @@
+{
+  "controls": [
+    {
+      "m": 16,
+      "h": 4,
+      "positions": 3,
+      "primes": 2,
+      "repeated": 0,
+      "nontrivial_pairs": 1,
+      "width": 128,
+      "rectangles": 319,
+      "lattice_points": 407
+    },
+    {
+      "m": 22,
+      "h": 6,
+      "positions": 11,
+      "primes": 2,
+      "repeated": 1,
+      "nontrivial_pairs": 21,
+      "width": 1024,
+      "rectangles": 3071,
+      "lattice_points": 2580
+    },
+    {
+      "m": 24,
+      "h": 10,
+      "positions": 171,
+      "primes": 21,
+      "repeated": 16,
+      "nontrivial_pairs": 634,
+      "width": 4096,
+      "rectangles": 14335,
+      "lattice_points": 12662
+    },
+    {
+      "m": 26,
+      "h": 8,
+      "positions": 43,
+      "primes": 4,
+      "repeated": 4,
+      "nontrivial_pairs": 125,
+      "width": 4096,
+      "rectangles": 14335,
+      "lattice_points": 12592
+    }
+  ],
+  "target": {
+    "m": 332192808,
+    "positions": 134217728,
+    "maximum_bits": 332192839,
+    "width_exponent": 110730947,
+    "odd_residues_exponent": 110730946,
+    "complete_dyadic_blocks_per_residue": 55365472,
+    "bitmap_bytes": 16777216
+  }
+}

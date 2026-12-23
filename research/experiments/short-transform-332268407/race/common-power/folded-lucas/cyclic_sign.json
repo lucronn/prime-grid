@@ -1,0 +1,94 @@
+{
+  "result": {
+    "stats": {
+      "four_register_checks": 43,
+      "primes": 79,
+      "all_starts": 175957,
+      "moduli": 171,
+      "mixed_inputs": 91,
+      "mixed_starts": 101589,
+      "rejected_starts": 50360,
+      "forced_mismatches": 49944,
+      "proper_prime_powers": 1,
+      "orientation_masks": 52252,
+      "unit_columns": 53186,
+      "squarefree_bases": 208,
+      "excluded_spans": 47,
+      "excluded_multiples_of_three": 21
+    },
+    "examples": [
+      {
+        "n": 7,
+        "decision": 1,
+        "rejected_starts": 0,
+        "signal_weight": 2
+      },
+      {
+        "n": 23,
+        "decision": 1,
+        "rejected_starts": 0,
+        "signal_weight": 6
+      },
+      {
+        "n": 55,
+        "decision": 0,
+        "rejected_starts": 26,
+        "signal_weight": 28
+      },
+      {
+        "n": 319,
+        "decision": 0,
+        "rejected_starts": 154,
+        "signal_weight": 138
+      },
+      {
+        "n": 343,
+        "decision": 1,
+        "rejected_starts": 168,
+        "signal_weight": 86
+      },
+      {
+        "n": 1855,
+        "decision": 0,
+        "rejected_starts": 948,
+        "signal_weight": 896
+      },
+      {
+        "n": 2047,
+        "decision": 0,
+        "rejected_starts": 1016,
+        "signal_weight": 780
+      }
+    ],
+    "blocks": [
+      {
+        "m": 6,
+        "inputs": 8,
+        "bits": "00110100"
+      },
+      {
+        "m": 8,
+        "inputs": 16,
+        "bits": "1000000010000110"
+      },
+      {
+        "m": 10,
+        "inputs": 8,
+        "bits": "10000110"
+      }
+    ],
+    "benchmark": {
+      "width": 332192839,
+      "response_upper": "3/4+2^-56",
+      "independent_starts": 309,
+      "one_false_pass_exponent": -128,
+      "five_million_false_pass_exponent": -105,
+      "shift_count_log2_lower": 332192837,
+      "dense_bytes_log2_lower": 332192835,
+      "prime_sparse_terms_log2_lower": 332192837,
+      "unit_only_terms_log2_lower": 332192836
+    }
+  },
+  "trial_seconds": 0.3144979170028819,
+  "total_seconds": 0.5425685420050286
+}

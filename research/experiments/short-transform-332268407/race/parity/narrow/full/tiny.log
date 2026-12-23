@@ -1,0 +1,127 @@
+DEVICE Apple M4
+PASS 1 mersenne61 128 distinct transforms, 1048576 outputs
+PASS 1 pair32 128 distinct transforms, 1048576 outputs
+PASS 1 pair31 128 distinct transforms, 1048576 outputs
+MS 1 0 mersenne61 0.36195312
+MS 1 0 pair32 0.40568750
+MS 1 0 pair31 0.41342187
+MS 1 1 pair32 0.44361979
+MS 1 1 mersenne61 0.39291146
+MS 1 1 pair31 0.36749479
+MS 1 2 pair31 0.38221875
+MS 1 2 mersenne61 0.35593750
+MS 1 2 pair32 0.34549479
+MS 1 3 mersenne61 0.35342708
+MS 1 3 pair31 0.35328125
+MS 1 3 pair32 0.35356250
+MS 1 4 pair32 0.35441146
+MS 1 4 pair31 0.34948437
+MS 1 4 mersenne61 0.35802604
+MS 1 5 pair31 0.34609375
+MS 1 5 pair32 0.34790625
+MS 1 5 mersenne61 0.35862500
+MS 1 6 mersenne61 0.35705729
+MS 1 6 pair32 0.34506250
+MS 1 6 pair31 0.35446875
+MS 1 7 pair32 0.34776563
+MS 1 7 mersenne61 0.38237500
+MS 1 7 pair31 0.35814062
+MS 1 8 pair31 0.34567188
+MS 1 8 mersenne61 0.35741146
+MS 1 8 pair32 0.35754687
+MS 1 9 mersenne61 0.36454688
+MS 1 9 pair31 0.35642188
+MS 1 9 pair32 0.35332813
+MS 1 10 pair32 0.34890104
+MS 1 10 pair31 0.34486458
+MS 1 10 mersenne61 0.35552083
+MS 1 11 pair31 0.34670313
+MS 1 11 pair32 0.34845833
+MS 1 11 mersenne61 0.36084375
+PASS 1 mersenne61 128 distinct transforms, 1048576 outputs
+PASS 1 pair32 128 distinct transforms, 1048576 outputs
+PASS 1 pair31 128 distinct transforms, 1048576 outputs
+PASS 2 mersenne61 128 distinct transforms, 1048576 outputs
+PASS 2 pair32 128 distinct transforms, 1048576 outputs
+PASS 2 pair31 128 distinct transforms, 1048576 outputs
+MS 2 0 mersenne61 0.74529687
+MS 2 0 pair32 0.59517708
+MS 2 0 pair31 0.47313021
+MS 2 1 pair32 0.59433333
+MS 2 1 mersenne61 0.74552083
+MS 2 1 pair31 0.46158333
+MS 2 2 pair31 0.46143750
+MS 2 2 mersenne61 0.74557812
+MS 2 2 pair32 0.59646875
+MS 2 3 mersenne61 0.74701563
+MS 2 3 pair31 0.46425000
+MS 2 3 pair32 0.59704688
+MS 2 4 pair32 0.59653646
+MS 2 4 pair31 0.46322917
+MS 2 4 mersenne61 0.74880729
+MS 2 5 pair31 0.46275000
+MS 2 5 pair32 0.59628125
+MS 2 5 mersenne61 0.74664063
+MS 2 6 mersenne61 0.74648438
+MS 2 6 pair32 0.59605208
+MS 2 6 pair31 0.46391667
+MS 2 7 pair32 0.59642708
+MS 2 7 mersenne61 0.74584375
+MS 2 7 pair31 0.46396354
+MS 2 8 pair31 0.46263542
+MS 2 8 mersenne61 0.74550521
+MS 2 8 pair32 0.59682813
+MS 2 9 mersenne61 0.74454167
+MS 2 9 pair31 0.46270312
+MS 2 9 pair32 0.59541667
+MS 2 10 pair32 0.59753125
+MS 2 10 pair31 0.46171875
+MS 2 10 mersenne61 0.74604167
+MS 2 11 pair31 0.46432812
+MS 2 11 pair32 0.59651042
+MS 2 11 mersenne61 0.74625521
+PASS 2 mersenne61 128 distinct transforms, 1048576 outputs
+PASS 2 pair32 128 distinct transforms, 1048576 outputs
+PASS 2 pair31 128 distinct transforms, 1048576 outputs
+PASS 4 mersenne61 128 distinct transforms, 1048576 outputs
+PASS 4 pair32 128 distinct transforms, 1048576 outputs
+PASS 4 pair31 128 distinct transforms, 1048576 outputs
+MS 4 0 mersenne61 1.37772917
+MS 4 0 pair32 1.09262500
+MS 4 0 pair31 0.82582812
+MS 4 1 pair32 1.09273438
+MS 4 1 mersenne61 1.37746875
+MS 4 1 pair31 0.82612500
+MS 4 2 pair31 0.82589063
+MS 4 2 mersenne61 1.37576562
+MS 4 2 pair32 1.09341667
+MS 4 3 mersenne61 1.37765625
+MS 4 3 pair31 0.82555208
+MS 4 3 pair32 1.09268229
+MS 4 4 pair32 1.09309896
+MS 4 4 pair31 0.82590625
+MS 4 4 mersenne61 1.38845312
+MS 4 5 pair31 0.82395312
+MS 4 5 pair32 1.09139583
+MS 4 5 mersenne61 1.37571875
+MS 4 6 mersenne61 1.37596354
+MS 4 6 pair32 1.09291667
+MS 4 6 pair31 0.82399479
+MS 4 7 pair32 1.09139062
+MS 4 7 mersenne61 1.37514062
+MS 4 7 pair31 0.82671875
+MS 4 8 pair31 0.82532813
+MS 4 8 mersenne61 1.37913542
+MS 4 8 pair32 1.09312500
+MS 4 9 mersenne61 1.37673437
+MS 4 9 pair31 0.82692708
+MS 4 9 pair32 1.09351562
+MS 4 10 pair32 1.09382813
+MS 4 10 pair31 0.82392188
+MS 4 10 mersenne61 1.37675000
+MS 4 11 pair31 0.82479687
+MS 4 11 pair32 1.09373958
+MS 4 11 mersenne61 1.37517188
+PASS 4 mersenne61 128 distinct transforms, 1048576 outputs
+PASS 4 pair32 128 distinct transforms, 1048576 outputs
+PASS 4 pair31 128 distinct transforms, 1048576 outputs

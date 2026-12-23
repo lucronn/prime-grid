@@ -1,0 +1,101 @@
+{
+  "target": {
+    "survivors": 12082520,
+    "exponent_sum_bound": 12303438,
+    "screened_factors": 25,
+    "full_factors": 29,
+    "pair_product_bound": 37843646654961,
+    "primorial": 304250263527210,
+    "ordinary_degrees": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41
+    ],
+    "scan_exponent_lower": 166096417
+  },
+  "blocks": [
+    {
+      "m": 6,
+      "positions": 10,
+      "primes": 4,
+      "counts_s1_to_s4": [
+        19,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "m": 8,
+      "positions": 42,
+      "primes": 11,
+      "counts_s1_to_s4": [
+        98,
+        105,
+        105,
+        105
+      ]
+    },
+    {
+      "m": 10,
+      "positions": 170,
+      "primes": 35,
+      "counts_s1_to_s4": [
+        470,
+        495,
+        495,
+        495
+      ]
+    },
+    {
+      "m": 12,
+      "positions": 682,
+      "primes": 126,
+      "counts_s1_to_s4": [
+        2191,
+        2336,
+        2338,
+        2338
+      ]
+    },
+    {
+      "m": 14,
+      "positions": 2730,
+      "primes": 455,
+      "counts_s1_to_s4": [
+        9989,
+        10749,
+        10763,
+        10763
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "n": 175,
+      "q": 5,
+      "power": 2,
+      "p": 7,
+      "before": 3,
+      "after": 4
+    },
+    {
+      "n": 62308351,
+      "q": 7,
+      "power": 4,
+      "p": 25951,
+      "before": 9,
+      "after": 10
+    }
+  ]
+}

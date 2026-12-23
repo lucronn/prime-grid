@@ -1,0 +1,27 @@
+{
+  "source": "aa2e2a2e6bbb19bb3f021b262944b60ed53c64cafd4edccc6b627d6a5c76f7d0",
+  "build_seconds": 82.903256253,
+  "compiler": "g++-13",
+  "binary": "b57bab1da4115d93d677c8e76dc070c7b1b2a32c1f1d35ea4c70f2cf9b17a9c9",
+  "inputs": {
+    "x": "e8681b0ee171716f6293a33b3e8a7a6a0ee8ac2667f92ca306518c0e7002b4ed",
+    "d": "d83c71e8f31490d7566d24dc5d4494ee8038d90ad9ffe458227312d96e4ad8b4"
+  },
+  "hashes": {
+    "x": "0fd652de03253e1fa07204202fa25d5944707c24e7ce6bbc28699798c1907926",
+    "d": "f8eb84486c1f24202296fd071ded99e63117db78cbadf40746c99352a7fddfc5"
+  },
+  "seconds": 25.699601720999908,
+  "log": "20261215 23:52:57  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261215 23:52:57  config: \n20261215 23:52:57  Using CARRY64\n20261215 23:52:58  FFT: 9M 1:512:9:1K:101 (35.21 bpw)\nPASS restored residue\nPASS restored Gerbicz product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 15479..17527\n",
+  "baseline_seconds": 89.86109852100003,
+  "baseline_log": [
+    "RESTORED 15479 0.00000000",
+    "CHECK 17527 0.02539062 89.222126",
+    "TARGET 17527"
+  ],
+  "baseline_source": "c0c348a549b53c4d8915dd31e9be7e55232a75c4dc01fd1314f1dfc2e4bf523e",
+  "baseline_hashes": {
+    "x": "0fd652de03253e1fa07204202fa25d5944707c24e7ce6bbc28699798c1907926",
+    "d": "f8eb84486c1f24202296fd071ded99e63117db78cbadf40746c99352a7fddfc5"
+  }
+}

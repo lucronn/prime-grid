@@ -1,0 +1,47 @@
+[
+  {
+    "d": 15,
+    "indices": 90,
+    "unknown": 50,
+    "largest_q": 17,
+    "total_residues": 80,
+    "recovered": 30,
+    "prime_hits": 27,
+    "first_rough_hit": {
+      "q": 17,
+      "x": -347,
+      "n": 10663,
+      "prime": true
+    }
+  },
+  {
+    "d": 21,
+    "indices": 724,
+    "unknown": 413,
+    "largest_q": 45,
+    "total_residues": 528,
+    "recovered": 192,
+    "prime_hits": 174,
+    "first_rough_hit": {
+      "q": 45,
+      "x": -2891,
+      "n": 30727,
+      "prime": true
+    }
+  },
+  {
+    "d": 27,
+    "indices": 5792,
+    "unknown": 3313,
+    "largest_q": 129,
+    "total_residues": 4224,
+    "recovered": 1172,
+    "prime_hits": 1077,
+    "first_rough_hit": {
+      "q": 129,
+      "x": -23131,
+      "n": 1827751,
+      "prime": true
+    }
+  }
+]

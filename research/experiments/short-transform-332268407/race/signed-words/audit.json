@@ -1,0 +1,86 @@
+{
+  "benchmarks": [
+    {
+      "depth": 26,
+      "first": 33554467,
+      "last": 38118869,
+      "primes": 262144,
+      "single": [
+        0.011509333,
+        0.012336099
+      ],
+      "blocks": [
+        0.001743016,
+        0.001817938
+      ],
+      "words": [
+        0.002109628,
+        0.002153821
+      ],
+      "block_speedup": 6.696360582023806,
+      "word_speedup": 5.59299102674853
+    },
+    {
+      "depth": 31,
+      "first": 1073741827,
+      "last": 1079200387,
+      "primes": 262144,
+      "single": [
+        0.01766704,
+        0.01766929
+      ],
+      "blocks": [
+        0.001858097,
+        0.001854721
+      ],
+      "words": [
+        0.002872278,
+        0.002872501
+      ],
+      "block_speedup": 9.517388140221255,
+      "word_speedup": 6.151033834373785
+    }
+  ],
+  "totals": {
+    "26": {
+      "left": 8374563,
+      "excluded": 125843165
+    },
+    "31": {
+      "left": 7025499,
+      "excluded": 127192229
+    }
+  },
+  "odd_primes": 105097564,
+  "small_both_s": 0.748664701,
+  "words_s": 0.925336767,
+  "blocks_s": 0.644586064,
+  "executable_s": 7.685024152,
+  "verified_first_row": {
+    "26": 7681,
+    "31": 7777
+  },
+  "algebraic": {
+    "x^d-1": 431304,
+    "x^d+1": 74427,
+    "sophie-germain": 16384
+  },
+  "additional": {
+    "x^d-1": 1083,
+    "x^d+1": 245,
+    "sophie-germain": 29
+  },
+  "remaining": 7024142,
+  "minus": 3512073,
+  "plus": 3512069,
+  "survivor_sha256": "12a02b4600bd7f1fad2d8ffd99234ebd8f1ff01759e20e79b27ce4cb4fef3d85",
+  "rows": 16384,
+  "width": 8192,
+  "candidates": 134217728,
+  "first_n": 332192807,
+  "last_n": 332209190,
+  "min_digits": 100000000,
+  "max_digits": 100004935,
+  "estimated_units": 0.01668952775001526,
+  "program_seconds": 7.787160030999985
+}

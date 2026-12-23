@@ -1,0 +1,170 @@
+{
+  "powers": [
+    {
+      "k": 5,
+      "m": 8,
+      "prime": true,
+      "direct": 7,
+      "compressed": 0,
+      "last_exponent": 6
+    },
+    {
+      "k": 11,
+      "m": 8,
+      "prime": false,
+      "direct": 7,
+      "compressed": 0,
+      "last_exponent": 6
+    },
+    {
+      "k": 71,
+      "m": 8,
+      "prime": false,
+      "direct": 7,
+      "compressed": 0,
+      "last_exponent": 6
+    },
+    {
+      "k": 35,
+      "m": 10,
+      "prime": true,
+      "direct": 9,
+      "compressed": 0,
+      "last_exponent": 8
+    },
+    {
+      "k": 125,
+      "m": 10,
+      "prime": false,
+      "direct": 9,
+      "compressed": 0,
+      "last_exponent": 8
+    },
+    {
+      "k": 65,
+      "m": 16,
+      "prime": false,
+      "direct": 15,
+      "compressed": 0,
+      "last_exponent": 14
+    },
+    {
+      "k": 5,
+      "m": 64,
+      "prime": false,
+      "direct": 63,
+      "compressed": 558,
+      "last_exponent": 620
+    },
+    {
+      "k": 35,
+      "m": 128,
+      "prime": false,
+      "direct": 127,
+      "compressed": 1134,
+      "last_exponent": 1260
+    }
+  ],
+  "mixed": [
+    {
+      "k": 5,
+      "m": 8,
+      "extra_prime": 7,
+      "products": 73,
+      "direct_reductions": 17,
+      "halvings": 146,
+      "successful": 2
+    },
+    {
+      "k": 11,
+      "m": 8,
+      "extra_prime": 19,
+      "products": 49,
+      "direct_reductions": 13,
+      "halvings": 98,
+      "successful": 2
+    },
+    {
+      "k": 71,
+      "m": 8,
+      "extra_prime": 7,
+      "products": 59,
+      "direct_reductions": 17,
+      "halvings": 118,
+      "successful": 2
+    },
+    {
+      "k": 35,
+      "m": 10,
+      "extra_prime": 23,
+      "products": 321,
+      "direct_reductions": 55,
+      "halvings": 642,
+      "successful": 2
+    },
+    {
+      "k": 125,
+      "m": 10,
+      "extra_prime": 13,
+      "products": 125,
+      "direct_reductions": 49,
+      "halvings": 250,
+      "successful": 2
+    },
+    {
+      "k": 65,
+      "m": 16,
+      "extra_prime": 7,
+      "products": 625,
+      "direct_reductions": 209,
+      "halvings": 1250,
+      "successful": 2
+    },
+    {
+      "k": 5,
+      "m": 64,
+      "extra_prime": 11,
+      "products": 125,
+      "direct_reductions": 125,
+      "halvings": 250,
+      "successful": 2
+    },
+    {
+      "k": 35,
+      "m": 128,
+      "extra_prime": 23,
+      "products": 625,
+      "direct_reductions": 625,
+      "halvings": 1250,
+      "successful": 2
+    }
+  ],
+  "ratios": [
+    {
+      "d": 2,
+      "coefficient_bound": 2,
+      "checked": 550,
+      "small_roots": 90
+    },
+    {
+      "d": 3,
+      "coefficient_bound": 2,
+      "checked": 15500,
+      "small_roots": 424
+    },
+    {
+      "d": 4,
+      "coefficient_bound": 1,
+      "checked": 6480,
+      "small_roots": 256
+    }
+  ],
+  "target": {
+    "length": 332192806,
+    "multiplier_max": 1879048187,
+    "skips": 5357948,
+    "order_strictly_above": 1779871780522088,
+    "no_nontrivial_ambiguity_through": 889935890261044,
+    "quadratic_split_coefficient_power": 83048168
+  }
+}

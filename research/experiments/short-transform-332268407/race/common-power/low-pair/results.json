@@ -1,0 +1,51 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "branches": 2,
+      "series_precision": 96,
+      "jumps": 0,
+      "numerator_terms": 2
+    },
+    {
+      "level": 2,
+      "branches": 4,
+      "series_precision": 96,
+      "jumps": 1,
+      "numerator_terms": 6
+    },
+    {
+      "level": 3,
+      "branches": 8,
+      "series_precision": 96,
+      "jumps": 2,
+      "numerator_terms": 14
+    },
+    {
+      "level": 4,
+      "branches": 16,
+      "series_precision": 96,
+      "jumps": 3,
+      "numerator_terms": 99
+    },
+    {
+      "level": 5,
+      "branches": 32,
+      "series_precision": 96,
+      "jumps": 4,
+      "numerator_terms": 537
+    },
+    {
+      "level": 6,
+      "branches": 64,
+      "series_precision": 96,
+      "jumps": 5,
+      "numerator_terms": 6244
+    }
+  ],
+  "scale": {
+    "final_level": 332192805,
+    "last_numerator_index_at_top": 23170,
+    "width_crossing_level": 110730944
+  }
+}

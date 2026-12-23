@@ -1,0 +1,21 @@
+{
+  "sources": {
+    "screen.cu": "e1835a75473da8bc97588e6669a9ab8cde47033d1000da21cb3ccc27a464d37b",
+    "unsigned.cuh": "10eea659990c0e98b0bbb5d7b77a9d5f55539eb7e3578a2f78b424533003738b",
+    "common.cuh": "9fc811a8cb6dc2e1e78cd8ee239f7400b8242ddee14669e984644bf37b099609",
+    "inputs.h": "6733a3f6a73300b5bcba32c422e3eb45f9b06b7027cf13cbd8a7954824077480",
+    "quartet_tf_power.cuh": "49b4b5c5884f3d79895b67b5e26a3178fc4d99f68f219e23f518dfd58340bce6",
+    "controls.h": "7bda5cc8b4c33842e9854daeabc5280fbfd60be29c3a3ab1a9f9e48c7445b6f1",
+    "remote.py": "75ffa50ac2771f3e3f2f4c2cfb67af10ba1e978c813ec448232dc06d770ffcc2"
+  },
+  "rank": 0,
+  "cpu": {
+    "cases": 13504,
+    "positives": 8,
+    "scheduled_bases": 27,
+    "target_cases": 4104,
+    "top_bit_cases": 8625,
+    "header_sha256": "10eea659990c0e98b0bbb5d7b77a9d5f55539eb7e3578a2f78b424533003738b",
+    "output_sha256": "db1252bb1208afcc633ef300f982e4317d425946817ec87e44281d80da48cace"
+  }
+}

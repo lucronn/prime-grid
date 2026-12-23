@@ -1,0 +1,15 @@
+{
+  "seconds": 31.115509582999948,
+  "log_sha256": "79d0749fe661f471fefffb1ef65c99704c957a4f0510a215d769e8aedf5f5020",
+  "worker_sha256": "90c8aa0d96abe64fab400d6fff923aa0d5d02cbc67f3578fab1a60d7f6a7f212",
+  "hashes": {
+    "x": "0fd652de03253e1fa07204202fa25d5944707c24e7ce6bbc28699798c1907926",
+    "d": "f8eb84486c1f24202296fd071ded99e63117db78cbadf40746c99352a7fddfc5"
+  },
+  "corrections": 2407,
+  "near_limit": 0,
+  "origin": 15479,
+  "end": 17527,
+  "previous_seconds": 34.9430941669998,
+  "projected_days": 58.42816841485272
+}

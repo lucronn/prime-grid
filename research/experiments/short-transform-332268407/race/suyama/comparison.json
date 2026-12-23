@@ -1,0 +1,74 @@
+{
+  "p": 332268407,
+  "tf": 82,
+  "b1": 2000000,
+  "raw_sha256": "44e67326acc2925eacabb70e283e24d12f8f12205d23a604f850ca6c9381a034",
+  "scope": "Conditional on surviving the ordinary common stage. Prime residual orders only. Ranges measure binning, not model error. Equal charge per product and square.",
+  "plans": [
+    {
+      "degree": 2,
+      "bound": 30000000,
+      "wheel": 210,
+      "scale": 2431,
+      "cost": 1415196,
+      "advances": 135711,
+      "extra_prime_orders": 1588,
+      "harmonic_weight": 5.264004572066765e-05,
+      "known_extra_order": false,
+      "rate": [
+        5.914221873818881e-06,
+        5.920383327804519e-06
+      ]
+    },
+    {
+      "degree": 4,
+      "bound": 30000000,
+      "wheel": 420,
+      "scale": 143,
+      "cost": 1570956,
+      "advances": 66804,
+      "extra_prime_orders": 957653,
+      "harmonic_weight": 0.0023820129675185295,
+      "known_extra_order": true,
+      "rate": [
+        0.00029366222588404604,
+        0.0002939600475786219
+      ],
+      "extra_products": 155760,
+      "conditional_hit_gain": [
+        0.0002877004488425924,
+        0.00028800434448887597
+      ],
+      "break_even_gain": 0.0004688052597879411,
+      "net_saved_square_equivalents": [
+        -60171.861906172926,
+        -60070.89293264532
+      ]
+    },
+    {
+      "degree": 2,
+      "bound": 32000000,
+      "wheel": 210,
+      "scale": 2431,
+      "cost": 1512038,
+      "advances": 145231,
+      "extra_prime_orders": 117519,
+      "harmonic_weight": 0.0037905663527904396,
+      "known_extra_order": false,
+      "rate": [
+        0.00042700431333735485,
+        0.00042744887568225737
+      ],
+      "extra_products": 96842,
+      "conditional_hit_gain": [
+        0.0004209952866140339,
+        0.00042144582055879393
+      ],
+      "break_even_gain": 0.00029147431284273106,
+      "net_saved_square_equivalents": [
+        43033.19225501799,
+        43182.881631940865
+      ]
+    }
+  ]
+}

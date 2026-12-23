@@ -1,0 +1,146 @@
+{
+  "totals": {
+    "groups": 32970,
+    "occupied": 23844,
+    "first_real": 21070,
+    "recovered": 23410,
+    "returned": 43130,
+    "returned_real": 34357,
+    "predicted_first": 20461.623171788833,
+    "predicted_recovered": 22673.494535705133
+  },
+  "rows": [
+    {
+      "m": 18,
+      "groups": 347,
+      "occupied": 252,
+      "first_real": 213,
+      "recovered": 246,
+      "returned": 466,
+      "returned_real": 362,
+      "predicted_first": 214.5051447239966,
+      "predicted_recovered": 239.85394392482587
+    },
+    {
+      "m": 20,
+      "groups": 1208,
+      "occupied": 915,
+      "first_real": 796,
+      "recovered": 891,
+      "returned": 1637,
+      "returned_real": 1309,
+      "predicted_first": 750.662121840664,
+      "predicted_recovered": 836.574628252784
+    },
+    {
+      "m": 22,
+      "groups": 4317,
+      "occupied": 3108,
+      "first_real": 2757,
+      "recovered": 3055,
+      "returned": 5754,
+      "returned_real": 4582,
+      "predicted_first": 2682.417017700936,
+      "predicted_recovered": 2981.5380700486035
+    },
+    {
+      "m": 24,
+      "groups": 4125,
+      "occupied": 2975,
+      "first_real": 2620,
+      "recovered": 2931,
+      "returned": 5359,
+      "returned_real": 4210,
+      "predicted_first": 2555.9471690121354,
+      "predicted_recovered": 2836.543120540583
+    },
+    {
+      "m": 26,
+      "groups": 3922,
+      "occupied": 2829,
+      "first_real": 2497,
+      "recovered": 2775,
+      "returned": 5120,
+      "returned_real": 4051,
+      "predicted_first": 2431.1767709732,
+      "predicted_recovered": 2695.1820991187724
+    },
+    {
+      "m": 28,
+      "groups": 3724,
+      "occupied": 2686,
+      "first_real": 2326,
+      "recovered": 2625,
+      "returned": 4900,
+      "returned_real": 3869,
+      "predicted_first": 2312.9275843343817,
+      "predicted_recovered": 2562.601500052121
+    },
+    {
+      "m": 30,
+      "groups": 3552,
+      "occupied": 2562,
+      "first_real": 2309,
+      "recovered": 2523,
+      "returned": 4600,
+      "returned_real": 3711,
+      "predicted_first": 2207.903754995297,
+      "predicted_recovered": 2444.7918871662055
+    },
+    {
+      "m": 32,
+      "groups": 3406,
+      "occupied": 2480,
+      "first_real": 2177,
+      "recovered": 2438,
+      "returned": 4449,
+      "returned_real": 3565,
+      "predicted_first": 2116.152886806688,
+      "predicted_recovered": 2341.5973043045524
+    },
+    {
+      "m": 34,
+      "groups": 3283,
+      "occupied": 2355,
+      "first_real": 2127,
+      "recovered": 2308,
+      "returned": 4247,
+      "returned_real": 3421,
+      "predicted_first": 2035.6806265500636,
+      "predicted_recovered": 2250.4255283617294
+    },
+    {
+      "m": 36,
+      "groups": 3161,
+      "occupied": 2268,
+      "first_real": 1973,
+      "recovered": 2227,
+      "returned": 4068,
+      "returned_real": 3217,
+      "predicted_first": 1958.4341185132132,
+      "predicted_recovered": 2163.243120182199
+    },
+    {
+      "m": 38,
+      "groups": 1540,
+      "occupied": 1134,
+      "first_real": 1023,
+      "recovered": 1115,
+      "returned": 2043,
+      "returned_real": 1666,
+      "predicted_first": 956.6533198146448,
+      "predicted_recovered": 1056.9150099114638
+    },
+    {
+      "m": 40,
+      "groups": 385,
+      "occupied": 280,
+      "first_real": 252,
+      "recovered": 276,
+      "returned": 487,
+      "returned_real": 394,
+      "predicted_first": 239.1626565236099,
+      "predicted_recovered": 264.22832384129003
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "exponent": 344700023,
+  "step": 12096,
+  "canonical_sha256": "967ea35bfa5e3447b3325f8dff276422f786f2d5265bd9b70e7734d2ab4ae864",
+  "status": "passed",
+  "symbols": [
+    {
+      "offset": -2,
+      "jacobi": -1,
+      "expected_for_unit": -1,
+      "status": "passed",
+      "seconds": 210.08
+    },
+    {
+      "offset": 2,
+      "jacobi": 1,
+      "expected_for_unit": 1,
+      "status": "passed",
+      "seconds": 195.502
+    }
+  ],
+  "checked_utc": "2026-12-09T05:38:04Z",
+  "source": "prmers-ll/llunsafe_m_344700023.ckpt",
+  "kind": "archived native GPU checkpoint rehearsal",
+  "native_bytes": 1342177312,
+  "native_sha256": "d28fb0f8f0a959cafe66bb3f7d6012c6f3544480cb56be47b570d1aab61f99b8",
+  "canonical_bytes": 43087503,
+  "cpu_comparison_step": 12096,
+  "gmp": "GMP 6.3.0"
+}

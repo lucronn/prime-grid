@@ -1,0 +1,226 @@
+{
+  "checks": {
+    "lifts": 8188,
+    "transitions": 65844,
+    "stationary": 492,
+    "prime_basins": 3174,
+    "one_step": 1608
+  },
+  "stages": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "samples": 8192,
+  "trials": 128,
+  "calls": 320,
+  "examples": {
+    "26476543": {
+      "factor": 0,
+      "correct": {
+        "lift": 4051,
+        "iteration16": 4101,
+        "other_pair": 4133,
+        "other_path": 4034,
+        "local_pair": 4104,
+        "local_path": 4085
+      },
+      "fixed": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "decoded": {
+        "lift": [
+          20491,
+          0
+        ],
+        "iteration16": [
+          20471,
+          1
+        ],
+        "other_pair": [
+          20455,
+          0
+        ],
+        "other_path": [
+          20377,
+          0
+        ],
+        "local_pair": [
+          20631,
+          0
+        ],
+        "local_path": [
+          20416,
+          0
+        ],
+        "exact": [
+          40960,
+          128
+        ],
+        "independent65": [
+          26755,
+          126
+        ],
+        "fifth": [
+          24607,
+          2
+        ]
+      }
+    },
+    "28049407": {
+      "factor": 0,
+      "correct": {
+        "lift": 4094,
+        "iteration16": 4119,
+        "other_pair": 4056,
+        "other_path": 4127,
+        "local_pair": 4101,
+        "local_path": 4114
+      },
+      "fixed": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "decoded": {
+        "lift": [
+          20512,
+          0
+        ],
+        "iteration16": [
+          20344,
+          2
+        ],
+        "other_pair": [
+          20514,
+          0
+        ],
+        "other_path": [
+          20316,
+          0
+        ],
+        "local_pair": [
+          20489,
+          1
+        ],
+        "local_path": [
+          20711,
+          1
+        ],
+        "exact": [
+          40960,
+          128
+        ],
+        "independent65": [
+          26601,
+          126
+        ],
+        "fifth": [
+          24581,
+          1
+        ]
+      }
+    },
+    "17039359": {
+      "factor": 1307,
+      "correct": {
+        "lift": 4085,
+        "iteration16": 4109,
+        "other_pair": 4153,
+        "other_path": 4177,
+        "local_pair": 4101,
+        "local_path": 4095
+      },
+      "fixed": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        15
+      ],
+      "decoded": {
+        "lift": [
+          20234,
+          1
+        ],
+        "iteration16": [
+          20540,
+          2
+        ],
+        "other_pair": [
+          20510,
+          0
+        ],
+        "other_path": [
+          20494,
+          0
+        ],
+        "local_pair": [
+          20609,
+          0
+        ],
+        "local_path": [
+          20468,
+          2
+        ]
+      }
+    },
+    "24903679": {
+      "factor": 1607,
+      "correct": {
+        "lift": 4002,
+        "iteration16": 4031,
+        "other_pair": 4124,
+        "other_path": 4133,
+        "local_pair": 4097,
+        "local_path": 4077
+      },
+      "fixed": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "decoded": {
+        "lift": [
+          20465,
+          1
+        ],
+        "iteration16": [
+          20377,
+          0
+        ],
+        "other_pair": [
+          20392,
+          1
+        ],
+        "other_path": [
+          20329,
+          1
+        ],
+        "local_pair": [
+          20542,
+          0
+        ],
+        "local_path": [
+          20591,
+          1
+        ]
+      }
+    }
+  }
+}

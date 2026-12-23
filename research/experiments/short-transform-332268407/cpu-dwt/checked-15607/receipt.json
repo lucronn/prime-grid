@@ -1,0 +1,22 @@
+{
+  "exponent": 332268407,
+  "start": 15543,
+  "checked": 15607,
+  "control_sha256": "8ef1c18ae42cdca9e6ffe339f03c0535bb7eaaf45c59a60212ffaead64bd3582",
+  "sources": {
+    "build_blocks.py": "1206e97aa21ae6108b9d98a13457d2f1baf24705a1d86f841fa01ccf9495ab39",
+    "marin-blocks.h": "7c46199933b601a64771e1aa8cad7cce2d71090884f8c8ab204a2d06c42d3f3a",
+    "marin-blocks": "8c5fb88ce7543e5a5634d95f68cd6c880d42cd84b45c07a2f95fd00dcd4c3b85",
+    "run_blocks.py": "d67ba91e17bb8da7243efd23b67161e8f7e518f54e621ba60c36081ab547f120",
+    "mlucas-source.tar.gz": "b12481bfc97ba39dd8651afd379f6deec55729b7934580f8b6de5a357615fb61"
+  },
+  "hashes": {
+    "x": "ea91e95c375028ad061644a2770f4fdcd7acd5105cdbe169e7545aec9c345f6f",
+    "d": "5bbc83e4ced4c50af6bab7f8cc6440cc98c44f746379c6470fbc996622be5825"
+  },
+  "max_roundoff": 0.0625,
+  "power_seconds": 78.84830216699993,
+  "gerbicz_li": true,
+  "gmp_product": true,
+  "utc": "2026-12-15T22:52:43.590240+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "exponent": 344700023,
+  "B1": 10000,
+  "prmers_reader_commit": "aa48ff32564597ce6b1f0e48a0b0dabf43c1835a",
+  "save_sha256": "36c765db2b90b7ba18a793cae20e0d85b835a79ec5f78d1a8249b49595d2bdb5",
+  "residue_bytes": 43087503,
+  "residue_sha256_be": "d286e9b00bd844597454d34077bf454b69b00ba1efbca2c1f6e10a0365e6466f",
+  "native_checkpoint_sha256": "9638656ed320a2fb4e9bba4f5c0764957bfb7185549f025201ee7fa3ec456800",
+  "checked_utc": "2026-12-09T06:28:26+00:00"
+}

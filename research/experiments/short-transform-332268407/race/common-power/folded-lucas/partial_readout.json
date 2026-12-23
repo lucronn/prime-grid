@@ -1,0 +1,266 @@
+{
+  "result": {
+    "stats": {
+      "differences": 1876,
+      "squares": 883,
+      "adaptive_sizes": 75,
+      "rotations": 95828,
+      "weighted_checks": 132
+    },
+    "controls": [
+      {
+        "p": 3,
+        "folded_inputs": 3,
+        "distinct_squares": 3,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "p": 4,
+        "folded_inputs": 4,
+        "distinct_squares": 2,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "p": 5,
+        "folded_inputs": 15,
+        "distinct_squares": 15,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "p": 6,
+        "folded_inputs": 18,
+        "distinct_squares": 9,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "1/3",
+          "1/3",
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "p": 7,
+        "folded_inputs": 63,
+        "distinct_squares": 63,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "p": 8,
+        "folded_inputs": 64,
+        "distinct_squares": 16,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "9/32",
+          "27/64",
+          "33/64",
+          "17/32",
+          "11/16",
+          "3/4"
+        ]
+      },
+      {
+        "p": 9,
+        "folded_inputs": 216,
+        "distinct_squares": 108,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "7/108",
+          "4/27",
+          "67/216",
+          "95/216",
+          "13/27",
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "p": 10,
+        "folded_inputs": 300,
+        "distinct_squares": 75,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "17/75",
+          "17/60",
+          "131/300",
+          "29/60",
+          "14/25",
+          "59/100",
+          "7/10",
+          "3/4"
+        ]
+      },
+      {
+        "p": 11,
+        "folded_inputs": 968,
+        "distinct_squares": 484,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "0",
+          "5/121",
+          "69/484",
+          "36/121",
+          "413/968",
+          "469/968",
+          "1/2",
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "p": 12,
+        "folded_inputs": 864,
+        "distinct_squares": 108,
+        "optimal_gaps": [
+          "0",
+          "0",
+          "71/432",
+          "35/144",
+          "361/864",
+          "47/96",
+          "9/16",
+          "269/432",
+          "67/96",
+          "641/864",
+          "223/288",
+          "7/8"
+        ]
+      }
+    ],
+    "fixed_2047": {
+      "masks": 1024,
+      "best_fixed_gaps": [
+        "0",
+        "0",
+        "0",
+        "1/484",
+        "5/968",
+        "3/242",
+        "27/968",
+        "29/484",
+        "29/242",
+        "30/121",
+        "1/2"
+      ]
+    },
+    "benchmark": {
+      "p": 337223773,
+      "trial_bits": 84,
+      "max_factors": 4014568,
+      "bounds": [
+        {
+          "adaptive": true,
+          "qubits": 200,
+          "min_log2_d": 1686118,
+          "log2_gap_ceiling": -1503701,
+          "billion_log2_ceiling": -1503671
+        },
+        {
+          "adaptive": true,
+          "qubits": 1000,
+          "min_log2_d": 337223,
+          "log2_gap_ceiling": -291401,
+          "billion_log2_ceiling": -291371
+        },
+        {
+          "adaptive": true,
+          "qubits": 1000000,
+          "min_log2_d": 337,
+          "log2_gap_ceiling": -239,
+          "billion_log2_ceiling": -209
+        },
+        {
+          "adaptive": true,
+          "qubits": 10000000,
+          "min_log2_d": 84,
+          "log2_gap_ceiling": -42,
+          "billion_log2_ceiling": -12
+        },
+        {
+          "adaptive": true,
+          "qubits": 25000000,
+          "min_log2_d": 84,
+          "log2_gap_ceiling": -22,
+          "billion_log2_ceiling": 0
+        },
+        {
+          "adaptive": false,
+          "qubits": 200,
+          "min_log2_d": 1686118,
+          "log2_gap_ceiling": -1503722,
+          "billion_log2_ceiling": -1503692
+        },
+        {
+          "adaptive": false,
+          "qubits": 1000,
+          "min_log2_d": 337223,
+          "log2_gap_ceiling": -291420,
+          "billion_log2_ceiling": -291390
+        },
+        {
+          "adaptive": false,
+          "qubits": 1000000,
+          "min_log2_d": 337,
+          "log2_gap_ceiling": -248,
+          "billion_log2_ceiling": -218
+        },
+        {
+          "adaptive": false,
+          "qubits": 10000000,
+          "min_log2_d": 84,
+          "log2_gap_ceiling": -57,
+          "billion_log2_ceiling": -27
+        },
+        {
+          "adaptive": false,
+          "qubits": 25000000,
+          "min_log2_d": 84,
+          "log2_gap_ceiling": -51,
+          "billion_log2_ceiling": -21
+        },
+        {
+          "adaptive": false,
+          "qubits": 100000000,
+          "min_log2_d": 84,
+          "log2_gap_ceiling": -21,
+          "billion_log2_ceiling": 0
+        },
+        {
+          "adaptive": false,
+          "qubits": 150000000,
+          "min_log2_d": 84,
+          "log2_gap_ceiling": -1,
+          "billion_log2_ceiling": 0
+        }
+      ]
+    }
+  },
+  "seconds": 1.6455858749977779
+}

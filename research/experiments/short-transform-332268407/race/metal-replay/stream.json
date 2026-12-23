@@ -1,0 +1,20 @@
+{
+  "metal": {
+    "worker": "da6bbd3eb5db33c6fa0a9f364d07c5e8fa52aab1fda43e8c8bd8f76690b108a3",
+    "hashes": {
+      "x": "0fd652de03253e1fa07204202fa25d5944707c24e7ce6bbc28699798c1907926",
+      "d": "f8eb84486c1f24202296fd071ded99e63117db78cbadf40746c99352a7fddfc5"
+    },
+    "seconds": 34.9430941669998,
+    "log": "c1da739081f7c0c8fdf57f6a0555ba2c75843ca099358d845caf752a8550b478"
+  },
+  "marin": {
+    "worker": "de014ed429d891191399f0f1a70c94f0f2150681040a8c74813b2f5389158548",
+    "hashes": {
+      "x": "0fd652de03253e1fa07204202fa25d5944707c24e7ce6bbc28699798c1907926",
+      "d": "f8eb84486c1f24202296fd071ded99e63117db78cbadf40746c99352a7fddfc5"
+    },
+    "seconds": 53.47033045799981,
+    "log": "7993e07c1fb315549f6f1294c31a21bdf54db18a2ed0e00e4abef29cc4253899"
+  }
+}

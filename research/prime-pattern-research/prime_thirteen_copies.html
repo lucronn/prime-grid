@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the composite · The thirteen primes</title>
+<style>
+:root{--ink:#132e46;--muted:#455f73;--paper:#f4f8fb;--mint:#bbe6de;--violet:#584497;--amber:#ffce64;--red:#9d2630;--rule:#b4c9d7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:27px 32px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.05em;line-height:1.12}
+h2{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.035em;line-height:1.2}
+header,nav,footer,.readout,.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.readout{justify-content:space-between}
+a{color:#00695a;text-underline-offset:3px}
+header a,footer{font-size:14px}
+#intro{margin:10px 0 18px;color:var(--muted);max-width:80ch}
+button,select{font:inherit;color:inherit;font-weight:600;cursor:pointer;border:1px solid #99b2c3;border-radius:6px;background:white;font-size:14px;padding:9px 13px}
+button:hover,select:hover{border-color:var(--ink)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1961b5;outline-offset:2px;z-index:1}
+nav button[aria-pressed=true],#columns button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+select{margin-left:auto;max-width:100%;height:41px}
+#first{margin:12px 0 15px;font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,545px) minmax(355px,1fr);gap:clamp(25px,4.5vw,62px)}
+#grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.axis,.tile,.self,.key i{display:grid;place-items:center;aspect-ratio:1;min-width:0;width:100%;padding:0;border-radius:13%}
+.axis{font-size:14px;font-weight:650}
+.axis.composite,.key .gold{background:var(--amber);color:#473409}
+.axis.row[aria-pressed=true],.axis.column.active{outline:2px solid var(--ink);outline-offset:-2px}
+.self:before{content:"";width:45%;border-top:2px solid #9fb7c8;transform:rotate(-45deg)}
+.tile{border:none;position:relative}
+.yes{background:var(--mint);color:#005f51}
+.no{background:var(--violet);color:white}
+.yes:before,.no:before{content:"";width:42%;aspect-ratio:1;border:2px solid currentColor;border-radius:50%;box-sizing:border-box}
+.no:before{width:26%;border:0;background:currentColor;border-radius:1px}
+.diff{background:var(--red);color:white}
+.diff:before{content:"×";font:700 17px/1 sans-serif;width:auto;aspect-ratio:auto;border:0;background:none}
+.tile:hover,.tile.track{outline:1px solid var(--ink);outline-offset:-1px}
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);outline:2px solid var(--amber);outline-offset:-4px}
+.key{gap:8px 15px;font-size:14px;color:var(--muted);margin-top:14px}
+.key span{display:flex;align-items:center;gap:5px}
+.key i{width:20px;font-style:normal;font-weight:600}
+aside{padding-top:4px;min-width:0}
+#explanation{margin:9px 0 14px}
+.readout{padding:13px 0;border-block:1px solid var(--rule);font-size:14px;color:var(--muted)}
+.readout b{display:block;color:var(--ink);font-size:21px;letter-spacing:-.03em}
+h3{font-size:18px;margin:19px 0 3px}
+#factorization,.hint,#detail,footer{font-size:14px;color:var(--muted)}
+#columns{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:8px 0 10px}
+#columns button{padding:7px 0;min-width:0;font-size:14px;border-radius:4px}
+#columns button:disabled{color:#688299;background:#e6eef4;cursor:default;border-color:transparent}
+#result{margin:13px 0 6px;padding:9px 12px;border-left:4px solid #007865;background:#d9f0ea;font-weight:600}
+#result.lost{background:#fce3e1;border-color:var(--red);color:#881926}
+#detail{min-height:3em}
+#preset{margin-top:13px}
+footer{margin-top:21px;border-top:1px solid var(--rule);padding-top:14px}
+footer p{max-width:75ch}
+@media(max-width:850px){
+main{max-width:620px;padding:21px 19px}
+.layout{grid-template-columns:1fr;gap:22px}
+nav{gap:6px}select{margin-left:0}
+nav button,select{padding:8px;font-size:13px}
+}
+@media(max-width:500px){
+main{padding:16px 12px}
+#grid,#columns{gap:2px}
+.axis,#columns button{font-size:12px}
+.tile[aria-pressed=true]{outline-offset:-3px}
+.readout b{font-size:18px}
+.key{font-size:13px;gap:6px 10px}
+#first{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Spot the composite</h1><a href="prime_thirteen_residues.html">Explore the original primes</a></header>
+<p id="intro">Each cell asks whether the column number is a square modulo the row number. Through 100 trillion, eight lines with step 30,030 match the original in all 156 cells. Five contain composites.</p>
+<nav aria-label="Compare a line with the original">
+  <button data-example="1">First repeat</button>
+  <button data-example="4">Two hidden composites</button>
+  <button data-example="8">One changed cell</button>
+  <select id="lines" aria-label="Choose by first number"></select>
+</nav>
+<p id="first"></p>
+<div class="layout">
+<figure>
+  <div id="grid" role="group" aria-label="Square answers by row and column"></div>
+  <figcaption class="key">
+    <span><i class="yes"></i>Square</span><span><i class="no"></i>Nonsquare</span>
+    <span><i class="gold">9</i>Composite row</span><span><i class="diff"></i>Changed cell</span>
+  </figcaption>
+</figure>
+<aside>
+  <h2 id="title"></h2>
+  <p id="explanation"></p>
+  <div class="readout">
+    <div><b id="single"></b>Individual matches</div>
+    <div><b id="multiple"></b>All product matches</div>
+  </div>
+  <h3 id="row"></h3>
+  <p id="factorization"></p>
+  <h3>Multiply columns</h3>
+  <p class="hint">Choose a row on the grid, then tap columns to include them in the product. The row itself is excluded.</p>
+  <div id="columns" role="group" aria-label="Columns in the product"></div>
+  <div aria-live="polite">
+    <p id="result"></p>
+    <p id="detail"></p>
+  </div>
+  <button id="preset">Restore example</button>
+</aside>
+</div>
+<footer>
+  <p>Each row has 4,095 nonempty selections of its other twelve columns, including single columns. The search covers all positive starts ending by 100 trillion.</p>
+  <a href="prime_thirteen_clues.html">Find the line in 18 clues</a>
+  <a href="prime_thirteen_copies.md">Proof and full census</a>
+</footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const range = Array.from({length:13}, (_,i) => i+1);
+const examples = [
+  {first:14933623, factors:{}, row:9, cols:[3,4], title:"The original thirteen",
+   note:"All thirteen numbers are prime. Each pair of nonsquares in the same row multiplies to a square."},
+  {first:2962129213783, factors:{9:[31,31,3082340743]}, row:9, cols:[3,4], title:"Row 9 gives it away",
+   note:"The first repeat passes every single-column test. Columns 3 and 4 are nonsquares in row 9. Their product is a square on the original line and a nonsquare here."},
+  {first:11686073023663, factors:{}, row:9, cols:[3,4], title:"The next all-prime line",
+   note:"This is the first later line at the original spacing with the same answers and thirteen primes."},
+  {first:29794365582463, factors:{11:[20809,1431801907],13:[60617,491518319]}, row:11, cols:[1,4], title:"One composite stays hidden",
+   note:"Products expose row 11. Row 13 gives the original answer for every selection of columns, even though it has two prime factors."},
+  {first:34784342346367, factors:{7:[67,8923,58183267],11:[1009,34474075963]}, row:7, cols:[1,3], title:"Every product agrees",
+   note:"Rows 7 and 11 are composite. In row 7, all three prime factors give the original answers. In row 11, one factor sees only squares and the other reproduces the original row."},
+  {first:53830659978703, factors:{}, row:9, cols:[3,4], title:"The third all-prime line",
+   note:"All thirteen entries are prime. Its first term exceeds the first repeat by more than 50 trillion."},
+  {first:62564000187727, factors:{9:[439,142514807353]}, row:9, cols:[3,4], title:"The same five pairs fail",
+   note:"The ninth number has different factors from the first repeat. The same five pairs of columns expose it. All five include column 4."},
+  {first:92527701877183, factors:{5:[1321,70043680543],9:[31,2984764584433]}, row:5, cols:[2,12], title:"Two rows give it away",
+   note:"Products expose both composites. Multiply columns 2 and 12 in row 5, or columns 3 and 4 in row 9."},
+  {first:139300327, factors:{2:[83,1678679],13:[103,1129,1201]}, row:2, cols:[9], title:"The only one-cell miss",
+   note:"Within the original grid, this is the only line at the same spacing to match exactly 155 cells. Both prime factors of row 2 reject column 9."}
+];
+
+function number(line, row) {
+  return line.first + 30030*(row-1);
+}
+
+function square(value, prime) {
+  const p = BigInt(prime);
+  let x = BigInt(value) % p;
+  let result = 1n;
+  for (let k = (p-1n)/2n; k; k >>= 1n) {
+    if (k & 1n) result = result*x % p;
+    x = x*x % p;
+  }
+  return result === 1n;
+}
+
+// A bit records a nonsquare at one distinct prime divisor of the row.
+// All selected values are units, so a zero vector means an actual square.
+for (const line of examples) {
+  line.rows = {};
+  for (const i of range) {
+    const n = number(line,i);
+    const factors = line.factors[i] || [n];
+    if (factors.reduce((v,p) => v*p,1) !== n) throw new Error("Unexpected row product");
+    const primes = [...new Set(factors)];
+    const signs = [0];
+    for (const j of range) {
+      const bits = primes.reduce((v,p,k) => square(number(line,j),p) ? v : v | (1<<k),0);
+      signs.push(i === j ? 0 : bits);
+    }
+    line.rows[i] = {primes,signs};
+  }
+}
+
+const original = examples[0];
+function totals(line) {
+  let single = 0, products = 0;
+  for (const i of range) {
+    const tests = [[0,0]];
+    for (const j of range) {
+      if (j === i) continue;
+      const a = original.rows[i].signs[j], b = line.rows[i].signs[j];
+      if (Boolean(a) === Boolean(b)) ++single;
+      const size = tests.length;
+      for (let k=0; k<size; ++k) {
+        const x = a ^ tests[k][0], y = b ^ tests[k][1];
+        tests.push([x,y]);
+        if (Boolean(x) === Boolean(y)) ++products;
+      }
+    }
+  }
+  return {single,products};
+}
+
+let index, line, row, selected;
+const grid = byId("grid");
+const columns = byId("columns");
+function button(parent, name, label, action) {
+  const el = document.createElement("button");
+  el.textContent = label;
+  el.className = name;
+  el.addEventListener("click", action);
+  parent.append(el);
+  return el;
+}
+function chooseRow(i) {
+  if (row !== i) {
+    row = i;
+    selected = new Set();
+  }
+  update();
+}
+function toggle(i,j) {
+  if (i === j) return;
+  if (row !== i) {
+    row = i;
+    selected = new Set();
+  }
+  if (selected.has(j)) selected.delete(j);
+  else selected.add(j);
+  update();
+}
+function draw() {
+  grid.replaceChildren(document.createElement("span"));
+  columns.replaceChildren();
+  for (const j of range) {
+    const axis = button(grid,"axis column",j,() => toggle(row,j));
+    axis.setAttribute("aria-label","Column "+j);
+    button(columns,"",j,() => toggle(row,j));
+  }
+  for (const i of range) {
+    const composite = Boolean(line.factors[i]);
+    const axis = button(grid,"axis row"+(composite ? " composite" : ""),i,() => chooseRow(i));
+    axis.setAttribute("aria-label","Row "+i+(composite ? ", composite" : ", prime"));
+    for (const j of range) {
+      if (i === j) {
+        const diagonal = document.createElement("span");
+        diagonal.className = "self";
+        grid.append(diagonal);
+        continue;
+      }
+      const yes = !line.rows[i].signs[j];
+      const same = yes === !original.rows[i].signs[j];
+      const cell = button(grid,"tile "+(same ? (yes ? "yes" : "no") : "diff"),"",() => toggle(i,j));
+      cell.dataset.i = i;
+      cell.dataset.j = j;
+      cell.title = "Row "+i+", column "+j+" · "+(yes ? "Square" : "Nonsquare")+(same ? "" : " · Changed");
+      cell.setAttribute("aria-label",cell.title);
+    }
+  }
+}
+
+function update() {
+  grid.querySelectorAll(".tile").forEach(el => {
+    const active = Number(el.dataset.i) === row;
+    el.classList.toggle("track",active);
+    el.setAttribute("aria-pressed",active && selected.has(Number(el.dataset.j)));
+  });
+  grid.querySelectorAll(".row").forEach((el,i) => el.setAttribute("aria-pressed",i+1 === row));
+  grid.querySelectorAll(".column").forEach((el,i) => {
+    el.disabled = i+1 === row;
+    el.classList.toggle("active",selected.has(i+1));
+    el.setAttribute("aria-pressed",selected.has(i+1));
+  });
+  for (const j of range) {
+    const el = columns.children[j-1];
+    el.disabled = row === j;
+    el.setAttribute("aria-pressed",selected.has(j));
+  }
+  const factors = line.factors[row];
+  const n = number(line,row);
+  byId("row").textContent = "Row "+row+(factors ? " is composite" : " is prime");
+  byId("factorization").textContent = fmt(n)+(factors ? " = "+factors.map(fmt).join(" × ") : "");
+  const result = byId("result"), detail = byId("detail");
+  result.classList.remove("lost");
+  if (!selected.size) {
+    result.textContent = "Choose one or more columns";
+    detail.textContent = "";
+    return;
+  }
+  const picks = [...selected].sort((a,b) => a-b);
+  const test = source => picks.reduce((bits,j) => bits ^ source.rows[row].signs[j],0);
+  const before = test(original), after = test(line);
+  const changed = Boolean(before) !== Boolean(after);
+  const name = (picks.length === 1 ? "Column " : "Columns ")+picks.join(" × ");
+  result.classList.toggle("lost",changed);
+  result.textContent = name+" · "+(changed ? "Different answers" : "Match");
+  const verdict = bits => bits ? "a nonsquare" : "a square";
+  const rejected = line.rows[row].primes.filter((p,k) => after & (1<<k));
+  detail.textContent = changed
+    ? "The original gives "+verdict(before)+". Here the result is "+verdict(after)+" modulo "+rejected.map(fmt).join(" and ")+"."
+    : "Both lines give "+verdict(before)+" in row "+row+".";
+}
+function show(k) {
+  index = k;
+  line = examples[k];
+  row = line.row;
+  selected = new Set(line.cols);
+  byId("lines").value = String(k);
+  document.querySelectorAll("[data-example]").forEach(el =>
+    el.setAttribute("aria-pressed",Number(el.dataset.example) === k));
+  byId("first").textContent = "From "+fmt(line.first)+" to "+fmt(number(line,13))+" in steps of 30,030";
+  byId("title").textContent = line.title;
+  byId("explanation").textContent = line.note;
+  const {single,products} = totals(line);
+  byId("single").textContent = single+" / 156";
+  byId("multiple").textContent = fmt(products)+" / 53,235";
+  draw();
+  update();
+}
+examples.forEach((entry,k) => {
+  const name = k === 0 ? "Original" : k === 8 ? "Near miss" : "Match "+(k+1);
+  byId("lines").add(new Option(name+" · "+fmt(entry.first),String(k)));
+});
+byId("lines").addEventListener("change",event => show(Number(event.target.value)));
+byId("preset").addEventListener("click",() => show(index));
+document.querySelectorAll("[data-example]").forEach(el =>
+  el.addEventListener("click",() => show(Number(el.dataset.example))));
+show(1);
+</script>
+</body>
+</html>

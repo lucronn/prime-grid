@@ -1,0 +1,98 @@
+{
+  "sphere": {
+    "reversal_pairs_checked_per_word": 87380,
+    "direct_points": 340,
+    "palindromes": 510,
+    "spheres": 8
+  },
+  "direct": {
+    "factorizations": 123574,
+    "class_bits": 2016,
+    "half_words": 131070
+  },
+  "collision": {
+    "13": {
+      "prime": true,
+      "parity_at_one": 0,
+      "table": "0xc",
+      "period": 4
+    },
+    "29": {
+      "prime": false,
+      "parity_at_one": 0,
+      "table": "0xc",
+      "period": 4
+    }
+  },
+  "cycles": [
+    {
+      "p": 536870913,
+      "states": 10,
+      "matched_steps": [
+        2,
+        4
+      ]
+    },
+    {
+      "p": 536870909,
+      "states": 22,
+      "matched_steps": [
+        2,
+        4
+      ]
+    },
+    {
+      "p": 536870879,
+      "states": 78,
+      "matched_steps": [
+        8,
+        16
+      ]
+    },
+    {
+      "p": 536870869,
+      "states": 78,
+      "matched_steps": [
+        16,
+        32
+      ]
+    },
+    {
+      "p": 536870849,
+      "states": 142,
+      "matched_steps": [
+        16,
+        32
+      ]
+    },
+    {
+      "p": 536870839,
+      "states": 142,
+      "matched_steps": [
+        32,
+        64
+      ]
+    },
+    {
+      "p": 536870717,
+      "states": 286,
+      "matched_steps": [
+        64,
+        128
+      ]
+    }
+  ],
+  "digits": [
+    161614249,
+    161614248,
+    161614239,
+    161614236,
+    161614230,
+    161614227,
+    161614190
+  ],
+  "odd_target_class_with_factor": {
+    "p": 536870717,
+    "factor": 4294965737
+  }
+}

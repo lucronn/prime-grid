@@ -1,0 +1,38 @@
+[
+  {
+    "layer": 1,
+    "columns": 8,
+    "full": 2,
+    "offset16": 0
+  },
+  {
+    "layer": 2,
+    "columns": 16,
+    "full": 4,
+    "offset16": 0
+  },
+  {
+    "layer": 3,
+    "columns": 32,
+    "full": 8,
+    "offset16": 0
+  },
+  {
+    "layer": 4,
+    "columns": 64,
+    "full": 16,
+    "offset16": 0
+  },
+  {
+    "layer": 5,
+    "columns": 128,
+    "full": 32,
+    "offset16": 1
+  },
+  {
+    "layer": 6,
+    "columns": 256,
+    "full": 64,
+    "offset16": 2
+  }
+]

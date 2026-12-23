@@ -1,0 +1,27 @@
+{
+  "state": "finished",
+  "pid": 73844,
+  "exponent": 332268407,
+  "utc": "2026-12-15T08:00:25+00:00",
+  "target_verified_step": 6647,
+  "idle_seconds_required": 600,
+  "maximum_run_seconds_before_stop_request": 150,
+  "test_scaled_weights": true,
+  "live": 8695,
+  "verified": 8695,
+  "reason": "target_check",
+  "elapsed_seconds": 253.67,
+  "scaled_trial": {
+    "status": "matched_released_step_4279",
+    "ms_per_square": [
+      33.079,
+      33.1331,
+      33.1057,
+      33.7973,
+      33.5944,
+      33.1022,
+      33.4396
+    ],
+    "median_ms_per_square": 33.1331
+  }
+}

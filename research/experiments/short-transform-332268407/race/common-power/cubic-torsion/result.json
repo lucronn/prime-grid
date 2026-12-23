@@ -1,0 +1,19 @@
+{
+  "norm_seven_lifts": 12,
+  "ratios": {
+    "ratio_at_27": [
+      22,
+      15
+    ],
+    "prime_options": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      37
+    ]
+  },
+  "examples": 512
+}

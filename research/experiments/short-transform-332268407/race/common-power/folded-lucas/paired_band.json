@@ -1,0 +1,83 @@
+{
+  "result": {
+    "archive_matches": {
+      "proth": 317147,
+      "transferred_riesel": 20826
+    },
+    "lower": 134217728,
+    "upper": 1073741824,
+    "primes": 46796475,
+    "prime_sum": 27928069733973863,
+    "shared": 14317,
+    "hit_count": 1828777,
+    "families": {
+      "riesel": {
+        "before": 12061705,
+        "before_sha256": "215b2346e68e9dc2acdae4f7fadb98866d11093c98c51c98ef790d96492158a3",
+        "after": 10874643,
+        "after_sha256": "5d6c3028236a6eb0dff69090a5cde8b8739464b074d18fc8e1d42c90cd8c4653",
+        "excluded": 1187062,
+        "by_bits": {
+          "28": 418706,
+          "29": 422499,
+          "30": 408103
+        },
+        "extra_factors": 62246,
+        "examples": [
+          [
+            30723425,
+            134217781
+          ],
+          [
+            76818138,
+            134217977
+          ],
+          [
+            68963298,
+            134218159
+          ]
+        ]
+      },
+      "proth": {
+        "before": 8386358,
+        "before_sha256": "27e6954da29b089c52fde18fc047a415e86276a84b2354aa942390899f322811",
+        "after": 7826559,
+        "after_sha256": "25f7d00d59db64acdf4cc7c6443ecadcd59fd4d7668fe4d6849dcc38b42b572c",
+        "excluded": 559799,
+        "by_bits": {
+          "29": 295290,
+          "30": 284179
+        },
+        "extra_factors": 19670,
+        "examples": [
+          [
+            73902696,
+            268435747
+          ],
+          [
+            35648787,
+            268436279
+          ],
+          [
+            101887839,
+            268436743
+          ]
+        ]
+      }
+    },
+    "cpp_sha256": "d96cdf541f72f9e9e58bf92dce4586e6f29eca25b8ee49af3180252ef39953d2",
+    "certificate_sha256": "95a718ca8debc289c23b9e5b8c309d4d41a2fde912945477e53f654f8588238e",
+    "model": {
+      "riesel_density_per_quadrillion_floor": 160846852,
+      "riesel_50_percent_trials": 4309361,
+      "riesel_any_hit_ppb_floor": 826078675
+    }
+  },
+  "seconds": {
+    "setup": 3.073590375002823,
+    "archive_band": 0.434569,
+    "paired": 2.50063,
+    "paired_with_forward_checks": 11.0143,
+    "total": 20.625374458002625
+  }
+}

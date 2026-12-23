@@ -1,0 +1,26 @@
+{
+  "rotation_checks": 231,
+  "error_below_power_of_two": -115,
+  "min_amplified_answer_ppb": 942567529,
+  "prime_pass_ppb_floor": 895439153,
+  "composite_pass_ppb_ceiling": 503364564,
+  "rule": {
+    "gain": 1,
+    "loss": 2,
+    "reject": 0,
+    "accept": 224,
+    "rounds": 512
+  },
+  "count": 7100000,
+  "keep_ppb_floor": 684999996,
+  "overrun_ppb_ceiling": 406009,
+  "success_ppb_floor": 534212623,
+  "trial_cap": 19600000,
+  "forward_per_trial": 11,
+  "inverse_per_trial": 10,
+  "sampler_use_cap": 411600000,
+  "microseconds_per_use": 65655,
+  "classical_draw_cap": 1922100000,
+  "classical_shared_squares": 123840,
+  "classical_microseconds_per_draw": 13415
+}

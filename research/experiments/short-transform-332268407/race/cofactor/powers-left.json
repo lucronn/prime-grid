@@ -1,0 +1,44 @@
+{
+  "source_sha256": "f8d281938831e4f34314b1de3fd2539717133bbc605bdbdf494ed0f17607941e",
+  "include_sha256": "0e4b82f9e9fa3952697146fc43b59829ddb42440de4d3d3a97cef7fd7657430f",
+  "compile": [
+    "/usr/bin/clang++",
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-I",
+    "../../../../eff-prime-search",
+    "cofactor/powers-left.cpp"
+  ],
+  "interval": "[2^67,2^68)",
+  "criterion": "k divisible by r^a > B1 for prime r <= B1 and minimal a",
+  "independent_counts_and_sum": true,
+  "known_divisor_control": {
+    "p": 335099477,
+    "q": 181063627629530425009
+  },
+  "result": {
+    "p": 1000000007,
+    "b1": 11000000,
+    "first_k": 73786975779,
+    "last_k": 147573951556,
+    "small_controls": 25543,
+    "powmod_count": 2651255,
+    "sum_k": 293468067109553600,
+    "wall_seconds": 0.758864,
+    "by_exponent": {
+      "2": 2455982,
+      "3": 132470,
+      "4": 30963,
+      "5": 8875,
+      "6": 5123,
+      "7": 4962,
+      "9": 1829,
+      "11": 1511,
+      "15": 5142,
+      "24": 4398
+    },
+    "factors": []
+  }
+}

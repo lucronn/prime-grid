@@ -1,0 +1,26 @@
+{
+  "exponent": 344700023,
+  "test": "base-3 Fermat PRP",
+  "stock_binary_sha256": "c4a3315a45899d8548cd4e69c13328e124342c5bb012c6747a9636b934391e37",
+  "original_seed": 3,
+  "inject_step": 36,
+  "failed_check_step": 55,
+  "rollback_step": 23,
+  "recovered_check_step": 55,
+  "stored_live_step": 343,
+  "stored_verified_step": 343,
+  "block_size": 32,
+  "bytes_compared_per_register": 43087503,
+  "two_gmp_reductions_agree": true,
+  "canonical_sha256": {
+    "verified": "77e89e65b75c93d55e2e7e5ef93bfa954bad91e1a1d6f4cfe5d1a38b40ab430f",
+    "live": "77e89e65b75c93d55e2e7e5ef93bfa954bad91e1a1d6f4cfe5d1a38b40ab430f"
+  },
+  "native_sha256": "77ec386e0d25d6f5773251bb3fb2aba6e53a23f8c09153c82dcae3f1db109395",
+  "native_elapsed_seconds": 238.31013154200002,
+  "audit_wall_seconds": 2105.04,
+  "checked_utc": "2026-12-09T07:20:11+00:00",
+  "previous_audit": "checked-87.json",
+  "previous_audit_sha256": "5218e7c1fb405fa459b257b3a12946ed3a3b0f447fbfe46273e6a8ae2112502f",
+  "replay_start": 87
+}

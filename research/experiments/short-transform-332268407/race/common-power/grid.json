@@ -1,0 +1,21 @@
+{
+  "lifts": 384,
+  "denominators": {
+    "character_counts": 6020,
+    "lagrange_nodes": 14688
+  },
+  "pairings": {
+    "points": 3954,
+    "multiple_norms": 1198,
+    "pairs": 3916,
+    "presieved_pairs": 166
+  },
+  "bounds": {
+    "bits_N_lower": 332192813,
+    "bits_N_upper": 332192838,
+    "degree_cap": 134217728,
+    "grid_lower_power_of_two": 166096394,
+    "polynomials_lower_power_of_two": 83048131,
+    "displacement_bits": 166096389
+  }
+}

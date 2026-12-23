@@ -1,0 +1,3 @@
+CPU Intel(R) Xeon(R) CPU @ 2.20GHz single-threaded GNU MP 6.3.0
+VERIFIED_CPU {"exponent": 344700023, "end": 32, "dense_steps": 4, "cpu_threads": 1, "engine": "GMP", "dense_ms_per_step": 2556.33, "canonical_sha256": "c9c9369953578339fc7ed0d01e97ac8a1864977c82175763105133f30e6083fb"}
+CPU wall limit 30 s reached; earlier verified timing retained.

@@ -1,0 +1,37 @@
+{
+  "exhaustive_4bit_mask_positions": 4096,
+  "32": {
+    "mask_positions": 15872,
+    "threshold": {
+      "cases": 9,
+      "rows": 1152,
+      "direct_divisions": 73728,
+      "inverse_rows": 0,
+      "hits": 163
+    },
+    "boundaries": {
+      "cases": 105,
+      "rows": 3444,
+      "direct_divisions": 57072,
+      "inverse_rows": 1148,
+      "hits": 1219
+    }
+  },
+  "64": {
+    "mask_positions": 64512,
+    "threshold": {
+      "cases": 11,
+      "rows": 2816,
+      "direct_divisions": 180224,
+      "inverse_rows": 0,
+      "hits": 331
+    },
+    "boundaries": {
+      "cases": 105,
+      "rows": 6804,
+      "direct_divisions": 112752,
+      "inverse_rows": 2268,
+      "hits": 2340
+    }
+  }
+}

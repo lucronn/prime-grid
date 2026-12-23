@@ -1,0 +1,124 @@
+{
+  "prime_trials": [
+    {
+      "k": 1073741873,
+      "m": 32,
+      "trials": 1024,
+      "signs_correct": {
+        "full_power": 2048,
+        "integer_root": 1011,
+        "scaled_root": 1053,
+        "half_power": 1054
+      },
+      "passes": {
+        "full_power": 1024,
+        "integer_root": 535,
+        "scaled_root": 523,
+        "half_power": 502
+      }
+    },
+    {
+      "k": 1073741849,
+      "m": 40,
+      "trials": 1024,
+      "signs_correct": {
+        "full_power": 2048,
+        "integer_root": 1041,
+        "scaled_root": 1011,
+        "half_power": 1024
+      },
+      "passes": {
+        "full_power": 1024,
+        "integer_root": 515,
+        "scaled_root": 515,
+        "half_power": 522
+      }
+    },
+    {
+      "k": 1073741825,
+      "m": 48,
+      "trials": 1024,
+      "signs_correct": {
+        "full_power": 2048,
+        "integer_root": 1049,
+        "scaled_root": 957,
+        "half_power": 1055
+      },
+      "passes": {
+        "full_power": 1024,
+        "integer_root": 519,
+        "scaled_root": 507,
+        "half_power": 499
+      }
+    },
+    {
+      "k": 1073741843,
+      "m": 56,
+      "trials": 1024,
+      "signs_correct": {
+        "full_power": 2048,
+        "integer_root": 1051,
+        "scaled_root": 994,
+        "half_power": 1016
+      },
+      "passes": {
+        "full_power": 1024,
+        "integer_root": 523,
+        "scaled_root": 522,
+        "half_power": 518
+      }
+    }
+  ],
+  "unit_games": [
+    {
+      "n": 7,
+      "tied_labels": 0,
+      "optimal_sign": "1",
+      "trial_pass": "1"
+    },
+    {
+      "n": 15,
+      "tied_labels": 64,
+      "optimal_sign": "3/7",
+      "trial_pass": "29/49"
+    },
+    {
+      "n": 23,
+      "tied_labels": 0,
+      "optimal_sign": "1",
+      "trial_pass": "1"
+    },
+    {
+      "n": 39,
+      "tied_labels": 576,
+      "optimal_sign": "3/7",
+      "trial_pass": "29/49"
+    },
+    {
+      "n": 55,
+      "tied_labels": 1600,
+      "optimal_sign": "3/7",
+      "trial_pass": "29/49"
+    },
+    {
+      "n": 63,
+      "tied_labels": 0,
+      "optimal_sign": "1",
+      "trial_pass": "1"
+    },
+    {
+      "n": 175,
+      "tied_labels": 0,
+      "optimal_sign": "1",
+      "trial_pass": "1"
+    },
+    {
+      "n": 255,
+      "tied_labels": 17152,
+      "optimal_sign": "1/7",
+      "trial_pass": "25/49"
+    }
+  ],
+  "shift_checks": 7386,
+  "upper_ppb": 640468935
+}

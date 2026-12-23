@@ -1,0 +1,21 @@
+{
+  "format": "PrMers GMP-ECM P-1 .save",
+  "format_commit": "aa48ff32564597ce6b1f0e48a0b0dabf43c1835a",
+  "source_program": {
+    "name": "Mlucas",
+    "version": "21.0.2"
+  },
+  "exponent": 344700023,
+  "B1": 10000,
+  "mlucas_exponent_over_fresh_prmers": 2010613104662,
+  "completed_bits": 14516,
+  "gcd": 1,
+  "res64": "6D6C7EA79B134DDF",
+  "checkpoint_sha256": "9638656ed320a2fb4e9bba4f5c0764957bfb7185549f025201ee7fa3ec456800",
+  "save_name": "resume_p344700023_B1_10000.save",
+  "save_sha256": "36c765db2b90b7ba18a793cae20e0d85b835a79ec5f78d1a8249b49595d2bdb5",
+  "checksum": 704233427,
+  "residue_bytes": 43087503,
+  "residue_sha256_be": "d286e9b00bd844597454d34077bf454b69b00ba1efbca2c1f6e10a0365e6466f",
+  "residue_sha256_le": "9ee39f318c2c50796ea378b8578d8b35b68f742e80259d4c63cdee3dade6653a"
+}

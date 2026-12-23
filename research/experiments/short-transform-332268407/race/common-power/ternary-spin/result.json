@@ -1,0 +1,10 @@
+{
+  "spin": {
+    "values": 2731,
+    "points": 3501,
+    "imprimitive": 306,
+    "scaled_examples": 4
+  },
+  "squarefree_ranks": 209,
+  "reflection_quotients": 440
+}

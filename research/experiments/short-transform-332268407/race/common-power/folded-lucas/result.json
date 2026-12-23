@@ -1,0 +1,71 @@
+{
+  "small": {
+    "rectangles": 560,
+    "positions": 3314,
+    "prime_occurrences": 484,
+    "blocks": 92,
+    "products": 276,
+    "actual_decodes": 36,
+    "actual_hits_decoded": 23,
+    "mobius_products": 9
+  },
+  "suffix": {
+    "proper_divisors": 26654,
+    "cube_splits": 8,
+    "candidates": 1508,
+    "valid_certificates": 182,
+    "cube_example": [
+      2251799813685247999,
+      1310719
+    ],
+    "short_exponent_example": [
+      536575,
+      65
+    ]
+  },
+  "periods": {
+    "cases": 684,
+    "nonconstant": 147
+  },
+  "decoding": {
+    "trials": {
+      "0": 128,
+      "1": 128,
+      "2": 128,
+      "3": 128,
+      "4": 128
+    },
+    "example": [
+      0,
+      9,
+      76932989,
+      134217727
+    ],
+    "residue": 44596415841664093974401626642225897966927857544680789118600953772872739202324561637801210131110411470669751044046455764922766322739856726364790919911685888214817127098582756675260103681638401
+  },
+  "full_tail": {
+    "divisors": [
+      {
+        "factor": 2147481143,
+        "index": 12362132,
+        "x": 963112892,
+        "residue": 334325936
+      },
+      {
+        "factor": 2147481199,
+        "index": 8296211,
+        "x": 1829604317,
+        "residue": 471349904
+      }
+    ],
+    "modulus": 4611675379799530457,
+    "product": 3947610033244297838,
+    "terms": 134217728,
+    "width": 8192,
+    "rows": 8192
+  },
+  "seconds": {
+    "separate_direct": 0.8779049999999999,
+    "paired_joint": 0.038152916997205466
+  }
+}

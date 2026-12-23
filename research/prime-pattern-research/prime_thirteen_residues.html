@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The thirteen primes, pair by pair</title>
+<style>
+:root{--ink:#132e46;--muted:#476176;--teal:#007564;--violet:#584497;--ice:#f4f8fb;--gold:#ffce64;--line:#c7d7e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ice);color:var(--ink);font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:30px 30px 24px}
+header,nav,.choices,.legend,.actions,.counter,footer,.sample,.select{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.counter,.sample{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,3.5vw,42px);line-height:1.06;letter-spacing:-.045em}
+h2{font-size:25px;line-height:1.16;letter-spacing:-.03em}
+button,select{font:inherit;font-size:14px;font-weight:600;line-height:1.3;cursor:pointer;background:white;color:var(--ink);border:1px solid #a8bdcd;padding:9px 13px;border-radius:6px}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1971dd;outline-offset:3px;z-index:4}
+nav button[aria-pressed=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+nav{gap:0}
+nav button{border-radius:0}
+nav button:first-child{border-radius:7px 0 0 7px}
+nav button:last-child{border-radius:0 7px 7px 0}
+[hidden]{display:none!important}
+#intro{margin:12px 0 20px;color:var(--muted);max-width:79ch}
+.choices{gap:6px;margin-bottom:16px}
+.select{margin-left:auto;font-size:14px;color:var(--muted);gap:6px}
+select{padding-right:5px}
+.choices button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,630px) minmax(290px,1fr);align-items:start;gap:clamp(24px,4vw,54px)}
+#board{display:grid;grid-template-columns:105px repeat(13,minmax(0,1fr));gap:3px;align-items:stretch}
+#board.puzzle{grid-template-columns:62px repeat(13,minmax(0,1fr))}
+.axis,.corner{display:flex;justify-content:center;align-items:center;min-width:0;font-weight:640;font-size:14px;color:var(--muted);border-radius:4px;min-height:28px}
+.corner{font-size:12px;justify-content:flex-end;padding-right:7px}
+.axis.row{justify-content:space-between;padding:0 5px 0 3px}
+.axis.row span{font-size:13px;font-weight:500}
+.axis.hot{background:var(--ink);color:white}
+.axis.anchor{background:var(--gold);color:#302509}
+.puzzle .axis.row{justify-content:center}
+.cell,.blank,.self{display:grid;place-items:center;padding:0;min-width:0;border:0;aspect-ratio:1;width:100%;border-radius:14%}
+.cell{position:relative}
+.sq{background:#bbe6de;color:#005549}
+.ns{background:var(--violet);color:white}
+.self{background:transparent}
+.self:after{content:"";width:45%;border-top:2px solid #aec2d0;transform:rotate(-45deg)}
+.blank{background:#e2eaf2}
+.cell:before,.marker:not(.blank):before{content:"";display:block;width:32%;aspect-ratio:1;border:2px solid currentColor;border-radius:50%}
+.cell.ns:before,.marker.ns:before{background:currentColor;width:24%;border-radius:1px;border:0}
+.cell.cross{box-shadow:inset 0 0 0 2px #1d3a59}
+.cell[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:0;z-index:1;box-shadow:inset 0 0 0 3px var(--gold)}
+.cell:hover{outline:2px solid var(--ink);outline-offset:0}
+.cell:focus-visible{outline:3px solid #1971dd;outline-offset:1px}
+.changed:after{content:"";position:absolute;right:-1px;top:-1px;width:32%;aspect-ratio:1;background:var(--gold);border:1px solid #4b3703;border-radius:50%}
+.legend{gap:10px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.marker,.dot{width:21px;height:21px;display:grid;place-items:center;border-radius:4px}
+.dot{width:13px;height:13px;background:var(--gold);border:1px solid #573f01;border-radius:50%}
+aside{padding-top:28px}
+aside p{margin-top:10px}
+#origin{margin:0 0 15px;color:var(--muted);font-size:15px}
+.counter{gap:18px;justify-content:flex-start;padding:0 0 18px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
+.counter strong{font-size:29px;letter-spacing:-.03em;margin-right:4px;line-height:1}
+#yes{color:var(--teal)}
+#no{color:var(--violet)}
+#fact{margin:15px 0 22px}
+#pair{font-size:15px;color:var(--muted);margin:0 0 6px}
+#math{font-size:18px;letter-spacing:-.01em;font-weight:640;margin:12px 0 0}
+#math sup{font-size:12px;vertical-align:super}
+#reason{font-size:15px;color:var(--muted)}
+#swap{margin:15px 0 0}
+.actions{margin-bottom:14px}
+#puzzleInfo p{font-size:15px;color:var(--muted)}
+table{width:100%;border-spacing:0;border-collapse:collapse;margin-top:10px;text-align:center;font-size:15px}
+th,td{padding:3px 6px;border-bottom:1px solid #d7e2eb}
+td{font-variant-numeric:tabular-nums;letter-spacing:.1em;font-weight:540}
+thead th{background:#e3ecf3}
+tr.focus{background:#ffedc3}
+.collision{background:#f9d3dd;color:#781335}
+tr.focus.collision,.axis.hot.collision{background:#f9d3dd;color:#781335;box-shadow:inset 0 0 0 2px #781335}
+#windows{margin-bottom:14px}
+.strip{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;font-size:14px;text-align:center;margin:10px 0}
+.strip span{padding:4px 0;background:#e1ebf2;color:var(--muted);border-radius:3px}
+.strip .active{color:white;background:var(--ink)}
+.strip .anchor{color:var(--ink);background:var(--gold)}
+.strip .collision{color:#781335;background:#f9d3dd}
+#windows .actions{margin:0}
+#windows button[aria-pressed=true]{color:white;background:var(--teal)}
+#windows label{font-size:14px}
+#order{font-weight:650;font-size:17px;color:var(--ink);line-height:1.6;word-spacing:4px}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:14px}
+footer p{max-width:64ch}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:976px){
+  main{padding:24px 20px}
+  #board,#board.puzzle{grid-template-columns:28px repeat(13,minmax(0,1fr))}
+  .row span,.corner span{display:none}
+  .axis.row{justify-content:center}
+  .select{margin-left:0}
+}
+@media(max-width:780px){
+  main{max-width:635px;padding:20px 16px}
+  .layout{display:block}
+  header{gap:15px}
+  aside{padding-top:18px}
+  #board,#board.puzzle{grid-template-columns:24px repeat(13,minmax(0,1fr));gap:2px}
+  .counter{padding-bottom:10px}
+  #origin{margin-bottom:8px}
+  #fact{margin:10px 0 17px}
+  #intro{font-size:15px;margin:12px 0}
+  .choices{margin-bottom:8px}
+  .axis{font-size:12px;min-height:0}
+  .axis:not(.row){height:24px}
+  .legend{font-size:13px;gap:8px 13px}
+  .cell[aria-pressed=true]{outline-width:2px;box-shadow:inset 0 0 0 2px var(--gold)}
+  .cell.cross{box-shadow:inset 0 0 0 1px var(--ink)}
+  button,select{padding:8px 9px;font-size:13px}
+  nav{flex-wrap:nowrap}
+  nav button{padding:8px 7px;font-size:clamp(11px,3.3vw,13px)}
+  .strip{gap:2px;font-size:12px}
+}
+@media(max-width:385px){main{padding:16px 10px}.cell:before{border-width:1.5px}.axis{font-size:11px}h1{font-size:clamp(23px,7vw,27px)}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>The 13 primes, pair by pair</h1>
+    <nav aria-label="View">
+      <button id="explore" aria-pressed="true">Explore pairs</button>
+      <button id="recover" aria-pressed="false">Shuffle &amp; recover</button>
+      <button id="slide" aria-pressed="false">Slide through 16</button>
+    </nav>
+  </header>
+  <p id="intro"></p>
+  <div id="choices" class="choices">
+    <button data-code="19">Original 13</button>
+    <button data-code="51">Closest match</button>
+    <button data-code="0">All squares</button>
+    <button data-code="511">All nonsquares</button>
+    <label class="select">Pattern code <select id="example"></select> (0–511)</label>
+  </div>
+  <div id="controls" class="actions" hidden>
+    <button class="primary" id="solve">Recover order</button>
+    <button id="shuffle">Shuffle again</button>
+    <button id="reverse" hidden>Reverse order</button>
+    <button id="reveal" hidden>Show inferred cells</button>
+  </div>
+  <div id="windows" hidden>
+    <div class="actions">
+      <button data-start="0">1–13</button>
+      <button data-start="1">2–14</button>
+      <button data-start="2">3–15</button>
+      <button data-start="3">4–16</button>
+      <label>Anchors
+        <select id="side"><option value="start">First three</option><option value="end">Last three</option></select>
+      </label>
+    </div>
+    <div class="strip" id="strip" aria-label="Selected window in the 16-prime progression"></div>
+  </div>
+  <div class="layout">
+    <div>
+      <div id="board" aria-label="Pairwise square tests"></div>
+      <div class="legend">
+        <span><i class="marker sq"></i>Square (0)</span>
+        <span><i class="marker ns"></i>Nonsquare (1)</span>
+        <span id="changed" hidden><i class="dot"></i>Differs from original</span>
+        <span id="hidden" hidden><i class="marker blank"></i>Hidden</span>
+      </div>
+    </div>
+    <aside id="details">
+      <p id="origin"></p>
+      <div class="counter"><div><strong id="yes"></strong>squares</div><div><strong id="no"></strong>nonsquares</div></div>
+      <p id="fact"></p>
+      <div aria-live="polite">
+        <p id="pair"></p>
+        <h2 id="verdict"></h2>
+        <p id="math"></p>
+        <p id="reason"></p>
+      </div>
+      <button id="swap">Swap row and column</button>
+    </aside>
+    <aside id="puzzleInfo" hidden>
+      <h2 id="status" aria-live="polite"></h2>
+      <p id="order"></p>
+      <p id="guide"></p>
+      <table aria-label="Answers for each letter against the three anchors">
+        <thead id="key"></thead><tbody id="labels"></tbody>
+      </table>
+    </aside>
+  </div>
+  <footer>
+    <p>These comparisons describe relationships among known primes. Composite numbers can reproduce the pattern.</p>
+    <div><a href="prime_thirteen_clues.html">Find the line in 18 clues</a> &nbsp; <a href="prime_thirteen_copies.html">Spot the composite</a> &nbsp; <a href="prime_thirteen_missing.html">Hide entire primes</a> &nbsp; <a href="prime_thirteen_distance.html">Compare the two nearest orders</a> &nbsp; <a href="prime_thirteen_residues.md">Proof and counts</a> &nbsp; <a href="prime_thirteen_residues.csv" download>512 examples (CSV)</a></div>
+  </footer>
+</main>
+<script>
+'use strict';
+// Index = nine direct answers read least significant bit first, as in the CSV.
+const examples = [
+  [518319481, 539098560],
+  [75158333, 27717690],
+  [339750011, 2102100],
+  [1839434503, 511020510],
+  [57689, 11771760],
+  [2917569877, 289459170],
+  [45254299, 6546540],
+  [2069687, 25255230],
+  [622855297, 38798760],
+  [79056941, 14984970],
+  [4484950907, 148047900],
+  [39531199, 31501470],
+  [2713313, 8168160],
+  [82344349, 18468450],
+  [1924646083, 403302900],
+  [104685359, 12762750],
+  [2485384081, 42882840],
+  [300663413, 16306290],
+  [37263419, 21441420],
+  [14933623, 30030],
+  [229028441, 1801800],
+  [206991157, 27357330],
+  [408495931, 96996900],
+  [65397743, 750750],
+  [3953923417, 283843560],
+  [96461, 930930],
+  [5534363, 26606580],
+  [159495439, 3153150],
+  [346712393, 3243240],
+  [4157087629, 252702450],
+  [4593080923, 133753620],
+  [59977391, 24294270],
+  [15102889, 7927920],
+  [13990637, 4174170],
+  [714971, 28528500],
+  [2497935343, 98528430],
+  [149701241, 28468440],
+  [15371053, 3573570],
+  [31385539, 420420],
+  [1112958767, 74023950],
+  [4637548057, 34714680],
+  [19689101, 2852850],
+  [381161507, 6066060],
+  [262088191, 2072070],
+  [157325057, 28588560],
+  [1508077261, 514083570],
+  [119047003, 9909900],
+  [110282279, 576365790],
+  [29578009, 29669640],
+  [3647654957, 175104930],
+  [119597531, 4144140],
+  [6847783, 22372350],
+  [3850926449, 102102000],
+  [73515733, 144474330],
+  [356387299, 10630620],
+  [1525444367, 319068750],
+  [42688777, 840840],
+  [1053258581, 23993970],
+  [28289507, 27927900],
+  [10552519, 28618590],
+  [3034505297, 161321160],
+  [260330821, 1171170],
+  [274696867, 94954860],
+  [1374308759, 247597350],
+  [55726919, 24744720],
+  [18195643, 5615610],
+  [51157789, 2342340],
+  [7722535817, 22972950],
+  [16817239, 19819800],
+  [102956723, 34204170],
+  [63861989, 11591580],
+  [55093513, 31141110],
+  [31065383, 32672640],
+  [77129011, 4174170],
+  [221059213, 587086500],
+  [150021401, 4834830],
+  [167998423, 616696080],
+  [1390637411, 342552210],
+  [8722877, 1021020],
+  [30186001, 10720710],
+  [64077119, 18618600],
+  [11797483, 3573570],
+  [24111541, 34774740],
+  [2629156433, 129159030],
+  [2972728831, 46966920],
+  [35496443, 7657650],
+  [2819566781, 72492420],
+  [2035926433, 321110790],
+  [73154663, 3963960],
+  [48872179, 22432410],
+  [47843437, 35735700],
+  [5475221201, 155705550],
+  [1370771767, 175615440],
+  [2947232531, 95465370],
+  [52656173, 33213180],
+  [174156649, 10960950],
+  [11000111, 24384360],
+  [179633827, 27357330],
+  [18656149, 3183180],
+  [25222433, 14804790],
+  [144266191, 2282280],
+  [37772723, 4294290],
+  [5075309, 40540500],
+  [131731417, 10240230],
+  [99784103, 4084080],
+  [65881411, 14744730],
+  [22938637, 26246220],
+  [73038089, 155705550],
+  [1513846207, 81681600],
+  [3828334619, 205735530],
+  [503213, 4504500],
+  [75273049, 27057030],
+  [296151839, 11771760],
+  [39132763, 40930890],
+  [32310781, 24204180],
+  [1995977, 27657630],
+  [906680791, 310390080],
+  [3001375187, 260870610],
+  [966424709, 50029980],
+  [178763113, 4354350],
+  [308365583, 18378360],
+  [665775571, 113843730],
+  [7015430677, 96996900],
+  [25839521, 32462430],
+  [222209887, 19459440],
+  [93478139, 26276250],
+  [569819813, 368588220],
+  [20132401, 8798790],
+  [94390129, 30240210],
+  [17746277, 6726720],
+  [5880653099, 35225190],
+  [4765108903, 290990700],
+  [5170557569, 242492250],
+  [13613893, 5045040],
+  [513751411, 270270],
+  [4943, 60060],
+  [4952993497, 113843730],
+  [433487381, 85765680],
+  [132781403, 8918910],
+  [151732639, 525825300],
+  [97859393, 2612610],
+  [4504400269, 161321160],
+  [307522123, 14804790],
+  [16446791, 23483460],
+  [26439769, 22432410],
+  [1638798053, 285885600],
+  [467998379, 2072070],
+  [93281527, 31771740],
+  [125128961, 24474450],
+  [13612957, 6846840],
+  [172668451, 20930910],
+  [2166645407, 311411100],
+  [186865297, 10420410],
+  [40230341, 12372360],
+  [13639427, 15405390],
+  [6252252439, 56156100],
+  [2993650313, 128138010],
+  [59217421, 3843840],
+  [349498003, 12762750],
+  [42394511, 21681660],
+  [26774329, 28078050],
+  [397698293, 441080640],
+  [95830619, 1471470],
+  [1925197303, 64324260],
+  [30991769, 29999970],
+  [23706037, 6366360],
+  [47627011, 7717710],
+  [1913922287, 199098900],
+  [10780897, 2852850],
+  [184819781, 21621600],
+  [3929428523, 82192110],
+  [2768431, 21561540],
+  [33478433, 4294290],
+  [7538221, 8168160],
+  [5672789323, 129159030],
+  [49346039, 2462460],
+  [492517849, 210210],
+  [197454317, 11411400],
+  [230505059, 22252230],
+  [909761023, 76576500],
+  [67201889, 26276250],
+  [498157837, 2762760],
+  [12832411, 14564550],
+  [67571327, 17717700],
+  [53610553, 21711690],
+  [292180949, 14654640],
+  [22278323, 25735710],
+  [140733199, 540540],
+  [14489177, 7777770],
+  [5141357461, 57177120],
+  [250664803, 515104590],
+  [1314803159, 47987940],
+  [101923799, 22672650],
+  [18603523, 32672640],
+  [12501589, 3273270],
+  [140558417, 9909900],
+  [3518049079, 87297210],
+  [87551627, 13093080],
+  [261468461, 12522510],
+  [82567777, 35375340],
+  [238304447, 21111090],
+  [397210531, 179699520],
+  [335600533, 510510],
+  [5042884241, 125585460],
+  [31898863, 21711690],
+  [3979462811, 261381120],
+  [2280917, 870870],
+  [27564841, 34294260],
+  [10444991, 13543530],
+  [238731307, 16576560],
+  [129387109, 27057030],
+  [1268150417, 21441420],
+  [2734891111, 105675570],
+  [3097393883, 224624400],
+  [117815669, 24174150],
+  [149258953, 27207180],
+  [88049903, 11981970],
+  [59022571, 6486480],
+  [265830493, 1591590],
+  [47283881, 2462460],
+  [2443362847, 244534290],
+  [449817899, 2642640],
+  [55504277, 18768750],
+  [70742569, 30090060],
+  [34064999, 21951930],
+  [1144085707, 83723640],
+  [173009509, 13843830],
+  [7548948137, 11231220],
+  [17727559, 12102090],
+  [234803, 34234200],
+  [68861381, 6516510],
+  [600904153, 523783260],
+  [11641727, 13543530],
+  [4861682011, 40840800],
+  [20594653, 34144110],
+  [119180561, 27447420],
+  [886811047, 236366130],
+  [4880686619, 212372160],
+  [269228093, 15405390],
+  [4053488521, 25525500],
+  [588235631, 618227610],
+  [15247627, 8768760],
+  [84694741, 11201190],
+  [1583100737, 192972780],
+  [224585551, 5855850],
+  [68496203, 15975960],
+  [97733789, 32702670],
+  [224066833, 6906900],
+  [62750447, 23033010],
+  [4252572859, 314474160],
+  [117375733, 31141110],
+  [23418641, 13753740],
+  [249451063, 15585570],
+  [96228611, 4564560],
+  [2727677237, 143453310],
+  [131032441, 30810780],
+  [931243681, 450269820],
+  [410998733, 6276270],
+  [25186619, 42042000],
+  [906201223, 254744490],
+  [156404609, 25405380],
+  [12471973, 2072070],
+  [209357011, 24744720],
+  [188513207, 20630610],
+  [1455992113, 68408340],
+  [33652709, 11681670],
+  [36230603, 22822800],
+  [357891031, 320089770],
+  [6565206113, 96996900],
+  [683144629, 539609070],
+  [207757987, 20420400],
+  [15824351, 6576570],
+  [2276409169, 252191940],
+  [94183517, 27777750],
+  [3013561931, 206246040],
+  [5189878543, 230240010],
+  [766827689, 444143700],
+  [6743437, 2792790],
+  [229885531, 6126120],
+  [431465543, 8138130],
+  [12107737, 35735700],
+  [2382221, 2912910],
+  [79489187, 11051040],
+  [82396999, 9699690],
+  [19442993, 33213180],
+  [264160261, 2072070],
+  [168458803, 15975960],
+  [28431791, 7657650],
+  [56802841, 19399380],
+  [148569293, 8078070],
+  [5275451, 120120],
+  [2036623, 1531530],
+  [2170711769, 431891460],
+  [118091917, 34864830],
+  [3295901731, 4084080],
+  [4499141567, 52582530],
+  [105286777, 28888860],
+  [123209861, 16366350],
+  [1698500963, 187867680],
+  [26832031, 39369330],
+  [5007713, 4504500],
+  [288263869, 1231230],
+  [2077825363, 240960720],
+  [4257378311, 199609410],
+  [8106601, 24204180],
+  [168892133, 8558550],
+  [766860851, 95975880],
+  [54132487, 1291290],
+  [189932921, 15435420],
+  [150840853, 3993990],
+  [24003379, 38318280],
+  [156195287, 25675650],
+  [4692817, 9669660],
+  [60223109, 22252230],
+  [1955768483, 155195040],
+  [81797239, 26756730],
+  [1159905017, 454353900],
+  [11250661, 1951950],
+  [248858443, 23543520],
+  [278783711, 6936930],
+  [2952790319, 176636460],
+  [17108323, 26816790],
+  [284722309, 9129120],
+  [181870937, 25675650],
+  [1348988119, 407386980],
+  [154528427, 26936910],
+  [1707693509, 87807720],
+  [1749457, 19909890],
+  [67611143, 1261260],
+  [15774859, 3273270],
+  [118718317, 1321320],
+  [105843041, 9459450],
+  [1521343183, 403302900],
+  [18430619, 651921270],
+  [128274413, 18138120],
+  [108553969, 26756730],
+  [100256591, 15795780],
+  [267422083, 1591590],
+  [99135349, 1321320],
+  [430892513, 299669370],
+  [923097991, 39819780],
+  [187007243, 26696670],
+  [176922989, 28588560],
+  [163753, 39129090],
+  [269537927, 10150140],
+  [115395811, 9399390],
+  [5132717533, 185825640],
+  [99433769, 15705690],
+  [104785423, 28888860],
+  [3735942731, 255765510],
+  [22236413, 20660640],
+  [5025049, 5495490],
+  [1295242199, 123543420],
+  [1475522707, 59729670],
+  [8988781, 13333320],
+  [83230097, 587597010],
+  [31805959, 420420],
+  [442652603, 2552550],
+  [70589, 8408400],
+  [34714993, 9219210],
+  [1706678447, 19399380],
+  [200351971, 13723710],
+  [1091614717, 343062720],
+  [6211890569, 103633530],
+  [2578265023, 135795660],
+  [373202099, 7837830],
+  [504450293, 422702280],
+  [53297929, 9699690],
+  [66559271, 31411380],
+  [56164723, 36186150],
+  [23269021, 16336320],
+  [18650633, 30600570],
+  [143501719, 32011980],
+  [5069923283, 261891630],
+  [235611221, 13693680],
+  [9879577, 26516490],
+  [818893727, 625885260],
+  [8999899, 13843830],
+  [50355973, 4564560],
+  [320292281, 11021010],
+  [78577207, 23483460],
+  [175351811, 3873870],
+  [228176093, 2522520],
+  [78522889, 3453450],
+  [27396961, 14564550],
+  [23505173, 660599940],
+  [50926259, 4774770],
+  [17520343, 36036000],
+  [357900449, 261891630],
+  [209317477, 10630620],
+  [359912131, 171020850],
+  [19380887, 5045040],
+  [13348273, 63813750],
+  [5168469701, 125585460],
+  [12982427, 12702690],
+  [50956999, 15135120],
+  [411833, 10240230],
+  [61859101, 34294260],
+  [160767547, 22072050],
+  [5261355191, 18378360],
+  [55344721, 7717710],
+  [341924717, 2222220],
+  [5102096819, 3573570],
+  [65502727, 4564560],
+  [161017169, 7357350],
+  [122051773, 27207180],
+  [81076291, 16546530],
+  [415916807, 480480],
+  [150452977, 11681670],
+  [378304781, 5105100],
+  [20661803, 41171130],
+  [30253711, 175615440],
+  [19330457, 10720710],
+  [47552821, 33093060],
+  [38906683, 6936930],
+  [1350907991, 441080640],
+  [2910419569, 114864750],
+  [6002591213, 162342180],
+  [272522771, 2492490],
+  [6874207, 9129120],
+  [60913409, 16126110],
+  [499635757, 1141140],
+  [62997619, 9699690],
+  [976177463, 328768440],
+  [5230513, 3513510],
+  [2558715701, 348167820],
+  [3735514667, 77087010],
+  [27344479, 24744720],
+  [53796233, 27297270],
+  [2105878141, 323663340],
+  [139751947, 9939930],
+  [1769978711, 377777400],
+  [252719521, 15645630],
+  [115151117, 8468460],
+  [91271651, 8018010],
+  [2442294487, 345104760],
+  [1126711409, 247597350],
+  [5937493, 26246220],
+  [1670453899, 83213130],
+  [73742063, 15975960],
+  [1014697, 37507470],
+  [716314229, 58198140],
+  [402229283, 8618610],
+  [46684039, 1081080],
+  [16685633, 11801790],
+  [2158501, 21801780],
+  [115586227, 7657650],
+  [13813439, 8768760],
+  [65031119, 32702670],
+  [4474118203, 290990700],
+  [2763910909, 54624570],
+  [812315033, 87807720],
+  [2905412551, 223092870],
+  [302063987, 5705700],
+  [564123389, 418107690],
+  [142990993, 31711680],
+  [3540411503, 216966750],
+  [210900211, 19519500],
+  [241509493, 24234210],
+  [376256201, 412492080],
+  [86234623, 31141110],
+  [61265051, 28408380],
+  [19746413, 13063050],
+  [219036289, 24864840],
+  [8310551, 25014990],
+  [61509787, 31771740],
+  [72697309, 9699690],
+  [1460993, 15735720],
+  [85396879, 28258230],
+  [1350859907, 131711580],
+  [1744474829, 397687290],
+  [92942137, 2522520],
+  [5096983847, 223092870],
+  [426289891, 382882500],
+  [339270133, 3933930],
+  [1974194009, 383903520],
+  [47994823, 37267230],
+  [43950371, 35495460],
+  [828148733, 420149730],
+  [109493689, 18258240],
+  [3641951, 1831830],
+  [3049288747, 211351140],
+  [45829669, 39369330],
+  [955778297, 287927640],
+  [34860439, 2792790],
+  [109817003, 10510500],
+  [596518589, 434444010],
+  [4534354753, 273633360],
+  [2481630023, 312942630],
+  [20985379, 14954940],
+  [111465397, 34204170],
+  [2115766889, 230750520],
+  [4041264583, 317026710],
+  [46883579, 2462460],
+  [56227133, 28678650],
+  [3890663929, 126606480],
+  [766439, 510510],
+  [23143963, 19759740],
+  [20357629, 9699690],
+  [207454097, 960960],
+  [930354679, 417086670],
+  [1205861747, 3063060],
+  [1717920221, 207777570],
+  [4990393, 25345320],
+  [106139807, 17807790],
+  [141273739, 540540],
+  [3974053, 570570],
+  [3216726041, 326726400],
+  [144114007, 7117110],
+  [1777647731, 39819780],
+  [25685117, 12702690],
+  [179655169, 16816800]
+];
+const get = id => document.getElementById(id);
+const all = Array.from({length:13}, (_,i) => i);
+const fmt = x => x.toLocaleString('en-US');
+const nameOf = i => sliding ? String(offset+i+1) : String.fromCharCode(65+i);
+const tables = new Map();
+let code = 19, puzzle = false, sliding = false, offset = 0, selected = [0,11];
+const longRun = Array.from({length:16}, (_,i) => 294721663 + 681530850*i);
+let collisions = [];
+let anchors, displayed, observations, solutions, solved, flipped, reveal;
+
+function power(value, exponent, modulus) {
+  let result = 1n;
+  for (; exponent; exponent >>= 1n) {
+    if (exponent & 1n) result = result * value % modulus;
+    value = value * value % modulus;
+  }
+  return result;
+}
+
+function primeList(k) {
+  const [a,d] = examples[k];
+  return all.map(i => BigInt(a+i*d));
+}
+
+function getTable(k) {
+  if (tables.has(k)) return tables.get(k);
+  const primes = primeList(k);
+  const table = primes.map((p,i) => primes.map((q,j) => {
+    if (i === j) return null;
+    return power(q, p/2n, p) === 1n ? 0 : 1;
+  }));
+  tables.set(k,table);
+  return table;
+}
+
+// Tonelli–Shanks gives a checkable example when the answer is a square.
+function root(n,p) {
+  let odd = p-1n, s = 0;
+  while (odd%2n === 0n) { odd /= 2n; ++s; }
+  let z = 2n;
+  while (power(z,p/2n,p) === 1n) ++z;
+  let factor = power(z,odd,p);
+  let residue = power(n,odd,p);
+  let x = power(n,(odd+1n)/2n,p);
+  while (residue !== 1n) {
+    let i = 0, value = residue;
+    while (value !== 1n) { value = value*value%p; ++i; }
+    const step = power(factor,1n << BigInt(s-i-1),p);
+    x = x*step%p;
+    factor = step*step%p;
+    residue = residue*factor%p;
+    s = i;
+  }
+  if (x*x%p !== n%p) throw Error('Incorrect square witness');
+  return x < p-x ? x : p-x;
+}
+
+function explore(k) {
+  code = k;
+  puzzle = sliding = false;
+  displayed = all;
+  if (k === 51 || k === 19) selected = [0,11];
+  const table = getTable(k);
+  const ones = table.flat().filter(x => x === 1).length;
+  get('example').value = k;
+  document.querySelectorAll('[data-code]').forEach(btn => {
+    btn.setAttribute('aria-pressed',Number(btn.dataset.code) === k);
+  });
+  get('intro').textContent = 'Can a perfect square leave the same remainder as the column prime when divided by the row prime? Select a cell to check the numbers.';
+  get('yes').textContent = 156-ones;
+  get('no').textContent = ones;
+  get('origin').textContent = 'Start at '+fmt(examples[k][0])+' and add '+fmt(examples[k][1])+' twelve times.';
+  const different = all.reduce((count,i) => count + all.filter(j => table[i][j] !== getTable(19)[i][j]).length,0);
+  get('fact').textContent = ({
+    19:'Only this line gives this exact pattern among the 596 lines of thirteen primes in the original grid.',
+    51:'Three other lines match 152 of 156 cells. Only pairs 1 and 12, and 2 and 13, change in both directions.',
+    0:'Every prime in this line is a square modulo each of the other twelve. Any order gives the same picture.',
+    511:'Every prime in this line is a nonsquare modulo each of the other twelve. Any order gives the same picture.'
+  })[k] || (156-different)+' of 156 answers match the original. This is one verified line for this pattern.';
+  paint();
+}
+
+function pairInfo(i,j) {
+  const primes = primeList(code);
+  const p = primes[i], q = primes[j], non = getTable(code)[i][j];
+  get('pair').textContent = 'Row '+(i+1)+' · Column '+(j+1);
+  get('verdict').textContent = non ? 'Nonsquare' : 'Square';
+  get('verdict').style.color = non ? 'var(--violet)' : 'var(--teal)';
+  if (non) {
+    get('math').innerHTML = fmt(q)+'<sup>'+fmt(p/2n)+'</sup> ≡ −1';
+    get('reason').textContent = 'The exponent is half of '+fmt(p-1n)+'. The result modulo '+fmt(p)+' is −1. A square would give 1 by Euler’s criterion.';
+  } else {
+    const x = root(q,p);
+    get('math').textContent = fmt(x)+'² ≡ '+fmt(q);
+    get('reason').textContent = 'Divide either side by '+fmt(p)+' and the remainder is '+fmt(q%p)+'.';
+  }
+}
+
+function paired(table,i,j) {
+  return 2*table[i][j]+table[j][i];
+}
+
+function label(table,refs,j) {
+  return 16*paired(table,refs[0],j) + 4*paired(table,refs[1],j) + paired(table,refs[2],j);
+}
+
+function shuffle() {
+  puzzle = true;
+  sliding = false;
+  collisions = [];
+  displayed = all;
+  solved = flipped = reveal = false;
+  const permutation = all.slice();
+  for (let i = 12; i > 0; --i) {
+    const j = Math.floor(Math.random()*(i+1));
+    [permutation[i],permutation[j]] = [permutation[j],permutation[i]];
+  }
+  anchors = all.filter(i => permutation[i] < 3);
+  observations = permutation.map(i => permutation.map(j =>
+    (i < 3) !== (j < 3) ? getTable(19)[i][j] : null));
+  selected = [anchors[0],all.find(j => !anchors.includes(j))];
+  paint();
+}
+
+function slide(start) {
+  puzzle = sliding = true;
+  solved = flipped = reveal = false;
+  displayed = all;
+  offset = start;
+  anchors = get('side').value === 'start' ? [0,1,2] : [10,11,12];
+  const terms = longRun.slice(start,start+13).map(BigInt);
+  observations = terms.map((p,i) => terms.map((q,j) => {
+    if (anchors.includes(i) === anchors.includes(j)) return null;
+    return power(q,p/2n,p) === 1n ? 0 : 1;
+  }));
+  const others = all.filter(i => !anchors.includes(i));
+  const labels = others.map(j => label(observations,anchors,j));
+  collisions = others.filter((j,i) => labels.indexOf(labels[i]) !== labels.lastIndexOf(labels[i]));
+  selected = [anchors[0],collisions[0] ?? others[0]];
+  document.querySelectorAll('[data-start]').forEach(button =>
+    button.setAttribute('aria-pressed',Number(button.dataset.start) === start));
+  get('strip').replaceChildren();
+  longRun.forEach((n,i) => {
+    const item = document.createElement('span');
+    item.textContent = i+1;
+    item.title = fmt(n);
+    item.setAttribute('aria-label','Prime '+(i+1)+', '+fmt(n));
+    if (all.includes(i-offset)) item.className = 'active';
+    if (anchors.includes(i-offset)) item.className = 'anchor';
+    if (collisions.includes(i-offset)) item.className = 'collision';
+    get('strip').append(item);
+  });
+  paint();
+}
+
+// Inputs contain no hidden answers or prime values. Try every placement
+// of the three named anchors, then identify the rest by their six bits.
+function recover(table,refs) {
+  const names = new Int8Array(64).fill(-1);
+  for (const j of all) {
+    if (!refs.includes(j)) names[label(table,refs,j)] = j;
+  }
+  const found = [];
+  const order = new Int8Array(13);
+  for (let k = 0; k < examples.length; ++k) {
+    const candidate = getTable(k);
+    for (let a = 0; a < 13; ++a) {
+      for (let b = 0; b < 13; ++b) {
+        if (a === b) continue;
+        for (let c = 0; c < 13; ++c) {
+          if (b === c || a === c) continue;
+          order[a] = refs[0]; order[b] = refs[1]; order[c] = refs[2];
+          let used = 0;
+          for (let j = 0; j < 13; ++j) {
+            if (j === a || j === b || j === c) continue;
+            const bits = 16*paired(candidate,a,j)+4*paired(candidate,b,j)+paired(candidate,c,j);
+            const name = names[bits];
+            if (name < 0 || (used & (1 << name))) break;
+            order[j] = name;
+            used |= 1 << name;
+          }
+          if ((used | (1 << refs[0]) | (1 << refs[1]) | (1 << refs[2])) === 8191) {
+            found.push({code:k, order:Array.from(order)});
+          }
+        }
+      }
+    }
+  }
+  if (found.length !== 2 || !found[0].order.every((n,i) => n === found[1].order[12-i])) {
+    throw Error('Ambiguous order');
+  }
+  return found;
+}
+
+function puzzleInfo() {
+  get('intro').textContent = solved ?
+    (reveal ? 'The recovered order determines the other 96 answers. Compare the full pattern with the 60 visible clues.' :
+      'The three gold letters sit at one end. Reverse the order to move them to the opposite end or show all 156 answers.') :
+    'The original 13 primes have new names. Only the 60 answers between the three gold letters and the other ten are visible. Can you put them in order?';
+  get('solve').hidden = solved;
+  get('reverse').hidden = get('reveal').hidden = !solved;
+  get('reveal').textContent = reveal ? 'Hide inferred cells' : 'Show inferred cells';
+  get('status').textContent = solved ? 'Two orders fit' : 'Ten different labels';
+  get('order').textContent = solved ? displayed.map(nameOf).join(' ') : '';
+  get('guide').textContent = solved ?
+    'All 512 patterns were checked. The second order reads backwards. Each of the ten labels fixes one letter’s position.' :
+    'Each pair of digits gives the gold letter’s row answer first, then the reverse. Read across to get six digits per letter.';
+  if (sliding) {
+    get('intro').textContent = 'Sixteen primes start at 294,721,663 and increase by 681,530,850. Move the 13-prime window and look for matching labels. Gold marks the three anchors.';
+    get('status').textContent = collisions.length ? 'Two labels match' : 'Ten distinct labels';
+    get('order').textContent = 'Prime '+(offset+1)+' is '+fmt(longRun[offset])+'.';
+    get('guide').textContent = collisions.length ?
+      'Primes '+collisions.map(nameOf).join(' and ')+' give identical answers. Swapping '+collisions.map(i => fmt(longRun[offset+i])).join(' and ')+' preserves all 60 clues.' :
+      'Either end recovers the order up to reversal. Each pair shows the gold row’s answer first, then the reverse.';
+  }
+  get('key').innerHTML = '<tr><th>'+(sliding ? 'Prime' : 'Letter')+'</th>'+anchors.map(i => '<th>'+nameOf(i)+'</th>').join('')+'</tr>';
+  get('labels').replaceChildren();
+  for (const j of displayed) {
+    if (anchors.includes(j)) continue;
+    const tr = document.createElement('tr');
+    tr.dataset.name = j;
+    if (collisions.includes(j)) tr.className = 'collision';
+    tr.innerHTML = '<th>'+nameOf(j)+'</th>'+anchors.map(i =>
+      '<td>'+observations[i][j]+observations[j][i]+'</td>').join('');
+    get('labels').append(tr);
+  }
+}
+
+function select(i,j) {
+  selected = [i,j];
+  for (const element of get('board').children) {
+    const r = Number(element.dataset.row), c = Number(element.dataset.col);
+    if (element.classList.contains('axis')) element.classList.toggle('hot',r === i || c === j);
+    if (element.tagName !== 'BUTTON') continue;
+    element.classList.toggle('cross',r === i || c === j);
+    element.setAttribute('aria-pressed',r === i && c === j);
+    element.tabIndex = r === i && c === j ? 0 : -1;
+  }
+  if (puzzle) {
+    for (const row of get('labels').children) row.classList.toggle('focus',selected.includes(Number(row.dataset.name)));
+  } else pairInfo(i,j);
+}
+
+function move(event,r,c) {
+  const delta = {ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[event.key];
+  if (!delta) return;
+  event.preventDefault();
+  for (let n = 0; n < 13; ++n) {
+    r = (r+delta[0]+13)%13;
+    c = (c+delta[1]+13)%13;
+    const target = get('board').querySelector('button[data-row="'+displayed[r]+'"][data-col="'+displayed[c]+'"]');
+    if (target) { target.click(); target.focus(); break; }
+  }
+}
+
+function paint() {
+  get('explore').setAttribute('aria-pressed',!puzzle);
+  get('recover').setAttribute('aria-pressed',puzzle && !sliding);
+  get('slide').setAttribute('aria-pressed',sliding);
+  get('choices').hidden = get('details').hidden = puzzle;
+  get('controls').hidden = !puzzle || sliding;
+  get('windows').hidden = !sliding;
+  get('puzzleInfo').hidden = !puzzle;
+  get('hidden').hidden = !puzzle || reveal;
+  get('changed').hidden = puzzle || code !== 51;
+  if (puzzle) puzzleInfo();
+  const board = get('board');
+  board.classList.toggle('puzzle',puzzle);
+  board.replaceChildren();
+  const source = !puzzle ? getTable(code) : reveal ? getTable(solutions[Number(flipped)].code) : observations;
+  const names = puzzle ? nameOf : i => String(i+1);
+  function axis(i,row) {
+    const el = document.createElement('div');
+    el.className = 'axis' + (row ? ' row' : '');
+    if (puzzle && anchors.includes(i)) el.classList.add('anchor');
+    if (sliding && collisions.includes(i)) el.classList.add('collision');
+    el.dataset[row ? 'row' : 'col'] = i;
+    el.textContent = names(i);
+    if (!puzzle && row) {
+      const value = document.createElement('span');
+      value.textContent = fmt(primeList(code)[i]);
+      el.append(value);
+    }
+    board.append(el);
+  }
+  board.innerHTML = '<div class="corner"><span>'+(puzzle ? '' : 'Row prime')+'</span></div>';
+  for (const j of displayed) axis(j,false);
+  for (const [r,i] of displayed.entries()) {
+    axis(i,true);
+    for (const [c,j] of displayed.entries()) {
+      const value = puzzle && reveal ? source[r][c] : source[i][j];
+      const el = document.createElement(value === null ? 'div' : 'button');
+      if (value === null) {
+        el.className = i === j ? 'self' : 'blank';
+      } else {
+        el.className = 'cell '+(value ? 'ns' : 'sq');
+        const changed = !puzzle && code === 51 && value !== getTable(19)[i][j];
+        if (changed) el.classList.add('changed');
+        el.dataset.row = i; el.dataset.col = j;
+        el.setAttribute('aria-label','Row '+names(i)+', column '+names(j)+', '+(value ? 'nonsquare' : 'square')+(changed ? ', differs from original' : ''));
+        el.onclick = () => select(i,j);
+        el.onkeydown = event => move(event,r,c);
+      }
+      board.append(el);
+    }
+  }
+  if (puzzle && !reveal && observations[selected[0]][selected[1]] === null) {
+    selected = [anchors[0],all.find(j => !anchors.includes(j))];
+  }
+  select(...selected);
+}
+
+examples.forEach((_,k) => get('example').add(new Option(String(k),k)));
+get('example').onchange = event => explore(Number(event.target.value));
+for (const btn of document.querySelectorAll('[data-code]')) btn.onclick = () => explore(Number(btn.dataset.code));
+get('swap').onclick = () => select(selected[1],selected[0]);
+get('explore').onclick = () => explore(code);
+get('recover').onclick = get('shuffle').onclick = shuffle;
+get('slide').onclick = () => slide(0);
+get('side').onchange = () => slide(offset);
+for (const btn of document.querySelectorAll('[data-start]')) btn.onclick = () => slide(Number(btn.dataset.start));
+get('solve').onclick = () => {
+  solutions = recover(observations,anchors);
+  displayed = solutions[0].order;
+  solved = true;
+  paint();
+  get('reverse').focus();
+};
+get('reverse').onclick = () => {
+  flipped = !flipped;
+  displayed = solutions[Number(flipped)].order;
+  paint();
+};
+get('reveal').onclick = () => { reveal = !reveal; paint(); };
+explore(19);
+</script>
+</body>
+</html>

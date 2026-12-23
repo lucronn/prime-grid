@@ -1,0 +1,116 @@
+{
+  "exhaustive": {
+    "-1": {
+      "numbers": 55,
+      "proper_divisors": 3268,
+      "exceptional_pairs": 19
+    },
+    "1": {
+      "numbers": 110,
+      "proper_divisors": 7602,
+      "exceptional_pairs": 64
+    }
+  },
+  "reduced": [
+    {
+      "seed": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "modulus": 16,
+      "residues": [
+        2,
+        4,
+        12,
+        14
+      ]
+    },
+    {
+      "seed": [
+        4,
+        2,
+        1,
+        2
+      ],
+      "modulus": 8,
+      "residues": [
+        2,
+        6
+      ]
+    },
+    {
+      "seed": [
+        8,
+        1,
+        1,
+        4
+      ],
+      "modulus": 8,
+      "residues": [
+        4
+      ]
+    },
+    {
+      "seed": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "modulus": 8,
+      "residues": [
+        2,
+        6
+      ]
+    },
+    {
+      "seed": [
+        1,
+        5,
+        1,
+        2
+      ],
+      "modulus": 8,
+      "residues": [
+        2,
+        3
+      ]
+    },
+    {
+      "seed": [
+        1,
+        5,
+        2,
+        1
+      ],
+      "modulus": 8,
+      "residues": [
+        1,
+        6
+      ]
+    }
+  ],
+  "matrix_checks": 1408,
+  "archive": {
+    "exponents": 3532,
+    "contradictions_if_accurate": 3527,
+    "new_factors": 7,
+    "matches": 0
+  },
+  "mersenne_limit": 250000001,
+  "mixed_limit": 268435455,
+  "mersenne_only_gap": 82192751,
+  "pool": {
+    "m": 332192752,
+    "a": 59604644775390625,
+    "progression_size": 134217728,
+    "kept": 8697880,
+    "kept_sha256": "47f921c3a2897e016877e344bbec46c75bf904ee4ec637f04dd64c2ca9ce526b",
+    "sign_time": 332192751,
+    "required_order_v2": 332192752,
+    "gap": 63757297,
+    "max_lag": 63757296
+  }
+}

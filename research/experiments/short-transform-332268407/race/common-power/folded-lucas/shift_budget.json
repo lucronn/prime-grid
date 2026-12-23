@@ -1,0 +1,54 @@
+{
+  "result": {
+    "walk_checks": 24,
+    "seed_checks": 7280,
+    "composite_max_ppb": 670000000,
+    "density_per_quadrillion_floor": 144762167,
+    "seconds_per_proof_slot": 2256001,
+    "screening_seconds": 27023998,
+    "fresh_seed_bytes_per_round": 332193068,
+    "strong": {
+      "rule": {
+        "gain": 1,
+        "loss": 5,
+        "reject": 0,
+        "accept": 280,
+        "rounds": 1024
+      },
+      "prime_min_ppb": 950000000,
+      "candidates": 6900000,
+      "prime_keep_ppb_floor": 699999993,
+      "any_false_pass_log2_ceiling": -110,
+      "composite_mean_micropairs_ceiling": 3491150,
+      "composite_second_moment_ceiling": 31,
+      "composite_fourth_moment_ceiling": 23210,
+      "pair_cap": 24300000,
+      "overrun_ppb_ceiling": 74509,
+      "modeled_retained_hit_ppb_floor": 502996211,
+      "modeled_success_ppb_floor": 502921703,
+      "microseconds_per_pair_floor": 1112098
+    },
+    "weak": {
+      "rule": {
+        "gain": 4,
+        "loss": 11,
+        "reject": -9,
+        "accept": 2300,
+        "rounds": 8192
+      },
+      "prime_min_ppb": 791600000,
+      "candidates": 12000000,
+      "prime_keep_ppb_floor": 404730493,
+      "any_false_pass_log2_ceiling": -110,
+      "composite_mean_micropairs_ceiling": 13149410,
+      "composite_second_moment_ceiling": 901,
+      "composite_fourth_moment_ceiling": 39363798,
+      "pair_cap": 158800000,
+      "overrun_ppb_ceiling": 388589,
+      "modeled_retained_hit_ppb_floor": 503001220,
+      "modeled_success_ppb_floor": 502612631,
+      "microseconds_per_pair_floor": 170176
+    }
+  },
+  "seconds": 0.6997085829934804
+}

@@ -1,0 +1,580 @@
+{
+  "target_count": 35,
+  "tf_histogram": {
+    "75": 1,
+    "80": 10,
+    "81": 20,
+    "82": 2,
+    "83": 1,
+    "84": 1
+  },
+  "updated_factor_lists": 0,
+  "internal_gaps": 0,
+  "starred_bands_repeated": 20,
+  "low_end": "Explicit intervals begin at 2^explicit_start. Earlier searches can lack interval records.",
+  "nearby_evidence": "Counts use the heuristic integral of 1/t over bit lengths. They cannot certify coverage for any individual exponent.",
+  "comparisons": [
+    {
+      "target_excluded": 500000009,
+      "report_urls": [
+        "https://www.mersenne.org/report_factors/?exp_lo=499982009&exp_hi=500018009&txt=1&dispdate=1",
+        "https://www.mersenne.org/report_factors/?exp_lo=500000010&exp_hi=500018009&txt=1&dispdate=1"
+      ],
+      "overlap_verified_rows": 180,
+      "neighbors_with_a_factor_of_at_most_47_bits": 651,
+      "additional_factors_by_bit_length": {
+        "48": 7,
+        "49": 13,
+        "50": 12,
+        "51": 11,
+        "52": 16,
+        "53": 20,
+        "54": 13,
+        "55": 12,
+        "56": 14,
+        "57": 13,
+        "58": 18,
+        "59": 10,
+        "60": 17,
+        "61": 8,
+        "62": 10,
+        "63": 9,
+        "64": 11,
+        "65": 7,
+        "66": 13,
+        "67": 8
+      },
+      "additional_factors": 242,
+      "rough_full_coverage_expectation": 230.8,
+      "nearby_examples": [
+        {
+          "url": "https://www.mersenne.org/M499991851",
+          "factor_bits": [
+            43,
+            45,
+            56,
+            67
+          ],
+          "tf_history": [
+            "67-73"
+          ]
+        },
+        {
+          "url": "https://www.mersenne.org/M500005841",
+          "factor_bits": [
+            38,
+            54,
+            67
+          ],
+          "tf_history": []
+        }
+      ]
+    },
+    {
+      "target_excluded": 339589931,
+      "report_urls": [
+        "https://www.mersenne.org/report_factors/?exp_lo=339571931&exp_hi=339607931&txt=1&dispdate=1",
+        "https://www.mersenne.org/report_factors/?exp_lo=339589932&exp_hi=339607931&txt=1&dispdate=1"
+      ],
+      "overlap_verified_rows": 180,
+      "neighbors_with_a_factor_of_at_most_47_bits": 668,
+      "additional_factors_by_bit_length": {
+        "48": 17,
+        "49": 16,
+        "50": 22,
+        "51": 8,
+        "52": 9,
+        "53": 10,
+        "54": 11,
+        "55": 13,
+        "56": 13,
+        "57": 12,
+        "58": 9,
+        "59": 21,
+        "60": 12,
+        "61": 20,
+        "62": 13,
+        "63": 12,
+        "64": 10,
+        "65": 5,
+        "66": 12,
+        "67": 17,
+        "68": 11
+      },
+      "additional_factors": 273,
+      "rough_full_coverage_expectation": 246.7,
+      "nearby_examples": [
+        {
+          "url": "https://www.mersenne.org/M339590717",
+          "factor_bits": [
+            33,
+            34,
+            68
+          ],
+          "tf_history": []
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "p": 332193887,
+      "url": "https://www.mersenne.org/M332193887",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        90
+      ],
+      "explicit_start": 1,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332226161,
+      "url": "https://www.mersenne.org/M332226161",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        94
+      ],
+      "explicit_start": 67,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332247557,
+      "url": "https://www.mersenne.org/M332247557",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        89
+      ],
+      "explicit_start": 67,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332255771,
+      "url": "https://www.mersenne.org/M332255771",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        81
+      ],
+      "explicit_start": 67,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332269681,
+      "url": "https://www.mersenne.org/M332269681",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        79
+      ],
+      "explicit_start": 67,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332299993,
+      "url": "https://www.mersenne.org/M332299993",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        80
+      ],
+      "explicit_start": 67,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": false,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332311627,
+      "url": "https://www.mersenne.org/M332311627",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        81
+      ],
+      "explicit_start": 67,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332316059,
+      "url": "https://www.mersenne.org/M332316059",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        80
+      ],
+      "explicit_start": 67,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332332993,
+      "url": "https://www.mersenne.org/M332332993",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        80
+      ],
+      "explicit_start": 67,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": false,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332347039,
+      "url": "https://www.mersenne.org/M332347039",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        79
+      ],
+      "explicit_start": 67,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332356571,
+      "url": "https://www.mersenne.org/M332356571",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        81
+      ],
+      "explicit_start": 67,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": false,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332356909,
+      "url": "https://www.mersenne.org/M332356909",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        79
+      ],
+      "explicit_start": 67,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332370713,
+      "url": "https://www.mersenne.org/M332370713",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        79
+      ],
+      "explicit_start": 67,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332380393,
+      "url": "https://www.mersenne.org/M332380393",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        79
+      ],
+      "explicit_start": 67,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332413547,
+      "url": "https://www.mersenne.org/M332413547",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        81
+      ],
+      "explicit_start": 67,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332431381,
+      "url": "https://www.mersenne.org/M332431381",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        80
+      ],
+      "explicit_start": 67,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332466011,
+      "url": "https://www.mersenne.org/M332466011",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        81
+      ],
+      "explicit_start": 67,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332725651,
+      "url": "https://www.mersenne.org/M332725651",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        81
+      ],
+      "explicit_start": 66,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332805959,
+      "url": "https://www.mersenne.org/M332805959",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        81
+      ],
+      "explicit_start": 66,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 332897017,
+      "url": "https://www.mersenne.org/M332897017",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        88
+      ],
+      "explicit_start": 66,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": true
+    },
+    {
+      "p": 333008749,
+      "url": "https://www.mersenne.org/M333008749",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        80
+      ],
+      "explicit_start": 64,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 333008861,
+      "url": "https://www.mersenne.org/M333008861",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        80
+      ],
+      "explicit_start": 64,
+      "tf": 80,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 333015569,
+      "url": "https://www.mersenne.org/M333015569",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        81
+      ],
+      "explicit_start": 64,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 333464941,
+      "url": "https://www.mersenne.org/M333464941",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        104
+      ],
+      "explicit_start": 65,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 333999539,
+      "url": "https://www.mersenne.org/M333999539",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        94,
+        99
+      ],
+      "explicit_start": 65,
+      "tf": 84,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 335000777,
+      "url": "https://www.mersenne.org/M335000777",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        103
+      ],
+      "explicit_start": 65,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 339589931,
+      "url": "https://www.mersenne.org/M339589931",
+      "as_of_utc": "2026-12-16 03:15",
+      "known_factor_bits": [
+        30,
+        59
+      ],
+      "explicit_start": 68,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": false,
+      "has_ecm_table": false
+    },
+    {
+      "p": 350021701,
+      "url": "https://www.mersenne.org/M350021701",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        80
+      ],
+      "explicit_start": 64,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 364826447,
+      "url": "https://www.mersenne.org/M364826447",
+      "as_of_utc": "2026-12-16 03:15",
+      "known_factor_bits": [
+        71
+      ],
+      "explicit_start": 1,
+      "tf": 81,
+      "starred_bands_repeated": 1,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 402143633,
+      "url": "https://www.mersenne.org/M402143633",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        77
+      ],
+      "explicit_start": 1,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": true
+    },
+    {
+      "p": 407363239,
+      "url": "https://www.mersenne.org/M407363239",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        82
+      ],
+      "explicit_start": 65,
+      "tf": 81,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": false
+    },
+    {
+      "p": 500000009,
+      "url": "https://www.mersenne.org/M500000009",
+      "as_of_utc": "2026-12-16 03:15",
+      "known_factor_bits": [
+        44,
+        47,
+        47
+      ],
+      "explicit_start": 67,
+      "tf": 75,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": false,
+      "has_ecm_table": false
+    },
+    {
+      "p": 500018797,
+      "url": "https://www.mersenne.org/M500018797",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        110
+      ],
+      "explicit_start": 65,
+      "tf": 82,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": true
+    },
+    {
+      "p": 503807377,
+      "url": "https://www.mersenne.org/M503807377",
+      "as_of_utc": "2026-12-16 03:16",
+      "known_factor_bits": [
+        86
+      ],
+      "explicit_start": 63,
+      "tf": 82,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": true
+    },
+    {
+      "p": 601171009,
+      "url": "https://www.mersenne.org/M601171009",
+      "as_of_utc": "2026-12-16 03:15",
+      "known_factor_bits": [
+        70
+      ],
+      "explicit_start": 65,
+      "tf": 83,
+      "starred_bands_repeated": 0,
+      "has_pminus1_record": true,
+      "has_ecm_table": true
+    }
+  ]
+}

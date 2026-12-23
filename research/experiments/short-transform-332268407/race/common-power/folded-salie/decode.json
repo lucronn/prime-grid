@@ -1,0 +1,12 @@
+{
+  "direct": {
+    "frequency_factors": 39,
+    "direct_sums": 382,
+    "phase_decodes": 3
+  },
+  "supplied_phases": {
+    "calls": 165179,
+    "decodes": 360,
+    "max_bits": 518
+  }
+}

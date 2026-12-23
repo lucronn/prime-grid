@@ -1,0 +1,85 @@
+{
+  "baseline": "../refresh-20261216b/delta.json",
+  "baseline_sha256": "8a4e0585f2999fca20bd915f14d7d2124492b3f6d54ca7a3aba6525404fc3eb0",
+  "reports": {
+    "all-prp.csv.gz": {
+      "url": "https://www.mersenne.org/report_prp/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "sha256": "fd159efddbf5012e175d709f46cab17b6e1dc5f05db2cb675a05c07cebeca7aa",
+      "received": "2026-12-17T06:04:04+00:00"
+    },
+    "all-ll.csv.gz": {
+      "url": "https://www.mersenne.org/report_ll/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "sha256": "7ea7ebe4001063b4cc87468b2c097ae4963a8380ebcc26f987b6a7029c46df2f",
+      "received": "2026-12-17T06:04:16+00:00"
+    },
+    "all-prpcf.csv.gz": {
+      "url": "https://www.mersenne.org/report_prpcf/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "sha256": "b0bd7711fc3777d74ac9cc44035421abae7392e9d284e9472cbd0280843f6ccc",
+      "received": "2026-12-17T06:04:15+00:00"
+    },
+    "tf-prp.csv.gz": {
+      "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=1&bits_hi=99&txt=1&download=1&prp=1",
+      "sha256": "7c918e427fefe6d171711013b20254a27c8c15f177003bb5a7b67bdc9e968a35",
+      "received": "2026-12-17T06:04:15+00:00"
+    },
+    "tf-ll.csv.gz": {
+      "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=1&bits_hi=99&txt=1&download=1&ll=1",
+      "sha256": "8c270c5277d4040b35cdd1768f156e077602138cf2fd80042caa2d5a5db8c522",
+      "received": "2026-12-17T06:08:28+00:00"
+    },
+    "effort.json.gz": {
+      "url": "https://www.mersenne.org/report_exponent_simple/?exp_lo=1000000007&faclim=1&json=1",
+      "sha256": "c38301d186d974b46e9fea9a31e8207796b4f180677614e4853cfad74b69b73f",
+      "received": "2026-12-17T06:08:29+00:00"
+    }
+  },
+  "prp": {
+    "url": "https://www.mersenne.org/report_prp/?exp_lo=404001473&exp_hi=404001473&txt=2",
+    "received": "2026-12-17T06:08:39+00:00",
+    "sha256": "61f4cb887a2e544b7a8c1ed015688a30af733b7880e68a28ec919db2c5b3ebb3",
+    "csv": "1 Verified PRP test results\nExponent,User name,Computer name,Residue,Shift count,ResidueType,ResidueBase,Error code,Software,Date found\n404001473,domehomeshmo,GIMPSWIN11,99601C777B6CDE97,0,1,3,,Windows64;prpll;v1f58cbc,2026-12-16 23:16:43\n"
+  },
+  "effort": {
+    "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=404001473&exp_hi=404001473&bits_lo=1&bits_hi=99&txt=1&download=1&prp=1",
+    "received": "2026-12-17T06:08:39+00:00",
+    "sha256": "e872b399358e218ad45238aa153da902bfc9a9f8c17963ed5945a9c80efcf9fc",
+    "csv": "Exponent,TF,P-1 B1,P-1 B2,ECM Tlevel,LL status,PRP status\r\n404001473,81,4950000,58200000,20,,1xVerified\r\n"
+  },
+  "proof": {
+    "url": "https://www.mersenne.org/report_proof/?exp_lo=404001473&exp_hi=404001473&f=j",
+    "received": "2026-12-17T06:08:39+00:00",
+    "sha256": "175152285e81c8887eebea140d2d5c4d5bb298e0818051d08f32fc3a27384ed3",
+    "certificate": {
+      "cert_dt_received": "2026-12-17 03:21:10.353",
+      "cert_result_state": "1",
+      "cert_sha3_hash": "2588DF93CAEE3119B685D3930E13357C18EC7298C23D47D972EA61BE8C050D69",
+      "cert_shift_count": "60253974",
+      "exponent": "404001473",
+      "num_known_factors": "0",
+      "proof_certification_complete": null,
+      "proof_filehash": "ddb4d759e1bba300c870ddb416e34b47",
+      "proof_filesize": "606002279",
+      "proof_num_squarings": "197267",
+      "proof_partial_power": null,
+      "proof_power": "11",
+      "proof_prp": "0",
+      "proof_result_state": "3",
+      "proof_sha3_hash": "2588DF93CAEE3119B685D3930E13357C18EC7298C23D47D972EA61BE8C050D69",
+      "proof_type3_res64": "6461003356D3D353",
+      "proof_type5_res64": "99601C777B6CDE97",
+      "prp_PRP_result64": "99601C777B6CDE97",
+      "prp_PRP_result64_type": "1",
+      "prp_dt_received": "2026-12-16 23:16:43.287",
+      "prp_error_code": "00000000",
+      "prp_prp_base": "3",
+      "prp_result_state": "1",
+      "prp_shift_count": "0"
+    }
+  },
+  "recent": {
+    "url": "https://www.mersenne.org/report_factors/?exp_lo=332192807&exp_hi=999999937&txt=1&dispdate=1&exp_date=2026-12-16&end_date=2026-12-17",
+    "received": "2026-12-17T06:08:44+00:00",
+    "sha256": "758123e0882e8d5bd18c7e61a013710961689ccb75dc2a95494e1a45c6c11753",
+    "csv_sha256": "a4b88915193617678fd23939b681f1d0d0e0e23e5f48929d75f1168d1df0871b"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "reference": {
+    "mixed_ms": 6.752514,
+    "plain_ms": 6.554902,
+    "mixed_median_ms": 6.5998185,
+    "plain_median_ms": 6.575286999999999,
+    "average_ms": 6.62033874185349,
+    "full_days": 25.46627283349227,
+    "modeled_days_at_44": 17.38869436847894,
+    "relative_time": 1.2612057302451944
+  },
+  "signed": {
+    "mixed_ms": 5.5974745,
+    "plain_ms": 5.6206705,
+    "mixed_median_ms": 5.590206,
+    "plain_median_ms": 5.6219145,
+    "average_ms": 5.612989434760878,
+    "full_days": 21.59133028246086,
+    "modeled_days_at_44": 14.72905733014221,
+    "relative_time": 1.0683016856952379
+  },
+  "shoup": {
+    "mixed_ms": 5.3198913333333335,
+    "plain_ms": 5.3308715,
+    "mixed_median_ms": 5.300129999999999,
+    "plain_median_ms": 5.3296375000000005,
+    "average_ms": 5.327235555160239,
+    "full_days": 20.492128784638194,
+    "modeled_days_at_44": 13.980007028053551,
+    "relative_time": 1.0139729067071723
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "factordb": {
+    "source": "https://factordb.com/rpc",
+    "date": "Wed, 16 Dec 2026 09:15:21 GMT",
+    "downloaded_terms": {
+      "C": [],
+      "CF": [],
+      "P": [],
+      "PRP": [],
+      "U": [
+        "1"
+      ]
+    },
+    "parents_checked": [
+      332196427,
+      332221009,
+      332247361,
+      332250749,
+      332268133,
+      332305537,
+      332313089,
+      332333819,
+      332379847,
+      332401787,
+      332501137,
+      333009373,
+      333068807,
+      333260407,
+      336168817,
+      337641659,
+      1000000007
+    ],
+    "empty_digit_rows": [
+      100001089,
+      100008489,
+      100016422,
+      100017442,
+      100022675,
+      100033935,
+      100036208,
+      100042449,
+      100056304,
+      100062909,
+      100092816,
+      100245811,
+      100263702,
+      100321379,
+      101196898,
+      101640268,
+      301029998
+    ],
+    "direct_errors": {
+      "332196427": "eval: Exponent too large",
+      "1000000007": "eval: Exponent too large"
+    },
+    "positive_controls": [
+      127
+    ]
+  },
+  "archive": {
+    "source": "https://download.mersenne.ca/gimps_archive/archived_data",
+    "sha256": "6c1f758391026641cb66d30b34cc0b974b08179547cc5b35c8a3e8d0475e9f0f",
+    "records": 2800418,
+    "verified_anchors": 793,
+    "last_block_rows": 3152,
+    "highest_exponent": 79299931,
+    "last_factor": 1152058136977799
+  }
+}

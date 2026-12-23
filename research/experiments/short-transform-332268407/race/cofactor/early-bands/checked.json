@@ -1,0 +1,14 @@
+{
+  "input_cases": 77986,
+  "positive_controls": 4,
+  "sources": {
+    "common.hpp": "3dd22ea97e9791c1f91c281ff78b4c854023d9e7c89c43c0f21ab91fbcb4c115",
+    "engine.cu": "6487768c806203074f0a4cfbce4ac3218275d1abc41c222be357d7d2394d29f7",
+    "run.cu": "7af3d7668e9a8035063731dc6d417a00249cae46354d166bfdf85f4ab36d56ab",
+    "verify.hpp": "b0efb301e56344a86e189b18cac6463d333fb0f7f7cd6dd5a9d23ba62588d186",
+    "schedule.hpp": "fa3e9258255ef3929c6b3ef9cc465ff854d743af9e7d089ea2519cbae405d15c",
+    "remote.py": "43c7e80385c252658509af4ad089c2cf42f796080aebb870da22bb8e03f2b8e9",
+    "mersenne_tf28.cuh": "2a7a0a06b0dee3cdd927dccc6e3d1fa10212ee39193b6647ab2e731faaf972b6",
+    "residue.cuh": "67e7d73e04825e6b7267b49c335b5b6b20c045540a7d30a727466b7dcde69e66"
+  }
+}

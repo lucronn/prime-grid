@@ -1,0 +1,13 @@
+{
+  "exponent": 344700023,
+  "method": "GMP gcd(saved intermediate stage-two product, 2^p - 1)",
+  "B1": 10000,
+  "scheduled_B2": 500000,
+  "q": 91560,
+  "native_complete_percent": 10.1,
+  "native_res64": "36C5959E083A93E0",
+  "checkpoint_sha256": "00a013e694a851907be99ff0adff563def4f8f4cc338439b10a280d718dc4e8c",
+  "gcd": "1",
+  "wall_seconds": 180.384,
+  "checked_utc": "2026-12-09T07:19:51+00:00"
+}

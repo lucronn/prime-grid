@@ -1,0 +1,53 @@
+{
+  "controls": {
+    "lift_checks": 4092,
+    "zero_one_multiple_strips": [
+      96,
+      72,
+      72
+    ],
+    "height_bits": [
+      640,
+      752,
+      1024,
+      2048
+    ],
+    "wheel_comparisons": 80,
+    "zero_linear_term_candidates": [
+      -2,
+      2
+    ],
+    "shared_sign_matches": [
+      8155,
+      2023
+    ]
+  },
+  "target": {
+    "plans": [
+      {
+        "omitted": 0,
+        "slice_bits": 128,
+        "quotient_unknown_bits": 332192805,
+        "extra_strip_probability_log2_ceiling": -59
+      },
+      {
+        "omitted": 0,
+        "slice_bits": 192,
+        "quotient_unknown_bits": 332192805,
+        "extra_strip_probability_log2_ceiling": -123
+      },
+      {
+        "omitted": 32,
+        "slice_bits": 192,
+        "quotient_unknown_bits": 332192773,
+        "extra_strip_probability_log2_ceiling": -59
+      }
+    ],
+    "wheel_primes": 180,
+    "first_prime": 32771,
+    "last_prime": 34549,
+    "wheel_word_blocks": 33554432,
+    "extra_wheel_survivor_probability_log2_ceiling": -145,
+    "shared_low_quotient_collision_log2_ceiling": -111
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "input_sha256": "ae72f0b5ec135bb9731c169e68d8d40b795d46266c3be13d0ab5b9a0b912a5b0",
+  "order_exclusive": 6000,
+  "small_controls": 184,
+  "table": "https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt",
+  "table_sha256": "5a917968983744c9eaba595a553b4867952e06ee1ad78eb5dc30c8cb3d278670",
+  "groups": {
+    "screened": {
+      "cofactors": 34,
+      "max_known_bits": {
+        "minus": 60,
+        "plus": 48
+      },
+      "min_cofactor_bits": 332193798,
+      "pocklington_min_bits": 166096899
+    },
+    "remaining": {
+      "cofactors": 16,
+      "max_known_bits": {
+        "minus": 60,
+        "plus": 31
+      },
+      "min_cofactor_bits": 332196339,
+      "pocklington_min_bits": 166098170
+    }
+  },
+  "new_factors": [
+    {
+      "group": "screened",
+      "p": 332269681,
+      "side": "plus",
+      "prime": 15493,
+      "order": 5164,
+      "valuation": 1,
+      "old_bits": 14,
+      "new_bits": 28,
+      "cunningham_line": 4530
+    },
+    {
+      "group": "screened",
+      "p": 332370713,
+      "side": "minus",
+      "prime": 47737,
+      "order": 663,
+      "valuation": 1,
+      "old_bits": 42,
+      "new_bits": 57,
+      "cunningham_line": 387
+    },
+    {
+      "group": "screened",
+      "p": 332897017,
+      "side": "plus",
+      "prime": 19087,
+      "order": 3181,
+      "valuation": 1,
+      "old_bits": 25,
+      "new_bits": 39
+    },
+    {
+      "group": "screened",
+      "p": 333015569,
+      "side": "minus",
+      "prime": 12841,
+      "order": 535,
+      "valuation": 1,
+      "old_bits": 42,
+      "new_bits": 56,
+      "cunningham_line": 292
+    },
+    {
+      "group": "screened",
+      "p": 333015569,
+      "side": "plus",
+      "prime": 19687,
+      "order": 3281,
+      "valuation": 1,
+      "old_bits": 19,
+      "new_bits": 33
+    },
+    {
+      "group": "screened",
+      "p": 335000777,
+      "side": "minus",
+      "prime": 11959,
+      "order": 1993,
+      "valuation": 1,
+      "old_bits": 38,
+      "new_bits": 52
+    },
+    {
+      "group": "remaining",
+      "p": 332379847,
+      "side": "minus",
+      "prime": 20959,
+      "order": 499,
+      "valuation": 1,
+      "old_bits": 39,
+      "new_bits": 53,
+      "cunningham_line": 269
+    },
+    {
+      "group": "remaining",
+      "p": 337641659,
+      "side": "plus",
+      "prime": 31873,
+      "order": 5312,
+      "valuation": 1,
+      "old_bits": 16,
+      "new_bits": 31
+    }
+  ],
+  "largest_divisor_bits": 193,
+  "mersenne_exponents": [
+    2,
+    3,
+    5,
+    7,
+    13,
+    17,
+    19,
+    31,
+    61,
+    89,
+    107,
+    127
+  ],
+  "mersenne_occurrences": {
+    "3": 50,
+    "7": 16,
+    "127": 2,
+    "31": 1
+  }
+}

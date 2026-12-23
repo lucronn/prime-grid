@@ -1,0 +1,56 @@
+{
+  "source": "1bb022b8fe6fed8411f5de988647e23e812d507bffbafd304f15782de4ec3c4a",
+  "controls": [
+    {
+      "m": 10,
+      "count": 64,
+      "queried": 23,
+      "raw": 23,
+      "unproved": 2,
+      "known_composite_hits": 7
+    },
+    {
+      "m": 11,
+      "count": 128,
+      "queried": 32,
+      "raw": 24,
+      "unproved": 0,
+      "known_composite_hits": 10
+    },
+    {
+      "m": 12,
+      "count": 64,
+      "queried": 18,
+      "raw": 15,
+      "unproved": 0,
+      "known_composite_hits": 1
+    }
+  ],
+  "full": {
+    "m": 332192808,
+    "width": 27,
+    "bound": 65536,
+    "possible": {
+      "kept": 17601724,
+      "by_class": [
+        4399862,
+        4400683,
+        4400201,
+        4400978
+      ],
+      "sha256": "3582bec8b2c25e83f553948a4c124b2fcd2488f671582e8ccd2e36c856666110"
+    },
+    "rough": {
+      "kept": 13584659,
+      "by_class": [
+        3395691,
+        3396245,
+        3395820,
+        3396903
+      ],
+      "sha256": "46b2c70d278520b468f0ddd0d775f56e55b8ca65e0e0c242ad4f8a754520b6b8"
+    },
+    "unproved": 0,
+    "checked_positions": 393216
+  }
+}

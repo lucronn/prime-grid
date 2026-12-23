@@ -1,0 +1,222 @@
+{
+  "controls": [
+    {
+      "m": 4,
+      "a": 1,
+      "count": 3,
+      "primes": 2,
+      "squareful_extra": 0,
+      "example": [],
+      "odd_blocks": 0,
+      "primitive_histogram": {
+        "0": 1,
+        "1": 2
+      }
+    },
+    {
+      "m": 6,
+      "a": 1,
+      "count": 11,
+      "primes": 5,
+      "squareful_extra": 1,
+      "example": [
+        {
+          "n": 833,
+          "pairs": 1,
+          "primitive": 0
+        }
+      ],
+      "odd_blocks": 1,
+      "primitive_histogram": {
+        "0": 4,
+        "1": 5,
+        "2": 2
+      }
+    },
+    {
+      "m": 8,
+      "a": 1,
+      "count": 43,
+      "primes": 13,
+      "squareful_extra": 2,
+      "example": [
+        {
+          "n": 20225,
+          "pairs": 3,
+          "primitive": 2
+        }
+      ],
+      "odd_blocks": 1,
+      "primitive_histogram": {
+        "0": 20,
+        "1": 13,
+        "2": 7,
+        "4": 3
+      }
+    },
+    {
+      "m": 10,
+      "a": 1,
+      "count": 171,
+      "primes": 30,
+      "squareful_extra": 7,
+      "example": [
+        {
+          "n": 1025,
+          "pairs": 3,
+          "primitive": 2
+        }
+      ],
+      "odd_blocks": 2,
+      "primitive_histogram": {
+        "0": 89,
+        "1": 30,
+        "2": 44,
+        "4": 8
+      }
+    },
+    {
+      "m": 12,
+      "a": 1,
+      "count": 683,
+      "primes": 139,
+      "squareful_extra": 11,
+      "example": [
+        {
+          "n": 692225,
+          "pairs": 3,
+          "primitive": 2
+        }
+      ],
+      "odd_blocks": 7,
+      "primitive_histogram": {
+        "0": 351,
+        "1": 139,
+        "2": 145,
+        "4": 43,
+        "8": 5
+      }
+    },
+    {
+      "m": 14,
+      "a": 1,
+      "count": 2731,
+      "primes": 445,
+      "squareful_extra": 63,
+      "example": [
+        {
+          "n": 311297,
+          "pairs": 1,
+          "primitive": 0
+        }
+      ],
+      "odd_blocks": 23,
+      "primitive_histogram": {
+        "0": 1508,
+        "1": 445,
+        "2": 550,
+        "4": 194,
+        "8": 32,
+        "16": 2
+      }
+    },
+    {
+      "m": 10,
+      "a": 25,
+      "count": 7,
+      "primes": 2,
+      "squareful_extra": 2,
+      "example": [
+        {
+          "n": 179201,
+          "pairs": 1,
+          "primitive": 0
+        }
+      ],
+      "odd_blocks": 0,
+      "primitive_histogram": {
+        "0": 4,
+        "1": 2,
+        "2": 1
+      }
+    },
+    {
+      "m": 12,
+      "a": 25,
+      "count": 28,
+      "primes": 5,
+      "squareful_extra": 2,
+      "example": [
+        {
+          "n": 6860801,
+          "pairs": 1,
+          "primitive": 0
+        }
+      ],
+      "odd_blocks": 1,
+      "primitive_histogram": {
+        "0": 11,
+        "1": 5,
+        "2": 10,
+        "4": 2
+      }
+    },
+    {
+      "m": 14,
+      "a": 25,
+      "count": 110,
+      "primes": 15,
+      "squareful_extra": 2,
+      "example": [
+        {
+          "n": 32358401,
+          "pairs": 1,
+          "primitive": 0
+        }
+      ],
+      "odd_blocks": 1,
+      "primitive_histogram": {
+        "0": 60,
+        "1": 15,
+        "2": 27,
+        "4": 6,
+        "8": 2
+      }
+    },
+    {
+      "m": 16,
+      "a": 25,
+      "count": 437,
+      "primes": 74,
+      "squareful_extra": 6,
+      "example": [
+        {
+          "n": 444006401,
+          "pairs": 3,
+          "primitive": 2
+        }
+      ],
+      "odd_blocks": 6,
+      "primitive_histogram": {
+        "0": 248,
+        "1": 74,
+        "2": 90,
+        "4": 24,
+        "8": 1
+      }
+    }
+  ],
+  "stats": {
+    "count": 4224,
+    "primes": 730,
+    "squareful_extra": 96,
+    "odd_blocks": 42
+  },
+  "full": {
+    "high_starts": 166096376,
+    "high_count": 9459,
+    "upper_low_valuation": 83048207,
+    "excluded_valuations": 83048168,
+    "y_coordinate_bit_length": 166096419
+  }
+}

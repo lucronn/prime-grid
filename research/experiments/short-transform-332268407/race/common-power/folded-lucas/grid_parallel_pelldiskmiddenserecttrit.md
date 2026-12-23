@@ -1,0 +1,201 @@
+# Tracking prime representations by powers of two and three
+
+Two exact tests distinguish primes on the [two-exponent grid](grid_parallel_pelldiskmiddenserectangle.md).
+Each measures how the positive solutions to \(x^2+3y^2=n\) are distributed.
+The first test counts the powers of two dividing y. The second reads
+signed base-three digits of y. Both give short randomized screens by
+combining weights before computing a coefficient. Efficient extraction
+of that coefficient at 100 million digits remains open.
+
+On 2,918 smaller inputs, parity alone passed 52 composites. The ternary
+test agreed with FLINT on all 2,918. Direct enumeration took about
+1.00 CPU second combined, compared with 0.61 milliseconds for FLINT.
+The binary test agreed on all 2,730 inputs in a separate panel.
+
+[Replay](grid_parallel_pelldiskmiddenserecttrit.py) ·
+[Binary packing](grid_parallel_pelldiskmiddenserectrefine.md) ·
+[Sum-of-two-squares precedent](grid_parallel_sqjointlevels.md)
+
+## Common setup
+
+Let \(t>0\) be even with \(t=\pm2\bmod 5\). Write
+\[
+ n=1+3t^2,\qquad C=\#\{(x,y)\in\mathbb Z_{>0}^2:x^2+3y^2=n\}.
+\]
+On the grid, \(n=1+2^a3^b\) with \(a=166096406+4i,\ b=104795165+4j\)
+and \(0\le i,j<8192\). Then \(t=2^{a/2}3^{(b-1)/2}\) has the required
+residues. The replay bounds \(n<2^{332277508}\) by interval arithmetic
+at the largest exponents.
+
+Each prime divisor q of n exceeds three and splits in the Eisenstein
+integers, since \(t^{-1}\) squares to \(-3\bmod q\). Set
+\(\delta=\sqrt{-3}\). Each ideal has a unique normalized generator
+\(x+y\delta\) with integral coordinates and \(x=1\bmod 3\), for ideals
+of norm coprime to six. This normalization is multiplicative.
+[Normalization proof](grid_parallel_pelldiskmiddenserecteta.md#why-the-coefficient-is-exact)
+
+The \(\tau(n)\) choices of exponents at the two ideals above each q
+come in conjugate pairs since \(n=3\bmod5\) is nonsquare. Thus
+\(C=\tau(n)/2\). The solution \((1,t)\) always occurs. A prime has
+only this solution. Every y is even since \(n=1\bmod4\), and x is odd.
+
+If C is odd, there is just one prime p at odd exponent e and
+\(e=1\bmod4\), by the power of two dividing \(\tau(n)\).
+Write \(n=p h^2\). The visible solution is primitive, so at every q
+all copies use one of the two conjugate prime ideals. Removing one
+copy of the normalized prime generator \(\pi=a_p+b_p\delta\) above p
+leaves an ideal square. Therefore
+\[
+ 1+t\delta=\pi(c+d\delta)^2,\qquad h=c^2+3d^2,\qquad
+ t=2a_pcd+b_p(c^2-3d^2).
+\]
+Here \(3\nmid c a_p\), and c and d have opposite parity.
+For a composite \(h>1\) and \(cd\ne0\), since \(c=0\) would imply
+\(3\mid h\) and \(d=0\) would make h divide 1. Also \(p=1\bmod4\),
+so \(a_p\) is odd and \(b_p\) is even.
+
+## Binary levels
+
+Choose \(2^L\mid t\) and \(n<3\cdot2^{6L-4}\). The full rectangle
+allows \(L=55{,}380{,}000\). Remove \((1,t)\), then count the remaining
+solutions modulo two in bins \(\min(v_2(y),L)\) numbered 1 through L.
+**The vector vanishes exactly for primes.**
+
+For even C, the remaining total is odd. For odd C and composite n,
+write \(s=v_2(b_p)\). If \(s\ge L\), the formula for t forces
+\(2^{L-1}\mid cd\). One nonzero coordinate takes the whole power
+since c and d have opposite parity. Consequently
+\(h\ge2^{2L-2}\) and \(p\ge3\cdot2^{2L}\), violating the size bound.
+
+Count all solutions before removing the visible one. For each
+conjugate pair choose the orientation with more copies of \(\pi\).
+At p its factor is
+\[
+ A_k+B_k\delta=\pi^{e-k}\bar\pi^k,\qquad 0\le k<e/2.
+\]
+Factoring out \(p^k\) leaves an odd power, so \(A_k\) is odd and
+\(v_2(B_k)=s\) by the binomial expansion. The other prime powers give
+factors \(U+V\delta\) of odd square norm, so U is odd and V even.
+Their allocations pair under conjugation, with one real allocation.
+
+In each pair the ordinates \(B_kU\pm A_kV\) have the same valuation
+when the two terms have unequal valuations. Equal valuations put
+both ordinates above level s. Thus at and below s only the real
+allocation contributes to parity, once at s for each k. The number
+of k is \((e+1)/2\), which is odd. The removed solution lies at
+level L, so s remains the first odd bin.
+
+## Signed ternary digits
+
+Choose \(3^m\mid t\) and \(n<3^{6m+3}\). The full rectangle allows
+\(m=34{,}940{,}628\). Define \(\chi(y)\) on residues \(0,1,2,3,4\bmod5\)
+by \(0,1,1,-1,-1\) respectively. Set
+\[
+ d_j(y)=\left\lfloor\frac{y+(3^j-1)/2}{3^j}\right\rfloor\bmod3,
+ \qquad T_j=\sum_{x,y>0,\ x^2+3y^2=n}\chi(y)d_j(y)\bmod3.
+\]
+Both factors are odd functions, hence we can use either sign of y.
+**A prime is equivalent to \(\gcd(C,6)=1\) and \(T_0=\cdots=T_{m-1}=0\).**
+Requiring \(C=1\bmod6\) also works. The prime case follows from
+\(3^m\mid t\).
+
+For a composite passing the count condition let \(s=v_3(b_p)\).
+If \(s\ge m\), the formula for t gives \(3^m\mid d\). Both p and h
+are then at least \(3^{2m+1}\), contradicting the size bound.
+We show the first nonzero trit has index s.
+
+Modulo five, the ring generated by \(\delta\) is the field of 25 elements.
+For each normalized \(\alpha=x+y\delta\) of norm n,
+\[
+ \alpha^3=2\chi(y)\delta\bmod5.
+\]
+The possibilities are \(x=0,\ y=\pm1\) or \(x=\pm1,\ y=\pm2\) modulo
+five. Substitution gives the identity. Replacing one generator
+\(\alpha_q\) above q by its conjugate changes the sign by
+\((\bar\alpha_q/\alpha_q)^3=\alpha_q^{12}=q^2=(q/5)\) in that field,
+where the last expression denotes a Legendre symbol.
+At p the sign alternates since \(n=ph^2=3\bmod5\).
+
+Sum over all allocations to obtain \(2T_j\). Pair k and \(e-k\)
+at p, keeping \(U+V\delta\) from the other primes fixed. Now k ranges
+over 0 through e. The ordinates in a pair are \(A_kV\pm B_kU\) and
+the signs are opposite. The expansion gives
+\[
+ B_k=(e-2k)b_p\bmod 3^{s+1}.
+\]
+Indeed \(a_p=1\bmod3\) and every term of odd degree at least three
+in \(b_p\) contains a factor three. The ordinates agree modulo
+\(3^s\), cancelling every lower trit. At s their digit difference
+is their difference divided by \(3^s\) modulo three, hence
+\(2(e-2k)b_p/3^s\) since \(U=1\bmod3\).
+
+Summing once per pair, the p contribution apart from a common sign
+and \(b_p/3^s\) is \(\sum_{k=0}^e(-1)^k(e-2k)=e+1\).
+Each other prime at exponent \(e_q\) contributes \(e_q+1\) for
+\((q/5)=1\), or 1 for \((q/5)=-1\) since \(e_q\) is even.
+All these factors are units modulo three by \(3\nmid 2C\).
+Thus \(T_s\ne0\).
+
+## Coefficients and short random projections
+
+Set \(K=(n-1)/12=(t/2)^2\). Use \(x=|6r+1|\) and \(y=2u\).
+The weighted count for any weight w is
+\[
+ [q^K]\left(\sum_{r\in\mathbb Z}q^{r(3r+1)}\right)
+       \left(\sum_{u>0}w(2u)q^{u^2}\right).
+\]
+For C use weight 1. For the signed digits use \(w=\chi d_j\).
+For binary levels omit \(r=0\) and use the indicator of each bin.
+
+To reduce m trits to r trits, choose \(m+r-1\) independent uniform
+trits \(\sigma_i\). Compute \(\sum_j\sigma_{j+i}T_j\) for
+\(0\le i<r\), combining the weights before the product. For any
+fixed nonzero vector, its last nonzero entry provides a new pivot in
+each successive row. All r outputs are therefore uniform together.
+The collision chance is \(3^{-r}\) for each such vector. With the
+same seed across the [8,881,216 surviving positions](grid_parallel_pelldiskmiddenserectsparse.md),
+a union bound with 96 trits gives \(1.396\cdot10^{-39}<2^{-128}\).
+With 98 trits the bound covers the entire rectangle. An identical
+argument over two elements gives \(2^{-r}\) for r binary outputs.
+
+These probabilities concern missed composite signals under uniform
+seeding. The chance of a prime in the grid is a [separate estimate](grid_parallel_pelldiskmiddenserectrate.md).
+Every proposed prime still needs its [base-five proof](grid_parallel_pelldiskmiddenserectangle.md#why-five-suffices).
+
+## Checks and timing
+
+For all eligible \(t\le2^{20}\), the replay takes the smallest positive
+m satisfying the size bound and requires divisibility by \(3^m\).
+It enumerates y in the residue class of t modulo four, forced by
+the norm modulo eight. It verifies each square by integer multiplication.
+
+| t modulo four | Cases | Primes | C odd | C coprime to 6 | C equal to 1 modulo 6 | Signed test passes |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 1,458 | 184 | 207 | 185 | 184 | 184 |
+| 2 | 1,460 | 186 | 215 | 186 | 186 | 186 |
+
+The first panel took 589.49 ms against 0.351 ms for FLINT. The
+held-out second panel took 411.85 ms against 0.259 ms. With the weaker
+count condition, \(t=849852\) gives \(C=5\) and trits \(2,1,2,2\).
+The stronger count condition sufficed on these two panels alone.
+
+To stress the stronger condition the replay constructs four composites
+\(7^{2\cdot3^k}p=1+3t^2\) with p proven prime by FLINT. The inputs
+belong to the larger test family outside the grid. For \(k=1,2,3,4\)
+the counts are \(7,19,55,163\), all one modulo six. The first nonzero
+trits occur at indices \(2,3,4,5\) respectively. For \(k=1\),
+\(t=326656152\), direct enumeration independently matches the seven
+ordinates generated by multiplication in the ring.
+
+The binary panel uses the analogous bounds for L starting at two.
+Of 2,730 cases, 349 were prime and 378 passed parity. The first
+odd bin of the 29 composite exceptions was level two in 26 cases,
+three in two cases and four in one case. The two panels can overlap.
+
+The count and five signed products matched direct enumeration for
+205 indices through \(t=1024\). All 26 nonzero three-trit vectors
+mapped to zero on exactly 9 of 243 seeds for three output trits.
+
+~~~sh
+rtk proxy nice -n 19 env OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 uv run --offline --no-project --with gmpy2==2.3.2 --with python-flint==0.9.0 --with numpy==2.5.5 --python 3.12 python -B -u grid_parallel_pelldiskmiddenserecttrit.py
+~~~

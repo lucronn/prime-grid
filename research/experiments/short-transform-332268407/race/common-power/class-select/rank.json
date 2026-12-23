@@ -1,0 +1,77 @@
+{
+  "direct_rank_checks": 168,
+  "results": [
+    {
+      "u": 31,
+      "k": 99,
+      "ranks": [
+        {
+          "r": 1,
+          "full": 1,
+          "prefix": 1,
+          "lower": 1
+        },
+        {
+          "r": 2,
+          "full": 4,
+          "prefix": 4,
+          "lower": 3
+        },
+        {
+          "r": 3,
+          "full": 13,
+          "prefix": 13,
+          "lower": 9
+        },
+        {
+          "r": 4,
+          "full": 42,
+          "prefix": 38,
+          "lower": 27
+        },
+        {
+          "r": 5,
+          "full": 117,
+          "prefix": 117,
+          "lower": 81
+        }
+      ]
+    },
+    {
+      "u": 31,
+      "k": 100,
+      "ranks": [
+        {
+          "r": 1,
+          "full": 1,
+          "prefix": 1,
+          "lower": 1
+        },
+        {
+          "r": 2,
+          "full": 4,
+          "prefix": 4,
+          "lower": 3
+        },
+        {
+          "r": 3,
+          "full": 12,
+          "prefix": 12,
+          "lower": 9
+        },
+        {
+          "r": 4,
+          "full": 41,
+          "prefix": 37,
+          "lower": 27
+        },
+        {
+          "r": 5,
+          "full": 114,
+          "prefix": 114,
+          "lower": 81
+        }
+      ]
+    }
+  ]
+}

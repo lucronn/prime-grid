@@ -1,0 +1,108 @@
+{
+  "bounds": {
+    "minimum_n": 1024,
+    "threshold": "sqrt(31)/4",
+    "tolerance": "1/4",
+    "max_corrupt_fraction": "1/100",
+    "paired_mass_floor_ppm": 560000,
+    "nearest_bin_lower_ppm": 265000,
+    "classical_failure_upper": "1/100"
+  },
+  "controls": [
+    {
+      "n": 2623,
+      "unit_checks": 2520,
+      "peak_pair_ppm_floor": 576923,
+      "classical": {
+        "factor": 43,
+        "calls": 241056,
+        "retained": [
+          4,
+          8,
+          9,
+          8,
+          6,
+          6,
+          4,
+          6,
+          6,
+          4,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "n": 3775,
+      "unit_checks": 3000,
+      "peak_pair_ppm_floor": 577748,
+      "classical": {
+        "factor": 25,
+        "calls": 241056,
+        "retained": [
+          4,
+          8,
+          9,
+          6,
+          6,
+          4,
+          6,
+          4,
+          4,
+          4,
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "n": 5887,
+      "unit_checks": 4872,
+      "peak_pair_ppm_floor": 577476,
+      "classical": {
+        "factor": 841,
+        "calls": 263016,
+        "retained": [
+          4,
+          8,
+          7,
+          6,
+          6,
+          6,
+          6,
+          4,
+          6,
+          4,
+          6,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "n": 12031,
+      "unit_checks": 11752,
+      "peak_pair_ppm_floor": 576970,
+      "classical": {
+        "factor": 53,
+        "calls": 285124,
+        "retained": [
+          4,
+          7,
+          7,
+          5,
+          7,
+          4,
+          6,
+          4,
+          6,
+          6,
+          4,
+          4,
+          4,
+          6
+        ]
+      }
+    }
+  ]
+}

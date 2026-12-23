@@ -1,0 +1,60 @@
+{
+  "source": "2384595dc4fa71f18cbfe8499479a1028de5f9edc46c07a8bf19efcb2747a46e",
+  "controls": [
+    {
+      "m": 10,
+      "count": 64,
+      "raw": 23,
+      "primes": 16,
+      "cube_divisor": 2,
+      "higher_odd_removed": 1
+    },
+    {
+      "m": 12,
+      "count": 256,
+      "raw": 43,
+      "primes": 37,
+      "cube_divisor": 13,
+      "higher_odd_removed": 11
+    },
+    {
+      "m": 14,
+      "count": 512,
+      "raw": 88,
+      "primes": 62,
+      "cube_divisor": 25,
+      "higher_odd_removed": 17
+    }
+  ],
+  "full": {
+    "m": 332192808,
+    "width": 27,
+    "bound": 134217728,
+    "possible_at_65536": 16759458,
+    "rough_at_65536": 13584659,
+    "odd_primes": 7603552,
+    "cross_checks": 21379,
+    "unproved": 0,
+    "higher_odd_removed": 4725139,
+    "possible": {
+      "by_class": [
+        2482922,
+        2484716,
+        2483746,
+        2483226
+      ],
+      "kept": 9934610,
+      "sha256": "cf404a0536a8b1da2d26031133028d1d407cc13889eddc1cca2c9e469c104347"
+    },
+    "rough": {
+      "by_class": [
+        2012346,
+        2014334,
+        2013346,
+        2013159
+      ],
+      "kept": 8053185,
+      "sha256": "80d5a8001df47b131bf973e9b59f38bbe67090dfeabb8b06090b9a21fc758c56"
+    }
+  }
+}

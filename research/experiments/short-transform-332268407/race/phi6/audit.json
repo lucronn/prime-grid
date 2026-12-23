@@ -1,0 +1,246 @@
+{
+  "original": 20,
+  "published": {
+    "m": 268435456,
+    "divisor": 77309411329
+  },
+  "algebraic": {
+    "m": 258280326,
+    "u": 129140163,
+    "half_exponent": 64570082,
+    "product_coefficients": [
+      1,
+      0,
+      -1,
+      0,
+      1
+    ],
+    "factor_digit_upper_bound": 77750127
+  },
+  "local_factors": [
+    {
+      "m": 181398528,
+      "divisor": 160054451601409,
+      "two_power_m_mod_divisor": 82003540651395
+    },
+    {
+      "m": 241864704,
+      "divisor": 14511882241,
+      "two_power_m_mod_divisor": 11754148967
+    },
+    {
+      "m": 272097792,
+      "divisor": 36543821856769,
+      "two_power_m_mod_divisor": 10766718836618
+    },
+    {
+      "m": 322486272,
+      "divisor": 9221817434113,
+      "two_power_m_mod_divisor": 1802599290572
+    },
+    {
+      "m": 229582512,
+      "divisor": 47441563927413121,
+      "two_power_m_mod_divisor": 12731576285413380
+    },
+    {
+      "m": 286654464,
+      "divisor": 6460512820789249,
+      "two_power_m_mod_divisor": 5774994967769617
+    },
+    {
+      "m": 286654464,
+      "divisor": 42803119583133697,
+      "two_power_m_mod_divisor": 35287110702630127
+    },
+    {
+      "m": 172186884,
+      "divisor": 688679729493828337,
+      "two_power_m_mod_divisor": 306728220919237772
+    }
+  ],
+  "cancelled": [
+    {
+      "m": 169869312,
+      "divisor": 4076863489
+    },
+    {
+      "m": 214990848,
+      "divisor": 1705307406337
+    },
+    {
+      "m": 301989888,
+      "divisor": 246423748609
+    },
+    {
+      "m": 301989888,
+      "divisor": 1946022838273
+    },
+    {
+      "m": 226492416,
+      "divisor": 3598103819059201
+    },
+    {
+      "m": 172186884,
+      "divisor": 649879470407075761
+    }
+  ],
+  "survivors": [
+    {
+      "m": 169869312,
+      "a": 21,
+      "b": 4,
+      "digits": 102271517,
+      "order": 1019215872,
+      "k_step": 2,
+      "first_index": 169869311,
+      "final_index": 339738623
+    },
+    {
+      "m": 191102976,
+      "a": 18,
+      "b": 6,
+      "digits": 115055457,
+      "order": 1146617856,
+      "k_step": 2,
+      "first_index": 191102975,
+      "final_index": 382205951
+    },
+    {
+      "m": 201326592,
+      "a": 26,
+      "b": 1,
+      "digits": 121210687,
+      "order": 1207959552,
+      "k_step": 2,
+      "first_index": 201326591,
+      "final_index": 402653183
+    },
+    {
+      "m": 204073344,
+      "a": 7,
+      "b": 13,
+      "digits": 122864396,
+      "order": 1224440064,
+      "k_step": 2,
+      "first_index": 204073343,
+      "final_index": 408146687
+    },
+    {
+      "m": 214990848,
+      "a": 15,
+      "b": 8,
+      "digits": 129437389,
+      "order": 1289945088,
+      "k_step": 2,
+      "first_index": 214990847,
+      "final_index": 429981695
+    },
+    {
+      "m": 226492416,
+      "a": 23,
+      "b": 3,
+      "digits": 136362023,
+      "order": 1358954496,
+      "k_step": 2,
+      "first_index": 226492415,
+      "final_index": 452984831
+    },
+    {
+      "m": 254803968,
+      "a": 20,
+      "b": 5,
+      "digits": 153407275,
+      "order": 1528823808,
+      "k_step": 2,
+      "first_index": 254803967,
+      "final_index": 509607935
+    },
+    {
+      "m": 301989888,
+      "a": 25,
+      "b": 2,
+      "digits": 181816030,
+      "order": 1811939328,
+      "k_step": 2,
+      "first_index": 301989887,
+      "final_index": 603979775
+    },
+    {
+      "m": 306110016,
+      "a": 6,
+      "b": 14,
+      "digits": 184296594,
+      "order": 1836660096,
+      "k_step": 2,
+      "first_index": 306110015,
+      "final_index": 612220031
+    },
+    {
+      "m": 339738624,
+      "a": 22,
+      "b": 4,
+      "digits": 204543034,
+      "order": 2038431744,
+      "k_step": 2,
+      "first_index": 339738623,
+      "final_index": 679477247
+    },
+    {
+      "m": 344373768,
+      "a": 3,
+      "b": 16,
+      "digits": 207333668,
+      "order": 2066242608,
+      "k_step": 2,
+      "first_index": 344373767,
+      "final_index": 688747535
+    }
+  ],
+  "wall_seconds": 12.315005875003408,
+  "powers": 3725879008,
+  "gmp_checks": 696591,
+  "through_bits": 62,
+  "terminal_sha256": "29fe2d28cdbc536fe72d9737d4931ea71d1d9d8d18a41d735126159e7ba62764",
+  "prefix": {
+    "device": "Apple M4",
+    "sets_of_field_checks": 12288,
+    "guard_flags": 0,
+    "wall_ms_per_square_steps_8_to_24": 22.96708594,
+    "checks": {
+      "26": {
+        "bytes": 29019816,
+        "big_endian_sha256": "a0fe670090227218c1072188abf67134167683af8e8dde60ca5e5d26282fb84e"
+      },
+      "27": {
+        "bytes": 42467328,
+        "big_endian_sha256": "b3507a6870c51c2e05b2e635b9ec82da145f16dde9e68ee9ce29c0a136a3c32c"
+      },
+      "28": {
+        "bytes": 42467328,
+        "big_endian_sha256": "ff769d4f71a1350dc48b9ecc67a3088ebdeec7563ad0cd3682198c2e6ad26ca0"
+      }
+    }
+  },
+  "dense": {
+    "raw": [
+      "DEVICE Apple M4",
+      "STEPS 0 1 30.73487500 41.11204200 0",
+      "PASS extremal coefficients",
+      "PASS GMP 1 42467328 a5547196e4d0f9358fc9186287c243827d8fbc84c34c6eb87e23c02a152efebe",
+      "STEPS 1 8 24.28815625 24.37767188 0",
+      "PASS GMP 9 42467328 99078b1c9e0524220f4d83dd1f876a67e715a6d0345d9c745fe24d6151c29a52",
+      "PASS range fault 1",
+      "PASS range fault -1"
+    ],
+    "wall_seconds": 0.8387017080021906,
+    "sha256": {
+      "dense": "f807017f47e374aca424105f302a9db2b96e52c9c0a4d7b66de4a4c27ededa51",
+      "dense.mm": "20039c50a7e711ad464483568da71b9ba69e8c7b093ad3a9b385e0522382db3a",
+      "chain.json": "d268fb199dbd07228e47bc39fc9432829df9ed87274422911e3f5f954feb89d0",
+      "audit.py": "e2693ba33be765f848226b90f53095fcc004575c6eafbb2cc29305a19efc0fca"
+    },
+    "ms_per_square": 24.37767188,
+    "projected_days": 95.85690597751183
+  }
+}

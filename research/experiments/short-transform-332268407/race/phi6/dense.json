@@ -1,0 +1,21 @@
+{
+  "raw": [
+    "DEVICE Apple M4",
+    "STEPS 0 1 30.73487500 41.11204200 0",
+    "PASS extremal coefficients",
+    "PASS GMP 1 42467328 a5547196e4d0f9358fc9186287c243827d8fbc84c34c6eb87e23c02a152efebe",
+    "STEPS 1 8 24.28815625 24.37767188 0",
+    "PASS GMP 9 42467328 99078b1c9e0524220f4d83dd1f876a67e715a6d0345d9c745fe24d6151c29a52",
+    "PASS range fault 1",
+    "PASS range fault -1"
+  ],
+  "wall_seconds": 0.8387017080021906,
+  "sha256": {
+    "dense": "f807017f47e374aca424105f302a9db2b96e52c9c0a4d7b66de4a4c27ededa51",
+    "dense.mm": "20039c50a7e711ad464483568da71b9ba69e8c7b093ad3a9b385e0522382db3a",
+    "chain.json": "d268fb199dbd07228e47bc39fc9432829df9ed87274422911e3f5f954feb89d0",
+    "audit.py": "e2693ba33be765f848226b90f53095fcc004575c6eafbb2cc29305a19efc0fca"
+  },
+  "ms_per_square": 24.37767188,
+  "projected_days": 95.85690597751183
+}

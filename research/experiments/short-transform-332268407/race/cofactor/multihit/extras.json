@@ -1,0 +1,72 @@
+{
+  "lower": 75557863725914323419136,
+  "upper": 151115727451828646838272,
+  "rows": [
+    {
+      "p": 340120457,
+      "b1": 15000,
+      "b2": 180000,
+      "pairs": 6262,
+      "positions": 52847665,
+      "certified_examples": 6262,
+      "example": [
+        15013,
+        15227,
+        489720,
+        76153947939862460440081
+      ],
+      "samples_sha256": "77a81612d74f14d649aa123b8d7252b85b813c18814e3c1379075b5282b1245c",
+      "plan_sha256": "7caa78fb760c01c8d32b603f491e9a6214863342dda68410f841c3badcd63906"
+    },
+    {
+      "p": 340124137,
+      "b1": 10000,
+      "b2": 160000,
+      "pairs": 5822,
+      "positions": 74209805,
+      "certified_examples": 5822,
+      "example": [
+        10007,
+        10993,
+        1011360,
+        75682130503632323240641
+      ],
+      "samples_sha256": "fe6aa895db04c95dd9792af0bdaa64d049a907754a273fae1349350c0da363e1",
+      "plan_sha256": "512e961c8c6fc1dea60d010d8fc998970be88a2bc7e52742ed018afa88df92fb"
+    },
+    {
+      "p": 340125937,
+      "b1": 10000,
+      "b2": 160000,
+      "pairs": 5822,
+      "positions": 74213246,
+      "certified_examples": 5822,
+      "example": [
+        10007,
+        10993,
+        1011780,
+        75713960650019917329721
+      ],
+      "samples_sha256": "f42c7a94acc2231a3ba01b50a86b69e16a37aeb9f6ef7d4dddaaa9e256167dd0",
+      "plan_sha256": "512e961c8c6fc1dea60d010d8fc998970be88a2bc7e52742ed018afa88df92fb"
+    },
+    {
+      "p": 340127537,
+      "b1": 10000,
+      "b2": 160000,
+      "pairs": 5822,
+      "positions": 74219408,
+      "certified_examples": 5822,
+      "example": [
+        10007,
+        10993,
+        1015560,
+        75997184752406755459441
+      ],
+      "samples_sha256": "c30dc3513c310037a06523b1dc39505f88d7f8ee54efc0de09ec02feaa2e8a3b",
+      "plan_sha256": "512e961c8c6fc1dea60d010d8fc998970be88a2bc7e52742ed018afa88df92fb"
+    }
+  ],
+  "positions": 275490124,
+  "certified_examples": 23728
+}

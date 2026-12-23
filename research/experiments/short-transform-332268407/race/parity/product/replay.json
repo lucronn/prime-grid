@@ -1,0 +1,24 @@
+{
+  "mode": "replay",
+  "origin": 15479,
+  "end": 17527,
+  "seconds": 31.63375145900136,
+  "binary_sha256": "a0469012091859a093ac3a4a49e2a1ffbede573d9bffab48b37a0b448c8368ea",
+  "log_sha256": "e0bb8d735496bbd82f43c22dd4a90510af9c14cddab407e95a1fddde510a2b6c",
+  "products": 32,
+  "recoveries": 0,
+  "first_product": [
+    15543,
+    1749027783,
+    3503147162,
+    2207960407,
+    0,
+    0
+  ],
+  "hashes": {
+    "x": "0fd652de03253e1fa07204202fa25d5944707c24e7ce6bbc28699798c1907926",
+    "d": "f8eb84486c1f24202296fd071ded99e63117db78cbadf40746c99352a7fddfc5"
+  },
+  "corrections": 2407,
+  "near_limit": 0
+}

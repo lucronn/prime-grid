@@ -1,0 +1,14 @@
+{
+  "url": "https://www.mersenne.org/report_exponent_simple/?exp_lo=1000000007&faclim=1&json=1",
+  "report": {
+    "result_count": 1,
+    "results": [
+      {
+        "exponent": 1000000007,
+        "no_factor_to_bits": 67,
+        "Pm1_bound1": 11000000,
+        "Pm1_bound2": 2800010640
+      }
+    ]
+  }
+}

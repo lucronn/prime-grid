@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "common.hpp": "19c56807156e9ce8b6c9293319bc2f72a656214fd043696f94e235ea47d0cfe2",
+    "engine.cu": "fcc8eba01991070d53452d56647797be9501c5582f21e33fe0bfbf411b9df10b",
+    "run.cu": "c8093970cb9ffe8578b0e5497b4d178cd8f206dd3754f777139b83d9814bf7a7",
+    "verify.hpp": "f16914b071fe9647b3d2d8715a2b54f7ddefb6ccac4e9643d8d1a4a1a0c1e626",
+    "power.cuh": "ba97c101b6194ded92966ca93a4e74b2cad391b8fd9b9ed1e3a8d8cf8dba14ff",
+    "schedule.hpp": "c57904ffa73c2f71ff56ebbb2b61cfb1e9b3a12c72a0a2e65efc8b29da0fa487",
+    "remote.py": "64e9ae23ba72e9f36fb521df0882ca5348e016fe799153078b3153c3ec7ee637",
+    "mersenne_tf28.cuh": "2a7a0a06b0dee3cdd927dccc6e3d1fa10212ee39193b6647ab2e731faaf972b6"
+  },
+  "test": "b5b01b18ba28c715e1bbf0da58644fefa862b2dd1f91e75cb6794cc1184de2bd",
+  "powers": 65536,
+  "queues": 128,
+  "first": 9444732899627,
+  "last": 18889465799252,
+  "historical": [
+    25292,
+    1491598180,
+    1791
+  ],
+  "current": [
+    54795,
+    3259238532,
+    3583
+  ],
+  "counts": "1f84aa0fae836f31bdf89771151831f8fbcfec282a0bb8dbdee64b791648a45a"
+}

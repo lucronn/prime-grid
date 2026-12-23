@@ -1,0 +1,112 @@
+{
+  "quantum": [
+    {
+      "p": 1279,
+      "square": 2,
+      "shifts": 40,
+      "hits": 48760,
+      "pairs": 51160,
+      "band_ppm": 925130,
+      "recovered_ppm": 966287,
+      "all_square_decodes": 10224
+    },
+    {
+      "p": 5119,
+      "square": 2,
+      "shifts": 160,
+      "hits": 780640,
+      "pairs": 819040,
+      "band_ppm": 925139,
+      "recovered_ppm": 983136,
+      "all_square_decodes": 0
+    },
+    {
+      "p": 13567,
+      "square": 2,
+      "shifts": 424,
+      "hits": 5482744,
+      "pairs": 5752408,
+      "band_ppm": 925143,
+      "recovered_ppm": 989520,
+      "all_square_decodes": 0
+    },
+    {
+      "p": 20479,
+      "square": 2,
+      "shifts": 640,
+      "hits": 12492160,
+      "pairs": 13106560,
+      "band_ppm": 925143,
+      "recovered_ppm": 991559,
+      "all_square_decodes": 0
+    },
+    {
+      "p": 21247,
+      "square": 2,
+      "shifts": 664,
+      "hits": 13446664,
+      "pairs": 14108008,
+      "band_ppm": 925143,
+      "recovered_ppm": 991566,
+      "all_square_decodes": 0
+    },
+    {
+      "p": 35839,
+      "square": 2,
+      "shifts": 1120,
+      "hits": 38258080,
+      "pairs": 40139680,
+      "band_ppm": 925144,
+      "recovered_ppm": 993665,
+      "all_square_decodes": 0
+    }
+  ],
+  "classical": {
+    "p": 1279,
+    "square": 2,
+    "bins": 64,
+    "repeats": 9,
+    "offset_step": 171,
+    "modulation": 1209,
+    "calls": 6912,
+    "successful_bins": 39,
+    "frequencies": [
+      39,
+      134,
+      212,
+      229,
+      246,
+      307,
+      324,
+      341,
+      419,
+      514,
+      592,
+      687,
+      765,
+      860,
+      938,
+      955,
+      972,
+      1033,
+      1050,
+      1067,
+      1145,
+      1240
+    ],
+    "roots": [
+      229,
+      1050
+    ]
+  },
+  "benchmark": {
+    "width": 332192839,
+    "band": 524288,
+    "wide_band": 4294967296,
+    "wide_mass_lower": "36859/40955",
+    "bins": 536870912,
+    "repetitions": 169,
+    "classical_calls": 30140249732043243520,
+    "serial_years_at_108ms_floor": 103220033328
+  }
+}

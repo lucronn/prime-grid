@@ -1,0 +1,46 @@
+[
+  {
+    "p": 340124137,
+    "tf": 76,
+    "word": "73553FB2D2B15C27",
+    "public_pm1_bounds": [
+      null,
+      null
+    ],
+    "reported_factors": [],
+    "classification": "composite",
+    "prp": "verified certified good",
+    "shift": 0,
+    "residue_type": 1,
+    "base": 3,
+    "software": "Windows64;PRPLL;va3e4c7e",
+    "date_found": "2026-10-23 20:04:06",
+    "retrieved_utc": [
+      "2026-12-16T09:37:35+00:00",
+      "2026-12-16T09:37:36+00:00"
+    ],
+    "source_manifest_sha256": "0dc41d7f213e28daa80469920d0d5a861ab6ea892c242097fde4fe88c1c89625"
+  },
+  {
+    "p": 340125937,
+    "tf": 76,
+    "word": "F1DCCFD9D4EC4C29",
+    "public_pm1_bounds": [
+      null,
+      null
+    ],
+    "reported_factors": [],
+    "classification": "composite",
+    "prp": "verified certified good",
+    "shift": 0,
+    "residue_type": 1,
+    "base": 3,
+    "software": "Windows64;PRPLL;va3e4c7e",
+    "date_found": "2026-10-20 05:43:06",
+    "retrieved_utc": [
+      "2026-12-16T09:37:37+00:00",
+      "2026-12-16T09:37:38+00:00"
+    ],
+    "source_manifest_sha256": "e1f369daeebd07898e6f652393542a90aa6b74b6f076c86362303fdd18a8f9c8"
+  }
+]

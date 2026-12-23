@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081322">
+<title>Five neighbors of the 13 primes · Prime Grid</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #081322;
+  --tile: #1a3149;
+  --ink: #edf5ff;
+  --muted: #a8bfd8;
+  --line: #55e3c7;
+  --mark: #ffc477;
+  --shared: #ceb7ff;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.45 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums }
+main { max-width: 1090px; margin: auto; padding: clamp(16px, 3vw, 36px) }
+h1, h2, figure, p { margin: 0 }
+h1 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.08; letter-spacing: -.045em; font-weight: 650 }
+h2 { font-size: 21px; letter-spacing: -.02em; font-weight: 600 }
+p, figcaption, footer { color: var(--muted) }
+header p { max-width: 80ch; margin-top: 12px; font-size: clamp(15px, 1.6vw, 18px) }
+button { cursor: pointer; background: transparent; border: none; padding: 0; font: inherit; color: inherit }
+button:focus-visible, a:focus-visible { outline: 2px solid white; outline-offset: 2px; z-index: 1 }
+a { color: var(--line); text-underline-offset: 3px }
+.layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(380px, 1fr); gap: clamp(28px, 5vw, 64px); margin-top: 18px }
+#field { display: grid; grid-template-columns: 24px repeat(13, 1fr); gap: 3px; font: 12px var(--mono); color: var(--muted) }
+.tick { text-align: center; align-self: center; line-height: 22px }
+.dot { display: grid; place-items: center; aspect-ratio: 1; background: var(--tile); position: relative; font-weight: 700; font-size: clamp(11px, 1.4vw, 16px) }
+.spine { background: var(--line) }
+button.dot { color: var(--muted); background: #2b4c6b }
+button.dot:empty::after { content: ""; width: 25%; height: 25%; background: currentColor }
+button.dot[aria-pressed=true] { color: var(--ground); background: var(--mark) }
+button.dot[aria-pressed=true]:empty::after { display: none }
+button.dot:hover, .dot.highlight { box-shadow: 0 0 0 2px white inset }
+#field .spine:hover, .dot:not(button):hover { box-shadow: 0 0 0 1px white inset }
+figcaption { display: flex; flex-wrap: wrap; gap: 4px 17px; margin: 15px 0 8px 27px; font-size: 14px }
+figcaption span::before { content: ""; display: inline-block; width: .76em; height: .76em; margin-right: 7px; background: var(--muted) }
+figcaption .center::before { background: var(--line) }
+figcaption .on::before { background: var(--mark) }
+#inspector { display: block; margin-left: 27px; font: 14px/1.6 var(--mono); color: var(--ink) }
+aside { padding-top: 16px }
+.actions { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 7px; margin-bottom: 12px }
+.actions button, #next { border-radius: 5px; padding: 9px 6px; min-height: 42px; border: 1px solid #496884; font-size: 15px }
+.actions button:hover, #next:hover, .actions [aria-pressed=true] { background: #25435f; border-color: var(--muted) }
+.choice { display: grid; grid-template-columns: 29px 1fr 1fr 20px; gap: 10px; align-items: center; width: 100%; border-bottom: 1px solid #2a435e; padding: 9px 3px; color: var(--muted); text-align: left; min-height: 49px }
+.choice:hover { background: #142c43 }
+.choice b { display: grid; place-items: center; height: 29px; font: 700 16px var(--mono); background: #294866 }
+.choice strong { font: 16px var(--mono); letter-spacing: -.04em }
+.choice em { font-size: 14px; font-style: normal }
+.choice[aria-pressed=true] b { color: var(--ground); background: var(--mark) }
+.choice[aria-pressed=true] strong { color: var(--ink) }
+.choice::after { content: "+"; text-align: center; font-size: 18px }
+.choice[aria-pressed=true]::after { content: "✓"; color: var(--mark) }
+.result { margin-top: 18px }
+#status { font-size: 14px; color: var(--mark); margin-bottom: 3px }
+#answer { font-size: clamp(22px, 2.3vw, 27px); line-height: 1.2 }
+.result p { margin-top: 8px; font-size: 15px }
+#example:not([hidden]) { margin-top: 6px; display: grid; grid-template-columns: 132px auto; gap: 18px; align-items: center }
+#drawing { width: 132px; height: 132px }
+#next { margin-top: 9px; min-height: 36px; padding: 5px 12px; font-size: 14px }
+#example p { margin: 1px 0; font-size: 14px }
+#common { color: var(--shared) }
+#first { color: var(--line) }
+#second { color: var(--mark) }
+#spacing { margin-top: 36px; border-top: 1px solid #37506b; padding-top: 27px }
+#spacing h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; margin-bottom: 10px }
+#spacing p { max-width: 78ch; margin-bottom: 12px }
+#spacing .layout { align-items: start }
+#map { display: grid; grid-template-columns: repeat(11, 1fr); gap: clamp(2px,.45vw,5px) }
+#map button { aspect-ratio: 1; background: var(--tile); color: var(--line); font: 600 clamp(11px,1.35vw,15px) var(--mono); position: relative }
+#map .touch { background: #503f78; color: #f4ecff }
+#map .large { background: var(--shared); color: var(--ground) }
+#map button:hover, #map button[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--mark) }
+#map button:focus-visible { outline-offset: 0 }
+#spacing figcaption { margin-left: 0 }
+#spacing .purple::before { background: var(--shared) }
+#spacing .small::before { background: #8069b0 }
+.settings { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 18px }
+.settings label { display: grid; gap: 5px; color: var(--muted); font-size: 14px; flex: 1 1 120px }
+.settings input, .settings select { border-radius: 4px; border: 1px solid #496884; background: var(--tile); color: var(--ink); padding: 8px; width: 100%; min-height: 42px; font: 16px var(--mono) }
+#stepSummary { display: block; color: var(--mark); font: 15px/1.5 var(--mono); margin-bottom: 12px }
+#spacing h3 { font-size: 22px; line-height: 1.22; margin: 0 0 8px }
+#stepDrawing { width: min(175px, 100%); margin-bottom: 10px }
+#stepDetail { font-size: 15px }
+#mapNote { font-size: 14px }
+footer { margin-top: 25px; padding: 16px 0; border-top: 1px solid #37506b; font-size: 14px }
+footer p { max-width: 100ch; margin-bottom: 8px }
+@media (max-width: 830px) {
+  main { max-width: 560px }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px }
+  .dot { font-size: 14px }
+  aside { display: flex; flex-direction: column; padding-top: 6px }
+  .result { order: -1; margin: 0 0 16px }
+}
+@media (max-width: 430px) {
+  #map button { min-height: 24px; font-size: 10px }
+  .settings { gap: 8px }
+  #field { grid-template-columns: 18px repeat(13, 1fr); gap: 2px; font-size: 10px }
+  .dot { font-size: 12px }
+  .tick { line-height: 18px }
+  figcaption, #inspector { margin-left: 20px; font-size: 12px }
+  figcaption { gap: 4px 10px }
+  .actions button, .choice em { font-size: 13px }
+  .choice { gap: 6px }
+  .choice strong { font-size: 14px }
+  #example:not([hidden]) { grid-template-columns: 102px auto; gap: 12px }
+  #drawing { width: 102px; height: 102px }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Five neighbors keep the squares apart</h1>
+  <p>Keep the 13 center primes and the five gold neighbors. Two distinct copies of this pattern can never share even a blank cell, however you flip them. Remove a gold mark to see where an overlap opens up.</p>
+</header>
+<div class="layout">
+  <figure>
+    <div id="field" role="group" aria-label="Prime grid. Toggle any of the 22 neighboring primes."></div>
+    <figcaption><span class="center">Center line</span><span class="on">Required</span><span>Other prime</span></figcaption>
+    <output id="inspector"></output>
+  </figure>
+  <aside aria-label="Choose neighboring primes">
+    <div class="actions">
+      <button id="none">Line only</button>
+      <button id="five">Five neighbors</button>
+      <button id="all">All 35 primes</button>
+    </div>
+    <div id="choices"></div>
+    <section class="result" aria-labelledby="answer">
+      <div aria-live="polite" aria-atomic="true">
+        <p id="status"></p>
+        <h2 id="answer"></h2>
+      </div>
+      <div id="example" hidden>
+        <canvas width="300" height="300" id="drawing" aria-hidden="true"></canvas>
+        <div>
+          <p id="first"></p>
+          <p id="second"></p>
+          <p id="common"></p>
+          <p id="distance"></p>
+          <button id="next">Next overlap</button>
+        </div>
+      </div>
+      <p id="reason"></p>
+    </section>
+  </aside>
+</div>
+<section id="spacing" aria-labelledby="spacingTitle">
+  <h2 id="spacingTitle">What if the rows were farther apart?</h2>
+  <p>Keep the 13 centers and the five gold positions. Of the 1,489 row spacings that fit the grid, 88 pass the first test for keeping the squares apart. Their multipliers start at 1 and rise by 17. Each row step is the multiplier times 30,030.</p>
+  <div class="layout">
+    <figure>
+      <p id="mapNote">Select a square to inspect its spacing. Each number is the largest overlap allowed by divisibility, in cells.</p>
+      <div id="map" role="group" aria-label="88 row spacings in increasing order" aria-describedby="mapNote"></div>
+      <figcaption><span class="center">No overlap</span><span class="small">1–53 cells</span><span class="purple">54–169 cells</span></figcaption>
+    </figure>
+    <div>
+      <div class="settings">
+        <label>Multiplier<input type="number" id="multiplier" inputmode="numeric" min="1" max="6678671" step="1" required value="1"></label>
+        <label>Neighbors<select id="omit">
+          <option value="5">Keep A–E</option>
+          <option value="0">Drop A</option><option value="1">Drop B</option>
+          <option value="2">Drop C</option><option value="3">Drop D</option><option value="4">Drop E</option>
+        </select></label>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <output id="stepSummary"></output>
+        <h3 id="stepAnswer"></h3>
+        <canvas width="300" height="300" id="stepDrawing" hidden aria-hidden="true"></canvas>
+        <p id="stepDetail"></p>
+      </div>
+      <p id="mapCount"></p>
+      <a href="prime_thirteen_steps.md">Why the rule repeats after 6,678,671 multipliers</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>Each row adds 30,030 and each column adds 1. The picture shows the actual primes around 15,113,803. Select any side prime to require it in both copies. Both copies can move and flip independently.</p>
+  <p>The test checks every shift that shares a cell. For each prime divisor, there must be a way to move both copies together so the required sites avoid its multiples. Finding two actual prime patterns would require further tests.</p>
+  <a href="prime_thirteen_repeats.md">Proof and spacing results</a> · <a href="prime_thirteen_predict.md">Can it predict a prize prime?</a> · <a href="prime_thirteen_triplets.html#alignments">Slide the two triplets</a>
+</footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const step = 30030;
+const center = 15113803;
+const keys = [[-6,-2], [0,4], [1,4], [2,4], [2,6]].map(([r,x]) => r*step + x);
+const cells = new Map();
+const neighbors = new Map();
+const selected = new Set();
+const number = n => n.toLocaleString("en-US");
+const signed = n => n > 0 ? "+" + n : String(n).replace("-", "−");
+const letter = i => String.fromCharCode(65+i);
+const axes = [[1,1], [1,-1], [-1,1], [-1,-1]];
+const names = ["original", "left–right flip", "top–bottom flip", "half-turn"];
+
+function prime(n) {
+  if (n < 2) return false;
+  for (let d=2; d*d<=n; d++) if (n%d === 0) return false;
+  return true;
+}
+const primes = Array.from({length:70}, (_,i) => i+1).filter(prime);
+
+function inspect(z) {
+  const {r,x,isPrime} = cells.get(z);
+  byId("inspector").textContent = "Row " + (r+7) + ", " + signed(x) + "  ·  " +
+    number(center+z) + (isPrime ? " prime" : " composite");
+}
+
+function buildGrid() {
+  for (let r=-7; r<=6; r++) {
+    for (let x=-7; x<=6; x++) {
+      if (r === -7 || x === -7) {
+        const tick = document.createElement("span");
+        tick.className = "tick";
+        tick.textContent = x === -7 ? (r === -7 ? "" : r+7) : signed(x);
+        byId("field").append(tick);
+        continue;
+      }
+      const z = r*step+x;
+      const isPrime = prime(center+z);
+      const selectable = x !== 0 && isPrime;
+      const cell = document.createElement(selectable ? "button" : "span");
+      cell.className = x === 0 ? "dot spine" : "dot";
+      cell.title = number(center+z) + (isPrime ? " prime" : " composite");
+      cells.set(z, {r,x,isPrime,cell});
+      if (selectable) {
+        neighbors.set(z,cell);
+        const i = keys.indexOf(z);
+        if (i >= 0) cell.textContent = letter(i);
+        cell.setAttribute("aria-label", "Require " + cell.title + ", row " + (r+7) + ", column " + signed(x));
+        cell.onclick = () => toggle(z);
+        cell.onfocus = () => inspect(z);
+      } else {
+        cell.onclick = () => inspect(z);
+      }
+      cell.onpointerenter = () => inspect(z);
+      byId("field").append(cell);
+    }
+  }
+  keys.forEach((z,i) => {
+    const {r,x,cell} = cells.get(z);
+    const choice = document.createElement("button");
+    choice.className = "choice";
+    choice.innerHTML = "<b>" + letter(i) + "</b><strong>" + number(center+z) +
+      "</strong><em>Row " + (r+7) + ", " + signed(x) + "</em>";
+    choice.onclick = () => toggle(z);
+    choice.onfocus = choice.onpointerenter = () => {
+      inspect(z);
+      cell.classList.add("highlight");
+    };
+    choice.onblur = choice.onpointerleave = () => cell.classList.remove("highlight");
+    byId("choices").append(choice);
+  });
+  inspect(0);
+}
+
+// The legal middle residues for each orientation must differ by the gap.
+function overlaps(spacing = step, chosen = selected) {
+  const forms = axes.map(([vertical,horizontal]) => {
+    const marks = Array.from({length:13}, (_,i) => (i-6)*spacing);
+    for (const z of chosen) {
+      const {r,x} = cells.get(z);
+      marks.push(vertical*r*spacing + horizontal*x);
+    }
+    return primes.map(p => {
+      const occupied = new Set(marks.map(z => ((-z%p)+p)%p));
+      return Array.from({length:p}, (_,i) => i).filter(i => !occupied.has(i));
+    });
+  });
+  const results = [];
+  forms.forEach((left,i) => forms.forEach((right,j) => {
+    const tests = [];
+    for (let m=0; m<primes.length; m++) {
+      const p = primes[m];
+      if (left[m].length + right[m].length > p) continue;
+      const allowed = new Set();
+      for (const a of left[m]) for (const b of right[m]) allowed.add((b-a+p)%p);
+      if (allowed.size === 0) return;
+      if (allowed.size < p) tests.push({p,allowed});
+    }
+    for (let r=0; r<=12; r++) {
+      for (let x=-12; x<=12; x++) {
+        const gap = r*spacing + x;
+        if (gap < 0 || (gap === 0 && i >= j)) continue;
+        if (tests.every(({p,allowed}) => allowed.has(gap%p))) {
+          results.push({r,x,i,j,gap,shared:(13-r)*(13-Math.abs(x))});
+        }
+      }
+    }
+  }));
+  return results.sort((a,b) => (a.gap===0)-(b.gap===0) || b.shared-a.shared || a.gap-b.gap);
+}
+
+let matches = [];
+let active = 0;
+function paint(canvas, {r,x}) {
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0,0,300,300);
+  const scale = Math.floor(294/(13+Math.max(r,Math.abs(x))));
+  const left = (300-(13+x)*scale)/2;
+  const top = (300-(13+r)*scale)/2;
+  const colors = getComputedStyle(document.documentElement);
+  for (let y=0; y<13+r; y++) {
+    for (let col=Math.min(0,x); col<13+Math.max(0,x); col++) {
+      const first = y < 13 && col >= 0 && col < 13;
+      const second = y >= r && col >= x && col < x+13;
+      if (!first && !second) continue;
+      const color = first && second ? "--shared" : first ? "--line" : "--mark";
+      ctx.fillStyle = colors.getPropertyValue(color);
+      ctx.fillRect(left+col*scale,top+y*scale,scale-2,scale-2);
+    }
+  }
+}
+function drawMatch() {
+  const {i,j,shared,gap} = matches[active];
+  paint(byId("drawing"),matches[active]);
+  byId("first").textContent = "First · " + names[i];
+  byId("second").textContent = "Second · " + names[j];
+  byId("common").textContent = shared + (shared === 1 ? " shared cell" : " shared cells");
+  byId("distance").textContent = "Center gap " + number(gap);
+  byId("next").hidden = matches.length < 2;
+  byId("next").textContent = "Next · " + (active+1) + " of " + matches.length;
+}
+
+function update() {
+  for (const [z,cell] of neighbors) cell.setAttribute("aria-pressed", selected.has(z));
+  [...byId("choices").children].forEach((btn,i) => btn.setAttribute("aria-pressed", selected.has(keys[i])));
+  const five = keys.every(z => selected.has(z));
+  byId("five").setAttribute("aria-pressed", five && selected.size === 5);
+  byId("all").setAttribute("aria-pressed", selected.size === neighbors.size);
+  byId("none").setAttribute("aria-pressed", selected.size === 0);
+  matches = overlaps();
+  active = 0;
+  byId("status").textContent = "13 centers + " + selected.size + (selected.size === 1 ? " neighbor" : " neighbors");
+  byId("answer").textContent = matches.length ? number(matches.length) +
+    (matches.length === 1 ? " possible overlap" : " possible overlaps") : "Every overlap ruled out";
+  byId("example").hidden = !matches.length;
+  if (matches.length) {
+    drawMatch();
+    byId("reason").textContent = "Purple cells belong to both frames. Counts include distinct flips at the same center.";
+  } else {
+    byId("reason").textContent = five ?
+      "Of the 26,334 ways to choose five neighbors, only A with the L at B–E rules out every overlap. A single flip forces a multiple of 17 onto a required site." :
+      "Every way to share a cell forces a multiple of a small prime onto a required position.";
+  }
+}
+
+function toggle(z) {
+  if (selected.has(z)) selected.delete(z);
+  else selected.add(z);
+  inspect(z);
+  update();
+}
+function preset(offsets) {
+  selected.clear();
+  for (const z of offsets) selected.add(z);
+  update();
+}
+byId("none").onclick = () => preset([]);
+byId("five").onclick = () => preset(keys);
+byId("all").onclick = () => preset(neighbors.keys());
+byId("next").onclick = () => {
+  active = (active+1) % matches.length;
+  drawMatch();
+};
+buildGrid();
+preset(keys);
+
+// The spacing map varies the row stride only. The prime labels above
+// always refer to the actual square, with its original spacing.
+const multiplier = byId("multiplier");
+const omit = byId("omit");
+const tiles = [];
+function biggest(m) {
+  const chosen = keys.filter((_, i) => i !== Number(omit.value));
+  const cases = overlaps(m*step,chosen);
+  return cases.reduce((best,c) => c.shared > best.shared ? c : best, {shared:0});
+}
+function inspectSpacing() {
+  const m = multiplier.valueAsNumber;
+  const drawing = byId("stepDrawing");
+  const detail = byId("stepDetail");
+  const answer = byId("stepAnswer");
+  const valid = multiplier.validity.valid && Number.isInteger(m);
+  drawing.hidden = true;
+  const current = tiles.findIndex(t => valid && t.m === m);
+  tiles.forEach(({button}, i) => {
+    button.setAttribute("aria-pressed", i === current);
+    button.tabIndex = i === Math.max(0,current) ? 0 : -1;
+  });
+  if (!valid) {
+    byId("stepSummary").textContent = "";
+    answer.textContent = "Enter a whole number from 1 to 6,678,671.";
+    detail.textContent = "";
+    return;
+  }
+  const best = current < 0 ? biggest(m) : tiles[current].best;
+  byId("stepSummary").textContent = "Row step " + number(m*step);
+  if (best.shared) {
+    paint(drawing,best);
+    drawing.hidden = false;
+    answer.textContent = "Up to " + best.shared + " shared cells";
+    detail.textContent = "First frame · " + names[best.i] + ". Second frame · " + names[best.j] +
+      ". Center gap " + number(best.gap) + ". Purple marks shared cells.";
+  } else if (m%17 === 16) {
+    answer.textContent = "Only the reflected pattern passes";
+    detail.textContent = "The original hits every remainder modulo 17. The surviving reflections cannot overlap.";
+  } else {
+    answer.textContent = "Every overlap ruled out";
+    detail.textContent = "Only the original and the half-turn pass. Neither can share even a blank cell with a second copy.";
+  }
+  if (m%17 === 16 && best.shared && omit.value === "5") {
+    detail.textContent += " The original pattern fails modulo 17. Both frames use reflections.";
+  }
+}
+function rebuildMap() {
+  let separate = 0;
+  for (const tile of tiles) {
+    tile.best = biggest(tile.m);
+    const n = tile.best.shared;
+    if (!n) ++separate;
+    tile.button.textContent = n;
+    tile.button.className = n >= 54 ? "large" : n ? "touch" : "";
+    tile.button.title = "Multiplier " + number(tile.m) + " · at most " + n + " shared cells";
+    tile.button.setAttribute("aria-label",tile.button.title);
+  }
+  byId("mapCount").textContent = separate ?
+    separate + " of 88 spacings rule out every overlap." : "All 88 spacings allow an overlap after this removal.";
+  inspectSpacing();
+}
+for (let i=0; i<88; i++) {
+  const button = document.createElement("button");
+  const m = 1 + 17*i;
+  button.onclick = () => {
+    multiplier.value = m;
+    inspectSpacing();
+  };
+  button.onkeydown = event => {
+    const move = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-11, ArrowDown:11}[event.key];
+    if (!move) return;
+    event.preventDefault();
+    const tile = tiles[i+move];
+    if (tile) {
+      tile.button.click();
+      tile.button.focus();
+    }
+  };
+  byId("map").append(button);
+  tiles.push({m,button});
+}
+omit.onchange = rebuildMap;
+multiplier.oninput = inspectSpacing;
+rebuildMap();
+</script>
+</body>
+</html>

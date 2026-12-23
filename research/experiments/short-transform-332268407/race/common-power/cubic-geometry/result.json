@@ -1,0 +1,62 @@
+{
+  "controls": {
+    "prefixes": 1206,
+    "distinct_cycles": 48,
+    "primes": 8,
+    "composite_rejections_by_missing_state": 32,
+    "composite_rejections_by_length": 0,
+    "examples": [
+      {
+        "x": 1521,
+        "n": 2311921,
+        "prime": true,
+        "period": 1575,
+        "prime_bound": 50,
+        "missing_states": 0
+      },
+      {
+        "x": 2025,
+        "n": 4098601,
+        "prime": false,
+        "period": 753,
+        "prime_bound": 85,
+        "missing_states": 39
+      },
+      {
+        "x": 3249,
+        "n": 10552753,
+        "prime": false,
+        "period": 1929,
+        "prime_bound": 52,
+        "missing_states": 0
+      },
+      {
+        "x": 50625,
+        "n": 2562840001,
+        "prime": true,
+        "period": 85103,
+        "prime_bound": 164,
+        "missing_states": 0
+      }
+    ]
+  },
+  "first_survivor": {
+    "w": 1374619003989,
+    "v": 458206334663,
+    "h": 1048576,
+    "ell": 79167488,
+    "forced_prefix": 237502467,
+    "unconditional": {
+      "signed_states": 861205919,
+      "extra_successors": 158334977,
+      "extra_mixed": 0,
+      "period_lower_bound": 1019540896
+    },
+    "if_prime": {
+      "signed_states": 898676054561799,
+      "extra_successors": 83013208113152,
+      "extra_mixed": 41506523840513,
+      "period_lower_bound": 1023195786515464
+    }
+  }
+}

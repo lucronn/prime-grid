@@ -1,0 +1,232 @@
+{
+  "attempt": "1b316803898241b7b4479669c6079ff4",
+  "calibration": "gfn-family-column-slots",
+  "orders": [
+    "KDS",
+    "KSD",
+    "DKS",
+    "DSK",
+    "SKD",
+    "SDK"
+  ],
+  "rounds": 3,
+  "multiplier": 484,
+  "source": {
+    "gfn_discovery_parity_t4.py": "58d1f59fd35b82118f74342beaae5d67ab076c93b75d3cb0ada55671a73dc6e5",
+    "gfn_t4.py": "5b1e4fc767d43ddc23919f259f8e0ed522367df10b56b44f2abe93f5d457f0ec",
+    "gfn_discovery_parity_trial.cu": "289bc73aa65245f926c6bd460be3bd5a07bc26c1c4ae2b5b262e4bf3f8532563",
+    "gfn_discovery_parity_segment.cuh": "3df0235e5796d2ba45ef1b9b297ee821ad31478addf366ec8e01506a52decfee",
+    "gfn_discovery_parity_oracle.h": "832b77842273f37dc14a0e989a6bbf7dc94531835ea5d1e9f68e2bf50ee9821c",
+    "gfn_warp_sensor.cuh": "e2ee191a71a1e15a2b6d366f9a9c4f77f6bb1ee65556208ce4f2ceae15e719a6",
+    "parity_constants.hpp": "ac9fda17659a69a480b5fc1ba678d14fd22b350a9d8e45ac1e67725d0e812ed4",
+    "parity_schedule.h": "84ca5b671b8fbc11d01c4c02137be273c1ea532456ed8d1806b3bc9974afb379",
+    "gfn_discovery_direct_plan.h": "fcb326795fa176aeb2b2077b4ccfa76805d6de5476d67e37dc2320870a9b6401",
+    "gfn_discovery_direct_carry.cuh": "c6a72306ac3205daccd500f53fdb84d497c4ec0ceccefc1ec04713739d374c5c",
+    "gfn_discovery_direct_ring.cuh": "638fcf11e54ad1ee4653883aac38cc0a69d0e42224f5d2e244b10c7f4930063d",
+    "gfn_discovery_direct_exit.cuh": "ba019301d8033c9cd5961eb76f547f769135a3c8e3ba02d4c60b791997bca7be",
+    "gfn_aligned_octet_dispatch.cuh": "2319cca1b4b8e4f30488f63097006a2279f2a4fba87e8e9f27acc2d832001694",
+    "gfn_aligned_octet_dispatch.inc": "9b2c052ade5245f82c7948b9485e07e95c068c08c0f0f58030a423b7fbe1fecc",
+    "gfn_ring_kernel.cuh": "d465e5c721740463f902947877bf585ff3e10c5fe8216ef8f571c8fdc69e3572",
+    "gfn_pair_transform.cuh": "7bd745b673961cd78bdd3b492582e58df56175c3de377f1423fef8bd117bcc09",
+    "gfn_oriented.cuh": "6992e69be8bfb722adb0fc0590a13e8646c8bdaef4afcdf0bf3e12f91c2bcc23",
+    "gfn_dither_ntt.h": "a44e646f82fa394a42cefbc428c3dff618e29082c58a821c9acc6cb44cb9c02a",
+    "gfn_family_column_t4.py": "d05832bc884ecdc4abe3047fe11f2f19c80887dd503835571a327c2c6ffb65c8",
+    "gfn_discovery_middle_reuse_sass.py": "29c2d822485a9db0e98e95cd9f6bf0ef3cd3f458e743758d5a90cbd4fbcd5f27",
+    "gfn_family_column.inc": "02cb287f7e5040398be7777960796cd57fef19d6a520d50f3df33a1ba38465e2"
+  },
+  "version_seconds": 0.02396849900003417,
+  "version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "version_stderr": "",
+  "version_exit": 0,
+  "compiler": "g++-13",
+  "local_gmp": false,
+  "command": [
+    "nvcc",
+    "-ccbin",
+    "g++-13",
+    "-std=c++17",
+    "-O3",
+    "-I.",
+    "-arch=sm_75",
+    "-Xptxas=-v",
+    "-o",
+    "check",
+    "gfn_discovery_parity_trial.cu",
+    "-ldl"
+  ],
+  "build_seconds": 14.034527172000026,
+  "build": "",
+  "build_stderr": "ptxas info    : 0 bytes gmem, 48640 bytes cmem[3]\nptxas info    : Compiling entry function '_ZN62_GLOBAL__N__8b3f7e9a_29_gfn_discovery_parity_trial_cu_a924b8557compareEPKjS1_S1_PKhS3_S3_Pj' for 'sm_75'\nptxas info    : Function properties for _ZN62_GLOBAL__N__8b3f7e9a_29_gfn_discovery_parity_trial_cu_a924b8557compareEPKjS1_S1_PKhS3_S3_Pj\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 14 registers, used 0 barriers, 408 bytes cmem[0]\nptxas info    : Compile time = 80.551 ms\nptxas info    : Compiling entry function '_ZN11direct_exit5carryILi3EEEvPKjPKtPjPKhPh' for 'sm_75'\nptxas info    : Function properties for _ZN11direct_exit5carryILi3EEEvPKjPKtPjPKhPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 43 registers, used 1 barriers, 7168 bytes smem, 392 bytes cmem[0]\nptxas info    : Compile time = 35.131 ms\nptxas info    : Compiling entry function '_ZN11direct_exit5carryILi1EEEvPKjPKtPjPKhPh' for 'sm_75'\nptxas info    : Function properties for _ZN11direct_exit5carryILi1EEEvPKjPKtPjPKhPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 43 registers, used 1 barriers, 7168 bytes smem, 392 bytes cmem[0]\nptxas info    : Compile time = 26.802 ms\nptxas info    : Compiling entry function '_ZN4ring8resident8pipelineILi3EEEvPjPKN14pair_transform4BankEPKtPKhPh' for 'sm_75'\nptxas info    : Function properties for _ZN4ring8resident8pipelineILi3EEEvPjPKN14pair_transform4BankEPKtPKhPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 60 registers, used 3 barriers, 392 bytes cmem[0], 16 bytes cmem[2]\nptxas info    : Compile time = 249.431 ms\nptxas info    : Compiling entry function '_ZN4ring8resident8pipelineILi1EEEvPjPKN14pair_transform4BankEPKtPKhPh' for 'sm_75'\nptxas info    : Function properties for _ZN4ring8resident8pipelineILi1EEEvPjPKN14pair_transform4BankEPKtPKhPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 60 registers, used 3 barriers, 392 bytes cmem[0], 16 bytes cmem[2]\nptxas info    : Compile time = 270.973 ms\nptxas info    : Compiling entry function '_ZN4ring8remapped8pipelineILi3EEEvPjPKN14pair_transform4BankEPKtPKhPh' for 'sm_75'\nptxas info    : Function properties for _ZN4ring8remapped8pipelineILi3EEEvPjPKN14pair_transform4BankEPKtPKhPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 3 barriers, 392 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 150.427 ms\nptxas info    : Compiling entry function '_ZN4ring8remapped8pipelineILi1EEEvPjPKN14pair_transform4BankEPKtPKhPh' for 'sm_75'\nptxas info    : Function properties for _ZN4ring8remapped8pipelineILi1EEEvPjPKN14pair_transform4BankEPKtPKhPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 3 barriers, 392 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 151.957 ms\nptxas info    : Compiling entry function '_ZN4ring8pipelineILi3EEEvPjPKN14pair_transform4BankEPKtPKhPh' for 'sm_75'\nptxas info    : Function properties for _ZN4ring8pipelineILi3EEEvPjPKN14pair_transform4BankEPKtPKhPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 3 barriers, 392 bytes cmem[0], 16 bytes cmem[2]\nptxas info    : Compile time = 164.964 ms\nptxas info    : Compiling entry function '_ZN4ring8pipelineILi1EEEvPjPKN14pair_transform4BankEPKtPKhPh' for 'sm_75'\nptxas info    : Function properties for _ZN4ring8pipelineILi1EEEvPjPKN14pair_transform4BankEPKtPKhPh\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 3 barriers, 392 bytes cmem[0], 16 bytes cmem[2]\nptxas info    : Compile time = 150.273 ms\nptxas info    : Compiling entry function '_ZN14pair_transform6detail7columnsILb1EEEvPjPKjPKNS_4BankE' for 'sm_75'\nptxas info    : Function properties for _ZN14pair_transform6detail7columnsILb1EEEvPjPKjPKNS_4BankE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers, 32768 bytes smem, 376 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 27.341 ms\nptxas info    : Compiling entry function '_ZN14pair_transform6detail7columnsILb0EEEvPjPKjPKNS_4BankE' for 'sm_75'\nptxas info    : Function properties for _ZN14pair_transform6detail7columnsILb0EEEvPjPKjPKNS_4BankE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 64 registers, used 1 barriers, 32768 bytes smem, 376 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 26.530 ms\nptxas info    : Compiling entry function '_ZN14pair_transform6detail6middleEPjPKNS_4BankE' for 'sm_75'\nptxas info    : Function properties for _ZN14pair_transform6detail6middleEPjPKNS_4BankE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, used 1 barriers, 17408 bytes smem, 368 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 63.577 ms\n",
+  "build_exit": 0,
+  "registers": {
+    "S3": 60,
+    "S1": 60,
+    "D3": 64,
+    "D1": 64,
+    "K3": 64,
+    "K1": 64
+  },
+  "sass_seconds": 1.0904299270000593,
+  "sass_stderr": "",
+  "sass_exit": 0,
+  "pipelines": {
+    "S3": {
+      "digest": "816fa93f1ae452dd38865750a3b83844df6ae1d86e950cabd1b446497bdbcecb",
+      "instructions": 2688,
+      "ops": {
+        "LDC": 2,
+        "LDG.E.128.SYS": 1,
+        "STS.128": 4,
+        "LDG.E.U8.SYS": 20,
+        "LDG.E.SYS": 54,
+        "LDG.E.U16.SYS": 2,
+        "STS.64": 2,
+        "STS": 49,
+        "LDS.U": 54,
+        "LDS.U.128": 45,
+        "LDS.U.64": 8,
+        "STG.E.SYS": 43,
+        "STG.E.U8.SYS": 1
+      },
+      "barriers": {
+        "BAR.SYNC 0x0": 4,
+        "BAR.SYNC 0x2, 0x200": 2,
+        "BAR.SYNC 0x1, 0x200": 2,
+        "BAR.SYNC 0x1, R12": 1
+      }
+    },
+    "S1": {
+      "digest": "8deb0e648b77905e59a03d3d33492c7ea9ab025a1c252dc19150e8990b9b10be",
+      "instructions": 2688,
+      "ops": {
+        "LDC": 2,
+        "LDG.E.128.SYS": 1,
+        "STS.128": 4,
+        "LDG.E.U8.SYS": 20,
+        "LDG.E.SYS": 54,
+        "LDG.E.U16.SYS": 2,
+        "STS.64": 2,
+        "STS": 49,
+        "LDS.U": 54,
+        "LDS.U.128": 45,
+        "LDS.U.64": 8,
+        "STG.E.SYS": 43,
+        "STG.E.U8.SYS": 1
+      },
+      "barriers": {
+        "BAR.SYNC 0x0": 4,
+        "BAR.SYNC 0x2, 0x200": 2,
+        "BAR.SYNC 0x1, 0x200": 2,
+        "BAR.SYNC 0x1, R12": 1
+      }
+    },
+    "D3": {
+      "digest": "296d402c369d0543c5b995f7af6b5d56447b6ded4a08b7c2f30f9c0ef0e8716e",
+      "instructions": 2664,
+      "ops": {
+        "LDC": 1,
+        "LDG.E.SYS": 62,
+        "LDG.E.U8.SYS": 4,
+        "LDG.E.U16.SYS": 2,
+        "STS.128": 2,
+        "STS.64": 2,
+        "STS": 49,
+        "LDS.U": 49,
+        "LDS.U.128": 1,
+        "LDS.U.64": 1,
+        "STG.E.SYS": 43,
+        "STG.E.U8.SYS": 1,
+        "LDG.E.64.SYS": 7,
+        "LDG.E.128.SYS": 43
+      },
+      "barriers": {
+        "BAR.SYNC 0x0": 3,
+        "BAR.SYNC 0x2, 0x200": 2,
+        "BAR.SYNC 0x1, 0x200": 2,
+        "BAR.SYNC 0x1, R14": 1
+      }
+    },
+    "D1": {
+      "digest": "d932b8fda8594a3da19891f84428d2691e88e26203fda4e6786c957f16908b21",
+      "instructions": 2664,
+      "ops": {
+        "LDC": 1,
+        "LDG.E.SYS": 62,
+        "LDG.E.U8.SYS": 4,
+        "LDG.E.U16.SYS": 2,
+        "STS.128": 2,
+        "STS.64": 2,
+        "STS": 49,
+        "LDS.U": 49,
+        "LDS.U.128": 1,
+        "LDS.U.64": 1,
+        "STG.E.SYS": 43,
+        "STG.E.U8.SYS": 1,
+        "LDG.E.64.SYS": 7,
+        "LDG.E.128.SYS": 43
+      },
+      "barriers": {
+        "BAR.SYNC 0x0": 3,
+        "BAR.SYNC 0x2, 0x200": 2,
+        "BAR.SYNC 0x1, 0x200": 2,
+        "BAR.SYNC 0x1, R14": 1
+      }
+    },
+    "K3": {
+      "digest": "b450feec2ea907209cdc3249c5af7c2d2dde743b8802e5ab0ade3c4150eae7f9",
+      "instructions": 2664,
+      "ops": {
+        "LDC": 1,
+        "LDG.E.SYS": 62,
+        "LDG.E.U8.SYS": 4,
+        "LDG.E.U16.SYS": 2,
+        "STS.128": 2,
+        "STS.64": 2,
+        "STS": 49,
+        "LDS.U": 49,
+        "LDS.U.128": 1,
+        "LDS.U.64": 1,
+        "STG.E.SYS": 43,
+        "STG.E.U8.SYS": 1,
+        "LDG.E.64.SYS": 7,
+        "LDG.E.128.SYS": 43
+      },
+      "barriers": {
+        "BAR.SYNC 0x0": 3,
+        "BAR.SYNC 0x2, 0x200": 2,
+        "BAR.SYNC 0x1, 0x200": 2,
+        "BAR.SYNC 0x1, R14": 1
+      }
+    },
+    "K1": {
+      "digest": "9922870e6d6966ed99126b53bd5ec83f7495ffe6d773b3adf30ee9256554c4de",
+      "instructions": 2664,
+      "ops": {
+        "LDC": 1,
+        "LDG.E.SYS": 62,
+        "LDG.E.U8.SYS": 4,
+        "LDG.E.U16.SYS": 2,
+        "STS.128": 2,
+        "STS.64": 2,
+        "STS": 49,
+        "LDS.U": 49,
+        "LDS.U.128": 1,
+        "LDS.U.64": 1,
+        "STG.E.SYS": 43,
+        "STG.E.U8.SYS": 1,
+        "LDG.E.64.SYS": 7,
+        "LDG.E.128.SYS": 43
+      },
+      "barriers": {
+        "BAR.SYNC 0x0": 3,
+        "BAR.SYNC 0x2, 0x200": 2,
+        "BAR.SYNC 0x1, 0x200": 2,
+        "BAR.SYNC 0x1, R14": 1
+      }
+    }
+  },
+  "trial_seconds": 17.673968724000133,
+  "trial": "DEVICE Tesla T4 7.5 40 1\nORACLE 23068672 2097152 262144\nORACLE 23068672 2097152 262144\nORACLE 23068672 2097152 262144\nORACLE 23068672 2097152 262144\nWITNESS 1212 1\nWITNESS 1220 0\nCHAIN START 15E064A8 28 23068672 2097152 7\nSENSOR 0 0 1065 48\nCHAIN 0 M 0 KDS 0 33 13 92.332641602 100.508796692 97.103874207 92.376813000 100.549739000 97.141195000\nCHAIN 0 M 1 KSD 33 33 18 103.186302185 104.139778137 96.546653748 103.219791000 104.171336000 96.581096000\nCHAIN 0 M 2 DKS 66 33 16 101.238815308 101.001213074 97.785118103 101.275431000 101.032215000 97.819015000\nCHAIN 0 M 3 DSK 99 33 23 103.831550598 105.202972412 97.529884338 103.871164000 105.251471000 97.561948000\nCHAIN 0 M 4 SKD 132 33 17 105.268028259 101.441596985 97.945632935 105.305397000 101.471271000 97.984152000\nCHAIN 0 M 5 SDK 165 33 18 101.729278564 104.334495544 97.357727051 101.755432000 104.359646000 97.382603000\nSENSOR 0 1 900 50\nCHAIN 0 P 0 KDS 0 32 0 96.679939270 97.890945435 94.310432434 96.707913000 97.923855000 94.336988000\nCHAIN 0 P 1 KSD 32 32 0 101.728126526 101.576225281 94.415809631 101.755534000 101.600629000 94.441698000\nCHAIN 0 P 2 DKS 64 32 0 98.949058533 98.843521118 94.965728760 98.973656000 98.874817000 94.988722000\nCHAIN 0 P 3 DSK 96 32 0 103.467041016 102.225601196 94.703613281 103.485908000 102.247347000 94.721613000\nCHAIN 0 P 4 SKD 128 32 0 101.222526550 98.564353943 94.005218506 101.244702000 98.594353000 94.026474000\nCHAIN 0 P 5 SDK 160 32 0 99.535713196 103.107971191 94.479644775 99.570507000 103.151534000 94.515161000\nSENSOR 1 1 900 51\nCHAIN 1 P 0 KSD 192 32 0 97.290626526 103.501121521 95.165855408 97.318692000 103.525006000 95.186585000\nCHAIN 1 P 1 DKS 224 32 0 99.906204224 99.086845398 96.501762390 99.930009000 99.108644000 96.526153000\nCHAIN 1 P 2 DSK 256 32 0 102.505340576 102.568481445 95.770492554 102.529525000 102.593453000 95.791423000\nCHAIN 1 P 3 SKD 288 32 0 103.137313843 99.124832153 95.159164429 103.161783000 99.151029000 95.185577000\nCHAIN 1 P 4 SDK 320 32 0 99.934211731 101.861633301 94.775680542 99.967186000 101.891156000 94.803528000\nCHAIN 1 P 5 KDS 352 32 0 99.637695312 99.597984314 96.815361023 99.666067000 99.623120000 96.837917000\nSENSOR 1 0 810 52\nCHAIN 1 M 0 KSD 198 33 18 104.218559265 105.640701294 99.100669861 104.250490000 105.674347000 99.133201000\nCHAIN 1 M 1 DKS 231 33 12 103.043037415 101.990303040 100.240287781 103.070171000 102.018344000 100.266287000\nCHAIN 1 M 2 DSK 264 33 15 106.055519104 106.706947327 99.641342163 106.079039000 106.727525000 99.683837000\nCHAIN 1 M 3 SKD 297 33 17 105.566238403 103.219200134 99.203102112 105.586461000 103.240653000 99.239606000\nCHAIN 1 M 4 SDK 330 33 20 99.230400085 105.684959412 99.538558960 99.256703000 110.568293000 99.565692000\nCHAIN 1 M 5 KDS 363 33 13 103.162879944 103.765281677 100.214813232 103.197234000 103.786464000 100.241222000\nSENSOR 2 0 795 53\nCHAIN 2 M 0 DKS 396 33 15 103.911743164 105.568450928 99.611938477 103.945410000 105.592744000 99.646237000\nCHAIN 2 M 1 DSK 429 33 21 107.611999512 105.406463623 99.844161987 107.646601000 105.441619000 99.877341000\nCHAIN 2 M 2 SKD 462 33 15 106.399551392 103.438110352 99.003456116 106.428281000 103.485699000 99.035112000\nCHAIN 2 M 3 SDK 495 33 11 104.327201843 106.942497253 100.954048157 104.356426000 106.967480000 100.981463000\nCHAIN 2 M 4 KDS 528 33 18 103.810432434 104.007644653 100.823165894 103.842280000 104.041739000 100.850175000\nCHAIN 2 M 5 KSD 561 33 11 106.455039978 106.924606323 100.882179260 106.481833000 106.954233000 100.909752000\nSENSOR 2 1 855 54\nCHAIN 2 P 0 DKS 384 32 0 101.174461365 100.560798645 97.894401550 101.204443000 100.588661000 97.927854000\nCHAIN 2 P 1 DSK 416 32 0 103.213020325 105.535682678 97.057823181 103.249098000 105.575541000 97.096932000\nCHAIN 2 P 2 SKD 448 32 0 104.702529907 100.845596313 96.916961670 104.737856000 100.882443000 96.946995000\nCHAIN 2 P 3 SDK 480 32 0 101.822654724 103.886787415 94.307998657 101.855230000 103.921151000 94.341642000\nCHAIN 2 P 4 KDS 512 32 0 100.642845154 100.554626465 97.613822937 100.677881000 100.590865000 97.658662000\nCHAIN 2 P 5 KSD 544 32 0 102.514686584 105.541725159 98.540771484 102.553564000 105.574297000 98.572275000\nCHAIN END 36 594 576 72\nPASS COLUMN SLOTS\n",
+  "trial_stderr": "",
+  "trial_exit": 0
+}

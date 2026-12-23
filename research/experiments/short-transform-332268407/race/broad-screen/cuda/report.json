@@ -1,0 +1,159 @@
+{
+  "binary": "4e58d4a5b2f719ced6e9eaae4275e7a2a6c06de75ebc59e9eadc7722f1536ac6",
+  "compiler": "g++-13",
+  "archive": "c12ed439a4bcd1f17a2349a3abfffa590ab35f00ccb7761642b3a5c2fedb3516",
+  "build_seconds": 88.00001608799994,
+  "trials": [
+    {
+      "exponent": 337223773,
+      "plan": "1:512:9:1K:101",
+      "hashes": {
+        "27": {
+          "x": "424ac52b2bfb0c2a690b2ba5edf0cb3c1b0ff006ec355791733ccacde384edd5"
+        },
+        "28": {
+          "x": "6c059d291660cd5f9dbf974a280dbe8584a885c32316944d38ec98315fa7fbab"
+        },
+        "29": {
+          "x": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084",
+          "d": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084"
+        },
+        "157": {
+          "x": "e9e46df2bf380f64174a0c3e15fa4b731988ae5f8777287a8156a7da6a879806",
+          "d": "b5ca8809830c5ded33263c5735584d5103eb422095fb7d9bc4c8d139b6280ac7"
+        },
+        "2077": {
+          "x": "754c85506ab0a63a115090072a14e065c4a4a5a60e6b8319835e477d974913fe",
+          "d": "ddd6566c55f301da41d92c29b167d77a077ae12464fda000aed0be704373af68"
+        },
+        "4125": {
+          "x": "4b87f071107a8dde6046b7b87397ece98a4ce33edb6907d4c65331197290e83f",
+          "d": "2aa74f5620b6d7db84b3d194c8bf81f748be4b9b89a3cd0cec98f6e947d97ff3"
+        }
+      },
+      "log": "PLAN 337223773 1:512:9:1K:101 369177120\n20261216 03:46:47  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261216 03:46:47  config: \n20261216 03:46:47  Using CARRY64\n20261216 03:46:48  FFT: 9M 1:512:9:1K:101 (35.73 bpw)\nPASS seed\nPASS initial product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 29..157\nPASS restored residue\nPASS restored Gerbicz product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 29..2077\nSECONDS 2077 13.548828768\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 2077..4125\nSECONDS 4125 13.853093363\n",
+      "elapsed": 45.95633929999997
+    },
+    {
+      "exponent": 332268407,
+      "plan": "1:512:9:1K:101",
+      "hashes": {
+        "27": {
+          "x": "1d520aa762dcfd4f905dc9abbd19a72989d4c9c02f7805ea2b105622742422a4"
+        },
+        "28": {
+          "x": "bca28731527dc0622b3837b129a91df5d2dad4b6cc7a37af81b952381f1ff4ca"
+        },
+        "55": {
+          "x": "223a6a46ef4db71b074da924e68233ba83ef7d4db25adca19a33a17cf72de9d9",
+          "d": "223a6a46ef4db71b074da924e68233ba83ef7d4db25adca19a33a17cf72de9d9"
+        },
+        "183": {
+          "x": "206d6b8a98bf4fa97fb4ecfbaa1377a7bf9f70f23ca065262c9f9a63fd538cbc",
+          "d": "8a4ecaca89eaf1e5c88efcdda1d2b70056ecf0ab503412a371718e5d7b8029c8"
+        },
+        "2103": {
+          "x": "9267dd1de23bf83ac15e1332bb00115a8c2f3847f63cbacfe89e95b6de87a424",
+          "d": "41659b1909ca68b5948b147833c512d339f397a0fd8101e64eedf5d7007208d0"
+        },
+        "4151": {
+          "x": "da486e370859f7b378e8b8a410904e6e6ec9bd7344afbb6851843501c5f2a541",
+          "d": "f6e1b5fe28e6ddfa8f049fa8743f10e61d7414730c6350c2fc3a8349c9f43796"
+        }
+      },
+      "log": "PLAN 332268407 1:512:9:1K:101 369177120\n20261216 03:47:33  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261216 03:47:33  config: \n20261216 03:47:33  Using CARRY64\n20261216 03:47:33  FFT: 9M 1:512:9:1K:101 (35.21 bpw)\nPASS seed\nPASS initial product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 55..183\nPASS restored residue\nPASS restored Gerbicz product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 55..2103\nSECONDS 2103 14.757690724\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 2103..4151\nSECONDS 4151 14.987031315\n",
+      "elapsed": 48.384688340000025
+    },
+    {
+      "exponent": 337223773,
+      "plan": "4:1K:7:512:101",
+      "hashes": {
+        "27": {
+          "x": "424ac52b2bfb0c2a690b2ba5edf0cb3c1b0ff006ec355791733ccacde384edd5"
+        },
+        "28": {
+          "x": "6c059d291660cd5f9dbf974a280dbe8584a885c32316944d38ec98315fa7fbab"
+        },
+        "29": {
+          "x": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084",
+          "d": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084"
+        },
+        "157": {
+          "x": "e9e46df2bf380f64174a0c3e15fa4b731988ae5f8777287a8156a7da6a879806",
+          "d": "b5ca8809830c5ded33263c5735584d5103eb422095fb7d9bc4c8d139b6280ac7"
+        },
+        "2077": {
+          "x": "754c85506ab0a63a115090072a14e065c4a4a5a60e6b8319835e477d974913fe",
+          "d": "ddd6566c55f301da41d92c29b167d77a077ae12464fda000aed0be704373af68"
+        },
+        "4125": {
+          "x": "4b87f071107a8dde6046b7b87397ece98a4ce33edb6907d4c65331197290e83f",
+          "d": "2aa74f5620b6d7db84b3d194c8bf81f748be4b9b89a3cd0cec98f6e947d97ff3"
+        }
+      },
+      "log": "PLAN 337223773 4:1K:7:512:101 364769248\n20261216 03:48:21  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261216 03:48:21  config:  -DTABMUL_CHAIN32=1 -DTAIL_TRIGS32=0\n20261216 03:48:21  FFT: 7M 4:1K:7:512:101 (45.94 bpw)\nPASS seed\nPASS initial product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 29..157\nPASS restored residue\nPASS restored Gerbicz product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 29..2077\nSECONDS 2077 14.873072375\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 2077..4125\nSECONDS 4125 16.039599139\n",
+      "elapsed": 50.62146334800002
+    },
+    {
+      "exponent": 337223773,
+      "plan": "2:1K:10:512:101",
+      "hashes": {
+        "27": {
+          "x": "424ac52b2bfb0c2a690b2ba5edf0cb3c1b0ff006ec355791733ccacde384edd5"
+        },
+        "28": {
+          "x": "6c059d291660cd5f9dbf974a280dbe8584a885c32316944d38ec98315fa7fbab"
+        },
+        "29": {
+          "x": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084",
+          "d": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084"
+        },
+        "157": {
+          "x": "e9e46df2bf380f64174a0c3e15fa4b731988ae5f8777287a8156a7da6a879806",
+          "d": "b5ca8809830c5ded33263c5735584d5103eb422095fb7d9bc4c8d139b6280ac7"
+        },
+        "2077": {
+          "x": "754c85506ab0a63a115090072a14e065c4a4a5a60e6b8319835e477d974913fe",
+          "d": "ddd6566c55f301da41d92c29b167d77a077ae12464fda000aed0be704373af68"
+        },
+        "4125": {
+          "x": "4b87f071107a8dde6046b7b87397ece98a4ce33edb6907d4c65331197290e83f",
+          "d": "2aa74f5620b6d7db84b3d194c8bf81f748be4b9b89a3cd0cec98f6e947d97ff3"
+        }
+      },
+      "log": "PLAN 337223773 2:1K:10:512:101 356626400\n20261216 03:49:12  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261216 03:49:12  config:  -DTABMUL_CHAIN32=1 -DTAIL_TRIGS32=0\n20261216 03:49:12  Using CARRY64\n20261216 03:49:12  FFT: 10M 2:1K:10:512:101 (32.16 bpw)\nPASS seed\nPASS initial product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 29..157\nPASS restored residue\nPASS restored Gerbicz product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 29..2077\nSECONDS 2077 18.094797049\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 2077..4125\nSECONDS 4125 18.688856806\n",
+      "elapsed": 53.40742045800005
+    },
+    {
+      "exponent": 337223773,
+      "plan": "3:1K:14:512:101",
+      "hashes": {
+        "27": {
+          "x": "424ac52b2bfb0c2a690b2ba5edf0cb3c1b0ff006ec355791733ccacde384edd5"
+        },
+        "28": {
+          "x": "6c059d291660cd5f9dbf974a280dbe8584a885c32316944d38ec98315fa7fbab"
+        },
+        "29": {
+          "x": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084",
+          "d": "7fce66d18dd4cd7a30bcb49b50070813e69c665cd66ce48d7e84ff1b7cbef084"
+        },
+        "157": {
+          "x": "e9e46df2bf380f64174a0c3e15fa4b731988ae5f8777287a8156a7da6a879806",
+          "d": "b5ca8809830c5ded33263c5735584d5103eb422095fb7d9bc4c8d139b6280ac7"
+        },
+        "2077": {
+          "x": "754c85506ab0a63a115090072a14e065c4a4a5a60e6b8319835e477d974913fe",
+          "d": "ddd6566c55f301da41d92c29b167d77a077ae12464fda000aed0be704373af68"
+        },
+        "4125": {
+          "x": "4b87f071107a8dde6046b7b87397ece98a4ce33edb6907d4c65331197290e83f",
+          "d": "2aa74f5620b6d7db84b3d194c8bf81f748be4b9b89a3cd0cec98f6e947d97ff3"
+        }
+      },
+      "log": "PLAN 337223773 3:1K:14:512:101 344457536\n20261216 03:50:05  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261216 03:50:05  config: \n20261216 03:50:05  Using CARRY64\n20261216 03:50:05  FFT: 14M 3:1K:14:512:101 (22.97 bpw)\nPASS seed\nPASS initial product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 29..157\nPASS restored residue\nPASS restored Gerbicz product\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 29..2077\nSECONDS 2077 17.577023538\nPASS cumulative base-3 Gerbicz identity\nPASS checked segment 2077..4125\nSECONDS 4125 19.916719991\n",
+      "elapsed": 53.44694457999992
+    }
+  ],
+  "done": true
+}

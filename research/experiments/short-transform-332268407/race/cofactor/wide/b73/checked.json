@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "common.hpp": "3dd22ea97e9791c1f91c281ff78b4c854023d9e7c89c43c0f21ab91fbcb4c115",
+    "engine.cu": "1d82ce1c4ba0e8c6258e341c9fe5d1808868fe2b417e35e6a704d2c2685968fd",
+    "run.cu": "e4ee2e8477af6774c4d58fe207642634c13366d777fc8c9c104979d8a040de61",
+    "verify.hpp": "d3311d23b2c1041726a4abe2fe190fb7e95d4fabdc1fd42c15d1a1ed2aeb47e8",
+    "power.cuh": "ba97c101b6194ded92966ca93a4e74b2cad391b8fd9b9ed1e3a8d8cf8dba14ff",
+    "schedule.hpp": "bbb439398710c6b4df8d13139cccb4c99f18ad710d0edc4afb58e5203d5e3e33",
+    "remote.py": "64e9ae23ba72e9f36fb521df0882ca5348e016fe799153078b3153c3ec7ee637",
+    "mersenne_tf28.cuh": "2a7a0a06b0dee3cdd927dccc6e3d1fa10212ee39193b6647ab2e731faaf972b6"
+  },
+  "comparisons": 71408,
+  "matches": 8,
+  "first": 2361183224907,
+  "last": 4722366449813
+}

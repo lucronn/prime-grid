@@ -1,0 +1,114 @@
+{
+  "repunit_checks": 340,
+  "scalar": {
+    "sequence": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "shortest_degree": 6,
+    "connection_mask": 58
+  },
+  "small_bound": {
+    "last_exponent": 33,
+    "horizon": 15,
+    "witness_exponent": 31,
+    "primes": [
+      3,
+      5
+    ],
+    "selected": [
+      5
+    ],
+    "orders": [
+      4
+    ],
+    "orbit": 4,
+    "required_if_smaller": 8,
+    "dimension_lower": 3
+  },
+  "targets": [
+    {
+      "last_exponent": 332268407,
+      "horizon": 166134202,
+      "witness_exponent": 136279841,
+      "primes": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43
+      ],
+      "selected": [
+        23,
+        37,
+        41,
+        43
+      ],
+      "orders": [
+        11,
+        36,
+        20,
+        14
+      ],
+      "orbit": 13860,
+      "required_if_smaller": 7096320,
+      "dimension_lower": 3863586
+    },
+    {
+      "last_exponent": 337223773,
+      "horizon": 168611885,
+      "witness_exponent": 136279841,
+      "primes": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43
+      ],
+      "selected": [
+        23,
+        37,
+        41,
+        43
+      ],
+      "orders": [
+        11,
+        36,
+        20,
+        14
+      ],
+      "orbit": 13860,
+      "required_if_smaller": 7096320,
+      "dimension_lower": 3921207
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+diff --git a/src/mfaktc.c b/src/mfaktc.c
+index ca3ac42..2f5f39a 100644
+--- a/src/mfaktc.c
++++ b/src/mfaktc.c
+@@ -639,6 +639,14 @@ other return value
+   int factorsfound = 0, numfactors = 0, restart = 0, factorindex = 0, do_checkpoint = mystuff->checkpoints;
+ 
+   int retval = 0, add_file_exists = 0;
++  const int bounded_probe = mystuff->mode == MODE_NORMAL && mystuff->exponent == 344700023 &&
++                            mystuff->bit_min == 76 && mystuff->bit_max_stage == 77;
++  const int long_classes = bounded_probe && getenv("MFAKTO_WIDE_PROBE") != NULL;
++  const char *scale_probe = getenv("MFAKTO_SCALE_PROBE");
++  const int sweep_one = scale_probe && strcmp(scale_probe, "sweep1") == 0;
++  const int sweep_two = scale_probe && strcmp(scale_probe, "sweep2") == 0;
++  const int large_batches = scale_probe && strcmp(scale_probe, "large") == 0;
++  const unsigned probe_classes = large_batches ? 160U : (long_classes ? 24U : 960U);
+ 
+   cl_ulong time_run, time_est;
+ 
+@@ -678,6 +686,26 @@ other return value
+ #endif
+   }
+ 
++  if (bounded_probe) {
++    if (mystuff->num_classes != 4620 || mystuff->gpu_sieving != 1 || mystuff->checkpoints != 0) {
++      logprintf(mystuff, "bounded probe requires 4620 GPU-sieved classes and disabled checkpoints\n");
++      return RET_ERROR;
++    }
++    unsigned long long class_length = long_classes ? 23592960ULL : 24576ULL;
++    k_min = long_classes ? 109599560430360ULL : 109599446889240ULL;
++    if (scale_probe) {
++      const unsigned long long first = 109708559905560ULL;
++      const unsigned long long sweep_length = 9437184ULL;
++      const unsigned long long sweep_width = sweep_length * mystuff->num_classes;
++      if ((!sweep_one && !sweep_two && !large_batches) || long_classes) return RET_ERROR;
++      k_min = first + (sweep_two ? sweep_width : (large_batches ? 2ULL * sweep_width : 0ULL));
++      class_length = large_batches ? 100663296ULL : sweep_length;
++      if (large_batches && class_length != mystuff->gpu_sieve_size) return RET_ERROR;
++    }
++    k_max = k_min + class_length * mystuff->num_classes - 1;
++    logprintf(mystuff, "bounded probe base=%llu upper=%llu stride=4620 k_per_class=%llu live_classes=%u\n",
++              k_min, k_max, class_length, probe_classes);
++  }
+   k_min -= k_min % mystuff->num_classes;	/* k_min is now 0 mod NUM_CLASSES */
+ 
+   if(mystuff->mode != MODE_SELFTEST_SHORT && mystuff->verbosity >= 2)
+@@ -823,6 +851,14 @@ other return value
+           return RET_QUIT;
+         }
+         factorsfound+=numfactors;
++        if (bounded_probe) {
++          logprintf(mystuff, "bounded class complete c=%u factors=%d elapsed_us=%llu\n",
++                    cur_class, numfactors, (unsigned long long)timer_diff(&timer));
++          if (probe_classes < 960 && mystuff->stats.class_counter == probe_classes) {
++            logprintf(mystuff, "bounded sparse sample complete classes=%u factors=%d\n", probe_classes, factorsfound);
++            return factorsfound;  /* do not produce a full-band result */
++          }
++        }
+ 
+         if(mystuff->mode == MODE_NORMAL)
+         {
+@@ -891,6 +927,11 @@ other return value
+     }
+   }
+   if(mystuff->mode != MODE_SELFTEST_SHORT && mystuff->printmode == 1)logprintf(mystuff, "\n");
++  if (bounded_probe) {
++    logprintf(mystuff, "bounded interval complete classes=%u factors=%d wall_us=%llu\n",
++              mystuff->stats.class_counter, factorsfound, (unsigned long long)timer_diff(&timer));
++    return factorsfound;  /* -tf only, suppress the ordinary full-band result */
++  }
+   print_result_line(mystuff, factorsfound);
+ 
+   if(mystuff->mode == MODE_NORMAL)
+@@ -1042,12 +1083,11 @@ RET_ERROR we might have a serios problem
+   unsigned int retval=1, i, ind;
+   enum GPUKernels kernels[UNKNOWN_KERNEL], kernel_index;
+   // this index is 1 less than what -st/-st2 report
+-  unsigned int index[] = {  1547, 12, 33, 50, 72, 73, 82, 88, 99,  // ~ one from each bitlevel
+-                            106, 117, 129, 140, 154, 158, 164,
+-                            175, 177, 183, 190, 194, 198, 199,
+-                            204, 207, 210, 355,  358,  666,   // some very small factors
+-                           1
+-                         };
++  unsigned int index[] = {131, 132, 133};  /* 77-bit known factors from the upstream table */
++  if (getenv("MFAKTO_SCALE_PROBE")) {
++    index[1] = 1401;
++    index[2] = 138;  /* span the low, middle and upper parts of the 77-bit band */
++  }
+   // save the SievePrimes ini value as the selftest may lower it to fit small test-exponents
+   unsigned int sieve_primes_save = mystuff->sieve_primes;
+   unsigned int verbosity_save = mystuff->verbosity;

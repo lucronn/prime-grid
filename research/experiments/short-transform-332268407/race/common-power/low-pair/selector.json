@@ -1,0 +1,78 @@
+{
+  "labels": {
+    "levels": 9,
+    "transitions": 13492,
+    "equal": 1040
+  },
+  "scaling": [
+    {
+      "m": 8,
+      "u": 3,
+      "bit": 1,
+      "frequencies": 37,
+      "mask_shifts": 196,
+      "scalar_transitions": 1691,
+      "peak_bits": 290
+    },
+    {
+      "m": 10,
+      "u": 3,
+      "bit": 0,
+      "frequencies": 55,
+      "mask_shifts": 527,
+      "scalar_transitions": 13172,
+      "peak_bits": 1154
+    },
+    {
+      "m": 12,
+      "u": 3,
+      "bit": 1,
+      "frequencies": 81,
+      "mask_shifts": 1383,
+      "scalar_transitions": 108364,
+      "peak_bits": 4610
+    },
+    {
+      "m": 14,
+      "u": 3,
+      "bit": 0,
+      "frequencies": 120,
+      "mask_shifts": 3613,
+      "scalar_transitions": 913008,
+      "peak_bits": 18434
+    },
+    {
+      "m": 16,
+      "u": 3,
+      "bit": 0,
+      "frequencies": 183,
+      "mask_shifts": 9511,
+      "scalar_transitions": 7862301,
+      "peak_bits": 73730
+    },
+    {
+      "m": 18,
+      "u": 3,
+      "bit": 1,
+      "frequencies": 280,
+      "mask_shifts": 24397,
+      "scalar_transitions": 65147914,
+      "peak_bits": 294914
+    },
+    {
+      "m": 20,
+      "u": 3,
+      "bit": 0,
+      "frequencies": 426,
+      "mask_shifts": 62377,
+      "scalar_transitions": 539149141,
+      "peak_bits": 1179650
+    }
+  ],
+  "held_out": {
+    "inputs": 52,
+    "primes": 9,
+    "ones": 10,
+    "first_and_last_levels": true
+  }
+}

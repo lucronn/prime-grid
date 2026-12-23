@@ -1,0 +1,179 @@
+{
+  "sources": {
+    "pm1.csv": {
+      "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=1&bits_hi=95&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=1",
+      "sha256": "8c74a3f1a009c07ad1481db924e8a1e70be73944edd57b1f7e6c984f3693a4da"
+    },
+    "deep.csv": {
+      "url": "https://www.mersenne.org/report_factoring_effort/?exp_lo=332192807&exp_hi=999999999&bits_lo=83&bits_hi=95&txt=1&download=1&assigned=-1&ll=-1&prp=-1&pm1=0",
+      "sha256": "af47e7a75070dd12b8e01740a16b4f95d9d1cc76f430995f9099cf8482a2e3da"
+    },
+    "assignments.json": {
+      "url": "https://www.mersenne.org/assignments/?exp_lo=337223773&exp_hi=337223773&f=j",
+      "sha256": "4aaa4b50cf04bf6888c679b1cc0d6ab00d3ced9d2839f254078273855bcd9d44"
+    },
+    "history.html": {
+      "url": "https://www.mersenne.org/M337223773",
+      "sha256": "e8b0e7706597c0c3e2d7e3fae69d856e1970f7501cce48b473478661ec34d47a"
+    }
+  },
+  "as_of": "2026-12-16T03:37:28+00:00",
+  "reports": {
+    "pm1": 4888,
+    "deep": 771,
+    "overlap": 210,
+    "distinct": 5449,
+    "depths": {
+      "76": 1994,
+      "77": 219,
+      "78": 126,
+      "79": 97,
+      "80": 67,
+      "81": 1905,
+      "82": 270,
+      "83": 527,
+      "84": 94,
+      "85": 115,
+      "86": 17,
+      "87": 7,
+      "88": 11
+    }
+  },
+  "leaders": [
+    {
+      "p": 337223773,
+      "bits": 84,
+      "b1": 2500000,
+      "b2": 1201276440,
+      "pm1_rejection": 0.048373356158501135,
+      "odds_denominator": 2231746.1413538274,
+      "digits": 101514471,
+      "relative_to_remaining": 1.03730889143666
+    },
+    {
+      "p": 335064503,
+      "bits": 81,
+      "b1": 3000000,
+      "b2": 3001777350,
+      "pm1_rejection": 0.07050822021626368,
+      "odds_denominator": 2247098.427819629,
+      "digits": 100864466,
+      "relative_to_remaining": 1.0368610480999143
+    },
+    {
+      "p": 335064511,
+      "bits": 81,
+      "b1": 3000000,
+      "b2": 3001777350,
+      "pm1_rejection": 0.07050822037740745,
+      "odds_denominator": 2247098.4810817773,
+      "digits": 100864469,
+      "relative_to_remaining": 1.0368609987674855
+    },
+    {
+      "p": 335064547,
+      "bits": 81,
+      "b1": 3000000,
+      "b2": 3001777350,
+      "pm1_rejection": 0.07050822110255428,
+      "odds_denominator": 2247098.7207614407,
+      "digits": 100864480,
+      "relative_to_remaining": 1.0368607767716012
+    }
+  ],
+  "excluded_unmodeled_upper": 0.992744609412655,
+  "previous_top": 335064503,
+  "previous_rank": 2,
+  "current": {
+    "p": 332268407,
+    "bits": 82,
+    "b1": 100000,
+    "b2": 1000000,
+    "pm1_rejection": 0.007648628788347045,
+    "odds_denominator": 2349674.011200298,
+    "digits": 100022758
+  },
+  "current_rank": 644,
+  "prior_steps": 19575,
+  "high_tf_intervals": [
+    [
+      83,
+      84
+    ],
+    [
+      82,
+      83
+    ],
+    [
+      81,
+      82
+    ],
+    [
+      80,
+      81
+    ],
+    [
+      79,
+      80
+    ],
+    [
+      78,
+      79
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      75,
+      76
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      70,
+      71
+    ],
+    [
+      69,
+      70
+    ],
+    [
+      67,
+      69
+    ],
+    [
+      65,
+      67
+    ],
+    [
+      65,
+      67
+    ],
+    [
+      64,
+      65
+    ]
+  ],
+  "pm1_sensitivity": 0.6671700267593251,
+  "relative_at_reduced_pm1": 1.022667899630969,
+  "top_bpw": 35.73351679907905
+}

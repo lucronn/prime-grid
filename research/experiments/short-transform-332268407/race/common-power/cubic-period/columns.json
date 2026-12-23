@@ -1,0 +1,14 @@
+{
+  "controls": {
+    "pairs": 30420,
+    "two_phase_pairs": 13780,
+    "proper_factors": 507,
+    "poles": 42
+  },
+  "target": {
+    "candidates": 94,
+    "two_phase_pairs": 1162209086717034496,
+    "total_pairs": 2614970439570554880,
+    "remaining_pairs": 1452761352853520384
+  }
+}

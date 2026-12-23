@@ -1,0 +1,198 @@
+{
+  "result": {
+    "examples": [
+      {
+        "n": 22783,
+        "prime": true,
+        "labels": 5696,
+        "units": 22782,
+        "best": 22782,
+        "successes": {
+          "full": 22782,
+          "one_root": 16972,
+          "one_early": 11550,
+          "folded": 11306,
+          "jacobi": 11358,
+          "lifted": 11900
+        }
+      },
+      {
+        "n": 28927,
+        "prime": true,
+        "labels": 7232,
+        "units": 28926,
+        "best": 28926,
+        "successes": {
+          "full": 28926,
+          "one_root": 21564,
+          "one_early": 14566,
+          "folded": 14426,
+          "jacobi": 14406,
+          "lifted": 14936
+        }
+      },
+      {
+        "n": 94207,
+        "prime": true,
+        "labels": 23552,
+        "units": 94206,
+        "best": 94206,
+        "successes": {
+          "full": 94206,
+          "one_root": 70540,
+          "one_early": 47198,
+          "folded": 47194,
+          "jacobi": 47222,
+          "lifted": 48156
+        }
+      },
+      {
+        "n": 241663,
+        "prime": true,
+        "labels": 60416,
+        "units": 241662,
+        "best": 241662,
+        "successes": {
+          "full": 241662,
+          "one_root": 181004,
+          "one_early": 121690,
+          "folded": 121378,
+          "jacobi": 120422,
+          "lifted": 122300
+        }
+      },
+      {
+        "n": 22663,
+        "prime": false,
+        "labels": 1452,
+        "units": 22360,
+        "best": 16448,
+        "successes": {
+          "full": 11812,
+          "one_root": 11556,
+          "one_early": 11220,
+          "folded": 11420,
+          "jacobi": 11336,
+          "lifted": 11544
+        }
+      },
+      {
+        "n": 52447,
+        "prime": false,
+        "labels": 3330,
+        "units": 51976,
+        "best": 37992,
+        "successes": {
+          "full": 26068,
+          "one_root": 26124,
+          "one_early": 25780,
+          "folded": 26332,
+          "jacobi": 26028,
+          "lifted": 26372
+        }
+      },
+      {
+        "n": 61279,
+        "prime": false,
+        "labels": 3894,
+        "units": 60784,
+        "best": 45212,
+        "successes": {
+          "full": 30600,
+          "one_root": 30528,
+          "one_early": 30848,
+          "folded": 30320,
+          "jacobi": 30668,
+          "lifted": 30628
+        }
+      },
+      {
+        "n": 123679,
+        "prime": false,
+        "labels": 7820,
+        "units": 122976,
+        "best": 93252,
+        "successes": {
+          "full": 62012,
+          "one_root": 61640,
+          "one_early": 61284,
+          "folded": 61636,
+          "jacobi": 61060,
+          "lifted": 61364
+        }
+      }
+    ],
+    "spectrum": [
+      {
+        "n": 15,
+        "units": 8,
+        "correlation_sum": 8
+      },
+      {
+        "n": 21,
+        "units": 12,
+        "correlation_sum": -4
+      },
+      {
+        "n": 35,
+        "units": 24,
+        "correlation_sum": 8
+      },
+      {
+        "n": 45,
+        "units": 24,
+        "correlation_sum": -8
+      },
+      {
+        "n": 77,
+        "units": 60,
+        "correlation_sum": 12
+      }
+    ],
+    "triangles": 604,
+    "bounds": {
+      "composite_accuracy_ppm_ceiling": 750016,
+      "fejer_limit_bits": 128,
+      "prime_nodes": 4000000,
+      "rational_degree_bits": 4000000,
+      "prime_error_exponent": -38096319
+    },
+    "campaigns": {
+      "exact": {
+        "rule": {
+          "gain": 1,
+          "loss": 384,
+          "reject": 0,
+          "accept": 384,
+          "rounds": 384
+        },
+        "count": 4400000,
+        "cap": 17900000,
+        "rounds": 384,
+        "keep_ppb": 1000000000,
+        "mean_calls_ceiling_millionths": 4016065,
+        "overrun_ppb_ceiling": 17208,
+        "success_ppb_floor": 507219424,
+        "microseconds_per_call_floor": 1509719
+      },
+      "noisy": {
+        "rule": {
+          "gain": 1,
+          "loss": 7,
+          "reject": 0,
+          "accept": 420,
+          "rounds": 1536
+        },
+        "count": 7450000,
+        "cap": 35650000,
+        "rounds": 1536,
+        "keep_ppb": 599999991,
+        "mean_calls_ceiling_millionths": 4717612,
+        "overrun_ppb_ceiling": 10076,
+        "success_ppb_floor": 512615481,
+        "microseconds_per_call_floor": 758035
+      }
+    }
+  },
+  "seconds": 1.4244427089870442
+}

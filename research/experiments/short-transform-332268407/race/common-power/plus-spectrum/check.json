@@ -1,0 +1,25 @@
+{
+  "verified_classes": 27044,
+  "eligible_primes": 10214,
+  "prefix_suffix_checks": 3315,
+  "trial_product": 65536,
+  "first_values": 8,
+  "sample": {
+    "checked": 1490,
+    "remaining": 209,
+    "prime_heights_through_120": [
+      12,
+      16,
+      51,
+      68,
+      83,
+      90,
+      117
+    ]
+  },
+  "heuristic": {
+    "min_tests": 7442832,
+    "max_tests": 7452142,
+    "seconds_per_test_at_min": 4.24
+  }
+}

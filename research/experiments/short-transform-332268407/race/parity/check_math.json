@@ -1,0 +1,16 @@
+{
+  "small_coefficients": 2720,
+  "packing": 4608,
+  "squares": {
+    "minimum_sigma": 4.6613438558451,
+    "raw_per_operation": 1.1069134337169642,
+    "guarded_range_tail": 2.6610039344254743e-13,
+    "after_parity_per_square": 1.1465038624389472e-15
+  },
+  "products": {
+    "minimum_sigma": 6.592135699820639,
+    "raw_per_operation": 8.335437282710805e-06,
+    "guarded_range_tail": 0.0001383027145513046,
+    "after_parity_per_square": null
+  }
+}

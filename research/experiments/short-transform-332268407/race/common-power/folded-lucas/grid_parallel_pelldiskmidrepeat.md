@@ -1,0 +1,226 @@
+# Can the repeated base-16 sections be jumped?
+
+For the [eight theta products](grid_parallel_pelldiskmidtheta.md#the-eight-products)
+there is an exact modular multiplier for jumping any number d of
+repetitions. After the first 27 repetitions **the multiplier itself
+has separable degree \(16^d\)** over the earlier modular levels,
+even allowing arbitrary binary roots there. With the last nine
+binary selections included, the same degree statement holds
+after 24 repetitions. The calculation uses the special level-three
+and level-five identities, and counts no individual summands of a
+product.
+
+This rules out a jump by a rational multiplier made from the earlier
+levels. The degree concerns complete series. The first two probes
+only need weighted sums from finite prefixes. Computing those sums
+at prize depth is still open.
+
+[Replay](grid_parallel_pelldiskmidrepeat.py) ·
+[Individual queries](grid_parallel_pelldiskmidprobe.md#the-first-unresolved-calculation) ·
+[Remaining terms](grid_parallel_pelldiskmidfirst.md#cost-of-reading-whole-sections)
+
+## Which iterations matter
+
+Let \(\Lambda_{a,b}\sum_i f_i X^i=\sum_{n\ge0}f_{an+b}X^n\).
+For the eight residues
+\[
+ r\in\{1,49,97,73,41,89,17,113\},\qquad b=(r-1)/8,
+\]
+use the square products \(F_r\) and put
+\[
+ F_{r,j}=\Lambda_{16,b}^j F_r,\qquad
+ S_{r,\epsilon,j}=\Lambda_{512,c} F_{r,j}.
+\]
+Here \(\epsilon=\pm1\), and
+\[
+ t_0=(8b-224-\epsilon)\bmod15,\quad
+ k=256t_0+224+\epsilon,\quad c=(2k-b)/15 .
+\]
+Then \(0\le c<512\) is integral, and coefficient n of S comes from
+the norm
+\[
+ N=1+16^{j+1}(k+3840n).
+\]
+Indeed j repetitions select the offset \(b(16^j-1)/15\).
+Adding \(16^j(c+512n)\), multiplying by 120 and adding r gives N.
+At \(q=332192808\) take \(j=83048201\). These sixteen series cover
+the terms coprime to 15, each with 139,810 or 139,811 positions
+before weighting. They contain 199,691 of the 234,655 unresolved
+signed terms in the two probes together.
+[Screened counts](grid_parallel_pelldiskmidfirst.md#cost-of-reading-whole-sections)
+
+## A single projection formula
+
+Work in characteristic two with \(k_0=\overline{\mathbf F}_2\),
+\(t=\Delta(z)=\sum_{u>0,\ u\ {\rm odd}} z^{u^2}\).
+Let \(\Pi_{e,a}\) keep powers of z congruent to a modulo \(2^e\),
+maintaining the original exponents. Put
+\(B_r=z^rF_r(z^{120})\). For either of the following readings
+write W for the series in the first column.
+
+| W | L | \(a_j\) | e |
+|---|---:|---:|---:|
+| \(F_{r,j}\) | 120 | \(1+8b16^j\) | \(4j+3\) |
+| \(S_{r,\epsilon,j}\) | 61,440 | \(1+16k16^j\) | \(4j+12\) |
+
+The normalized series is
+\[
+ \boxed{\Gamma_j=z^{a_j}W(z^L)^{16^j}=\Pi_{e,a_j} B_r.}       \tag{1}
+\]
+The fixed support of \(B_r\) modulo 15 imposes the odd part of
+the progression, and \(L16^j=15\cdot2^e\). The displayed \(a_j\)
+lies between zero and that modulus and is coprime to it, since
+\(a_j\equiv r\bmod15\) and is odd. Thus (1) is nonzero. Dirichlet's
+theorem gives a prime in this progression and the
+[form count](grid_parallel_pelldiskmidtheta.md#choosing-the-form-with-residues-at-3-and-5)
+gives a one there.
+
+## A field containing just the starting data
+
+Put \(A(w)=\sum_{n>0}w^{n^2}\), and let \(\zeta\) have order 15.
+Adjoin to \(k_0(t)\) the values of \(\Delta(w)\) and \(A(w)\) for
+\[
+ w=(\zeta^i z)^c,\qquad 0\le i<15,\quad c\in\{1,3,5,15\}.
+\]
+Call this field K. It contains every \(B_r\). For each chosen form,
+start with the product restricted to exponents 1 modulo eight.
+
+| Form | Product with support 1 modulo eight |
+|---|---|
+| \(x^2+240y^2\) | \(\Delta(z) A(z^{15})^{16}\) |
+| \(x^2+24y^2\) | \(\Delta(z) A(z^3)^8\) |
+| \(x^2+40y^2\) | \(\Delta(z) A(z^5)^8\) |
+| \(5x^2+12y^2\) | \(\Delta(z^5)\Delta(z^3)^4\) |
+
+The first three require x odd, the last both variables odd. Filter
+these products by summing their values at \(\zeta^i z\) with weights
+\(\zeta^{-ir}\). The result is \(B_r\), since 15 is one in this field.
+
+Here is a uniform degree bound. Writing \(U=\Delta(w)\) and
+\(V=\Delta(w^3)\) we have \(UV=U^4+V^4\). For the step to \(w^5\)
+use \(\lambda=A(w)+A(w^5)\). Then
+\[
+ U=P(\lambda),\qquad \Delta(w^5)=P(\lambda)+\lambda+\lambda^4,\qquad
+ P(x)=x(1+x)(1+x+x^2)^5 .
+\]
+These follow from the ternary identity, the level-five product and
+\(A^4+A=\Delta\). Thus either direction of the steps costs degree
+at most 4 and 12, respectively.
+[Ternary identity](grid_parallel_pelldiskmidjump.md#first-dissection) ·
+[Level-five product](grid_parallel_pelldisklambert.md#the-first-sections-of-the-disk)
+
+Start by adjoining \(\Delta(z^{15})\) at cost at most 48.
+The five distinct values for \(c=3\) cost at most \(12^5\).
+The three for \(c=5\) cost at most \(4^3\), and the remaining
+fourteen for \(c=1\) cost at most \(4^{14}\) from \(c=3\).
+The 24 values of A cost at most \(4^{24}\). Hence
+\[
+             [K:k_0(t)]\le48\cdot12^5\cdot4^{3+14+24}<2^{106}.
+\]
+
+## Projecting all eight products inside one extension
+
+Let \(T_e\) be the field over \(k_0(t)\) generated by all
+\(\Pi_{e,a}t\), for \(e\ge3\). It is cyclic of degree \(2^{e-3}\).
+The action on the projections multiplies their residues by a common
+odd square modulo \(2^e\), with all such multipliers occurring.
+Indeed a residue \(a=u^2\) with u odd corresponds to the two root
+classes \(\pm u\bmod2^{e-1}\), giving precisely the generators
+at index \(e-1\) of the odd-square tower. Summing sibling projections
+gives the previous level.
+[Cyclic tower](proth_eta_field.md#the-cyclic-tower)
+
+All projections of every element \(B\in K\) belong to \(KT_e\) and
+transform by this same rule over K. To prove it, put \(D=2^e\).
+We have a decomposition
+\[
+        B=\sum_{i=0}^{D-1} C_i^D t^i,\qquad C_i\in K .
+\]
+Indeed \([K:K^D]=D\) by comparing degrees over \(k_0(t^D)\).
+The powers of t are independent over \(K^D\) because t has order
+one and K lies in \(k_0((z))\). The \(C_i^D\) are supported on
+multiples of D, so projection only requires the cyclic convolution
+of the projections of t in each power. This proves the claim,
+including simultaneous action on every \(B_r\).
+
+A nonidentity automorphism of \(KT_e/K\) changes the odd residue
+\(a_j\) in (1), hence sends the nonzero projection to disjoint support.
+Consequently \(K(\Gamma_j)=KT_e\). Even a nonempty binary sum of
+the normalized series in either row of the table at fixed j generates
+this field. The residues for different r are distinct modulo 15.
+At the same r the two signs in the second row differ by
+\(2^{4j+5}\) modulo \(2^e\). If the group is nontrivial its unique
+involution shifts each odd residue by \(2^{e-1}\), missing both
+original signs. Every nontrivial subgroup contains this involution.
+
+Let \(2^s=[K\cap\bigcup_e T_e:k_0(t)]\). Then \(s\le105\).
+The nested cyclic fields have unique subfields of each possible
+degree, so the intersection has stabilized once \(e-3\ge105\).
+It follows that
+\[
+ [K(\Gamma_{j+d}):K(\Gamma_j)]=16^d
+\]
+for the first row at \(j\ge27\) and the second at \(j\ge24\).
+At prize depth, the second row has degree at least \(2^{332192708}\)
+over K. In each row separately, \(KT_e\) already contains all
+normalized series in that row through level j.
+
+## The exact multiplier and the cost of a jump
+
+For the first row consider the Laurent series
+\[
+ D_{r,j,d}(X)=
+ X^{b(16^d-1)/15}\frac{F_{r,j+d}(X)^{16^d}}{F_{r,j}(X)} .
+\]
+Equation (1) gives \(D_{r,j,d}(z^{120})^{16^j}
+=\Gamma_{j+d}/\Gamma_j\). Thus the multiplier is algebraic over
+\(k_0(t)\) after this substitution. Multiplying by \(F_{r,j}\),
+removing the known shift and taking the binary root gives the
+desired jump. But the ratio generates the entire relative extension
+just computed. Passing to the perfect closure of the lower field
+preserves its separable degree, so even there the multiplier has
+degree \(16^d\) for \(j\ge27\). The same reasoning applies directly
+to the normalized ratio \(\Gamma_{j+d}/\Gamma_j\) of the second row
+from \(j=24\). This is a degree bound on representations, independent
+of the cost of a coefficient algorithm.
+
+There is also a restriction on linear recurrences for the original
+series, before normalization. In each row separately the entire
+family of W over all j and all its labels is linearly independent
+over \(\mathcal A(X)\), where \(X=z^L\) and \(\mathcal A\) is the
+algebraic closure of \(k_0(t)\) in a common algebraic closure of the
+Laurent series field. Indeed z is transcendental over \(\mathcal A\).
+By (1), W is a nonzero element of \(\mathcal A\) times
+\(X^{-a_j/(L16^j)}\). These fractional exponents are all distinct
+modulo one, as seen from the table and the distinct values of k.
+Clearing rational denominators gives disjoint powers of a common
+root of X, proving independence.
+[Transcendence of the series variable](proth_eta_field.md#returning-to-the-normalized-series)
+
+## Finite checks
+
+The replay expanded all eight products through 2,097,152 coefficients.
+At \(j=0,1,2\), the repeated digit selection and final 9-bit selection
+agreed with 768 direct reads from these products and an independent
+arithmetic count.
+
+For the larger control, it evaluated the first 2,048 coefficients of
+each of the 16 series in the second row at levels \(j=0,\ldots,9\).
+It sieved primes through the cube root of the largest label per sign.
+An odd valuation at p settles the nonsquare test by checking that
+the valuation is 1 modulo four and the remaining cofactor a square.
+After stripping only even valuations, a nonsquare remainder has at
+most two prime factors counted with multiplicity. Its mark is then
+exactly its primality flag, checked by FLINT. At the 14 coprime
+square labels the replay counted \(x^2+240y^2\) directly.
+
+Among 327,680 positions, 47,207 coefficients were one. Taking the
+160 series and their shifts by 0 through 10, truncated to 2,048
+coefficients, gave **rank 1,760 out of 1,760** over the binary field.
+Thus even this finite test excludes a joint zero relation with
+polynomial coefficients of degree at most ten. The replay took
+about 1.2 CPU seconds on one low-priority thread.
+
+~~~sh
+rtk proxy nice -n 19 env OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 uv run --offline --no-project --with gmpy2==2.3.2 --with python-flint==0.9.0 --with numpy==2.5.5 --python 3.12 python -B -u grid_parallel_pelldiskmidrepeat.py
+~~~

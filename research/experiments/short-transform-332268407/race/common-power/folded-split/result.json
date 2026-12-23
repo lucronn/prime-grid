@@ -1,0 +1,57 @@
+{
+  "controls": [
+    {
+      "s": 3,
+      "width": 8,
+      "rows": 8,
+      "positions": 64,
+      "binary_rank": 4,
+      "least_recurrence": 1
+    },
+    {
+      "s": 4,
+      "width": 16,
+      "rows": 16,
+      "positions": 256,
+      "binary_rank": 9,
+      "least_recurrence": 2
+    },
+    {
+      "s": 5,
+      "width": 32,
+      "rows": 32,
+      "positions": 1024,
+      "binary_rank": 24,
+      "least_recurrence": 3
+    },
+    {
+      "s": 6,
+      "width": 64,
+      "rows": 64,
+      "positions": 4096,
+      "binary_rank": 56,
+      "least_recurrence": 4
+    },
+    {
+      "s": 7,
+      "width": 128,
+      "rows": 128,
+      "positions": 16384,
+      "binary_rank": 121,
+      "least_recurrence": 8
+    },
+    {
+      "s": 8,
+      "width": 256,
+      "rows": 256,
+      "positions": 65536,
+      "binary_rank": 249,
+      "least_recurrence": 15
+    }
+  ],
+  "target": {
+    "s": 166096404,
+    "strict_lower_exponent": 166096374,
+    "strict_upper_exponent": 166096375
+  }
+}

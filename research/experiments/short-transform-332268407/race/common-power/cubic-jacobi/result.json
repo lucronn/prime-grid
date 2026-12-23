@@ -1,0 +1,75 @@
+{
+  "sums": {
+    "direct_sums": 50,
+    "squarefree": 47,
+    "repeated": 4,
+    "odd_factor_collisions": 8,
+    "lifted_characters_each_degree": 9,
+    "collision": {
+      "X": 6561,
+      "N": 43040161,
+      "factors": [
+        [
+          97,
+          1
+        ],
+        [
+          577,
+          1
+        ],
+        [
+          769,
+          1
+        ]
+      ],
+      "J": [
+        6560,
+        6561
+      ],
+      "predicted_prime_J": [
+        6560,
+        6561
+      ],
+      "local_traces": [
+        -14,
+        46,
+        -2
+      ],
+      "S": 1288,
+      "predicted_prime_S": 6562,
+      "power": 26921090,
+      "prime_power_target": 43033600
+    }
+  },
+  "representations": {
+    "inputs": 201,
+    "primes": 163,
+    "prime_power_composites": 0,
+    "repeated_inputs": 3,
+    "collision_representations": [
+      [
+        2863,
+        3408
+      ],
+      [
+        3281,
+        3280
+      ],
+      [
+        5647,
+        1928
+      ],
+      [
+        5873,
+        1688
+      ]
+    ],
+    "largest": {
+      "X": 799617,
+      "N": 639386547073,
+      "arcs": 27872,
+      "lines": 195104,
+      "representations": 4
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "exponent": 337223773,
+  "odds_denominator": "2231746.1413538274",
+  "archive": {
+    "rows": 60057,
+    "report_sha256": "b53f111083a7e9e99c30ccf1cfe12aa6dbe3e2d9893a94ddc03920a3f0bd4461",
+    "independent_any_prime": 0.023579322775572873,
+    "union_bound": 0.023861758941921385
+  },
+  "reference_queries": 587,
+  "probability_scale": 1000000000000000,
+  "independent_lists": [
+    {
+      "candidates": 1546929,
+      "any_prime_ceiling": 500000179448885,
+      "grover_at_reference_floor": 373692232730463,
+      "search_at_reference_ceiling": 374501060589345,
+      "queries_lower": 976,
+      "search_one_fewer_ceiling": 499998561705417,
+      "grover_at_lower_floor": 427489152037509
+    },
+    {
+      "candidates": 2000000,
+      "any_prime_ceiling": 591865896679671,
+      "grover_at_reference_floor": 400063365217941,
+      "search_at_reference_ceiling": 400385548745136,
+      "queries_lower": 742,
+      "search_one_fewer_ceiling": 499623886083376,
+      "grover_at_lower_floor": 493169827150367
+    },
+    {
+      "candidates": 10000000,
+      "any_prime_ceiling": 988675620165595,
+      "grover_at_reference_floor": 479486320286959,
+      "search_at_reference_ceiling": 479486321522528,
+      "queries_lower": 604,
+      "search_one_fewer_ceiling": 498817083263964,
+      "grover_at_lower_floor": 500020471065200
+    },
+    {
+      "candidates": 100000000,
+      "any_prime_ceiling": 1000000000000000,
+      "grover_at_reference_floor": 498934006298953,
+      "search_at_reference_ceiling": 498934006298954,
+      "queries_lower": 588,
+      "search_one_fewer_ceiling": 498934006298954,
+      "grover_at_lower_floor": 500259793080432
+    },
+    {
+      "candidates": 194312475,
+      "any_prime_ceiling": 1000000000000000,
+      "grover_at_reference_floor": 499999999994886,
+      "search_at_reference_ceiling": 499999999994887,
+      "queries_lower": 588,
+      "search_one_fewer_ceiling": 499999999994887,
+      "grover_at_lower_floor": 501332077939330
+    },
+    {
+      "candidates": 194312476,
+      "any_prime_ceiling": 1000000000000000,
+      "grover_at_reference_floor": 500000000000707,
+      "search_at_reference_ceiling": 500000000000708,
+      "queries_lower": 587,
+      "search_one_fewer_ceiling": 498667889742598,
+      "grover_at_lower_floor": 500000000000707
+    }
+  ],
+  "first_population_for_reference": 194312476,
+  "rounds": 13,
+  "parallel_oracles_lower": 2033,
+  "free_screen_survivor_fraction_ceiling": 529694508641
+}

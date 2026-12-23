@@ -1,0 +1,320 @@
+{
+  "lambert": {
+    "precision": 32768,
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "transforms": [
+    {
+      "precision_bits": 14,
+      "depth": 12,
+      "sha256": "90b4166d843609a0d6d33ad879358a76e73ef1099d523cba22acfb45362b02dc",
+      "rows": [
+        {
+          "m": 9,
+          "count": 16,
+          "primes": 3,
+          "raw": 3,
+          "first": {
+            "7": 15,
+            "5": 21
+          },
+          "first_primes": 2,
+          "transformed_terms": 4,
+          "changed": 3
+        },
+        {
+          "m": 10,
+          "count": 8,
+          "primes": 2,
+          "raw": 4,
+          "first": {
+            "1": 1,
+            "5": 5,
+            "7": 15
+          },
+          "first_primes": 1,
+          "transformed_terms": 4,
+          "changed": 2
+        },
+        {
+          "m": 11,
+          "count": 4,
+          "primes": 0,
+          "raw": 0,
+          "first": {},
+          "first_primes": 0,
+          "transformed_terms": 0,
+          "changed": 0
+        },
+        {
+          "m": 12,
+          "count": 2,
+          "primes": 1,
+          "raw": 1,
+          "first": {
+            "3": 3
+          },
+          "first_primes": 1,
+          "transformed_terms": 1,
+          "changed": 0
+        },
+        {
+          "m": 13,
+          "count": 1,
+          "primes": 0,
+          "raw": 0,
+          "first": {},
+          "first_primes": 0,
+          "transformed_terms": 0,
+          "changed": 0
+        }
+      ]
+    },
+    {
+      "precision_bits": 17,
+      "depth": 15,
+      "sha256": "8cf41f1e70b653b3133e7d72552f892bc70fbd209b980cc412ee46039c9349cd",
+      "rows": [
+        {
+          "m": 10,
+          "count": 64,
+          "primes": 16,
+          "raw": 23,
+          "first": {
+            "1": 1,
+            "5": 5,
+            "7": 15,
+            "3": 19
+          },
+          "first_primes": 2,
+          "transformed_terms": 32,
+          "changed": 29
+        },
+        {
+          "m": 11,
+          "count": 32,
+          "primes": 5,
+          "raw": 7,
+          "first": {
+            "1": 9,
+            "3": 27,
+            "5": 29,
+            "7": 39
+          },
+          "first_primes": 3,
+          "transformed_terms": 15,
+          "changed": 12
+        },
+        {
+          "m": 12,
+          "count": 16,
+          "primes": 3,
+          "raw": 3,
+          "first": {
+            "3": 3,
+            "7": 15,
+            "5": 21
+          },
+          "first_primes": 3,
+          "transformed_terms": 7,
+          "changed": 4
+        },
+        {
+          "m": 13,
+          "count": 8,
+          "primes": 1,
+          "raw": 2,
+          "first": {
+            "5": 5
+          },
+          "first_primes": 1,
+          "transformed_terms": 1,
+          "changed": 1
+        },
+        {
+          "m": 14,
+          "count": 4,
+          "primes": 1,
+          "raw": 1,
+          "first": {
+            "7": 7
+          },
+          "first_primes": 1,
+          "transformed_terms": 1,
+          "changed": 0
+        },
+        {
+          "m": 15,
+          "count": 2,
+          "primes": 0,
+          "raw": 0,
+          "first": {},
+          "first_primes": 0,
+          "transformed_terms": 0,
+          "changed": 0
+        },
+        {
+          "m": 16,
+          "count": 1,
+          "primes": 1,
+          "raw": 1,
+          "first": {
+            "1": 1
+          },
+          "first_primes": 1,
+          "transformed_terms": 1,
+          "changed": 0
+        }
+      ]
+    },
+    {
+      "precision_bits": 20,
+      "depth": 18,
+      "sha256": "bbf428eb0f1a20479e6b4faea832758e32b5ce09ab786c5a9ef15d47665af1d5",
+      "rows": [
+        {
+          "m": 12,
+          "count": 128,
+          "primes": 25,
+          "raw": 29,
+          "first": {
+            "3": 3,
+            "7": 15,
+            "5": 21,
+            "1": 81
+          },
+          "first_primes": 4,
+          "transformed_terms": 65,
+          "changed": 64
+        },
+        {
+          "m": 13,
+          "count": 64,
+          "primes": 9,
+          "raw": 12,
+          "first": {
+            "5": 5,
+            "7": 23,
+            "1": 33,
+            "3": 35
+          },
+          "first_primes": 4,
+          "transformed_terms": 28,
+          "changed": 22
+        },
+        {
+          "m": 14,
+          "count": 32,
+          "primes": 5,
+          "raw": 7,
+          "first": {
+            "7": 7,
+            "1": 9,
+            "3": 11,
+            "5": 45
+          },
+          "first_primes": 3,
+          "transformed_terms": 17,
+          "changed": 14
+        },
+        {
+          "m": 15,
+          "count": 16,
+          "primes": 2,
+          "raw": 2,
+          "first": {
+            "5": 5,
+            "1": 17
+          },
+          "first_primes": 2,
+          "transformed_terms": 5,
+          "changed": 3
+        },
+        {
+          "m": 16,
+          "count": 8,
+          "primes": 1,
+          "raw": 2,
+          "first": {
+            "1": 1
+          },
+          "first_primes": 1,
+          "transformed_terms": 1,
+          "changed": 1
+        },
+        {
+          "m": 17,
+          "count": 4,
+          "primes": 0,
+          "raw": 0,
+          "first": {},
+          "first_primes": 0,
+          "transformed_terms": 0,
+          "changed": 0
+        },
+        {
+          "m": 18,
+          "count": 2,
+          "primes": 1,
+          "raw": 1,
+          "first": {
+            "3": 3
+          },
+          "first_primes": 1,
+          "transformed_terms": 1,
+          "changed": 0
+        },
+        {
+          "m": 19,
+          "count": 1,
+          "primes": 0,
+          "raw": 0,
+          "first": {},
+          "first_primes": 0,
+          "transformed_terms": 0,
+          "changed": 0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "count": 413,
+    "primes": 76,
+    "raw": 98,
+    "first_primes": 30,
+    "changed": 155,
+    "first": 36
+  },
+  "projection": {
+    "m": 332192808,
+    "count": 134217728,
+    "depth": 332192834,
+    "exponent_bits": 332192836,
+    "digits": [
+      100000000,
+      100000008
+    ],
+    "estimated_real": 1.1658002849039821,
+    "estimated_false": 0.27244816793096405,
+    "earliest_real": 0.6181863884554214,
+    "per_class": 0.24480665405408736,
+    "any_first_real": 0.674738531189971,
+    "any_real": 0.6883268651052694,
+    "seconds_per_layer_in_one_year": 0.09493281242785628
+  }
+}

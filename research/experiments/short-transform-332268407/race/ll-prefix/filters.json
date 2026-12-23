@@ -1,0 +1,833 @@
+{
+  "input_sha256": "923640d6c3371e1bbc92b488e95699b5f6a5db6551210ca8bed7231ef4d2732f",
+  "counts": {
+    "old_primes": 34,
+    "new_primes": 14,
+    "certificates": 77,
+    "verified_composites": 2083,
+    "candidates": 60057
+  },
+  "training_constant_nonempty_products": [],
+  "all_constant_nonempty_products": [],
+  "adaptive_depth": 8,
+  "fixed_depth": 9,
+  "selected_tree": [
+    10,
+    [
+      3,
+      [
+        4,
+        [
+          6,
+          false,
+          [
+            7,
+            [
+              2,
+              false,
+              [
+                8,
+                false,
+                [
+                  9,
+                  true,
+                  false
+                ]
+              ]
+            ],
+            [
+              5,
+              [
+                8,
+                false,
+                [
+                  9,
+                  false,
+                  true
+                ]
+              ],
+              false
+            ]
+          ]
+        ],
+        [
+          5,
+          [
+            2,
+            [
+              6,
+              false,
+              [
+                7,
+                false,
+                [
+                  8,
+                  true,
+                  false
+                ]
+              ]
+            ],
+            false
+          ],
+          [
+            6,
+            false,
+            [
+              7,
+              [
+                8,
+                [
+                  9,
+                  false,
+                  true
+                ],
+                false
+              ],
+              false
+            ]
+          ]
+        ]
+      ],
+      [
+        9,
+        [
+          1,
+          [
+            5,
+            [
+              2,
+              false,
+              [
+                7,
+                [
+                  8,
+                  false,
+                  true
+                ],
+                false
+              ]
+            ],
+            [
+              4,
+              [
+                6,
+                false,
+                [
+                  8,
+                  false,
+                  true
+                ]
+              ],
+              false
+            ]
+          ],
+          [
+            2,
+            [
+              4,
+              [
+                5,
+                [
+                  6,
+                  true,
+                  false
+                ],
+                false
+              ],
+              [
+                5,
+                false,
+                [
+                  6,
+                  true,
+                  false
+                ]
+              ]
+            ],
+            false
+          ]
+        ],
+        [
+          6,
+          [
+            2,
+            [
+              4,
+              [
+                7,
+                false,
+                [
+                  8,
+                  false,
+                  true
+                ]
+              ],
+              false
+            ],
+            [
+              1,
+              false,
+              [
+                5,
+                false,
+                [
+                  8,
+                  false,
+                  true
+                ]
+              ]
+            ]
+          ],
+          [
+            1,
+            [
+              4,
+              [
+                5,
+                false,
+                [
+                  7,
+                  false,
+                  true
+                ]
+              ],
+              false
+            ],
+            false
+          ]
+        ]
+      ]
+    ],
+    [
+      5,
+      [
+        7,
+        [
+          1,
+          [
+            4,
+            [
+              2,
+              false,
+              [
+                3,
+                false,
+                [
+                  8,
+                  true,
+                  false
+                ]
+              ]
+            ],
+            [
+              6,
+              [
+                8,
+                [
+                  9,
+                  true,
+                  false
+                ],
+                false
+              ],
+              [
+                3,
+                false,
+                [
+                  9,
+                  true,
+                  false
+                ]
+              ]
+            ]
+          ],
+          false
+        ],
+        [
+          9,
+          [
+            2,
+            [
+              3,
+              false,
+              [
+                4,
+                [
+                  6,
+                  true,
+                  false
+                ],
+                false
+              ]
+            ],
+            [
+              1,
+              [
+                4,
+                false,
+                [
+                  8,
+                  false,
+                  true
+                ]
+              ],
+              false
+            ]
+          ],
+          [
+            1,
+            [
+              3,
+              [
+                6,
+                [
+                  8,
+                  false,
+                  true
+                ],
+                false
+              ],
+              false
+            ],
+            false
+          ]
+        ]
+      ],
+      [
+        1,
+        [
+          3,
+          [
+            4,
+            [
+              6,
+              false,
+              [
+                7,
+                [
+                  9,
+                  true,
+                  false
+                ],
+                false
+              ]
+            ],
+            false
+          ],
+          false
+        ],
+        [
+          3,
+          [
+            6,
+            [
+              9,
+              [
+                2,
+                [
+                  7,
+                  true,
+                  false
+                ],
+                false
+              ],
+              [
+                4,
+                [
+                  8,
+                  false,
+                  true
+                ],
+                false
+              ]
+            ],
+            [
+              7,
+              false,
+              [
+                8,
+                [
+                  9,
+                  false,
+                  true
+                ],
+                false
+              ]
+            ]
+          ],
+          false
+        ]
+      ]
+    ]
+  ],
+  "held_out_primes": {
+    "13466917": 0,
+    "20996011": 0,
+    "24036583": 0,
+    "25964951": 0,
+    "30402457": 0,
+    "32582657": 0,
+    "37156667": 0,
+    "42643801": 0,
+    "43112609": 0,
+    "57885161": 0,
+    "74207281": 0,
+    "77232917": 0,
+    "82589933": 0,
+    "136279841": 0
+  },
+  "rows": [
+    {
+      "depth": 0,
+      "subset": [],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 14,
+          "certificates": 77,
+          "verified_composites": 2083,
+          "candidates": 60057
+        },
+        "unlabeled_rejection": 0.0,
+        "prime_recall": 1.0,
+        "fraction_ratio": 1.0,
+        "current_matches": true
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 14,
+          "certificates": 77,
+          "verified_composites": 2083,
+          "candidates": 60057
+        },
+        "unlabeled_rejection": 0.0,
+        "prime_recall": 1.0,
+        "fraction_ratio": 1.0,
+        "current_matches": true
+      }
+    },
+    {
+      "depth": 1,
+      "subset": [
+        1
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 14,
+          "certificates": 77,
+          "verified_composites": 2083,
+          "candidates": 60057
+        },
+        "unlabeled_rejection": 0.0,
+        "prime_recall": 1.0,
+        "fraction_ratio": 1.0,
+        "current_matches": true
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 14,
+          "certificates": 77,
+          "verified_composites": 2083,
+          "candidates": 60057
+        },
+        "unlabeled_rejection": 0.0,
+        "prime_recall": 1.0,
+        "fraction_ratio": 1.0,
+        "current_matches": true
+      }
+    },
+    {
+      "depth": 2,
+      "subset": [
+        1,
+        2
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 14,
+          "certificates": 77,
+          "verified_composites": 2083,
+          "candidates": 60057
+        },
+        "unlabeled_rejection": 0.0,
+        "prime_recall": 1.0,
+        "fraction_ratio": 1.0,
+        "current_matches": true
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 14,
+          "certificates": 77,
+          "verified_composites": 2083,
+          "candidates": 60057
+        },
+        "unlabeled_rejection": 0.0,
+        "prime_recall": 1.0,
+        "fraction_ratio": 1.0,
+        "current_matches": true
+      }
+    },
+    {
+      "depth": 3,
+      "subset": [
+        1,
+        3,
+        6
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 14,
+          "certificates": 68,
+          "verified_composites": 1824,
+          "candidates": 52195
+        },
+        "unlabeled_rejection": 0.13090896981201194,
+        "prime_recall": 1.0,
+        "fraction_ratio": 1.1506274547370439,
+        "current_matches": true
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 10,
+          "certificates": 58,
+          "verified_composites": 1545,
+          "candidates": 44605
+        },
+        "unlabeled_rejection": 0.25728890886990696,
+        "prime_recall": 0.7142857142857143,
+        "fraction_ratio": 0.9617275449581245,
+        "current_matches": true
+      }
+    },
+    {
+      "depth": 4,
+      "subset": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 8,
+          "certificates": 56,
+          "verified_composites": 1419,
+          "candidates": 41167
+        },
+        "unlabeled_rejection": 0.314534525534076,
+        "prime_recall": 0.5714285714285714,
+        "fraction_ratio": 0.8336358178707634,
+        "current_matches": false
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 5,
+          "certificates": 32,
+          "verified_composites": 951,
+          "candidates": 27870
+        },
+        "unlabeled_rejection": 0.5359408561866227,
+        "prime_recall": 0.35714285714285715,
+        "fraction_ratio": 0.7696063355374443,
+        "current_matches": false
+      }
+    },
+    {
+      "depth": 5,
+      "subset": [
+        1,
+        3,
+        5,
+        6,
+        10
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 6,
+          "certificates": 38,
+          "verified_composites": 961,
+          "candidates": 28014
+        },
+        "unlabeled_rejection": 0.5335431340226784,
+        "prime_recall": 0.42857142857142855,
+        "fraction_ratio": 0.9187804057155096,
+        "current_matches": false
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 4,
+          "certificates": 21,
+          "verified_composites": 637,
+          "candidates": 18601
+        },
+        "unlabeled_rejection": 0.6902775696421732,
+        "prime_recall": 0.2857142857142857,
+        "fraction_ratio": 0.9224849662460544,
+        "current_matches": false
+      }
+    },
+    {
+      "depth": 6,
+      "subset": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 5,
+          "certificates": 26,
+          "verified_composites": 665,
+          "candidates": 19680
+        },
+        "unlabeled_rejection": 0.6723113042609521,
+        "prime_recall": 0.35714285714285715,
+        "fraction_ratio": 1.089884581881533,
+        "current_matches": false
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 3,
+          "certificates": 12,
+          "verified_composites": 412,
+          "candidates": 11622
+        },
+        "unlabeled_rejection": 0.8064838403516659,
+        "prime_recall": 0.21428571428571427,
+        "fraction_ratio": 1.1073272365218674,
+        "current_matches": false
+      }
+    },
+    {
+      "depth": 7,
+      "subset": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 3,
+          "certificates": 13,
+          "verified_composites": 424,
+          "candidates": 12700
+        },
+        "unlabeled_rejection": 0.7885342258188055,
+        "prime_recall": 0.21428571428571427,
+        "fraction_ratio": 1.0133352080989877,
+        "current_matches": false
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 2,
+          "certificates": 10,
+          "verified_composites": 266,
+          "candidates": 7340
+        },
+        "unlabeled_rejection": 0.877782773032286,
+        "prime_recall": 0.14285714285714285,
+        "fraction_ratio": 1.1688789412222653,
+        "current_matches": false
+      }
+    },
+    {
+      "depth": 8,
+      "subset": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 2,
+          "certificates": 7,
+          "verified_composites": 249,
+          "candidates": 7326
+        },
+        "unlabeled_rejection": 0.8780158849093361,
+        "prime_recall": 0.14285714285714285,
+        "fraction_ratio": 1.1711126711126711,
+        "current_matches": false
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 0,
+          "certificates": 6,
+          "verified_composites": 174,
+          "candidates": 4926
+        },
+        "unlabeled_rejection": 0.9179779209750737,
+        "prime_recall": 0.0,
+        "fraction_ratio": 0.0,
+        "current_matches": false
+      }
+    },
+    {
+      "depth": 9,
+      "subset": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 1,
+          "certificates": 4,
+          "verified_composites": 130,
+          "candidates": 3994
+        },
+        "unlabeled_rejection": 0.9334965116472684,
+        "prime_recall": 0.07142857142857142,
+        "fraction_ratio": 1.0740575148436942,
+        "current_matches": false
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 1,
+          "certificates": 2,
+          "verified_composites": 109,
+          "candidates": 3203
+        },
+        "unlabeled_rejection": 0.9466673327006011,
+        "prime_recall": 0.07142857142857142,
+        "fraction_ratio": 1.3393024396770885,
+        "current_matches": false
+      }
+    },
+    {
+      "depth": 10,
+      "subset": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "fixed": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 0,
+          "certificates": 1,
+          "verified_composites": 91,
+          "candidates": 2619
+        },
+        "unlabeled_rejection": 0.9563914281432639,
+        "prime_recall": 0.0,
+        "fraction_ratio": 0.0,
+        "current_matches": false
+      },
+      "adaptive": {
+        "retained": {
+          "old_primes": 34,
+          "new_primes": 0,
+          "certificates": 1,
+          "verified_composites": 91,
+          "candidates": 2619
+        },
+        "unlabeled_rejection": 0.9563914281432639,
+        "prime_recall": 0.0,
+        "fraction_ratio": 0.0,
+        "current_matches": false
+      }
+    }
+  ],
+  "all_prime_bounds": [
+    {
+      "depth": 0,
+      "fixed_min_kept": 60057,
+      "adaptive_min_kept": 60057
+    },
+    {
+      "depth": 1,
+      "fixed_min_kept": 60057,
+      "adaptive_min_kept": 60057
+    },
+    {
+      "depth": 2,
+      "fixed_min_kept": 60057,
+      "adaptive_min_kept": 60057
+    },
+    {
+      "depth": 3,
+      "fixed_min_kept": 52195,
+      "adaptive_min_kept": 52195
+    },
+    {
+      "depth": 4,
+      "fixed_min_kept": 48297,
+      "adaptive_min_kept": 35347
+    },
+    {
+      "depth": 5,
+      "fixed_min_kept": 38942,
+      "adaptive_min_kept": 23368
+    },
+    {
+      "depth": 6,
+      "fixed_min_kept": 27018,
+      "adaptive_min_kept": 15656
+    },
+    {
+      "depth": 7,
+      "fixed_min_kept": 17381,
+      "adaptive_min_kept": 9821
+    },
+    {
+      "depth": 8,
+      "fixed_min_kept": 9987,
+      "adaptive_min_kept": 6776
+    },
+    {
+      "depth": 9,
+      "fixed_min_kept": 5505,
+      "adaptive_min_kept": 4411
+    },
+    {
+      "depth": 10,
+      "fixed_min_kept": 3609,
+      "adaptive_min_kept": 3609
+    }
+  ]
+}

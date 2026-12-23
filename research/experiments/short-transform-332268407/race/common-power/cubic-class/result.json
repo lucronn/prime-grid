@@ -1,0 +1,113 @@
+{
+  "controls": {
+    "examples": [
+      {
+        "ell": 2,
+        "h": 4,
+        "v": 5,
+        "x": 5625,
+        "n": 31635001,
+        "divisors": [
+          4657,
+          6793
+        ],
+        "nonresidue_at": [
+          4657,
+          6793
+        ],
+        "euler_prediction": -1,
+        "euler_residue": 5671567,
+        "period": 3039,
+        "principal_v": false,
+        "principal_half": true
+      },
+      {
+        "ell": 2,
+        "h": 4,
+        "v": 7,
+        "x": 21609,
+        "n": 466927273,
+        "divisors": [
+          4729,
+          98737
+        ],
+        "nonresidue_at": [],
+        "euler_prediction": 1,
+        "euler_residue": 198970606,
+        "period": 9107,
+        "principal_v": true,
+        "principal_half": true
+      },
+      {
+        "ell": 4,
+        "h": 4,
+        "v": 5,
+        "x": 50625,
+        "n": 2562840001,
+        "divisors": [
+          2562840001
+        ],
+        "nonresidue_at": [],
+        "euler_prediction": -1,
+        "euler_residue": 2562840000,
+        "period": 85103,
+        "principal_v": true,
+        "principal_half": true
+      },
+      {
+        "ell": 6,
+        "h": 4,
+        "v": 5,
+        "x": 455625,
+        "n": 207593685001,
+        "divisors": [
+          277297,
+          748633
+        ],
+        "nonresidue_at": [
+          277297,
+          748633
+        ],
+        "euler_prediction": -1,
+        "euler_residue": 201739953878,
+        "period": 29711,
+        "principal_v": false,
+        "principal_half": false
+      },
+      {
+        "ell": 2,
+        "h": 2,
+        "v": 221,
+        "x": 439569,
+        "n": 193220466193,
+        "divisors": [
+          97,
+          241,
+          1129,
+          7321
+        ],
+        "nonresidue_at": [],
+        "euler_prediction": -1,
+        "euler_residue": 126618638899,
+        "period": 26402,
+        "principal_v": false,
+        "principal_half": false
+      }
+    ],
+    "counts": {
+      "split_minus": 348,
+      "inert": 790,
+      "split_plus": 369,
+      "ramified": 3
+    }
+  },
+  "full_size": {
+    "inputs": 94,
+    "auxiliary_primes": 302,
+    "counts": {
+      "split_minus": 7035,
+      "split_plus": 7738,
+      "inert": 13615
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "exponent": 332268407,
+  "start": 55,
+  "end": 4151,
+  "verified_step": 4151,
+  "gerbicz_passes": [
+    2103,
+    4151
+  ],
+  "native_seconds": 561.687594792,
+  "ms_per_update": 137.13076044726563,
+  "native_sha256": "0e5c52b007aec040786f2dfbe9d7ef5c19e1aaeb3dfdc4a2aef389e4b62dcaf5",
+  "factor_pid_resumed": 28144,
+  "stock_sha256": "c4a3315a45899d8548cd4e69c13328e124342c5bb012c6747a9636b934391e37",
+  "utc": "2026-12-09T07:53:17+00:00",
+  "elapsed_wall_seconds": 669.9519548750104,
+  "factor_watchdog_resume_after_seconds": 345,
+  "blocks": [
+    {
+      "start": 55,
+      "end": 2103,
+      "seconds": 185.85,
+      "ms_per_update": 90.7470703125,
+      "factor_worker": "yielded throughout this block"
+    },
+    {
+      "start": 2103,
+      "end": 4151,
+      "seconds": 375.84,
+      "ms_per_update": 183.51562500000003,
+      "factor_worker": "resumed during this block"
+    }
+  ],
+  "independent_from_seed_checked_through": 55
+}

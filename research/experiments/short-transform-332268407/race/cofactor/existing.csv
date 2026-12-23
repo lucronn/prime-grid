@@ -1,0 +1,8 @@
+6 Verified PRP-CF test results
+Exponent,User name,Computer name,#Factors,Residue,Shift count,ResidueType,ResidueBase,Error code,Software,Date found
+332897017,Kriesel,Kilroy_was_here_too,1,6DF2AF7299BF2F37,229817393,5,3,,Windows 64-bit;Prime95;v30.18;build 2,2024-12-01 16:43:11
+364826447,Kriesel,mayer,1,1F147DDB17F0F8E4,332648313,5,3,,Windows 64-bit;Prime95;v30.19;build 9,2025-01-10 11:20:07
+402143633,Kriesel,Kilroy_was_here_too,1,49AAC8E722AE32EF,288795498,5,3,,Windows 64-bit;Prime95;v30.18;build 2,2024-11-04 00:51:44
+407363239,Kriesel,Kilroy_was_here_too,1,3F4DB90DC8939CB8,114975706,5,3,,Windows 64-bit;Prime95;v30.18;build 2,2024-12-19 04:57:16
+500018797,Kriesel,Kilroy_was_here_too,1,621E2C01CECAADF9,219593924,5,3,,Windows 64-bit;Prime95;v30.18;build 2,2025-08-17 19:55:58
+601171009,Kriesel,Kilroy_was_here_too,1,DD8C38E2A8F4BB2E,277295590,5,3,,Windows 64-bit;Prime95;v30.18;build 2,2025-09-23 15:30:32

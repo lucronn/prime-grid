@@ -1,0 +1,36 @@
+{
+  "controls": {
+    "batches": 42,
+    "memberships": 194,
+    "prime_memberships": 38,
+    "by_prime_count": {
+      "1": 18,
+      "0": 16,
+      "3": 2,
+      "2": 5,
+      "4": 1
+    },
+    "gcds": 95,
+    "reduction_swap_errors": 29,
+    "counterexample": {
+      "m": 10,
+      "a": 25,
+      "us": [
+        1,
+        7,
+        13
+      ],
+      "primes": [
+        25601
+      ],
+      "reduced_first": 1,
+      "correct": 601
+    }
+  },
+  "projection": {
+    "synthetic_all": 8697880,
+    "projected": 1639878405424215614795684814453126,
+    "sum": 3355705966786372,
+    "max_calls": 25
+  }
+}

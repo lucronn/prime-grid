@@ -1,0 +1,43 @@
+{
+  "exceptional": [
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "minimum_bits_step_two": 13,
+  "below_at_13": [
+    [
+      -4,
+      1
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "above_at_13": 280,
+  "lower_digits_above": 125682353,
+  "largest_order_near_target": 16384,
+  "example": {
+    "seed": 31,
+    "depth": 12,
+    "digits": 100661935
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "derivatives": 502,
+  "recurrence": {
+    "triple": 8848,
+    "fourth_power_valuations": 9576,
+    "linear": 6557,
+    "j28_remainders": [
+      4,
+      7
+    ]
+  },
+  "order": {
+    "direct_checks": 1600,
+    "direct_order_hits": 70,
+    "smaller_powers": 240,
+    "smaller_primes": 17,
+    "example": {
+      "base": 100,
+      "power": 16,
+      "bits": 426,
+      "seed": 41
+    }
+  },
+  "coverage": {
+    "bases": 8214570,
+    "survivors": 4574488,
+    "previous": 1725473,
+    "added": 2849015,
+    "endpoints": [
+      {
+        "base": 713374297265545983033344,
+        "digits": 100048065,
+        "prefix_squares": 249264358,
+        "certificate_squares": 83088092,
+        "radical": 158400914
+      },
+      {
+        "base": 5064447447978639248850944,
+        "digits": 103618318,
+        "prefix_squares": 258159450,
+        "certificate_squares": 86053117,
+        "radical": 8996265862
+      }
+    ]
+  }
+}

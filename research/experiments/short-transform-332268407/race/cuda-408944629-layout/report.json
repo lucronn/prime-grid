@@ -1,0 +1,127 @@
+{
+  "source": "eee9a177210fe63e4e78cbc8ab2c720aecb66d14171a3c5221cf07cf7210f9c6",
+  "worker": "b86cd6f6c4e0382964ce166ec172b066520ec60577528019a167bcdd88898b71",
+  "compiler": "13.3.0",
+  "device": "Tesla T4, 7.5, 580.82.07",
+  "builds": {
+    "stock": {
+      "seconds": 94.281542522,
+      "binary": "20978ef3f6d0b3dc2077e1856f8ffe4caac7ae972b7848e52c2eb1e6d5a41e52"
+    },
+    "guarded": {
+      "seconds": 13.921250774000043,
+      "binary": "5b9cc0d87d6318717554bbedafb7bcfe6c493fb412c2190ecf9ff3aac9ae4b0d"
+    }
+  },
+  "trials": [
+    {
+      "name": "standard",
+      "size": 11,
+      "guard": false,
+      "inplace": 1,
+      "mode": "recover",
+      "seconds": 41.356258568999976,
+      "log": "20261220 20:22:17  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:22:17  config: \n20261220 20:22:17  Using CARRY64\n20261220 20:22:18  FFT: 11M 1:1K:11:512:101 (35.45 bpw)\nCUDA_OPTIONS graphs=1 inplace=1 long_carry=0 cache=1\nCONTROL recovered 0 8304.7171 ms\nCONTROL recovered 1 2647.9025 ms\nCONTROL recovered 2 2895.5941 ms\nPAIRED recovered 262145 131072 589.4512 ms\nPAIRED recovered 262158 131072 582.1982 ms\nPAIRED recovered 262145 65536 590.6822 ms\nPAIRED recovered 262158 65536 659.6411 ms\nPAIRED recovered 262145 131072 774.4445 ms\nPAIRED recovered 262158 131072 582.9743 ms\n"
+    },
+    {
+      "name": "in-place",
+      "size": 10,
+      "guard": true,
+      "inplace": 1,
+      "mode": "alias",
+      "seconds": 52.958692423,
+      "log": "20261220 20:23:12  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:23:12  config:  -DINPLACE=1 -DTAIL_KERNELS=0 -DTAIL_TRIGS31=0\n20261220 20:23:12  Using CARRY64\n20261220 20:23:13  FFT: 10M 1:1K:10:512:101 (39.00 bpw)\nCUDA_OPTIONS graphs=0 inplace=1 long_carry=0 cache=1\nCHECKSUM operation=0 a=2411 b=2411 c=6584 near=0 wide=536870383 discrepancy=1082\nCONTROL rejected 0 12154.2891 ms\nCHECKSUM operation=0 a=2411 b=2411 c=6584 near=0 wide=536870383 discrepancy=1082\nCONTROL rejected 1 3141.3563 ms\nCHECKSUM operation=0 a=2411 b=2412 c=804 near=0 wide=536870383 discrepancy=1082\nCONTROL rejected 2 9332.5628 ms\nCHECKSUM operation=0 a=2901 b=2901 c=3644 near=2050 wide=2516069073 discrepancy=0\nPAIRED rejected 262145 131072 545.4473 ms\nCHECKSUM operation=0 a=2901 b=2901 c=3644 near=2050 wide=3557457959 discrepancy=0\nPAIRED rejected 262158 131072 557.6766 ms\nCHECKSUM operation=0 a=5726 b=5726 c=6694 near=0 wide=2295840348 discrepancy=0\nPAIRED rejected 262145 65536 556.8466 ms\nCHECKSUM operation=0 a=5726 b=5726 c=6694 near=0 wide=1605618879 discrepancy=0\nPAIRED rejected 262158 65536 681.3165 ms\nCHECKSUM operation=0 a=5629 b=5629 c=2853 near=0 wide=737170867 discrepancy=0\nPAIRED rejected 262145 131072 722.8194 ms\nCHECKSUM operation=0 a=5629 b=5629 c=2853 near=0 wide=2819948639 discrepancy=0\nPAIRED rejected 262158 131072 554.2436 ms\n"
+    },
+    {
+      "name": "separate",
+      "size": 10,
+      "guard": true,
+      "inplace": 0,
+      "mode": "alias",
+      "seconds": 51.94732316200003,
+      "log": "20261220 20:24:05  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:24:05  config:  -DINPLACE=0 -DTAIL_KERNELS=0 -DTAIL_TRIGS31=0\n20261220 20:24:05  Using CARRY64\n20261220 20:24:05  FFT: 10M 1:1K:10:512:101 (39.00 bpw)\nCUDA_OPTIONS graphs=0 inplace=0 long_carry=0 cache=1\nCHECKSUM operation=0 a=2411 b=2411 c=6584 near=0 wide=536870383 discrepancy=1082\nCONTROL rejected 0 11654.8363 ms\nCHECKSUM operation=0 a=2411 b=2411 c=6584 near=0 wide=536870383 discrepancy=1082\nCONTROL rejected 1 3079.6911 ms\nCHECKSUM operation=0 a=2411 b=2412 c=804 near=0 wide=536870383 discrepancy=1082\nCONTROL rejected 2 8757.2413 ms\nCHECKSUM operation=0 a=2901 b=2901 c=3644 near=2050 wide=2516069073 discrepancy=0\nPAIRED rejected 262145 131072 554.3722 ms\nCHECKSUM operation=0 a=2901 b=2901 c=3644 near=2050 wide=3557457959 discrepancy=0\nPAIRED rejected 262158 131072 554.2901 ms\nCHECKSUM operation=0 a=5726 b=5726 c=6694 near=0 wide=2295840348 discrepancy=0\nPAIRED rejected 262145 65536 546.1682 ms\nCHECKSUM operation=0 a=5726 b=5726 c=6694 near=0 wide=1605618879 discrepancy=0\nPAIRED rejected 262158 65536 581.3363 ms\nCHECKSUM operation=0 a=5629 b=5629 c=2853 near=0 wide=737170867 discrepancy=0\nPAIRED rejected 262145 131072 711.1251 ms\nCHECKSUM operation=0 a=5629 b=5629 c=2853 near=0 wide=2819948639 discrepancy=0\nPAIRED rejected 262158 131072 555.8963 ms\n"
+    },
+    {
+      "name": "standard",
+      "size": 11,
+      "guard": false,
+      "inplace": 1,
+      "mode": "record",
+      "seconds": 26.906789177999997,
+      "log": "20261220 20:24:57  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:24:57  config: \n20261220 20:24:57  Using CARRY64\n20261220 20:24:58  FFT: 11M 1:1K:11:512:101 (35.45 bpw)\nCUDA_OPTIONS graphs=1 inplace=1 long_carry=0 cache=1\nPASS seed residue\nPASS seed product\nPASS cumulative base-3 identity\nPASS GMP first residue\nPASS GMP first product\nPASS seed residue\nPASS seed product\nREADY 408944629 11 3251.66684 1184.82250\nPASS cumulative base-3 identity\nINTERVAL 69 533.23177 107.08516 60.13186 939.24684 1639.69624 8.63064 97.40943\nPASS cumulative base-3 identity\nINTERVAL 133 475.81168 99.51123 60.53882 941.50988 1577.37207 8.61684 158.29047\nBEGIN_LONG 64 2048\nPASS seed residue\nPASS seed product\nPASS cumulative base-3 identity\nINTERVAL 2053 15419.28668 399.39931 488.50385 962.99978 17270.19207 35.82535 97.46734\n"
+    },
+    {
+      "name": "plain",
+      "size": 10,
+      "guard": false,
+      "inplace": 1,
+      "mode": "compare",
+      "seconds": 33.77021387399998,
+      "log": "20261220 20:25:25  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:25:25  config:  -DINPLACE=1 -DTAIL_KERNELS=0 -DTAIL_TRIGS31=0\n20261220 20:25:25  Using CARRY64\n20261220 20:25:25  FFT: 10M 1:1K:10:512:101 (39.00 bpw)\nCUDA_OPTIONS graphs=0 inplace=1 long_carry=0 cache=1\nPASS seed residue\nPASS seed product\nPASS cumulative base-3 identity\nPASS GMP first residue\nPASS GMP first product\nPASS seed residue\nPASS seed product\nREADY 408944629 10 9172.82925 1458.53345\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 69 533.65630 113.22299 64.00117 857.81976 1568.70079 8.64875 148.31964\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 133 507.69449 107.84594 64.23166 857.90183 1537.67447 8.63143 141.27664\nBEGIN_LONG 64 2048\nPASS seed residue\nPASS seed product\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 2053 16430.76529 433.40077 517.78432 867.87314 18249.82566 34.65674 143.45776\n"
+    },
+    {
+      "name": "in-place",
+      "size": 10,
+      "guard": true,
+      "inplace": 1,
+      "mode": "compare",
+      "seconds": 33.42626991199995,
+      "log": "20261220 20:25:59  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:25:59  config:  -DINPLACE=1 -DTAIL_KERNELS=0 -DTAIL_TRIGS31=0\n20261220 20:25:59  Using CARRY64\n20261220 20:26:00  FFT: 10M 1:1K:10:512:101 (39.00 bpw)\nCUDA_OPTIONS graphs=0 inplace=1 long_carry=0 cache=1\nPASS seed residue\nPASS seed product\nCHECKED 17 discrepancy=0\nPASS cumulative base-3 identity\nPASS GMP first residue\nPASS GMP first product\nPASS seed residue\nPASS seed product\nREADY 408944629 10 3783.01577 1099.48084\nCHECKED 80 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 69 685.58664 123.71215 80.73255 866.47599 1756.50786 10.11599 154.22246\nCHECKED 80 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 133 651.92724 121.81630 81.70736 876.13951 1731.59092 8.66111 154.15565\nBEGIN_LONG 64 2048\nPASS seed residue\nPASS seed product\nCHECKED 2144 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 2053 21261.00071 487.98043 671.79346 859.18844 23279.96529 34.76491 155.22078\n"
+    },
+    {
+      "name": "separate",
+      "size": 10,
+      "guard": true,
+      "inplace": 0,
+      "mode": "compare",
+      "seconds": 29.522679360999973,
+      "log": "20261220 20:26:33  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:26:33  config:  -DINPLACE=0 -DTAIL_KERNELS=0 -DTAIL_TRIGS31=0\n20261220 20:26:33  Using CARRY64\n20261220 20:26:33  FFT: 10M 1:1K:10:512:101 (39.00 bpw)\nCUDA_OPTIONS graphs=0 inplace=0 long_carry=0 cache=1\nPASS seed residue\nPASS seed product\nCHECKED 17 discrepancy=0\nPASS cumulative base-3 identity\nPASS GMP first residue\nPASS GMP first product\nPASS seed residue\nPASS seed product\nREADY 408944629 10 3006.64011 1095.83867\nCHECKED 80 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 69 555.11836 124.60456 68.29224 978.47651 1726.49213 8.64353 201.15262\nCHECKED 80 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 133 538.21563 124.23889 68.96863 1103.24558 1834.66947 9.27215 209.90207\nBEGIN_LONG 64 2048\nPASS seed residue\nPASS seed product\nCHECKED 2144 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 2053 17853.09199 512.98530 582.64453 866.27757 19815.00122 34.58606 146.27242\n"
+    },
+    {
+      "name": "separate",
+      "size": 10,
+      "guard": true,
+      "inplace": 0,
+      "mode": "compare",
+      "seconds": 29.108712462000085,
+      "log": "20261220 20:27:03  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:27:03  config:  -DINPLACE=0 -DTAIL_KERNELS=0 -DTAIL_TRIGS31=0\n20261220 20:27:03  Using CARRY64\n20261220 20:27:03  FFT: 10M 1:1K:10:512:101 (39.00 bpw)\nCUDA_OPTIONS graphs=0 inplace=0 long_carry=0 cache=1\nPASS seed residue\nPASS seed product\nCHECKED 17 discrepancy=0\nPASS cumulative base-3 identity\nPASS GMP first residue\nPASS GMP first product\nPASS seed residue\nPASS seed product\nREADY 408944629 10 3004.37063 1482.45222\nCHECKED 80 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 69 557.18673 126.47200 68.83885 868.19243 1620.69086 11.03375 146.76454\nCHECKED 80 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 133 539.69340 125.97990 69.44673 870.55834 1605.67881 8.64695 144.01869\nBEGIN_LONG 64 2048\nPASS seed residue\nPASS seed product\nCHECKED 2144 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 2053 17500.53592 506.70268 555.75847 942.56484 19505.56381 35.01353 200.33862\n"
+    },
+    {
+      "name": "in-place",
+      "size": 10,
+      "guard": true,
+      "inplace": 1,
+      "mode": "compare",
+      "seconds": 33.46756296900003,
+      "log": "20261220 20:27:32  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:27:33  config:  -DINPLACE=1 -DTAIL_KERNELS=0 -DTAIL_TRIGS31=0\n20261220 20:27:33  Using CARRY64\n20261220 20:27:33  FFT: 10M 1:1K:10:512:101 (39.00 bpw)\nCUDA_OPTIONS graphs=0 inplace=1 long_carry=0 cache=1\nPASS seed residue\nPASS seed product\nCHECKED 17 discrepancy=0\nPASS cumulative base-3 identity\nPASS GMP first residue\nPASS GMP first product\nPASS seed residue\nPASS seed product\nREADY 408944629 10 3308.16379 1094.16927\nCHECKED 80 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 69 704.60224 126.84359 82.74020 904.26115 1818.44772 8.62793 151.36014\nCHECKED 80 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 133 666.43559 123.62530 84.06229 863.86903 1737.99266 8.61736 148.56618\nBEGIN_LONG 64 2048\nPASS seed residue\nPASS seed product\nCHECKED 2144 discrepancy=0\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 2053 21672.77183 494.53791 683.46613 861.93284 23712.71103 35.80871 160.48882\n"
+    },
+    {
+      "name": "plain",
+      "size": 10,
+      "guard": false,
+      "inplace": 1,
+      "mode": "compare",
+      "seconds": 28.153050085999894,
+      "log": "20261220 20:28:06  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:28:06  config:  -DINPLACE=1 -DTAIL_KERNELS=0 -DTAIL_TRIGS31=0\n20261220 20:28:06  Using CARRY64\n20261220 20:28:06  FFT: 10M 1:1K:10:512:101 (39.00 bpw)\nCUDA_OPTIONS graphs=0 inplace=1 long_carry=0 cache=1\nPASS seed residue\nPASS seed product\nPASS cumulative base-3 identity\nPASS GMP first residue\nPASS GMP first product\nPASS seed residue\nPASS seed product\nREADY 408944629 10 2581.32635 1091.73540\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 69 554.44101 118.79789 67.25019 1120.37140 1860.86102 8.63159 203.56889\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 133 530.22685 112.91367 67.31814 1120.54681 1831.00605 8.63551 149.00251\nBEGIN_LONG 64 2048\nPASS seed residue\nPASS seed product\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 2053 17102.58445 449.26376 539.19692 871.45043 18962.49772 34.69169 144.39902\n"
+    },
+    {
+      "name": "standard",
+      "size": 11,
+      "guard": false,
+      "inplace": 1,
+      "mode": "compare",
+      "seconds": 30.559767289999968,
+      "log": "20261220 20:28:35  device 0, OpenCL CUDA 13.0, Tesla T4, unique id ''\n20261220 20:28:35  config: \n20261220 20:28:35  Using CARRY64\n20261220 20:28:35  FFT: 11M 1:1K:11:512:101 (35.45 bpw)\nCUDA_OPTIONS graphs=1 inplace=1 long_carry=0 cache=1\nPASS seed residue\nPASS seed product\nPASS cumulative base-3 identity\nPASS GMP first residue\nPASS GMP first product\nPASS seed residue\nPASS seed product\nREADY 408944629 11 3082.83377 1537.33102\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 69 573.34515 115.32584 72.92210 954.61344 1716.20726 9.72410 141.33923\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 133 562.68863 112.90678 73.96050 944.10233 1693.65873 8.64759 140.26463\nBEGIN_LONG 64 2048\nPASS seed residue\nPASS seed product\nPASS cumulative base-3 identity\nPASS residue\nPASS product\nINTERVAL 2053 18318.31545 454.94481 620.98970 1193.76814 20588.01999 36.26824 206.19886\n"
+    }
+  ],
+  "hashes": {
+    "residue-69.bin": "88777fb5b74106136d49248dc9518c439b65773c296252741f7125906be0a2a8",
+    "product-69.bin": "4e52d52f3e7015a4c1678ce1488de497e97a6f7d5588b038d30cdd9d3a742b51",
+    "residue-133.bin": "3c16bcab45d61d99c7fa9f03c489a34b13eda3d678584c6cdbf2b464ed4c0255",
+    "product-133.bin": "6fd67a014b09a3e53d15e2be403b6d8b994e2ef5b53b151a83458100a8f3c720"
+  },
+  "long_hashes": {
+    "residue": "b4f018e88ccf49ea1ce378d5447a3221b23ded515f1e134a6a56f14f6dd0ab9e",
+    "product": "0e03210b1dbb83ae2975b5627ff8daf14c42017056d4686101b8822185e23d78"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "gfn": {
+    "tf": 61,
+    "high_curve_ratio": 0.6106724500110307,
+    "rows": [
+      {
+        "order_prime_bits": 40,
+        "log_stride_ceiling": 23,
+        "free_trial_hazard": 0.741156399746306,
+        "free_smooth_hazard": 0.014309049612358205,
+        "random_base_hazard": 0.007445916978671288,
+        "free_rejection": 0.5336931412218834,
+        "speedup_vs_unfiltered": 2.144510596778143
+      },
+      {
+        "order_prime_bits": 48,
+        "log_stride_ceiling": 23,
+        "free_trial_hazard": 0.741156399746306,
+        "free_smooth_hazard": 0.03973696017942747,
+        "random_base_hazard": 2.9085613197934717e-05,
+        "free_rejection": 0.5420166483047182,
+        "speedup_vs_unfiltered": 2.183485483256928
+      },
+      {
+        "order_prime_bits": 56,
+        "log_stride_ceiling": 23,
+        "free_trial_hazard": 0.741156399746306,
+        "free_smooth_hazard": 0.07959639212710351,
+        "random_base_hazard": 1.1361567655443249e-07,
+        "free_rejection": 0.5598998241025549,
+        "speedup_vs_unfiltered": 2.2722099530199373
+      },
+      {
+        "order_prime_bits": 64,
+        "log_stride_ceiling": 23,
+        "free_trial_hazard": 0.741156399746306,
+        "free_smooth_hazard": 0.13072895943826743,
+        "random_base_hazard": 4.438112365407519e-10,
+        "free_rejection": 0.5818375809586932,
+        "speedup_vs_unfiltered": 2.391415283785266
+      }
+    ]
+  },
+  "mersenne": {
+    "tf": 82,
+    "high_curve_ratio": 0.6100454349381155,
+    "rows": [
+      {
+        "order_prime_bits": 40,
+        "log_stride_ceiling": 30,
+        "free_trial_hazard": 0.4453110166553641,
+        "free_smooth_hazard": 0.020989426145780178,
+        "random_base_hazard": 0.007445916978671288,
+        "free_rejection": 0.3773348345300205,
+        "speedup_vs_unfiltered": 1.6059995892739771
+      },
+      {
+        "order_prime_bits": 48,
+        "log_stride_ceiling": 30,
+        "free_trial_hazard": 0.4453110166553641,
+        "free_smooth_hazard": 0.05307501643962759,
+        "random_base_hazard": 2.9085613197934717e-05,
+        "free_rejection": 0.39250729903266046,
+        "speedup_vs_unfiltered": 1.646110312778495
+      },
+      {
+        "order_prime_bits": 56,
+        "log_stride_ceiling": 30,
+        "free_trial_hazard": 0.4453110166553641,
+        "free_smooth_hazard": 0.09813407010815933,
+        "random_base_hazard": 1.1361567655443249e-07,
+        "free_rejection": 0.4192559776566187,
+        "speedup_vs_unfiltered": 1.7219290453733191
+      },
+      {
+        "order_prime_bits": 64,
+        "log_stride_ceiling": 30,
+        "free_trial_hazard": 0.4453110166553641,
+        "free_smooth_hazard": 0.15426255338042164,
+        "random_base_hazard": 4.438112365407519e-10,
+        "free_rejection": 0.4509542845175688,
+        "speedup_vs_unfiltered": 1.821341960789782
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "text": "positive 439804651119 360710148\npositive 439804651141 1283457028\npositive 586406201479 6148914691172204548\npositive 586406201485 140509187\npositive 879609302211 9223372036546494467\npositive 879609302229 171966466\npositive 1759218604440 18446744073675997186\npositive 1759218604429 18446744073445310466\ncount 0 34222247020 1424\ndone 63 439804651111 879609302221 1 1 17.48972176\ncount 0 68444152488 1514\ndone 64 879609302221 1759218604442 1 1 36.82605861\nsurvivor 0 64\nPASS\n",
+  "report": {
+    "seconds": 58.642900766999986,
+    "build_seconds": 3.8288014860000033,
+    "compiler": "g++-13",
+    "digest": "3b4149f43229370cfd731653fbed3e2826a0e55b82185060a5598f83ccbb1282",
+    "sources": {
+      "screen.cu": "e1835a75473da8bc97588e6669a9ab8cde47033d1000da21cb3ccc27a464d37b",
+      "unsigned.cuh": "10eea659990c0e98b0bbb5d7b77a9d5f55539eb7e3578a2f78b424533003738b",
+      "common.cuh": "9fc811a8cb6dc2e1e78cd8ee239f7400b8242ddee14669e984644bf37b099609",
+      "inputs.h": "6733a3f6a73300b5bcba32c422e3eb45f9b06b7027cf13cbd8a7954824077480",
+      "quartet_tf_power.cuh": "49b4b5c5884f3d79895b67b5e26a3178fc4d99f68f219e23f518dfd58340bce6",
+      "controls.h": "7bda5cc8b4c33842e9854daeabc5280fbfd60be29c3a3ab1a9f9e48c7445b6f1",
+      "remote.py": "75ffa50ac2771f3e3f2f4c2cfb67af10ba1e978c813ec448232dc06d770ffcc2"
+    },
+    "executable": "cc853f913142af4575e0ad4950df921a6dc14a187c4fa44fb38aa53828ffa943",
+    "resources": "ptxas info    : 16384 bytes gmem, 240 bytes cmem[3], 8 bytes cmem[4]\nptxas info    : Compiling entry function '_ZN37_GLOBAL__N__791b519a_9_screen_cu_main15positive_kernelEPNS_6SampleE' for 'sm_75'\nptxas info    : Function properties for _ZN37_GLOBAL__N__791b519a_9_screen_cu_main15positive_kernelEPNS_6SampleE\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 31 registers, used 0 barriers, 360 bytes cmem[0], 8 bytes cmem[2]\nptxas info    : Compile time = 77.594 ms\nptxas info    : Compiling entry function '_ZN37_GLOBAL__N__791b519a_9_screen_cu_main6screenEPK5uint4jmmmNS_9SelectionEPjS4_PmPNS_6SampleE' for 'sm_75'\nptxas info    : Function properties for _ZN37_GLOBAL__N__791b519a_9_screen_cu_main6screenEPK5uint4jmmmNS_9SelectionEPjS4_PmPNS_6SampleE\n    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 43 registers, used 1 barriers, 8 bytes cumulative stack size, 17412 bytes smem, 432 bytes cmem[0]\nptxas info    : Compile time = 58.847 ms\n"
+  },
+  "sources": {
+    "screen.cu": "e1835a75473da8bc97588e6669a9ab8cde47033d1000da21cb3ccc27a464d37b",
+    "unsigned.cuh": "10eea659990c0e98b0bbb5d7b77a9d5f55539eb7e3578a2f78b424533003738b",
+    "common.cuh": "9fc811a8cb6dc2e1e78cd8ee239f7400b8242ddee14669e984644bf37b099609",
+    "inputs.h": "6733a3f6a73300b5bcba32c422e3eb45f9b06b7027cf13cbd8a7954824077480",
+    "quartet_tf_power.cuh": "49b4b5c5884f3d79895b67b5e26a3178fc4d99f68f219e23f518dfd58340bce6",
+    "controls.h": "7bda5cc8b4c33842e9854daeabc5280fbfd60be29c3a3ab1a9f9e48c7445b6f1",
+    "remote.py": "75ffa50ac2771f3e3f2f4c2cfb67af10ba1e978c813ec448232dc06d770ffcc2"
+  },
+  "timestamp": 1797419013.401825
+}

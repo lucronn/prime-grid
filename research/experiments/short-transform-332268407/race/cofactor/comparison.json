@@ -1,0 +1,187 @@
+{
+  "p": 1000000007,
+  "source": "https://www.mersenne.org/report_exponent_simple/?exp_lo=1000000007&faclim=1&json=1",
+  "first": 73786975779,
+  "last": 147573951556,
+  "raw": 73786975778,
+  "plain": {
+    "positions": 15332358606,
+    "blocks": 1872000,
+    "powers": 4970050154,
+    "gpu_phase_seconds": 12.6117,
+    "seconds": 12.752248625001812
+  },
+  "paired": {
+    "positions": 10951324300,
+    "blocks": 1341384,
+    "powers": 1136204323,
+    "gpu_phase_seconds": 3.18194,
+    "seconds": 3.290382415998465
+  },
+  "exceptions": {
+    "p": 1000000007,
+    "b1": 11000000,
+    "first_k": 73786975779,
+    "last_k": 147573951556,
+    "small_controls": 25543,
+    "powmod_count": 2651255,
+    "sum_k": 293468067109553600,
+    "wall_seconds": 0.758864,
+    "by_exponent": {
+      "2": 2455982,
+      "3": 132470,
+      "4": 30963,
+      "5": 8875,
+      "6": 5123,
+      "7": 4962,
+      "9": 1829,
+      "11": 1511,
+      "15": 5142,
+      "24": 4398
+    },
+    "factors": []
+  },
+  "combined_seconds": 4.049246415998465,
+  "speedup": 3.1492893528578594,
+  "combined_powers": 1138855578,
+  "fraction_avoided": 0.7708563208193331,
+  "archive": {
+    "parents": 3474,
+    "eligible": [
+      {
+        "p": 332292839,
+        "bits": 81,
+        "b1": 115000000,
+        "b2": 3417062880,
+        "max_m": 2129392,
+        "raw_slots": 3638133831751424
+      },
+      {
+        "p": 332361839,
+        "bits": 81,
+        "b1": 119900000,
+        "b2": 3698744280,
+        "max_m": 1966818,
+        "raw_slots": 3637378536753821
+      },
+      {
+        "p": 332402111,
+        "bits": 81,
+        "b1": 116800000,
+        "b2": 3827157180,
+        "max_m": 1900594,
+        "raw_slots": 3636937852102357
+      }
+    ]
+  },
+  "main": {
+    "p": 332268407,
+    "lower": 7276802694122100,
+    "upper": 14553605388244199,
+    "b1": 100000,
+    "b2": 1000000,
+    "windows": [
+      {
+        "start": 7504202778305223,
+        "candidates": 17686,
+        "direct": 661,
+        "extra": 900
+      },
+      {
+        "start": 7959002946671470,
+        "candidates": 17684,
+        "direct": 604,
+        "extra": 917
+      },
+      {
+        "start": 8413803115037718,
+        "candidates": 17691,
+        "direct": 651,
+        "extra": 914
+      },
+      {
+        "start": 8868603283403965,
+        "candidates": 17571,
+        "direct": 607,
+        "extra": 892
+      },
+      {
+        "start": 9323403451770212,
+        "candidates": 17706,
+        "direct": 571,
+        "extra": 955
+      },
+      {
+        "start": 9778203620136459,
+        "candidates": 17743,
+        "direct": 614,
+        "extra": 851
+      },
+      {
+        "start": 10233003788502707,
+        "candidates": 17694,
+        "direct": 611,
+        "extra": 854
+      },
+      {
+        "start": 10687803956868954,
+        "candidates": 17614,
+        "direct": 607,
+        "extra": 871
+      },
+      {
+        "start": 11142604125235201,
+        "candidates": 17583,
+        "direct": 593,
+        "extra": 874
+      },
+      {
+        "start": 11597404293601448,
+        "candidates": 17698,
+        "direct": 631,
+        "extra": 852
+      },
+      {
+        "start": 12052204461967696,
+        "candidates": 17626,
+        "direct": 544,
+        "extra": 870
+      },
+      {
+        "start": 12507004630333943,
+        "candidates": 17521,
+        "direct": 574,
+        "extra": 849
+      },
+      {
+        "start": 12961804798700190,
+        "candidates": 17712,
+        "direct": 552,
+        "extra": 836
+      },
+      {
+        "start": 13416604967066437,
+        "candidates": 17625,
+        "direct": 550,
+        "extra": 898
+      },
+      {
+        "start": 13871405135432685,
+        "candidates": 17770,
+        "direct": 572,
+        "extra": 859
+      },
+      {
+        "start": 14326205303798932,
+        "candidates": 17649,
+        "direct": 555,
+        "extra": 811
+      }
+    ],
+    "raw": 4194304,
+    "survivors": 282573,
+    "covered": 23500,
+    "share": 0.08316435045103389,
+    "ideal_power_only_speedup": 1.090708024379229
+  }
+}

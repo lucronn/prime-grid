@@ -1,0 +1,73 @@
+{
+  "series": {
+    "coefficients": 16384,
+    "monomial_checks": 64,
+    "representation_ones": 453,
+    "dyadic_parities": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "witnesses": [
+    {
+      "target": 3,
+      "k": 7715641,
+      "prime": 61725127,
+      "bits": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "target": 4,
+      "k": 9953657,
+      "prime": 159258511,
+      "bits": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "target": 5,
+      "k": 20328757,
+      "prime": 650520223,
+      "bits": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "target": 6,
+      "k": 33790007,
+      "prime": 2162560447,
+      "bits": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "dyadic": {
+    "published_prime_exponent": 136279841,
+    "prime_mod_24": 7,
+    "zero_exponent": 136279844,
+    "zero_input_mod_25": 15
+  }
+}

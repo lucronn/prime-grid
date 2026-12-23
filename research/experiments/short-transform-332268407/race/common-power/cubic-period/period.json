@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "periods": 80,
+    "quotients": 9920,
+    "orders": 51,
+    "cubic": 128,
+    "composites_with_maximal_order": 119,
+    "other_even_inputs": 477,
+    "other_even_primes": 41
+  },
+  "primes": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      9
+    ]
+  ]
+}

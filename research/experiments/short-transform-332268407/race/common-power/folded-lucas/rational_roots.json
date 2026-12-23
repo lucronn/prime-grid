@@ -1,0 +1,67 @@
+{
+  "odd_3_to_255": {
+    "moduli": 127,
+    "labels": 16383,
+    "occupied_labels": 1814,
+    "unit_roots": 3182,
+    "unit_roots_with_alias": 264,
+    "unit_alias_pairs": 264,
+    "factor_checks": 268
+  },
+  "examples": {
+    "1279": {
+      "moduli": 1,
+      "labels": 1279,
+      "occupied_labels": 70,
+      "unit_roots": 138,
+      "unit_roots_with_alias": 0,
+      "unit_alias_pairs": 0,
+      "factor_checks": 0
+    },
+    "2209": {
+      "moduli": 1,
+      "labels": 2209,
+      "occupied_labels": 98,
+      "unit_roots": 194,
+      "unit_roots_with_alias": 0,
+      "unit_alias_pairs": 0,
+      "factor_checks": 0
+    },
+    "5119": {
+      "moduli": 1,
+      "labels": 5119,
+      "occupied_labels": 160,
+      "unit_roots": 318,
+      "unit_roots_with_alias": 0,
+      "unit_alias_pairs": 0,
+      "factor_checks": 0
+    },
+    "27263": {
+      "moduli": 1,
+      "labels": 27263,
+      "occupied_labels": 424,
+      "unit_roots": 858,
+      "unit_roots_with_alias": 24,
+      "unit_alias_pairs": 24,
+      "factor_checks": 24
+    },
+    "35839": {
+      "moduli": 1,
+      "labels": 35839,
+      "occupied_labels": 504,
+      "unit_roots": 1006,
+      "unit_roots_with_alias": 0,
+      "unit_alias_pairs": 0,
+      "factor_checks": 0
+    }
+  },
+  "target": {
+    "modulus_bits": 332192839,
+    "uniform_density_below_inverse_power": 166096390,
+    "unit_alias_count_below_power": 116769092,
+    "min_entropy_bits": 120000000,
+    "alias_probability_below_inverse_power": 3230908,
+    "index_factor_probability_above_ppm": 318609,
+    "pair_factor_probability_at_least_ppm": 280000
+  }
+}

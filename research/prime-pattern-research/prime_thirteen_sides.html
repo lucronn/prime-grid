@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing line of thirteen · Prime grid</title>
+<style>
+:root {
+  --ink:#142d51; --muted:#445e7e; --paper:#f6f9ff; --rule:#cad8e8;
+  --match:#087468; --error:#ad2f3c; --yellow:#ffd355; --blue:#2455c5;
+}
+* { box-sizing:border-box }
+body {
+  background:var(--paper); color:var(--ink); margin:0;
+  font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+main { max-width:1052px; margin:auto; padding:26px 36px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(30px,4.6vw,44px); line-height:1.1; letter-spacing:-.045em }
+h2 { font-size:21px; letter-spacing:-.03em }
+header p { margin:10px 0 17px; max-width:780px; color:var(--muted); font-size:17px }
+button,select { cursor:pointer; font:inherit; color:inherit }
+button { background:none; border:0; padding:0 }
+button:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+nav,.options,.legend,.legend span,.readout,.title { display:flex; align-items:center; gap:12px }
+nav { gap:24px; border-bottom:1px solid var(--rule) }
+nav button { padding:6px 0 9px; border-bottom:3px solid transparent; font-weight:600; color:var(--muted) }
+nav button[aria-pressed=true] { border-color:var(--blue); color:var(--blue) }
+.options,.title { justify-content:space-between; flex-wrap:wrap }
+.options { margin-top:14px }
+select { width:min(398px,100%); background:white; border:1px solid #a1b6d2; border-radius:6px; padding:8px }
+#orientation { width:min(280px,100%) }
+#toggle { color:var(--blue); font-weight:600; padding:7px 0 }
+#explanation { margin:10px 0 15px; max-width:890px }
+.boards { display:grid; grid-template-columns:1fr 1fr; gap:5% }
+.title { gap:6px }
+.score { font-weight:600; font-size:15px; color:var(--muted) }
+.formula { font-size:15px; margin:1px 0 7px; color:var(--muted) }
+.grid {
+  display:grid; grid-template-columns:minmax(0,.75fr) repeat(13,minmax(0,1fr));
+  grid-template-rows:.76fr repeat(13,1fr); aspect-ratio:1; gap:3px;
+  font-size:clamp(11px,1.45vw,14px); position:relative; isolation:isolate;
+}
+.axis,.cell { display:grid; place-items:center }
+.axis { color:var(--muted) }
+.axis.lit { color:var(--blue); font-weight:750 }
+.cell { position:relative; background:#e0e9f4; border-radius:3px; font-weight:700 }
+.cell.prime { background:#9fb9e3 }
+.cell.hit { background:var(--match); color:white }
+.cell.hit::before { content:""; width:24%; aspect-ratio:1; background:white; border-radius:50% }
+.cell.miss { color:white; background:var(--error) }
+.cell.center { background:#f5eaca }
+.cell.center.prime { background:var(--yellow) }
+.cell.center.prime::before { content:""; width:31%; aspect-ratio:1; background:var(--ink); border-radius:50% }
+.cell.hidden,.cell.erased { color:#435d85; background:repeating-linear-gradient(135deg,#d0dbeb 0 3px,#edf3fa 3px 6px) }
+.cell.erased { box-shadow:inset 0 0 0 2px var(--ink) }
+.cell.moved { border:2px dashed #132c50 }
+.cell.lit::after { content:""; position:absolute; inset:0; background:#1349dc21 }
+.cell.selected { z-index:1; outline:2px solid white; box-shadow:0 0 0 4px var(--ink) }
+.cell:focus-visible { z-index:2; outline:3px solid var(--blue); outline-offset:1px }
+.readout { margin:10px 0 0; flex-wrap:wrap; gap:2px 9px; font-size:15px; min-height:46px; align-content:start }
+.coord { color:var(--muted); font-size:14px; flex-basis:100% }
+.value { font-weight:640 }
+.legend { justify-content:center; flex-wrap:wrap; font-size:14px; margin-top:16px; gap:7px 18px }
+.legend span { gap:6px }
+i { display:inline-block; height:13px; width:13px; border-radius:2px; background:#9fb9e3 }
+i.match { background:var(--match) }
+i.center { background:var(--yellow) }
+i.miss { background:var(--error) }
+i.blank { background:#e0e9f4; border:1px solid var(--rule) }
+footer { margin-top:20px; padding-top:12px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px }
+a { color:var(--blue) }
+@media(max-width:760px) {
+  main { max-width:525px; padding:20px }
+  .boards { grid-template-columns:minmax(0,1fr); gap:18px }
+  .options { gap:4px }
+  select,#orientation { width:100% }
+  nav { gap:16px; font-size:15px }
+  .legend { justify-content:flex-start }
+  .grid { font-size:13px }
+  .readout { margin-top:8px }
+  #explanation { margin-top:5px }
+}
+@media(max-width:420px) {
+  main { padding:16px 12px }
+  .grid { gap:2px; font-size:11px }
+  nav { font-size:14px; gap:5px; justify-content:space-between }
+  .formula,.score { font-size:14px }
+  header p,#explanation { font-size:15px }
+  h2 { font-size:19px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>The missing line of thirteen</h1>
+    <p>Hide the center and any one of the 22 side primes. Only one square fits in the first 536,838,145 integers, even when you can rotate or reflect the pattern.</p>
+  </header>
+  <nav aria-label="Comparison">
+    <button data-mode="erase">Hide one</button>
+    <button data-mode="move">Move one</button>
+    <button data-mode="near">20 matches</button>
+    <button data-mode="flip">Flip</button>
+  </nav>
+  <div class="options">
+    <select id="case" aria-label="Choose a comparison"></select>
+    <select id="orientation" aria-label="Orientation to search" hidden></select>
+    <button id="toggle">Hide both centers</button>
+  </div>
+  <p id="explanation" aria-live="polite"></p>
+  <div class="boards">
+    <section id="original">
+      <div class="title"><h2>Original</h2><span class="score"></span></div>
+      <p class="formula"></p>
+      <div class="grid" role="group" aria-label="Original square"></div>
+      <div class="readout"><span class="coord"></span><span class="value"></span></div>
+    </section>
+    <section id="other">
+      <div class="title"><h2 id="otherTitle">Alternative</h2><span class="score"></span></div>
+      <p class="formula"></p>
+      <div class="grid" role="group" aria-label="Comparison square"></div>
+      <div class="readout"><span class="coord"></span><span class="value"></span></div>
+    </section>
+  </div>
+  <div class="legend">
+    <span><i class="match"></i>Prime clue</span><span><i class="miss"></i>Failed clue</span>
+    <span><i class="center"></i>Center prime</span><span><i></i>Other prime</span>
+    <span><i class="blank"></i>Composite</span>
+  </div>
+  <footer>
+    <p>Point to a cell or use the arrow keys to compare the same position. Each row contains 13 consecutive integers. The search allowed every row step from 13 to 44,736,511. The 32 examples with 20 matches come from a partial search at that score.</p>
+    <p><a href="prime_thirteen_sides.md">Proof and search limits</a> · <a href="prime_thirteen_diagonals.html">Explore the diagonals</a></p>
+  </footer>
+</main>
+<script id="results" type="application/json">
+{"oriented":[[133,106597495,9441810,3907],[142,331041377,16464000,8689],[179,260511655,18583110,4391],[152,110984975,27126330,5581]],"erasures":[[385,478484353,2673720,8053],[432,17025253,24010350,6803],[408,127224013,3175620,6173],[428,88421095,2569560,4651],[399,102013525,8558550,9011],[414,106597495,9441810,4391],[502,52965883,17093160,5591],[354,207388405,22377810,7187],[356,114587065,11067840,6211],[468,149770633,28329630,5689],[444,365189605,7957950,7643],[429,152574553,27371190,7703],[460,244221625,12229770,8353],[462,40372483,12768210,7927],[439,64106593,22538460,5393],[355,316015483,2253720,6367],[410,42584413,3356430,5273],[518,192524575,11626350,7283],[666,171806215,28678320,6779],[364,54565663,29845200,6917],[387,187091035,9610230,9887],[369,62698375,20990970,7823]],"near":[[17395,17252760],[17025253,24010350],[40682443,40466580],[102472153,12409320],[174353113,29609580],[187091035,9610230],[396973213,9129120]],"reflected":[[[429,185099945,27024480,9203],[400,331041377,16464000,8689],[406,331041377,16464000,8689],[470,295512437,13190730,8803],[362,331041377,16464000,8689],[471,331041377,16464000,8689],[483,331041377,16464000,8689],[361,331041377,16464000,8689],[359,331041377,16464000,8689],[480,331041377,16464000,8689],[477,331041377,16464000,8689],[457,331041377,16464000,8689],[482,331041377,16464000,8689],[474,134548955,13647270,8693],[449,331041377,16464000,8689],[383,331041377,16464000,8689],[425,331041377,16464000,13883],[565,331041377,16464000,8689],[630,331041377,16464000,8689],[344,479025227,4476780,9319],[377,331041377,16464000,8689],[366,331041377,16464000,8689]],[[427,473526673,3614940,6577],[440,155435623,3494400,9349],[425,70229695,13075230,7451],[516,437873653,767550,5651],[412,87858643,29288490,5839],[472,447792265,5641020,5741],[576,312069685,4887750,5449],[406,134230975,17667720,6257],[396,146200075,4479090,6221],[513,258163525,7595280,5501],[512,251771275,274050,8663],[517,231460933,18701970,6359],[501,315349783,8956500,4567],[473,154165345,16989840,5471],[505,337518013,7001610,6961],[396,246310783,7123830,11519],[460,332375383,16160340,5417],[596,33877483,32567730,4691],[716,347470555,6963180,4549],[394,283145125,10654560,8731],[419,71366503,14294280,4903],[406,380963503,3906840,9803]],[[405,110984975,27126330,5581],[440,110984975,27126330,5581],[395,371141717,3116190,6011],[464,82992185,19814340,8539],[410,106040417,35571690,7933],[458,110984975,27126330,6053],[496,110984975,27126330,5581],[363,192473435,28114800,7877],[373,358257767,10318140,10331],[474,180730727,15876630,7207],[441,118929755,20128710,13411],[460,208770935,11810400,8263],[464,319713977,10556490,8363],[495,125306765,3933930,5639],[456,272712905,16418850,8641],[357,158653505,31422300,6689],[469,204689915,27570270,6269],[518,169566107,9593760,6133],[656,196504955,13569570,13001],[354,110984975,27126330,5581],[416,89292017,12445440,9733],[402,343768967,9492630,8543]]],"mirroredNear":[[1,31505075,2434740],[1,42499457,842520],[1,45848915,15389010],[1,53006417,696300],[1,78098435,34594560],[1,322076405,15317610],[2,1910125,32044320],[2,11807983,31758090],[2,32614243,993720],[2,34523095,6847260],[2,47964595,1396710],[2,70229695,13075230],[2,99386845,36141420],[2,182179723,7687890],[2,351112165,13232310],[2,457551973,4835610],[3,7155815,18281970],[3,24264107,2244690],[3,89535845,3434340],[3,95701595,13698300],[3,98918435,19803420],[3,103495367,619710],[3,148837685,1695750],[3,180730727,15876630],[3,196504955,13569570]],"moved":[{"rival":[3,24264107,2244690],"left":[6,5,-2],"right":[8,7,-6]},{"rival":[3,24264107,2244690],"left":[7,8,-6],"right":[5,6,-2]},{"rival":[0,40682443,40466580],"left":[2,3,-2]},{"rival":[0,102472153,12409320],"left":[2,3,-2]},{"rival":[3,148837685,1695750],"left":[2,3,-2]}]}
+</script>
+<script>
+const select = document.querySelector("#case");
+const direction = document.querySelector("#orientation");
+const toggle = document.querySelector("#toggle");
+const data = JSON.parse(document.querySelector("#results").textContent);
+const format = n => n.toLocaleString("en-US");
+const signed = x => x > 0 ? "+" + x : String(x).replace("-", "−");
+const position = ({r,x}) => "Row " + (r+1) + " · offset " + signed(x);
+const orientations = ["Original orientation","Left and right reversed","Top and bottom reversed","Half-turn"];
+direction.add(new Option("All orientations","all"));
+orientations.forEach((text,i) => direction.add(new Option(text,i)));
+const modes = [...document.querySelectorAll("nav button")];
+const boards = [...document.querySelectorAll(".boards section")];
+let mode = "near";
+let concealed = false;
+let selected = 0;
+let flip = 0;
+
+function factor(n) {
+  if (n%2 === 0) return 2;
+  for (let p=3; p*p<=n; p+=2) if (n%p === 0) return p;
+  return 0;
+}
+
+function square(a, d) {
+  return Array.from({length:169}, (_,i) => {
+    const r = Math.floor(i/13), x = i%13 - 6;
+    const n = a + r*d + x;
+    return {r,x,n,p:factor(n)};
+  });
+}
+
+const original = square(14933623,30030);
+const sides = original.filter(c => c.x && !c.p);
+const examples = [...data.near.map(([a,d]) => [0,a,d]),...data.mirroredNear];
+const moveCells = ([from,to,x]) => [original[from*13+6+x],original[to*13+6+x]];
+let moves = [];
+
+function reported(cell, dropped) {
+  if (mode==="move") {
+    if (cell===moves[0][0]) return false;
+    if (cell===moves[0][1]) return true;
+  }
+  return cell.x!==0 && !cell.p && cell!==dropped;
+}
+
+function mapped(i) {
+  const {r,x} = original[i];
+  return (flip & 2 ? 12-r : r)*13 + 6 + (flip & 1 ? -x : x);
+}
+
+function inspect(index) {
+  selected = index;
+  boards.forEach((board,b) => {
+    const which = b ? mapped(index) : index;
+    const cell = board.values[which];
+    for (const node of board.querySelectorAll(".lit,.selected")) node.classList.remove("lit","selected");
+    for (const node of board.querySelectorAll('[data-r="'+cell.r+'"],[data-x="'+cell.x+'"]')) {
+      node.classList.add("lit");
+    }
+    board.active.tabIndex = -1;
+    board.active = board.buttons[which];
+    board.active.tabIndex = 0;
+    board.active.classList.add("selected");
+    board.querySelector(".coord").textContent = position(cell);
+    board.querySelector(".value").textContent = board.active.dataset.detail;
+  });
+}
+
+function build(board, b) {
+  const grid = board.querySelector(".grid");
+  board.buttons = [];
+  for (let r=-1; r<13; ++r) {
+    for (let x=-7; x<=6; ++x) {
+      const axis = r<0 || x===-7;
+      const node = document.createElement(axis ? "span" : "button");
+      if (r>=0) node.dataset.r = r;
+      if (x>=-6) node.dataset.x = x;
+      grid.append(node);
+      if (axis) {
+        node.className = "axis";
+        node.textContent = r>=0 ? r+1 : x>=-6 ? signed(x) : "";
+        continue;
+      }
+      const i = board.buttons.length;
+      board.buttons.push(node);
+      node.tabIndex = -1;
+      const read = () => inspect(b ? mapped(i) : i);
+      // Layout changes can put a new cell under a stationary cursor.
+      node.addEventListener("pointermove", () => {
+        if (board.active!==node) read();
+      });
+      node.addEventListener("click",read);
+      node.addEventListener("focus",read);
+      node.addEventListener("keydown",event => {
+        const moves = {ArrowUp:-13,ArrowDown:13,ArrowLeft:-1,ArrowRight:1};
+        if (!(event.key in moves)) return;
+        event.preventDefault();
+        if (event.key==="ArrowLeft" && x===-6 || event.key==="ArrowRight" && x===6) return;
+        board.buttons[i+moves[event.key]]?.focus({preventScroll:true});
+      });
+    }
+  }
+  board.active = board.buttons[0];
+}
+
+function draw(board, b, values, step, dropped) {
+  board.values = values;
+  let hits=0, centers=0;
+  values.forEach((cell,i) => {
+    const source = original[b ? mapped(i) : i];
+    const isClue = reported(source,dropped);
+    const node = board.buttons[i];
+    const hidden = !cell.x && concealed;
+    const erased = dropped===source;
+    if (isClue && !cell.p) ++hits;
+    if (!cell.x && !cell.p) ++centers;
+    node.className = "cell";
+    node.textContent = "";
+    let detail = format(cell.n) + (cell.p ? " = " + format(cell.p) + " × " + format(cell.n/cell.p) : " · prime");
+    if (hidden || erased) {
+      node.classList.add(hidden ? "hidden" : "erased");
+      detail = hidden ? "Center hidden" : "Clue erased";
+    } else {
+      if (!cell.p) node.classList.add("prime");
+      if (!cell.x) node.classList.add("center");
+      if (isClue) {
+        node.classList.add(cell.p ? "miss" : "hit");
+        if (cell.p) node.textContent = "×";
+      }
+      if (mode==="move" && moves[b]?.includes(source)) {
+        node.classList.add("moved");
+        detail += source===moves[b][0] ? " · moved from here" : " · moved here";
+      }
+    }
+    node.dataset.detail = detail;
+    node.setAttribute("aria-label", position(cell) + " · " + detail);
+  });
+  board.querySelector(".formula").textContent = "Top center " + format(values[6].n) + " · step " + format(step);
+  board.querySelector(".score").textContent = hits + "/" + (dropped ? 21 : 22) + " hits" +
+    (concealed ? "" : " · " + centers + (centers===1 ? " center prime" : " center primes"));
+}
+
+function showCase(reset) {
+  const choice = Number(select.value);
+  const erased = mode==="erase" ? sides[choice] : null;
+  flip = mode==="flip" ? choice : 0;
+  let a, d, text, rotated = false;
+  if (mode==="move") {
+    const example = data.moved[choice];
+    let op;
+    [op,a,d] = example.rival;
+    rotated = op===3;
+    moves = [moveCells(example.left), example.right && moveCells(example.right)];
+    if (example.right) {
+      const [from,to,x] = example.left;
+      const [altFrom,altTo,y] = example.right;
+      text = "Both squares explain the same 22 marks. Move one dot " + (from>to ? "up" : "down") +
+        " a row. On the left, move row " + (from+1) + " to " + (to+1) + " at " + signed(x) +
+        ". On the half-turned right grid, move row " + (altFrom+1) + " to " + (altTo+1) + " at " + signed(y) + ".";
+      if (from>to) text += " Both red crosses have smallest factor 73.";
+    } else {
+      text = "Move the dot at offset −2 from row 3 to row 4. Allow one wrong mark anywhere. Each square misses a different mark (×). The alternative needs a longer move.";
+    }
+    document.querySelector("#otherTitle").textContent = rotated ? "Half-turn" : "Alternative";
+  } else if (mode==="near") {
+    [flip,a,d] = examples[choice];
+    let common = a, divisor = d;
+    while (divisor) [common,divisor] = [divisor,common%divisor];
+    text = orientations[flip] + ". Hide the two clues marked × and both squares fit. ";
+    if (!concealed && common>1) text += "Every center in the alternative is divisible by " + format(common) + ".";
+    document.querySelector("#otherTitle").textContent = "Alternative";
+  } else {
+    let count, p;
+    const all = mode==="erase" && direction.value==="all";
+    if (mode==="erase") {
+      const rows = [data.erasures,...data.reflected].map(series => series[choice]);
+      const cutoff = Math.max(...rows.map(row => row[3]));
+      flip = all ? rows.findIndex(row => row[3]===cutoff) : Number(direction.value);
+      [count,a,d,p] = rows[flip];
+      if (all) count = rows.reduce((n,row) => n+row[0],0);
+    } else {
+      [count,a,d,p] = data.oriented[choice];
+    }
+    text = format(count) + " placements survive division through 997. ";
+    if (all) text += "The last rival (" + orientations[flip].toLowerCase() + ") fails at " + format(p) + ". ";
+    else text += "The last rival fails at " + format(p) + ". ";
+    text += flip && !all ? "No placement fits this orientation." : "Only the original fits.";
+    document.querySelector("#otherTitle").textContent = "Last rival";
+  }
+  let other = square(a,d);
+  if (rotated) {
+    // Use the reported axes on both sides. The other grid then reads
+    // from the largest center downwards, decreasing to the right.
+    other = other.reverse().map((cell,i) => ({...cell,r:original[i].r,x:original[i].x}));
+    d = -d;
+  }
+  draw(boards[0],0,original,30030,erased);
+  draw(boards[1],1,other,d,erased);
+  document.querySelector("#explanation").textContent = text;
+  if (reset) {
+    const failures = other.filter((cell,i) => {
+      const src = original[mapped(i)];
+      return reported(src,erased) && cell.p;
+    });
+    failures.sort((u,v) => u.p-v.p);
+    selected = mode==="move" ? original.indexOf(moves[0][1]) : mapped(other.indexOf(failures[0]));
+  }
+  inspect(selected);
+}
+
+function switchMode(next) {
+  mode = next;
+  direction.hidden = mode!=="erase";
+  modes.forEach(button => button.setAttribute("aria-pressed",String(button.dataset.mode===mode)));
+  select.replaceChildren();
+  let labels, start;
+  if (mode==="near") {
+    labels = examples.map(([op,a]) => orientations[op] + " · " + format(a));
+    start = 5;
+  } else if (mode==="move") {
+    labels = data.moved.map(({rival,left,right}) => {
+      if (right) return left[0]>left[1] ? "One row up · both fail at 73" : "One row down · same two squares";
+      return "Row 3 to 4 · start " + format(rival[1]);
+    });
+    start = 0;
+  } else if (mode==="erase") {
+    labels = sides.map(cell => position(cell) + " · " + format(cell.n));
+    direction.value = "all";
+    const records = [data.erasures,...data.reflected].flat();
+    const cutoff = Math.max(...records.map(row => row[3]));
+    start = records.findIndex(row => row[3]===cutoff)%sides.length;
+  } else {
+    labels = orientations;
+    start = 1;
+  }
+  labels.forEach((label,i) => select.add(new Option(label,i)));
+  select.value = String(start);
+  showCase(true);
+}
+
+boards.forEach(build);
+modes.forEach(button => button.addEventListener("click",() => switchMode(button.dataset.mode)));
+select.addEventListener("change",() => showCase(true));
+direction.addEventListener("change",() => showCase(true));
+toggle.addEventListener("click",() => {
+  concealed = !concealed;
+  toggle.textContent = concealed ? "Reveal both centers" : "Hide both centers";
+  showCase(false);
+});
+switchMode(location.hash==="#erase" ? "erase" : "move");
+</script>
+</body>
+</html>

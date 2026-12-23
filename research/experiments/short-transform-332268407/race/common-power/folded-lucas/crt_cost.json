@@ -1,0 +1,58 @@
+{
+  "crt_seed_pair_checks": 196608,
+  "walk_checks": 24,
+  "width": 332192839,
+  "seed_bits": 664385838,
+  "composite_ppb": 750000001,
+  "density_per_quadrillion_floor": 160846852,
+  "screening_seconds": 27023977,
+  "seconds_per_double_width_square": 10,
+  "exact": {
+    "rule": {
+      "gain": 1,
+      "loss": 384,
+      "reject": 0,
+      "accept": 384,
+      "rounds": 384
+    },
+    "candidates": 4400000,
+    "trial_cap": 17900000,
+    "keep_ppb": 1000000000,
+    "first_two_hit_ppb_floor": 507236632,
+    "pairwise_hit_ppb_floor": 507236632,
+    "prime_count_tail_per_quadrillion_ceiling": 1,
+    "composite_mean_millionths_ceiling": 4000001,
+    "composite_second_moment_millionths_ceiling": 28000001,
+    "overrun_ppb_ceiling": 1426731,
+    "success_ppb_floor": 505809902,
+    "shared_squares": 768,
+    "shared_square_seconds": 7680,
+    "random_bytes": 63781040640,
+    "remaining_seconds": 27016297,
+    "microseconds_per_trial_floor": 1509290
+  },
+  "noisy": {
+    "rule": {
+      "gain": 1,
+      "loss": 7,
+      "reject": 0,
+      "accept": 420,
+      "rounds": 1536
+    },
+    "candidates": 7450000,
+    "trial_cap": 35650000,
+    "keep_ppb": 599999991,
+    "first_two_hit_ppb_floor": 499800400,
+    "pairwise_hit_ppb_floor": 501305500,
+    "prime_count_tail_per_quadrillion_ceiling": 62,
+    "composite_mean_millionths_ceiling": 4687484,
+    "composite_second_moment_millionths_ceiling": 59812066,
+    "overrun_ppb_ceiling": 899931,
+    "success_ppb_floor": 500405570,
+    "shared_squares": 3072,
+    "shared_square_seconds": 30720,
+    "random_bytes": 255124162560,
+    "remaining_seconds": 26993257,
+    "microseconds_per_trial_floor": 757174
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "prior": "640cf660f3c32844ba833f36be926cc8da9b34cf0bd22a417c4910fd7f1b2cb6",
+  "positions_per_second": 11063054893.081882,
+  "rows": [
+    {
+      "low_bit": 72,
+      "high_bit": 73,
+      "positions": 703554953899,
+      "max_m": 1686,
+      "modeled_factor_probability": 0.0038801363627745055,
+      "quarter_bit_check": 0.003882051014199302,
+      "seconds_at_observed_rate": 63.594998009,
+      "factors_per_hour_proxy": 0.21964763492895137,
+      "illustrative_cofactor_one_in": 6596728.961309892,
+      "joint_probability_proxy": 5.881909633595191e-10
+    },
+    {
+      "low_bit": 73,
+      "high_bit": 74,
+      "positions": 1548441254084,
+      "max_m": 3373,
+      "modeled_factor_probability": 0.004149354388549977,
+      "quarter_bit_check": 0.0041511987534407395,
+      "seconds_at_observed_rate": 139.96507014100553,
+      "factors_per_hour_proxy": 0.10672431188532396,
+      "illustrative_cofactor_one_in": 6570219.88138858,
+      "joint_probability_proxy": 6.315396536885814e-10
+    },
+    {
+      "low_bit": 74,
+      "high_bit": 75,
+      "positions": 3379548548381,
+      "max_m": 6746,
+      "modeled_factor_probability": 0.004403908169945711,
+      "quarter_bit_check": 0.004405686199576101,
+      "seconds_at_observed_rate": 305.48059112445975,
+      "factors_per_hour_proxy": 0.05189877809731372,
+      "illustrative_cofactor_one_in": 6542097.916169503,
+      "joint_probability_proxy": 6.731645148662443e-10
+    },
+    {
+      "low_bit": 75,
+      "high_bit": 76,
+      "positions": 7324428972292,
+      "max_m": 13492,
+      "modeled_factor_probability": 0.004644718277365823,
+      "quarter_bit_check": 0.004646433625631159,
+      "seconds_at_observed_rate": 662.0620654130735,
+      "factors_per_hour_proxy": 0.02525591885117963,
+      "illustrative_cofactor_one_in": 6512477.104173599,
+      "joint_probability_proxy": 7.132030106315766e-10
+    },
+    {
+      "low_bit": 76,
+      "high_bit": 77,
+      "positions": 15779522180475,
+      "max_m": 26984,
+      "modeled_factor_probability": 0.0048726346207586,
+      "quarter_bit_check": 0.004874290672116183,
+      "seconds_at_observed_rate": 1426.325940978788,
+      "factors_per_hour_proxy": 0.012298370330903093,
+      "illustrative_cofactor_one_in": 6481465.183705176,
+      "joint_probability_proxy": 7.517798032779254e-10
+    }
+  ],
+  "probability_next_four_bands": 0.017948672725815903,
+  "next_four_seconds": 2533.8336676573267
+}

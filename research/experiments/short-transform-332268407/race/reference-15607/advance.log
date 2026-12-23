@@ -1,0 +1,30 @@
+[GPU memory plan] regs=4 reg=0.5 GiB root=0.375 GiB weight=0.25 GiB carry=0.03125 GiB width=0.015625 GiB total=1.17188 GiB before driver overhead | device=17.76 GiB | max-alloc=3.33 GiB
+[GPU memory alloc] allocating carry...
+[GPU memory alloc] carry OK
+[GPU memory alloc] allocating root...
+[GPU memory alloc] root OK
+[GPU memory alloc] allocating weight...
+[GPU memory alloc] weight OK
+[GPU memory alloc] allocating digit_width...
+[GPU memory alloc] digit_width OK
+PASS restored residue
+PASS restored Gerbicz product
+ARITHMETIC 0 8 524.18946
+ARITHMETIC 0 8 379.46258
+ARITHMETIC 0 8 291.22325
+ARITHMETIC 0 8 253.36621
+ARITHMETIC 0 8 239.91517
+ARITHMETIC 0 8 245.48183
+ARITHMETIC 0 8 263.60725
+ARITHMETIC 0 8 242.51304
+ARITHMETIC 0 8 232.74758
+ARITHMETIC 0 1 53.71538
+ARITHMETIC 0 8 256.86121
+ARITHMETIC 0 8 242.05713
+ARITHMETIC 0 8 250.59050
+ARITHMETIC 0 8 244.26313
+ARITHMETIC 0 8 279.36308
+ARITHMETIC 0 8 240.37992
+ARITHMETIC 0 7 221.98821
+PASS cumulative base-3 Gerbicz identity
+PASS checked segment 15543..15607

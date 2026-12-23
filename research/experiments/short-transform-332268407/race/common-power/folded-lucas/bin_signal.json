@@ -1,0 +1,217 @@
+{
+  "primes": [
+    {
+      "prime": 1795162111,
+      "bins": 256,
+      "answered_correct": {
+        "full": [
+          4096,
+          4096
+        ],
+        "integer": [
+          4096,
+          21
+        ],
+        "binary": [
+          538,
+          2
+        ]
+      }
+    },
+    {
+      "prime": 1795162111,
+      "bins": 65536,
+      "answered_correct": {
+        "full": [
+          4096,
+          4096
+        ],
+        "integer": [
+          4096,
+          1
+        ],
+        "binary": [
+          517,
+          1
+        ]
+      }
+    },
+    {
+      "prime": 3909091327,
+      "bins": 256,
+      "answered_correct": {
+        "full": [
+          4096,
+          4096
+        ],
+        "integer": [
+          4096,
+          9
+        ],
+        "binary": [
+          586,
+          1
+        ]
+      }
+    },
+    {
+      "prime": 3909091327,
+      "bins": 65536,
+      "answered_correct": {
+        "full": [
+          4096,
+          4096
+        ],
+        "integer": [
+          4096,
+          0
+        ],
+        "binary": [
+          519,
+          0
+        ]
+      }
+    },
+    {
+      "prime": 9596567551,
+      "bins": 256,
+      "answered_correct": {
+        "full": [
+          4096,
+          4096
+        ],
+        "integer": [
+          4096,
+          21
+        ],
+        "binary": [
+          528,
+          4
+        ]
+      }
+    },
+    {
+      "prime": 9596567551,
+      "bins": 65536,
+      "answered_correct": {
+        "full": [
+          4096,
+          4096
+        ],
+        "integer": [
+          4096,
+          0
+        ],
+        "binary": [
+          504,
+          0
+        ]
+      }
+    },
+    {
+      "prime": 56103010303,
+      "bins": 256,
+      "answered_correct": {
+        "full": [
+          4096,
+          4096
+        ],
+        "integer": [
+          4096,
+          25
+        ],
+        "binary": [
+          511,
+          0
+        ]
+      }
+    },
+    {
+      "prime": 56103010303,
+      "bins": 65536,
+      "answered_correct": {
+        "full": [
+          4096,
+          4096
+        ],
+        "integer": [
+          4096,
+          0
+        ],
+        "binary": [
+          501,
+          0
+        ]
+      }
+    }
+  ],
+  "composites": {
+    "cases": 510,
+    "semiprimes": 264,
+    "roots": 513954,
+    "examples": [
+      {
+        "a": 9,
+        "b": 25,
+        "bins": 4,
+        "equal": 57,
+        "best": 26,
+        "average": "7/27"
+      },
+      {
+        "a": 9,
+        "b": 25,
+        "bins": 256,
+        "equal": 33,
+        "best": 0,
+        "average": "293/2592"
+      },
+      {
+        "a": 131,
+        "b": 293,
+        "bins": 4,
+        "equal": 9603,
+        "best": 9603,
+        "average": "4292/17161"
+      },
+      {
+        "a": 131,
+        "b": 293,
+        "bins": 256,
+        "equal": 423,
+        "best": 423,
+        "average": "10529/1098304"
+      }
+    ]
+  },
+  "literal_patterns": 13837,
+  "target": {
+    "scale": 1000000000000000,
+    "bounds": [
+      {
+        "bins": 256,
+        "composite_excess_over_inverse_bins_below_2_to_minus": 52,
+        "two_erased_always_answer_upper": 471679687500001,
+        "selective_score_upper_one_through_five_erased": [
+          501953125000001,
+          127933494746686,
+          8683713804403,
+          46588160314,
+          2020101
+        ]
+      },
+      {
+        "bins": 65536,
+        "composite_excess_over_inverse_bins_below_2_to_minus": 44,
+        "two_erased_always_answer_upper": 468761444091797,
+        "selective_score_upper_one_through_five_erased": [
+          500007629394532,
+          125011444150005,
+          7815838114768,
+          30573483348,
+          469194
+        ]
+      }
+    ]
+  }
+}

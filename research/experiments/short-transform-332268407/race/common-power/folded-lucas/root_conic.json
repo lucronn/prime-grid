@@ -1,0 +1,73 @@
+{
+  "directions": [
+    {
+      "D": 3,
+      "forms": [
+        [
+          1,
+          0,
+          3
+        ]
+      ],
+      "split": 753,
+      "inert": 0,
+      "recovered": 1506,
+      "square_checks": 33969,
+      "largest_first_L": 43
+    },
+    {
+      "D": 7,
+      "forms": [
+        [
+          1,
+          0,
+          7
+        ]
+      ],
+      "split": 371,
+      "inert": 382,
+      "recovered": 742,
+      "square_checks": 42706,
+      "largest_first_L": 43
+    }
+  ],
+  "parameters": [
+    {
+      "D": 3,
+      "precision_bits": 28,
+      "points": 384,
+      "differences": 12096
+    },
+    {
+      "D": 7,
+      "precision_bits": 28,
+      "points": 378,
+      "differences": 11718
+    }
+  ],
+  "intervals": [
+    {
+      "degree": 5,
+      "exponent": 3,
+      "total": 150,
+      "selected": 50,
+      "width": 197,
+      "modulus": 128
+    },
+    {
+      "degree": 5,
+      "exponent": 2400,
+      "total": 150,
+      "selected": 150,
+      "width": 508101,
+      "modulus": 131072
+    }
+  ],
+  "bounds": {
+    "modulus_bits": 332192839,
+    "degree_limit": 134217728,
+    "interval_exponent": 2400,
+    "direction_budget_exceeds_power_of_two": 110730946,
+    "polynomial_count_exceeds_power_of_two": 82909269
+  }
+}

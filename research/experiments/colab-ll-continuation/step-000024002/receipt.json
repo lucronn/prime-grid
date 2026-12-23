@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "exponent": 344700023,
+  "step": 24002,
+  "shift": 0,
+  "bytes": 43087503,
+  "little_sha256": "387a1b0a862dc8a1d036c70af137434f5dfb8546b1f9ac24fdb9a3f790902d99",
+  "canonical_sha256": "e867dfa20476d93b8630b630fee4d229784bac1c032f49394fd3508779f4fb87",
+  "parent_step": 24001,
+  "parent_little_sha256": "f439b42b722846f182ac324bfb39623883abb5f0cb5d2742c28c9cd7589779de",
+  "backend": "GMP",
+  "source_commit": "427360959db03bc7a9c2435366c3b441e84da466",
+  "log_sha256": "3692c5f2a52c6111a53d58fa3812ac63c75ed9027fe8390ec0f81a87bc5bcffc"
+}

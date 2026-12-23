@@ -1,0 +1,26 @@
+{
+  "limit": 17592186044416,
+  "trial_primes": 142214,
+  "candidates": 105634,
+  "excluded": 37714,
+  "survivors": 67920,
+  "overlap": 217,
+  "surviving_overlap": 136,
+  "leading": {
+    "index": 0,
+    "D": 77137957,
+    "B": 694796948802642687033344,
+    "primes": [
+      13,
+      59,
+      163,
+      617
+    ],
+    "digits": 100000000
+  },
+  "new_survivors": 67784,
+  "ledger_sha256": "46f4924e9e5fee285ea1d3271beeb90daa3f54c77389e94bb90e1b0ddfbc1b70",
+  "source_sha256": "a6a02f8107398f59e09a8127b17e30c0388fe7d303ecdd7450ebd6b3925b6865",
+  "hits": 46659,
+  "seconds": 3.45033
+}

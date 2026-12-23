@@ -1,0 +1,373 @@
+{
+  "sources": {
+    "run.cu": "437b3b71d17be1a6d4f2339e50b67d6c1702bf66729aaf931207558d57108bb8",
+    "quartet_tf_power.cuh": "49b4b5c5884f3d79895b67b5e26a3178fc4d99f68f219e23f518dfd58340bce6",
+    "quartet_bench.cu": "e9a3df2293c1ba344e245f621ea432540cb7e039acefd24f9c11ed9298c38192",
+    "quartet_validate.cpp": "9fb90e7d92964529034994e62de939a09c20168131ac18ca4b61d8d9b9c7e830",
+    "quartet_carry.cuh": "a8ab20c8de3ec96bea9b39a4a5ae95a9aa763f4302843bf43edc66e2e8da6047",
+    "colab_quartet.py": "ff1b2dd237f28f9ed6d9abcbebe287bbe7685d4a352d54f2ac709d0c7aff157c",
+    "quartet_lazy.cuh": "6a96e000fadf7d6960eeeab3c6dc75aeddb72e22114ae4f2c8f45a60c7d06c29",
+    "quartet_lazy_validate.cpp": "28466e555bda9f68a659f3179dd1f11f99f7357e8ce8c81e6dcdcf96a33b9b96",
+    "quartet_lazy_carry.cuh": "493b6fac9870fde7c9dafe4bf5ec88313d262517e3e3cea72448f301bf9826a5",
+    "quartet_radix.h": "ffe893eac3089ffc864968f1a7c091e18f2718f313837f270a540d07deadced6",
+    "quartet_schedule.h": "bcdc2140e97b15088dd3ed308760587b0562417b0ee7e06a2cc924f49442f7cc",
+    "targets.json": "94e5cddb57e2f8465f48cb4d9eb94ddeae6063825b3860d76e2aaf44d7ff295a",
+    "remote.py": "e23cb95ba2e32d17f3c22645571a95a78368c004c0037b561d4a9905f0c53c0f"
+  },
+  "cases": [
+    {
+      "rank": 0,
+      "B": 694796948802642687033344,
+      "D": 77137957,
+      "primes": [
+        13,
+        59,
+        163,
+        617
+      ],
+      "digits": 100000000,
+      "completed_bits": 44,
+      "checked": 0,
+      "powers": 0
+    },
+    {
+      "rank": 1,
+      "B": 694798065695350274916352,
+      "D": 77138081,
+      "primes": [
+        19,
+        37,
+        179,
+        613
+      ],
+      "digits": 100000003,
+      "completed_bits": 44,
+      "checked": 0,
+      "powers": 0
+    },
+    {
+      "rank": 3,
+      "B": 694799686991216128294912,
+      "D": 77138261,
+      "primes": [
+        31,
+        41,
+        137,
+        443
+      ],
+      "digits": 100000008,
+      "completed_bits": 44,
+      "checked": 0,
+      "powers": 0
+    },
+    {
+      "rank": 4,
+      "B": 694800623739938621358080,
+      "D": 77138365,
+      "primes": [
+        5,
+        79,
+        401,
+        487
+      ],
+      "digits": 100000010,
+      "completed_bits": 44,
+      "checked": 0,
+      "powers": 0
+    },
+    {
+      "rank": 5,
+      "B": 694801362330277510119424,
+      "D": 77138447,
+      "primes": [
+        31,
+        71,
+        101,
+        347
+      ],
+      "digits": 100000012,
+      "completed_bits": 44,
+      "checked": 0,
+      "powers": 0
+    },
+    {
+      "rank": 6,
+      "B": 694803542072497157439488,
+      "D": 77138689,
+      "primes": [
+        19,
+        43,
+        263,
+        359
+      ],
+      "digits": 100000018,
+      "completed_bits": 44,
+      "checked": 0,
+      "powers": 0
+    },
+    {
+      "rank": 10,
+      "B": 694805307483551086673920,
+      "D": 77138885,
+      "primes": [
+        5,
+        113,
+        311,
+        439
+      ],
+      "digits": 100000022,
+      "completed_bits": 44,
+      "checked": 0,
+      "powers": 0
+    }
+  ],
+  "schedules": {
+    "0": {
+      "first": "14DDE4FE",
+      "prefix": [
+        "28FDC1815E79F9D5",
+        "53E32A223FA8C25C",
+        "8E97B9DE2FA0AACF",
+        "A4EE9F44025839FB",
+        "18A62CFA4BE51D2C",
+        "17A29033537A8846"
+      ],
+      "d": 77137957,
+      "B": 694796948802642687033344,
+      "mixed": 109894697,
+      "plain": 222298111,
+      "steps": 332192808,
+      "digits": 100000000,
+      "modulus_bits": 332192810,
+      "carry": {
+        "d": 77137957,
+        "b": 694796948802642687033344,
+        "reciprocal": 3736557038,
+        "bias_words": [
+          0,
+          33554432,
+          38568978,
+          33554432,
+          54405804,
+          743783073433193
+        ],
+        "reference_fraction": 0.1034257780633063,
+        "lazy_fraction": 0.7069133760445111,
+        "division_error": 0.9059051406435921
+      }
+    },
+    "1": {
+      "first": "114588C0",
+      "prefix": [
+        "DE10587D6C0A7A5A",
+        "A2FB41494E81CA18",
+        "8C6D9D1B75BC1351",
+        "55EA94F3A4F3C27D",
+        "E43BCBE33D01B922",
+        "E79E47C0E2697B13"
+      ],
+      "d": 77138081,
+      "B": 694798065695350274916352,
+      "mixed": 109894707,
+      "plain": 222298111,
+      "steps": 332192818,
+      "digits": 100000003,
+      "modulus_bits": 332192820,
+      "carry": {
+        "d": 77138081,
+        "b": 694798065695350274916352,
+        "reciprocal": 3736551031,
+        "bias_words": [
+          0,
+          33554432,
+          38569040,
+          33554432,
+          90061472,
+          743785464711853
+        ],
+        "reference_fraction": 0.10342611057941864,
+        "lazy_fraction": 0.7069156487862972,
+        "division_error": 0.9059037998787043
+      }
+    },
+    "3": {
+      "first": "12C559DA",
+      "prefix": [
+        "63FA767DE1C7CAB5",
+        "C01794344BD48E6E",
+        "BD4ABD2783F0085A",
+        "922332F0CBF2F144",
+        "08675740DB657485",
+        "239373F7482AD12F"
+      ],
+      "d": 77138261,
+      "B": 694799686991216128294912,
+      "mixed": 109894721,
+      "plain": 222298111,
+      "steps": 332192832,
+      "digits": 100000008,
+      "modulus_bits": 332192834,
+      "carry": {
+        "d": 77138261,
+        "b": 694799686991216128294912,
+        "reciprocal": 3736542312,
+        "bias_words": [
+          0,
+          33554432,
+          38569130,
+          33554432,
+          16288540,
+          743788935929652
+        ],
+        "reference_fraction": 0.10342659326504897,
+        "lazy_fraction": 0.7069189479341005,
+        "division_error": 0.9059018536150937
+      }
+    },
+    "4": {
+      "first": "14F27E1F",
+      "prefix": [
+        "1493A89E8056FAE9",
+        "84B322A23EF03F3B",
+        "7EF9753E79D8F5FF",
+        "D7FB7872A4FF7A2E",
+        "C3FB053F0BDF0925",
+        "4F394BF66A64B65C"
+      ],
+      "d": 77138365,
+      "B": 694800623739938621358080,
+      "mixed": 109894729,
+      "plain": 222298111,
+      "steps": 332192840,
+      "digits": 100000010,
+      "modulus_bits": 332192842,
+      "carry": {
+        "d": 77138365,
+        "b": 694800623739938621358080,
+        "reciprocal": 3736537274,
+        "bias_words": [
+          0,
+          33554432,
+          38569182,
+          33554432,
+          119827140,
+          743790941525849
+        ],
+        "reference_fraction": 0.10342687215059322,
+        "lazy_fraction": 0.7069208541118959,
+        "division_error": 0.9059007291115481
+      }
+    },
+    "5": {
+      "first": "1C44E656",
+      "prefix": [
+        "390677FBA3816515",
+        "A27556A3F1310F6A",
+        "32964A30F0DA30DA",
+        "17602F0978411CA9",
+        "11F70D256DD01655",
+        "C59C35E2F23D65EF"
+      ],
+      "d": 77138447,
+      "B": 694801362330277510119424,
+      "mixed": 109894735,
+      "plain": 222298111,
+      "steps": 332192846,
+      "digits": 100000012,
+      "modulus_bits": 332192848,
+      "carry": {
+        "d": 77138447,
+        "b": 694801362330277510119424,
+        "reciprocal": 3736533302,
+        "bias_words": [
+          0,
+          33554432,
+          38569223,
+          33554432,
+          2725488,
+          743792522863220
+        ],
+        "reference_fraction": 0.10342709204138359,
+        "lazy_fraction": 0.706922357061585,
+        "division_error": 0.9058998424859825
+      }
+    },
+    "6": {
+      "first": "1BF306B4",
+      "prefix": [
+        "9A53305E39E00D6D",
+        "14E5F56204DC4C6F",
+        "35CE1F5D92AFB6CD",
+        "90D1D41688E4D045",
+        "B953CB0B9370E5F9",
+        "23555D16FBA3D31C"
+      ],
+      "d": 77138689,
+      "B": 694803542072497157439488,
+      "mixed": 109894754,
+      "plain": 222298111,
+      "steps": 332192865,
+      "digits": 100000018,
+      "modulus_bits": 332192867,
+      "carry": {
+        "d": 77138689,
+        "b": 694803542072497157439488,
+        "reciprocal": 3736521580,
+        "bias_words": [
+          0,
+          33554432,
+          38569344,
+          33554432,
+          13994752,
+          743797189746723
+        ],
+        "reference_fraction": 0.10342774098873757,
+        "lazy_fraction": 0.7069267926053485,
+        "division_error": 0.9058972258707771
+      }
+    },
+    "10": {
+      "first": "121FC13B",
+      "prefix": [
+        "55AF74E87DABDDA9",
+        "C1E7F0757CE7F4D6",
+        "83059B553DE9F796",
+        "1A11D832B43DF801",
+        "8010FD175A9B2F4C",
+        "3F2A21423E59B646"
+      ],
+      "d": 77138885,
+      "B": 694805307483551086673920,
+      "mixed": 109894770,
+      "plain": 222298111,
+      "steps": 332192881,
+      "digits": 100000022,
+      "modulus_bits": 332192883,
+      "carry": {
+        "d": 77138885,
+        "b": 694805307483551086673920,
+        "reciprocal": 3736512086,
+        "bias_words": [
+          0,
+          33554432,
+          38569442,
+          33554432,
+          100811468,
+          743800969547398
+        ],
+        "reference_fraction": 0.10342826658395446,
+        "lazy_fraction": 0.7069303850394222,
+        "division_error": 0.9058951066412614
+      }
+    }
+  },
+  "checks": {
+    "root_test": "9766a1cdc3243b1074c7e021eae2343a50b50cd873f4f66829aaef604f23f470",
+    "roots": [
+      "roots 12582912 cases 50331648"
+    ],
+    "carry_test": "55a506bda81ea9284772e97b9c97a005da5f05cc6f893b0b8ffa71acf6600034",
+    "carry_log": "3e8af1fe5917f8eecac59430e85e89690da1fb15d389697b4706be197b4525dc",
+    "digits": 172032
+  }
+}

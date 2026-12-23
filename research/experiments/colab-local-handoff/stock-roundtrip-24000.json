@@ -1,0 +1,11 @@
+{
+  "exponent": 344700023,
+  "step": 24000,
+  "bytes_compared": 43087503,
+  "canonical_sha256": "8fcf19b00a6b7e2de0e1031768e5e3e39ee65a3a88ad018b31f5ded2c73c819c",
+  "mlucas_sha256": "5882fc432eece8c2f1efc8cdbcce4f3b049ac7856ec163a48791f0a289da47b1",
+  "marin_v2_sha256": "72cbffcc5b335473521504dc2569a71c102e8f5d88225c9e45850e0ba8723861",
+  "marin_v2_crc_valid": true,
+  "mac_gpu_executed": false,
+  "checked_utc": "2026-12-09T05:53:59+00:00"
+}

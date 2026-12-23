@@ -1,0 +1,13 @@
+INFO: primary restart file p344700023 not found...looking for secondary...
+INFO: no restart file found...starting run from scratch.
+M344700023: using FFT length 20480K = 20971520 8-byte floats, initial residue shift count = 0
+This gives an average   16.436577939987181 bits per digit
+Using complex FFT radices       320        32        32        32
+Received SIGINT signal: writing savefile at Iter = 98 and exiting.
+[2026-12-08 22:13:05] M344700023 Iter# = 98 [ 0.00% complete] clocks = 00:00:16.651 [169.9125 msec/iter] Res64: 39C3BBB9179B4691. AvgMaxErr = 0.039182079. MaxErr = 0.066406250. Residue shift count = 0.
+Restarting M344700023 at iteration = 98. Res64: 39C3BBB9179B4691, residue shift count = 0
+M344700023: using FFT length 20480K = 20971520 8-byte floats, initial residue shift count = 0
+This gives an average   16.436577939987181 bits per digit
+Using complex FFT radices       320        32        32        32
+Received SIGINT signal: writing savefile at Iter = 121 and exiting.
+[2026-12-08 22:13:22] M344700023 Iter# = 121 [ 0.00% complete] clocks = 00:00:03.797 [165.0991 msec/iter] Res64: BFD10C9684AC3938. AvgMaxErr = 0.055706522. MaxErr = 0.062500000. Residue shift count = 0.

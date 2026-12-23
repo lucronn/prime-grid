@@ -1,0 +1,88 @@
+{
+  "controls": [
+    {
+      "n": 12,
+      "cut": 16,
+      "low_A": "8346D942AF82520A",
+      "low_B": "F5B6A090E4B70E9D",
+      "bits_B": 4096,
+      "known_factor": 114689,
+      "known_hit": true,
+      "gcd_bits": 17,
+      "gcd_low": 114689,
+      "endpoint": "7c454f53a719ec4e0a266c69a01075e54c08f1e79cfc423b62eb231682b6854b",
+      "certificate": "ee81dbdfa95132dd63601d5dc5503aa13bf0c4337590ad83873785c0b90ec023"
+    },
+    {
+      "n": 12,
+      "cut": 48,
+      "low_A": "8346D942AF82520A",
+      "low_B": "35B4EF7BCA5474D9",
+      "bits_B": 4094,
+      "known_factor": 114689,
+      "known_hit": false,
+      "gcd_bits": 25,
+      "gcd_low": 26017793,
+      "endpoint": "7c454f53a719ec4e0a266c69a01075e54c08f1e79cfc423b62eb231682b6854b",
+      "certificate": "a76652ee77546f82f22b9a1b07d1d6ea32c9e10c99faf4d5e0cdae849283ef76"
+    },
+    {
+      "n": 12,
+      "cut": 94,
+      "low_A": "8346D942AF82520A",
+      "low_B": "78F5FEB908871B36",
+      "bits_B": 4094,
+      "known_factor": 114689,
+      "known_hit": true,
+      "gcd_bits": 43,
+      "gcd_low": 7313319444481,
+      "endpoint": "7c454f53a719ec4e0a266c69a01075e54c08f1e79cfc423b62eb231682b6854b",
+      "certificate": "41dabd33b3f70ec2046da783b533a1eabe34c922e62b9c0e93b36cfa60995b6b"
+    },
+    {
+      "n": 14,
+      "cut": 32,
+      "low_A": "E110B2DF4898DFD7",
+      "low_B": "49D7F23BFCF23D46",
+      "bits_B": 16381,
+      "known_factor": 116928085873074369829035993834596371340386703423373313,
+      "known_hit": false,
+      "gcd_bits": 1,
+      "gcd_low": 1,
+      "endpoint": "71db36363b5a265e4b106695efb6a9032acd776ac2179218b9032f99d42ce23d",
+      "certificate": "81d6e8e2eba1947224a97ad87d5f0083c32c6c5c43b6ca832339fb598196ca32"
+    },
+    {
+      "n": 16,
+      "cut": 28,
+      "low_A": "7A3617ECEEB13091",
+      "low_B": "D42F832F4B8B2EAA",
+      "bits_B": 65535,
+      "known_factor": 825753601,
+      "known_hit": true,
+      "gcd_bits": 30,
+      "gcd_low": 825753601,
+      "endpoint": "48bd5f5052cb2a09640fd5ced162ac2a30e0c5f942316cee9d8101e440551d79",
+      "certificate": "a911f9e5c1100dbeb155357d48f1f03dab453f2ede9491c2319e2aa0c9fb3bb6"
+    }
+  ],
+  "result": {
+    "n": 29,
+    "cut": 32,
+    "low_A": "9BD416DB3918C152",
+    "low_B": "080F67B94F8D691C",
+    "bits_B": 536870911,
+    "known_factor": 2405286912458753,
+    "known_hit": false,
+    "gcd_bits": 1,
+    "gcd_low": 1,
+    "endpoint": "8475598850a208a3a492ca6651b55537116839430f979bf694d5484bb54b9eb4",
+    "certificate": "d8a5d7c8fa730ca6836cf595fbe454fd21711b9d45ce8deac63afa04148f48d5"
+  },
+  "seconds": {
+    "power": 7.63,
+    "gcd_or_read": 182.803,
+    "validation": 2.13877
+  },
+  "source": "23495cdb939450f2bd139aee196636c7def8b9bd230939f4505fadfc568c1bb9"
+}

@@ -1,0 +1,273 @@
+{
+  "screen": {
+    "shared_speedup": 1.5526368684842022,
+    "seconds": 10.23980902,
+    "survivor": 0,
+    "candidates": [
+      {
+        "rank": 0,
+        "B": 694796948802642687033344,
+        "D": 77137957,
+        "primes": [
+          13,
+          59,
+          163,
+          617
+        ],
+        "digits": 100000000,
+        "completed_bits": 61,
+        "checked": 26315,
+        "powers": 17111570979
+      },
+      {
+        "rank": 1,
+        "B": 694798065695350274916352,
+        "D": 77138081,
+        "primes": [
+          19,
+          37,
+          179,
+          613
+        ],
+        "digits": 100000003,
+        "completed_bits": 44,
+        "checked": 1578,
+        "powers": 130117,
+        "factor": 27700643233793
+      },
+      {
+        "rank": 3,
+        "B": 694799686991216128294912,
+        "D": 77138261,
+        "primes": [
+          31,
+          41,
+          137,
+          443
+        ],
+        "digits": 100000008,
+        "completed_bits": 57,
+        "checked": 19824,
+        "powers": 1069380412
+      },
+      {
+        "rank": 4,
+        "B": 694800623739938621358080,
+        "D": 77138365,
+        "primes": [
+          5,
+          79,
+          401,
+          487
+        ],
+        "digits": 100000010,
+        "completed_bits": 57,
+        "checked": 19821,
+        "powers": 1069420923
+      },
+      {
+        "rank": 5,
+        "B": 694801362330277510119424,
+        "D": 77138447,
+        "primes": [
+          31,
+          71,
+          101,
+          347
+        ],
+        "digits": 100000012,
+        "completed_bits": 57,
+        "checked": 20004,
+        "powers": 1069396810
+      },
+      {
+        "rank": 6,
+        "B": 694803542072497157439488,
+        "D": 77138689,
+        "primes": [
+          19,
+          43,
+          263,
+          359
+        ],
+        "digits": 100000018,
+        "completed_bits": 57,
+        "checked": 19823,
+        "powers": 1069397215
+      },
+      {
+        "rank": 10,
+        "B": 694805307483551086673920,
+        "D": 77138885,
+        "primes": [
+          5,
+          113,
+          311,
+          439
+        ],
+        "digits": 100000022,
+        "completed_bits": 51,
+        "checked": 12241,
+        "powers": 33279913,
+        "factor": 2525719875813377
+      }
+    ],
+    "powers": 21422576369,
+    "checked": 119606
+  },
+  "audit": {
+    "primes_44_to_46": 400941,
+    "low_counts": [
+      {
+        "rank": 0,
+        "through_bits": 45,
+        "powers": 130083
+      },
+      {
+        "rank": 1,
+        "through_bits": 45,
+        "powers": 130117
+      },
+      {
+        "rank": 3,
+        "through_bits": 45,
+        "powers": 130798
+      },
+      {
+        "rank": 4,
+        "through_bits": 45,
+        "powers": 130380
+      },
+      {
+        "rank": 5,
+        "through_bits": 45,
+        "powers": 130505
+      },
+      {
+        "rank": 6,
+        "through_bits": 45,
+        "powers": 129829
+      },
+      {
+        "rank": 10,
+        "through_bits": 45,
+        "powers": 130203
+      },
+      {
+        "rank": 0,
+        "through_bits": 46,
+        "powers": 260196
+      },
+      {
+        "rank": 3,
+        "through_bits": 46,
+        "powers": 261082
+      },
+      {
+        "rank": 4,
+        "through_bits": 46,
+        "powers": 260182
+      },
+      {
+        "rank": 5,
+        "through_bits": 46,
+        "powers": 260732
+      },
+      {
+        "rank": 6,
+        "through_bits": 46,
+        "powers": 260387
+      },
+      {
+        "rank": 10,
+        "through_bits": 46,
+        "powers": 260613
+      }
+    ],
+    "full_count_powers": 2475107,
+    "prime_base_pairs": 20017,
+    "sampled_powers": 119606,
+    "candidate_bands": 78,
+    "verified_divisors": 2
+  },
+  "usage": {
+    "estimated_units": 0.034003686253229776,
+    "metered": 0,
+    "rate": 1.32,
+    "active": 0
+  },
+  "modes": {
+    "paired": {
+      "mixed_ms": 6.0686425,
+      "plain_ms": 6.193291166666667,
+      "mixed_median_ms": 6.081322,
+      "plain_median_ms": 6.190176,
+      "average_ms": 6.152055392968678,
+      "full_days": 23.65357124955797,
+      "relative_to_paired": 1.0,
+      "days_at_medians": 23.661683681793637
+    },
+    "compact3": {
+      "mixed_ms": 5.881026666666667,
+      "plain_ms": 6.007874666666667,
+      "mixed_median_ms": 5.867632,
+      "plain_median_ms": 6.0084005000000005,
+      "average_ms": 5.965911318305868,
+      "full_days": 22.93788001281259,
+      "relative_to_paired": 0.9697427830582347,
+      "days_at_medians": 22.92219585681666
+    },
+    "compact2": {
+      "mixed_ms": 5.879804666666667,
+      "plain_ms": 5.996850333333334,
+      "mixed_median_ms": 5.8866130000000005,
+      "plain_median_ms": 5.981718000000001,
+      "average_ms": 5.9581297537068885,
+      "full_days": 22.907961265187957,
+      "relative_to_paired": 0.9684779107347713,
+      "days_at_medians": 22.877687082476378
+    }
+  },
+  "best": "compact2",
+  "estimate": {
+    "old_days": 22.380976247917122,
+    "prior_prediction_days": 22.354620968143802,
+    "old_staged_days": 20.182522007954503,
+    "projected_units": 725.7242128811545,
+    "available_days": 9.007957947642305,
+    "change_from_previous": 0.023546113960059234,
+    "tf_only": {
+      "one_in": 3057586.937719478,
+      "days": 22.907961265187957,
+      "tests_for_half": 2119358,
+      "t4_years": 133014.16704401706
+    },
+    "modeled_staged": {
+      "one_in": 3057586.937719478,
+      "days": 20.659146801226942,
+      "tests_for_half": 2119358,
+      "t4_years": 119956.51519549242
+    },
+    "mersenne": {
+      "prior": {
+        "one_in": 2349674.011200298,
+        "days": 25.899215646851246,
+        "tests_for_half": 1628670,
+        "t4_years": 115565.13848645813
+      },
+      "current": {
+        "one_in": 2231746.1413538274,
+        "days": 26.111121194537183,
+        "tests_for_half": 1546929,
+        "t4_years": 110663.15232423073
+      },
+      "current_rough": {
+        "one_in": 2144983.2835470415,
+        "days": 26.111121194537183,
+        "tests_for_half": 1486789,
+        "t4_years": 106360.89799919107
+      }
+    },
+    "staged_work_per_prime_vs_current_rough": 1.1278251204756606
+  }
+}

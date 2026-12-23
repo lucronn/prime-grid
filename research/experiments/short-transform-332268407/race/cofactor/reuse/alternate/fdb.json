@@ -1,0 +1,474 @@
+{
+  "source": "https://factordb.com/rpc",
+  "date": "Wed, 16 Dec 2026 09:15:21 GMT",
+  "resources": "ids=0, time_ms=39, bytes=1898, bg_ms=0",
+  "requests": [
+    {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "method": "download",
+      "params": {
+        "table": "C",
+        "digits": 100000000,
+        "count": 10,
+        "random": false,
+        "terms": true
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "download",
+      "params": {
+        "table": "CF",
+        "digits": 100000000,
+        "count": 10,
+        "random": false,
+        "terms": true
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "download",
+      "params": {
+        "table": "P",
+        "digits": 100000000,
+        "count": 10,
+        "random": false,
+        "terms": true
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "download",
+      "params": {
+        "table": "PRP",
+        "digits": 100000000,
+        "count": 10,
+        "random": false,
+        "terms": true
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "download",
+      "params": {
+        "table": "U",
+        "digits": 100000000,
+        "count": 10,
+        "random": false,
+        "terms": true
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100001089,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100008489,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100016422,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100017442,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100022675,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100033935,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100036208,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100042449,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100056304,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100062909,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100092816,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100245811,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100263702,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "digit_distribution",
+      "params": {
+        "start": 100321379,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "digit_distribution",
+      "params": {
+        "start": 101196898,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "digit_distribution",
+      "params": {
+        "start": 101640268,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "digit_distribution",
+      "params": {
+        "start": 301029998,
+        "count": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "get_number",
+      "params": {
+        "target": {
+          "expr": "2^332196427-1"
+        },
+        "detail": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "get_number",
+      "params": {
+        "target": {
+          "expr": "2^1000000007-1"
+        },
+        "detail": 1
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "get_number",
+      "params": {
+        "target": {
+          "expr": "2^127-1"
+        },
+        "detail": 1
+      }
+    }
+  ],
+  "responses": [
+    {
+      "id": 0,
+      "jsonrpc": "2.0",
+      "result": {
+        "count": 0,
+        "numbers": []
+      }
+    },
+    {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "count": 0,
+        "numbers": []
+      }
+    },
+    {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "count": 0,
+        "numbers": []
+      }
+    },
+    {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "count": 0,
+        "numbers": []
+      }
+    },
+    {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "count": 1,
+        "numbers": [
+          "1"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "rows": []
+      }
+    },
+    {
+      "error": {
+        "code": -32000,
+        "message": "eval: Exponent too large"
+      },
+      "id": 22,
+      "jsonrpc": "2.0"
+    },
+    {
+      "error": {
+        "code": -32000,
+        "message": "eval: Exponent too large"
+      },
+      "id": 23,
+      "jsonrpc": "2.0"
+    },
+    {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "created": "<2018-11-04",
+        "credited_to": "Daniel",
+        "decimal_omitted": false,
+        "digits": 39,
+        "factors": {
+          "factors": [
+            {
+              "base": "170141183460469231731687303715884105727",
+              "credited_to": "Daniel",
+              "digits": 39,
+              "exponent": 1,
+              "fid": 1000000000000000127,
+              "status": "P"
+            }
+          ],
+          "id": {
+            "fid": 1000000000000000127,
+            "kind": "stored"
+          },
+          "status": "P"
+        },
+        "id": {
+          "fid": 1000000000000000127,
+          "kind": "stored"
+        },
+        "perfect_power": false,
+        "preview": "170141183460469231731687303715884105727",
+        "projects": [
+          {
+            "name": "GIMPS",
+            "reservations": "https://www.mersenne.org/report_exponent/?exp_lo=127",
+            "url": "https://www.mersenne.org/"
+          }
+        ],
+        "status": "P",
+        "term": "2^127-1"
+      }
+    }
+  ]
+}

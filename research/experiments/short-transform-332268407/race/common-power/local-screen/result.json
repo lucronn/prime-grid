@@ -1,0 +1,154 @@
+{
+  "norms": {
+    "dyadic": 1494,
+    "constant": 12
+  },
+  "symbols": {
+    "inputs": 134,
+    "composite": 103,
+    "repeated": 7,
+    "trivial": 1538,
+    "local_nontrivial": 1185,
+    "power_mismatch": 1245,
+    "nonzero_codes": 813,
+    "same_class": 719
+  },
+  "pairs": [
+    {
+      "s": 2,
+      "composite_t": 4722366482869645213705,
+      "prime_t": 4722366482887269550435,
+      "digits": 92,
+      "leading": "32592575"
+    },
+    {
+      "s": 2,
+      "composite_t": 4722366482869645213721,
+      "prime_t": 4722366482876114906951,
+      "digits": 92,
+      "leading": "32592575"
+    },
+    {
+      "s": 2,
+      "composite_t": 4722366482869645213729,
+      "prime_t": 4722366482884592436019,
+      "digits": 92,
+      "leading": "32592575"
+    },
+    {
+      "s": 3,
+      "composite_t": 4722366482869645213705,
+      "prime_t": 4722366482889054293395,
+      "digits": 184,
+      "leading": "10622759"
+    },
+    {
+      "s": 3,
+      "composite_t": 4722366482869645213709,
+      "prime_t": 4722366482879015114249,
+      "digits": 184,
+      "leading": "10622759"
+    },
+    {
+      "s": 3,
+      "composite_t": 4722366482869645213733,
+      "prime_t": 4722366482871206863823,
+      "digits": 184,
+      "leading": "10622759"
+    },
+    {
+      "s": 4,
+      "composite_t": 4722366482869645213697,
+      "prime_t": 4722366482919394923707,
+      "digits": 367,
+      "leading": "11284302"
+    },
+    {
+      "s": 4,
+      "composite_t": 4722366482869645213703,
+      "prime_t": 4722366482910471208913,
+      "digits": 367,
+      "leading": "11284302"
+    },
+    {
+      "s": 4,
+      "composite_t": 4722366482869645213711,
+      "prime_t": 4722366482870091399451,
+      "digits": 367,
+      "leading": "11284302"
+    },
+    {
+      "s": 5,
+      "composite_t": 4722366482869645213697,
+      "prime_t": 4722366482878568928497,
+      "digits": 733,
+      "leading": "12733548"
+    },
+    {
+      "s": 5,
+      "composite_t": 4722366482869645213699,
+      "prime_t": 4722366482919171830839,
+      "digits": 733,
+      "leading": "12733548"
+    },
+    {
+      "s": 5,
+      "composite_t": 4722366482869645213705,
+      "prime_t": 4722366482878568928505,
+      "digits": 733,
+      "leading": "12733548"
+    }
+  ],
+  "full": {
+    "checked": {
+      "candidates": 55,
+      "factors": 58
+    },
+    "nontrivial_local": {
+      "plus": 58,
+      "minus": 58,
+      "spin": 58,
+      "phi3": 58,
+      "base2": 58
+    },
+    "power_mismatches": {
+      "plus": 58,
+      "minus": 58,
+      "spin": 58,
+      "phi3": 58,
+      "base2": 58
+    }
+  },
+  "limits": [
+    {
+      "cutoff": 23,
+      "minimum_degree": 524288,
+      "primes": [
+        17
+      ]
+    },
+    {
+      "cutoff": 1023,
+      "minimum_degree": 32768,
+      "primes": [
+        257,
+        769
+      ]
+    },
+    {
+      "cutoff": 4095,
+      "minimum_degree": 16384,
+      "primes": [
+        3583
+      ]
+    },
+    {
+      "cutoff": 65535,
+      "minimum_degree": 1024,
+      "primes": [
+        8191,
+        40961
+      ]
+    }
+  ]
+}

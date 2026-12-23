@@ -1,0 +1,68 @@
+{
+  "parents": 5449,
+  "leader": 337223773,
+  "models": [
+    {
+      "product_cost": 1.0,
+      "active": 2658,
+      "best_if_extending": {
+        "p": 336000607,
+        "tf": 77,
+        "to_bits": 79.49880326327997,
+        "gain_vs_same_parent": 1.0169999666779064,
+        "extra_odds": 0.03193656113383774,
+        "extra_cost": 0.014686917350373863,
+        "vs_leader": 0.981778898948425
+      },
+      "most_relative_gain": {
+        "p": 899990869,
+        "tf": 76,
+        "to_bits": 83.60613956235193,
+        "gain_vs_same_parent": 1.078216383840773,
+        "extra_odds": 0.09538363306419298,
+        "extra_cost": 0.015921896087562448,
+        "vs_leader": 0.13310812039141154
+      },
+      "overall": {
+        "p": 337223773,
+        "tf": 84,
+        "to_bits": 84.0,
+        "gain_vs_same_parent": 1.0000000948924885,
+        "extra_odds": 0.0,
+        "extra_cost": -9.489247965177583e-08,
+        "vs_leader": 1.0000000948924885
+      }
+    },
+    {
+      "product_cost": 0.5,
+      "active": 3015,
+      "best_if_extending": {
+        "p": 336000607,
+        "tf": 77,
+        "to_bits": 80.46621823596911,
+        "gain_vs_same_parent": 1.0277252093914797,
+        "extra_odds": 0.044032045563194,
+        "extra_cost": 0.015866922425080476,
+        "vs_leader": 0.9921327016301328
+      },
+      "most_relative_gain": {
+        "p": 899990869,
+        "tf": 76,
+        "to_bits": 84.57401131721554,
+        "gain_vs_same_parent": 1.0898801265501181,
+        "extra_odds": 0.10689370247199483,
+        "extra_cost": 0.015610502024411943,
+        "vs_leader": 0.13454803439386767
+      },
+      "overall": {
+        "p": 337223773,
+        "tf": 84,
+        "to_bits": 84.0,
+        "gain_vs_same_parent": 1.0000000919270982,
+        "extra_odds": 0.0,
+        "extra_cost": -9.192708960714668e-08,
+        "vs_leader": 1.0000000919270982
+      }
+    }
+  ]
+}

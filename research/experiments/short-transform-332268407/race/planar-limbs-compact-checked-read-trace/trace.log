@@ -1,0 +1,31 @@
+[GPU memory plan] regs=8 reg=1 GiB root=0.1875 GiB weight=0.25 GiB carry=0.03125 GiB width=0.015625 GiB total=1.48438 GiB before driver overhead | device=17.76 GiB | max-alloc=3.33 GiB
+[GPU memory alloc] allocating carry...
+[GPU memory alloc] carry OK
+[GPU memory alloc] allocating root...
+[GPU memory alloc] root OK
+[GPU memory alloc] allocating weight...
+[GPU memory alloc] weight OK
+[GPU memory alloc] allocating digit_width...
+[GPU memory alloc] digit_width OK
+PASS guarded overflow replay against GMP
+PASS V_1 mod q 10552556748385234029699825
+PASS V_7 mod q 8319441389555342084425553
+PASS V_13 mod q 13930950868378894817714029
+PASS V_30 mod q 927252356579512182093672
+PASS V_3319110 mod q 8319441389555342084425553
+PASS before pair mod q 1225533662943827391003634
+PASS full product versus normalized differences
+PASS known divisor 14858184907863001984509401 of M335079413 and nonzero stage-two product, paired 3319103 3319117
+SAMPLE 0 normalized 49.13223
+SAMPLE 0 spectral 33.65708
+SAMPLE 1 spectral 33.78321
+SAMPLE 1 normalized 48.93256
+SAMPLE 2 normalized 49.34707
+SAMPLE 2 spectral 34.73147
+SAMPLE 3 spectral 34.79297
+SAMPLE 3 normalized 55.74903
+SAMPLE 4 normalized 52.56333
+SAMPLE 4 spectral 45.02397
+SAMPLE 5 spectral 33.25360
+SAMPLE 5 normalized 50.13953
+PASS 36 timed products

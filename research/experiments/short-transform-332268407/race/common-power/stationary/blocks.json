@@ -1,0 +1,19 @@
+{
+  "controls": {
+    "blocks": 789,
+    "ones": 481
+  },
+  "full": {
+    "diagonal_ones": 77676891,
+    "prefix_plus_diagonal_ones": 67116916,
+    "prefix_plus_diagonal_on_proven_zeros": 58318719,
+    "prefix_plus_diagonal_sha256": "0e9db3bda62b9c7c9384b45f55aa0731ec4990ed7768d31731233965968dc4cc",
+    "paired_zeros": 25239235,
+    "unequal_pairs": 12519554,
+    "largest_block_known": 44534642,
+    "largest_block_known_on_proven_zeros": 38701666,
+    "largest_block_mismatches": 19351114,
+    "robust_pairs": 8227739,
+    "first_ell": 5
+  }
+}

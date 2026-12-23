@@ -1,0 +1,15 @@
+{
+  "mixed_ms": 8.148905,
+  "plain_ms": 8.048062,
+  "average_ms": 8.081454897995725,
+  "stages_ms": {
+    "forward": 1.485848,
+    "middle": 3.490188,
+    "inverse": 1.55503,
+    "carry": 0.939612
+  },
+  "full_days": 31.086707697120445,
+  "modeled_days": 21.216258859388248,
+  "break_even_days": 14.349261801107778,
+  "speed_needed": 1.4785609987093782
+}

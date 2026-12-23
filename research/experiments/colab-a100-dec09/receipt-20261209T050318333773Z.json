@@ -1,0 +1,36 @@
+{
+  "exponent": 344700023,
+  "band": [
+    80,
+    81
+  ],
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "driver": "580.82.07",
+  "compute_capability": "8.0",
+  "asset_sha256": "6e6e8a48b9d00c81543f80ee91de5b2dce5717cf6cc47837fff0e32f01b9b855",
+  "mfaktc": "0.24.1",
+  "kernel": "barrett87_mul32_gs",
+  "stock_known_factor_tests": 104,
+  "k_inclusive": [
+    1753591150202258,
+    3507182300404514
+  ],
+  "k_modulus": 4620,
+  "new_classes": [
+    0,
+    12,
+    16
+  ],
+  "total_completed_classes": 3,
+  "total_admissible_classes": 960,
+  "new_in_band_class_entries": 1138695552078,
+  "native_seconds": 35.488,
+  "wall_seconds": 37.029430397,
+  "requested_sample_seconds": 25,
+  "native_exit": 0,
+  "estimated_full_band_hours": 3.154488888888889,
+  "entries_per_native_second": 32086777279.023895,
+  "verified_factors": [],
+  "checkpoint": "M344700023 80 81 4620 0.24: 16 0 0 35488 8C135214",
+  "native_log": "/content/eff-prime-mfaktc-80-81/native-20261209T050318333773Z.log"
+}

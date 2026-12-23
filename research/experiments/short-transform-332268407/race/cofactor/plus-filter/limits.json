@@ -1,0 +1,98 @@
+{
+  "calibration": [
+    {
+      "digits": 20,
+      "b1": 11000,
+      "b2": 1900000,
+      "published": 74,
+      "model": 73.32976112823965
+    },
+    {
+      "digits": 25,
+      "b1": 50000,
+      "b2": 13000000,
+      "published": 221,
+      "model": 218.17976416667207
+    },
+    {
+      "digits": 30,
+      "b1": 250000,
+      "b2": 130000000,
+      "published": 453,
+      "model": 448.786472663295
+    },
+    {
+      "digits": 35,
+      "b1": 1000000,
+      "b2": 1000000000,
+      "published": 984,
+      "model": 985.7221886409377
+    },
+    {
+      "digits": 40,
+      "b1": 3000000,
+      "b2": 5700000000,
+      "published": 2541,
+      "model": 2520.227033970966
+    }
+  ],
+  "credit_bits": 6,
+  "free_b2_bits": 40,
+  "stage_one_squares_per_b1": 1,
+  "gfn": {
+    "free_screen_to_bits": 128,
+    "tf_speedup_ceiling": 2.098360655737705,
+    "estimated_speedup_after_pm1": 1.8469211348328842,
+    "high_factor_worst": {
+      "y_interval": [
+        17.5,
+        17.75
+      ],
+      "rate": 0.00034034834476612236,
+      "cost": 0.0005573337142685487,
+      "ratio": 0.6106724500110307
+    }
+  },
+  "mersenne": {
+    "free_screen_to_bits": 128,
+    "tf_speedup_ceiling": 1.5609756097560976,
+    "estimated_speedup_after_pm1": 1.5490410594314454,
+    "high_factor_worst": {
+      "y_interval": [
+        17.5,
+        17.75
+      ],
+      "rate": 0.00034034834476612236,
+      "cost": 0.0005579065513385051,
+      "ratio": 0.6100454349381155
+    }
+  },
+  "gfn_sensitivity": {
+    "b1": 20000,
+    "b2": 3000000,
+    "stage_one_squares_per_b1": 12.775,
+    "squares_per_pair": 2,
+    "proxy_cpu_gcd_seconds": 233.94400000000002,
+    "t4_full_days": 22.380976247917122,
+    "by_charged_gcds_per_curve": {
+      "0": {
+        "curves": 26,
+        "rejection": 0.04469527097812509,
+        "cost": 0.034755898103840416,
+        "saving": 0.009939372874284674
+      },
+      "1": {
+        "curves": 21,
+        "rejection": 0.03779671300496301,
+        "cost": 0.030680767410442178,
+        "saving": 0.007115945594520834
+      },
+      "2": {
+        "curves": 17,
+        "rejection": 0.03178962615576819,
+        "cost": 0.02694835639384834,
+        "saving": 0.004841269761919852
+      }
+    }
+  }
+}

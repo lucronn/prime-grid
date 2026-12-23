@@ -1,0 +1,68 @@
+{
+  "bounds": {
+    "common": [
+      {
+        "offset_bits": 128,
+        "minor_bits": 10954,
+        "norm_bits_over_22m": 23066,
+        "discriminant_bits": 22043,
+        "per_sign_limit": 22
+      },
+      {
+        "offset_bits": 3600000,
+        "minor_bits": 165605066,
+        "norm_bits_over_22m": 331211290,
+        "discriminant_bits": 331210267,
+        "per_sign_limit": 22
+      }
+    ],
+    "independent": [
+      {
+        "matches": 35,
+        "probability_below_two_to_minus": 96
+      },
+      {
+        "matches": 36,
+        "probability_below_two_to_minus": 197
+      }
+    ],
+    "anchors": 9,
+    "ratio_limit": 10
+  },
+  "interpolation": [
+    {
+      "d": 131,
+      "nullity": 1,
+      "crt_bits": 963,
+      "numerator_bits": 962,
+      "norm_bits": 6659
+    },
+    {
+      "d": 131,
+      "nullity": 14,
+      "crt_bits": 963,
+      "numerator_bits": 963,
+      "norm_bits": 3216
+    },
+    {
+      "d": -131,
+      "nullity": 1,
+      "crt_bits": 966,
+      "numerator_bits": 965,
+      "norm_bits": 6739
+    },
+    {
+      "d": -131,
+      "nullity": 14,
+      "crt_bits": 966,
+      "numerator_bits": 965,
+      "norm_bits": 3208
+    }
+  ],
+  "vandermonde": {
+    "anchors": 9,
+    "ratios": 11,
+    "determinant_bits": 20350,
+    "divisor_bits": 9086
+  }
+}

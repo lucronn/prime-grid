@@ -1,0 +1,508 @@
+{
+  "sources": {
+    "prp.csv": {
+      "url": "https://www.mersenne.org/report_prp/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "sha256": "dafc1f6d223f62a9fe5fa26df5330a41b461a2189710489e9e081b99cea527fb"
+    },
+    "prpcf.csv": {
+      "url": "https://www.mersenne.org/report_prpcf/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+      "sha256": "b0bd7711fc3777d74ac9cc44035421abae7392e9d284e9472cbd0280843f6ccc"
+    },
+    "proof-332192807.json": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=332192807&exp_hi=332234826&f=j",
+      "sha256": "c0000aea25ea6de8f63f5aac05c0ee31eb2a590828434fe0ec103575829f2134"
+    },
+    "proof-332234827.json": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=332234827&exp_hi=332297130&f=j",
+      "sha256": "6c04e06d53676dd4cac811cfeb00145661d71715d92a03d2350ec0aa1d145fe8"
+    },
+    "proof-332297131.json": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=332297131&exp_hi=332397952&f=j",
+      "sha256": "0f978d0b4786cfed166b39f9867f92fb36f75b4c4a6ebbc702a27d6d8afb0a9e"
+    },
+    "proof-332397953.json": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=332397953&exp_hi=333069016&f=j",
+      "sha256": "dca49095ede7c87ace18a44e69e2f3a4f681379b6fa601c73f9648c36bcc0921"
+    },
+    "proof-333069017.json": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=333069017&exp_hi=335019916&f=j",
+      "sha256": "cbc31d2811d848bc1517682e54e8f6cbd43f4ec709fb9713a452b7397828cf26"
+    },
+    "proof-335019917.json": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=335019917&exp_hi=404000340&f=j",
+      "sha256": "42cc4ad10b914c2635674e680a20a3c0cf3f2f64ad4e86c5ba228c77e6c4a65a"
+    },
+    "proof-404000341.json": {
+      "url": "https://www.mersenne.org/report_proof/?exp_lo=404000341&exp_hi=1999999973&f=j",
+      "sha256": "3251d900acba3984627fdfa1e54271244b18baf8181b62bf55088c16c3db0f90"
+    }
+  },
+  "pages": [
+    {
+      "lo": 332192807,
+      "hi": 332234826,
+      "exponents": 400,
+      "timestamp": "2026-12-16T02:25:25+00:00"
+    },
+    {
+      "lo": 332234827,
+      "hi": 332297130,
+      "exponents": 401,
+      "timestamp": "2026-12-16T02:25:25+00:00"
+    },
+    {
+      "lo": 332297131,
+      "hi": 332397952,
+      "exponents": 400,
+      "timestamp": "2026-12-16T02:25:26+00:00"
+    },
+    {
+      "lo": 332397953,
+      "hi": 333069016,
+      "exponents": 400,
+      "timestamp": "2026-12-16T02:25:27+00:00"
+    },
+    {
+      "lo": 333069017,
+      "hi": 335019916,
+      "exponents": 400,
+      "timestamp": "2026-12-16T02:25:28+00:00"
+    },
+    {
+      "lo": 335019917,
+      "hi": 404000340,
+      "exponents": 402,
+      "timestamp": "2026-12-16T02:25:29+00:00"
+    },
+    {
+      "lo": 404000341,
+      "hi": 1999999973,
+      "exponents": 258,
+      "timestamp": "2026-12-16T02:25:30+00:00"
+    }
+  ],
+  "counts": {
+    "submissions": 2805,
+    "certificates": 2204,
+    "complete_pairs": 2028,
+    "certified_pairs": 2008,
+    "partial_or_masked": 176,
+    "merged_shifts": 1
+  },
+  "csv_rows": 2806,
+  "exponents": 2661,
+  "paired_exponents": 1999,
+  "carries": {
+    "3": 230,
+    "2": 200,
+    "1": 224,
+    "0": 209,
+    "7": 220,
+    "4": 225,
+    "8": 233,
+    "6": 229,
+    "5": 229
+  },
+  "controls": {
+    "period_checks": 7,
+    "prefixes": 738,
+    "positive": 18
+  },
+  "screen": {
+    "cases": [
+      {
+        "p": 332247557,
+        "digits": 100016455,
+        "factors": [
+          316410118594961763453483887
+        ],
+        "type5": "03A3A4E524DA8725",
+        "type3": "20C0CC0E4BAEC051",
+        "h": 4,
+        "j_mod_f": 169695415676955071443615095,
+        "possible_short_words": [
+          "807372C3E597C19E",
+          "807372C3E597C19D"
+        ],
+        "high_rejection": null,
+        "low_rejection": true,
+        "reference": "5ca3825ba215d2514699a8d7d2c640a85ee561db09d9ec65014175b540d23f59"
+      },
+      {
+        "p": 332255771,
+        "digits": 100018930,
+        "factors": [
+          1996269799197240656524033
+        ],
+        "type5": "8E1D09052BFCB7AA",
+        "type3": "FF05512E8BE274FD",
+        "h": 3,
+        "j_mod_f": 1196310314192315982713865,
+        "possible_short_words": [
+          "48AEAFD1FAE6C0B2"
+        ],
+        "high_rejection": {
+          "bits": 1,
+          "prefix": 0
+        },
+        "low_rejection": true,
+        "reference": "7ed49f253c611e565b091e3130d92bb6034018979a4dcbd1ab38d70c7b604501"
+      },
+      {
+        "p": 332316059,
+        "digits": 100037078,
+        "factors": [
+          900122549132974004335159
+        ],
+        "type5": "0BA6BE2BB540E566",
+        "type3": "68DCAF895F48109A",
+        "h": 4,
+        "j_mod_f": 702904257367294749652993,
+        "possible_short_words": [
+          "D3E2EB8DDA5C50EC"
+        ],
+        "high_rejection": {
+          "bits": 3,
+          "prefix": 4
+        },
+        "low_rejection": true,
+        "reference": "71b3c727510172a1b996547693b31aec45ff8d7618b279c87bc78cdaeeca073c"
+      },
+      {
+        "p": 332347039,
+        "digits": 100046405,
+        "factors": [
+          465234196890486653198311
+        ],
+        "type5": "A47F56A57DA05EC3",
+        "type3": "C87A0BD16AA354DF",
+        "h": 4,
+        "j_mod_f": 281162242408838350994011,
+        "possible_short_words": [
+          "D2AACC5D2938B22F"
+        ],
+        "high_rejection": {
+          "bits": 1,
+          "prefix": 0
+        },
+        "low_rejection": true,
+        "reference": "42eb6f893daa454ff2bbb3d01bd40b84b554abda66cbe0d66c88271e26c06876"
+      },
+      {
+        "p": 332370713,
+        "digits": 100053531,
+        "factors": [
+          448299531017649818196623
+        ],
+        "type5": "E6A4BD50BC6469F4",
+        "type3": "1BCAA7D69F87B998",
+        "h": 4,
+        "j_mod_f": 360407427799369485786481,
+        "possible_short_words": [
+          "6B11457D4E9A71F2"
+        ],
+        "high_rejection": {
+          "bits": 1,
+          "prefix": 0
+        },
+        "low_rejection": true,
+        "reference": "ef7f3db23a4c56c7032d4091cea0fa51751ca4d4055c5e490233968cd07e42c1"
+      },
+      {
+        "p": 332413547,
+        "digits": 100066425,
+        "factors": [
+          2244713655666817581316943
+        ],
+        "type5": "6936D68EEBD904A9",
+        "type3": "B2ED8B064AA129F8",
+        "h": 7,
+        "j_mod_f": 188647241454786486656070,
+        "possible_short_words": [
+          "472E335557E9BA83"
+        ],
+        "high_rejection": null,
+        "low_rejection": true,
+        "reference": "944b4dc373dcbeebf9902c79183c1b8500ab60c93bfd906cf7b204d8c6eab8ea"
+      },
+      {
+        "p": 332466011,
+        "digits": 100082218,
+        "factors": [
+          1409639486584086794503903
+        ],
+        "type5": "C4F208C94528DB7B",
+        "type3": "EC824F136E6FB754",
+        "h": 1,
+        "j_mod_f": 804567447033168604719662,
+        "possible_short_words": [
+          "252302DC25C83D0C"
+        ],
+        "high_rejection": null,
+        "low_rejection": true,
+        "reference": "8ce47c5bbfef7005864c177c82aa98fc9ec1a8e9a424adf6398d5010aa904d0e"
+      },
+      {
+        "p": 332725651,
+        "digits": 100160378,
+        "factors": [
+          1317993323821966951559831
+        ],
+        "type5": "D14462C0A4F9341E",
+        "type3": "5B6778C5CCC2D510",
+        "h": 2,
+        "j_mod_f": 231453141770129091681567,
+        "possible_short_words": [
+          "D8ED94A5C25416D7"
+        ],
+        "high_rejection": {
+          "bits": 2,
+          "prefix": 1
+        },
+        "low_rejection": true,
+        "reference": "a3da29b18605d600c5e6bd5ae4927275045614fe4c7f3f8abce6c7c6b35e7a77"
+      },
+      {
+        "p": 332897017,
+        "digits": 100211962,
+        "factors": [
+          291657972172293467212385113
+        ],
+        "type5": "6DF2AF7299BF2F37",
+        "type3": "DD882B0767B8A8F0",
+        "h": 1,
+        "j_mod_f": 171320712454739644520868912,
+        "possible_short_words": [
+          "A20A0012AC5DA6E6"
+        ],
+        "high_rejection": null,
+        "low_rejection": true,
+        "reference": "6725422d57f202255faa62d9b4b2fabe9b8b50e5c5fefe3ba30802558c01d9cb"
+      },
+      {
+        "p": 333008749,
+        "digits": 100245599,
+        "factors": [
+          708079846326198935233759
+        ],
+        "type5": "2A6BC7F78AF75901",
+        "type3": "7DCA07B3E2B2210D",
+        "h": 4,
+        "j_mod_f": 349297590305503313758059,
+        "possible_short_words": [
+          "0A4A78F095D6DBF6",
+          "0A4A78F095D6DBF5"
+        ],
+        "high_rejection": {
+          "bits": 2,
+          "prefix": 1
+        },
+        "low_rejection": true,
+        "reference": "1f388196a8f35df34188496f59838cb52ac67ab05eb6ae7778b9a410009e24e0"
+      },
+      {
+        "p": 333464941,
+        "digits": 100382919,
+        "factors": [
+          18860081928866392311514445724481
+        ],
+        "type5": "5D8034268A30696F",
+        "type3": "4981D55ADBB3B4E7",
+        "h": 0,
+        "j_mod_f": 5751858197560538775029331930237,
+        "possible_short_words": [
+          "419E6B7D3929F7AB"
+        ],
+        "high_rejection": {
+          "bits": 1,
+          "prefix": 0
+        },
+        "low_rejection": true,
+        "reference": "10243572d4b66a6b9f2f8608f0ba11dbb5c11f7e864b0cd1714a57e4ae90adcc"
+      },
+      {
+        "p": 335000777,
+        "digits": 100845252,
+        "factors": [
+          6234785069756301344543235772993
+        ],
+        "type5": "62DCDA37EBE2CA38",
+        "type3": "79C3ABF74AF91BFC",
+        "h": 4,
+        "j_mod_f": 626658886870405240111637607131,
+        "possible_short_words": [
+          "85374323380B9053"
+        ],
+        "high_rejection": {
+          "bits": 2,
+          "prefix": 0
+        },
+        "low_rejection": true,
+        "reference": "a40150596bc488745f20de9c9e550cc1ae220d45d99ecf883533c144fc7503fe"
+      },
+      {
+        "p": 339589931,
+        "digits": 102226730,
+        "factors": [
+          679179863,
+          299031684054157553
+        ],
+        "type5": "4238E34C17E50DB7",
+        "type3": "53FFFDACD70D7B72",
+        "h": 3,
+        "j_mod_f": 934498433469487294898739,
+        "possible_short_words": [
+          "E21CD426A0D39F8C"
+        ],
+        "high_rejection": {
+          "bits": 1,
+          "prefix": 1
+        },
+        "low_rejection": true,
+        "reference": "6f73aa0ffef55ab5dfe2c648b5037c94cbe346d815b2713554e66cd743c9920f"
+      },
+      {
+        "p": 350021701,
+        "digits": 105367008,
+        "factors": [
+          741682240381208821942417
+        ],
+        "type5": "2150A4533BCA5BC7",
+        "type3": "2BD5C6ED1A1D3A03",
+        "h": 4,
+        "j_mod_f": 630891215626357464925078,
+        "possible_short_words": [
+          "E3708CEF11C7C0FC"
+        ],
+        "high_rejection": {
+          "bits": 1,
+          "prefix": 0
+        },
+        "low_rejection": true,
+        "reference": "8fc5c7eeb67c5c294e0d15c78cddf13b3df0bdf5e74637213131eda2cd2a1ade"
+      },
+      {
+        "p": 364826447,
+        "digits": 109823683,
+        "factors": [
+          2069824677109714702657
+        ],
+        "type5": "1F147DDB17F0F8E4",
+        "type3": "17B86CB3D778C00B",
+        "h": 7,
+        "j_mod_f": 1688308040994594370065,
+        "possible_short_words": [
+          "3D643354101D55B5",
+          "3D643354101D55B4"
+        ]
+      },
+      {
+        "p": 402143633,
+        "digits": 121057274,
+        "factors": [
+          104738601786867368806153
+        ],
+        "type5": "49AAC8E722AE32EF",
+        "type3": "97011020381FCA6A",
+        "h": 3,
+        "j_mod_f": 38763366572383722210283,
+        "possible_short_words": [
+          "9019937D5A384F42",
+          "9019937D5A384F41"
+        ]
+      },
+      {
+        "p": 407363239,
+        "digits": 122628530,
+        "factors": [
+          2460083406159745463265647
+        ],
+        "type5": "3F4DB90DC8939CB8",
+        "type3": "39BB817C0D308280",
+        "h": 8,
+        "j_mod_f": 2014697725485578950567835,
+        "possible_short_words": [
+          "F7A772A7845B734D"
+        ]
+      },
+      {
+        "p": 500000009,
+        "digits": 150514960,
+        "factors": [
+          12391000223039,
+          102660001847881,
+          119979002159623
+        ],
+        "type5": "6D15DACC26B62F07",
+        "type3": "D5C4B12D5C67A743",
+        "h": 4,
+        "j_mod_f": 9844078429384264234381708778492872539000,
+        "possible_short_words": [
+          "FA7368A5E657107F"
+        ],
+        "high_rejection": {
+          "bits": 1,
+          "prefix": 1
+        },
+        "low_rejection": true,
+        "reference": "bcc719574576115ad506e57e355471e573591a45cf2aff92df73abbe509af5c8"
+      },
+      {
+        "p": 500018797,
+        "digits": 150520624,
+        "factors": [
+          1118245281501524362717115930365001
+        ],
+        "type5": "621E2C01CECAADF9",
+        "type3": "730F8C1045201DC9",
+        "h": 8,
+        "j_mod_f": 577759764905459517819586149442663,
+        "possible_short_words": [
+          "1AF339C0B1F47928"
+        ]
+      },
+      {
+        "p": 503807377,
+        "digits": 151661107,
+        "factors": [
+          48899529238125210088796567
+        ],
+        "type5": "6E04D4DDD3BAAD92",
+        "type3": "DE2B7BCC71901A29",
+        "h": 7,
+        "j_mod_f": 25045781459129258803602095,
+        "possible_short_words": [
+          "B1D794EF27B5783B"
+        ],
+        "high_rejection": {
+          "bits": 1,
+          "prefix": 1
+        },
+        "low_rejection": true,
+        "reference": "67f7f0df36ec0bee5141a5870afb7289b83ace849133d362673c299c2ca2f05a"
+      },
+      {
+        "p": 601171009,
+        "digits": 180970486,
+        "factors": [
+          1121198039728381104943
+        ],
+        "type5": "DD8C38E2A8F4BB2E",
+        "type3": "C9EDFFF7F09A94A4",
+        "h": 6,
+        "j_mod_f": 136843569370237330986,
+        "possible_short_words": [
+          "473CB2B28B637524"
+        ]
+      }
+    ],
+    "high_rejections": 12,
+    "first_rejection_bits": {
+      "1": 8,
+      "3": 1,
+      "2": 3
+    },
+    "low_rejections": 16,
+    "unique_lifts": 17
+  }
+}

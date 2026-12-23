@@ -1,0 +1,22 @@
+{
+  "p": 340120457,
+  "tf": 76,
+  "public_pm1_bounds": [
+    null,
+    null
+  ],
+  "reported_factors": [],
+  "classification": "composite",
+  "prp": "verified certified good",
+  "word": "A334B08DDE7A8CAA",
+  "shift": 0,
+  "residue_type": 1,
+  "base": 3,
+  "software": "Windows64;PRPLL;va3e4c7e",
+  "date_found": "2026-10-15 13:09:39",
+  "retrieved_utc": [
+    "2026-12-16T09:23:49+00:00",
+    "2026-12-16T09:23:51+00:00"
+  ],
+  "source_manifest_sha256": "333593d8aa9161648c33e256e79278d637b74de81e7fd6bb452c83081c541423"
+}

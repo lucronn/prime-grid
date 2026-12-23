@@ -1,0 +1,23 @@
+{
+  "seed_bits": 664385838,
+  "bytes_ceiling_all_rounds": 11958945120,
+  "campaign": {
+    "rounds": 144,
+    "positions": 4311676,
+    "trial_cap": 8623495,
+    "workload_risk_ppb_ceiling": 186152,
+    "campaign_success_per_trillion_floor": 500000006827,
+    "microseconds_per_trial_floor": 3133761
+  },
+  "controls": {
+    "primes": 9,
+    "composites": 19,
+    "labels": 1792,
+    "power_passes": 605
+  },
+  "pair": {
+    "samples": 65536,
+    "pairs": 13825,
+    "total_variation": "9184251/226508800"
+  }
+}

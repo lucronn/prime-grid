@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081322">
+<title>The 7, 13, 19 pattern · Prime Grid</title>
+<style>
+:root {
+  color-scheme: dark;
+  --paper: #081322;
+  --grid: #182c43;
+  --ink: #edf5ff;
+  --muted: #afc5df;
+  --mint: #4ce7c7;
+  --gold: #ffbf66;
+  --iris: #b8a0ff;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1160px; padding: clamp(16px,4vw,54px); margin: auto }
+header { margin-bottom: clamp(18px,3vw,34px) }
+h1, p, h2, figure { margin: 0 }
+h1 { font-size: clamp(30px,4.5vw,58px); letter-spacing: -.055em; line-height: 1.12; font-weight: 650 }
+header p { margin-top: .7rem; color: var(--muted); font-size: clamp(15px,1.55vw,19px) }
+.layout { display: grid; grid-template-columns: 1.18fr 1fr; gap: clamp(23px,5vw,64px); align-items: center }
+button, select { color: inherit; font: inherit; cursor: pointer }
+button { border: 0; padding: 0; background: none }
+button:focus-visible, select:focus-visible { outline: 3px solid white; outline-offset: 3px }
+#plot { display: grid; grid-template-columns: repeat(14, 1fr); grid-template-rows: repeat(14, 1fr); aspect-ratio: 1 }
+.tick { display: grid; place-items: center; font: 500 clamp(10px,1.22vw,14px) var(--mono); color: var(--muted) }
+.tick.middle { color: white; background: var(--grid) }
+#field {
+  position: relative;
+  grid-area: 2/2/15/15;
+  display: grid;
+  grid-template-columns: repeat(13,1fr);
+  grid-template-rows: repeat(13,1fr);
+  isolation: isolate;
+}
+.cell { position: relative; background: var(--grid); margin: 1px }
+.cell.center { background: #294664 }
+.cell.prime::after {
+  content: ""; position: absolute; inset: 22%; background: #83a2c6;
+}
+.cell.endpoint::after {
+  background: var(--active); inset: 17%; z-index: 2;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.cell.shared::after { background: white; box-shadow: 0 0 0 2px var(--active), 0 0 0 4px var(--paper) }
+.cell.selected::after { outline: 2px solid white; outline-offset: 3px }
+.cell.prime:hover, .cell.prime:focus-visible { background: #446888; z-index: 4 }
+.link {
+  position: absolute; pointer-events: none; z-index: 1;
+  transform: translate(-1.5px,-1.5px);
+  background: var(--active);
+}
+.link.hot { background: white; box-shadow: 0 0 7px var(--active) }
+figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; margin-top: 13px; font-size: 13px; color: var(--muted) }
+.key { display: flex; align-items: center; gap: 7px }
+.key i { width: 10px; height: 10px; background: #83a2c6 }
+.key .endpoint { background: var(--active) }
+.key .shared { background: white; box-shadow: 0 0 0 1px var(--active) }
+label, h2 { font-weight: 580; font-size: 16px }
+select { width: 100%; padding: 10px 8px; margin: 8px 0; border: 1px solid #466282; background: #11243a; border-radius: 5px }
+#summary { color: var(--muted); font-size: 15px; min-height: 3em }
+#summary strong { color: var(--ink); font-weight: 550 }
+.gaps { margin: 20px 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 6px }
+.gaps button {
+  text-align: center; border-top: 3px solid #314963; padding: 12px 0;
+  color: var(--muted); font-size: 14px;
+}
+.gaps button:hover { background: var(--grid) }
+.gaps [aria-pressed="true"] {
+  border-color: var(--active);
+  background: color-mix(in srgb, var(--active) 9%, transparent);
+  color: var(--active);
+}
+.gaps b { display: block; font-size: clamp(34px,3.5vw,44px); font-weight: 550; letter-spacing: -.05em; line-height: 1.25 }
+h2 { margin-bottom: 5px }
+#reason { color: var(--muted); min-height: 3em; line-height: 1.48 }
+.picker { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; border-block: 1px solid #304861; margin: 18px 0 0; padding: 12px 0; text-align: center }
+.picker button { height: 46px; font-size: 23px; color: var(--muted); border: 1px solid #36516f; border-radius: 5px }
+.picker button:hover { background: var(--grid); color: white }
+#names { display: block; font: 500 clamp(13px,1.35vw,16px)/1.6 var(--mono); color: var(--active) }
+#where, #inspect { font-size: 14px; color: var(--muted) }
+#inspect { margin-top: 10px; min-height: 1.5em }
+footer { color: var(--muted); border-top: 1px solid #263c55; margin-top: 28px; padding-top: 17px; font-size: 14px; max-width: 82ch }
+footer strong { color: var(--ink) }
+@media (max-width: 840px) {
+  main { max-width: 598px }
+  .layout { grid-template-columns: auto; gap: 18px }
+  .controls { display: contents }
+  .choose { grid-row: 1 }
+  .gaps { grid-row: 2; margin: 0 }
+  .gaps button { padding: 4px 0 8px; font-size: 13px }
+  .gaps b { font-size: 28px }
+  #summary, #reason { min-height: 0 }
+  .tick { font-size: clamp(10px,2.55vw,14px) }
+  select { margin-top: 4px }
+  figcaption { font-size: 12px; gap: 5px 13px }
+  header { margin-bottom: 14px }
+  .cell.shared::after { box-shadow: 0 0 0 1px var(--active), 0 0 0 2px var(--paper) }
+  .cell.selected::after { outline-offset: 2px; outline-width: 1px }
+}
+@media (max-width: 370px) {
+  main { padding: 12px }
+  .picker { grid-template-columns: 32px 1fr 32px }
+  #names { font-size: 12px }
+  .tick { font-size: 9px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>The 7, 13, 19 pattern</h1>
+    <p>Three exact pair counts pick out one 13 × 13 square in 536,477,773 placements.</p>
+  </header>
+  <div class="layout">
+    <figure>
+      <div id="plot">
+        <div id="field" role="group" aria-label="Prime positions. Each row adds 30,030 and each column adds one."></div>
+      </div>
+      <figcaption>
+        <span class="key"><i class="endpoint"></i>Pair endpoint</span>
+        <span class="key"><i class="shared"></i>In two pairs</span>
+        <span class="key"><i></i>Other prime</span>
+      </figcaption>
+    </figure>
+    <div class="controls">
+      <div class="choose">
+        <label for="start">Compare squares</label>
+        <select id="start">
+          <option value="14933623">Original line of thirteen</option>
+          <optgroup label="Two counts match">
+            <option value="320057">One extra twin pair</option>
+            <option value="248953">Five fewer pairs six apart</option>
+            <option value="127487">Two fewer vertical pairs</option>
+          </optgroup>
+          <optgroup label="All placements at step 30,030">
+            <option value="259997">Most prime cells</option>
+            <option value="67427">Most pairs six apart</option>
+          </optgroup>
+        </select>
+        <p id="summary"></p>
+      </div>
+      <div class="gaps" role="group" aria-label="Show pairs separated by">
+        <button data-gap="2"><b></b>2 apart</button>
+        <button data-gap="6"><b></b>6 apart</button>
+        <button data-gap="30030"><b></b>30,030 apart</button>
+      </div>
+      <div>
+        <h2 id="detail"></h2>
+        <p id="reason"></p>
+        <div class="picker">
+          <button id="prev" aria-label="Previous pair">←</button>
+          <div aria-live="polite"><span id="where"></span><output id="names"></output></div>
+          <button id="next" aria-label="Next pair">→</button>
+        </div>
+        <p id="inspect">Select a prime to inspect its row and column.</p>
+      </div>
+    </div>
+  </div>
+  <footer>Each row adds <strong>30,030</strong>. Each column adds <strong>1</strong>.
+    The scan counted every complete square from 1 to 536,838,145, including squares with composite centers.
+    Pairs can share a prime. The arrows step through every pair at the selected spacing.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const format = n => n.toLocaleString("en-US");
+const signed = n => n > 0 ? "+" + n : String(n);
+const colors = {2:"var(--mint)", 6:"var(--gold)", 30030:"var(--iris)"};
+const buttons = [...document.querySelectorAll("[data-gap]")];
+let gap = 6;
+let pairIndex = 0;
+let pairs = [];
+let marks = [];
+let links = [];
+let selected = [];
+
+function prime(n) {
+  if (n < 2 || n % 2 === 0) return n === 2;
+  for (let d = 3; d*d <= n; d += 2) if (n % d === 0) return false;
+  return true;
+}
+
+function tick(value, row, col) {
+  const el = document.createElement("span");
+  el.className = "tick" + (value === "0" ? " middle" : "");
+  el.style.gridArea = row + "/" + col;
+  el.textContent = value;
+  $("plot").append(el);
+}
+
+for (let i = 0; i < 13; ++i) {
+  tick(signed(i-6), 1, i+2);
+  tick(String(i+1), i+2, 1);
+}
+
+function describe(mark) {
+  return format(mark.n) + " · Row " + (mark.r+1) + ", column " + signed(mark.c-6);
+}
+
+function inspect(mark) {
+  $("inspect").textContent = describe(mark);
+  const matches = [];
+  pairs.forEach((pair, i) => { if (pair.includes(mark)) matches.push(i); });
+  if (matches.length) {
+    const index = matches.indexOf(pairIndex);
+    selectPair(matches[(index+1) % matches.length]);
+  }
+}
+
+function selectPair(index) {
+  for (const mark of selected) mark.el.classList.remove("selected");
+  if (links[pairIndex]) links[pairIndex].classList.remove("hot");
+  pairIndex = (index+pairs.length) % pairs.length;
+  selected = pairs[pairIndex];
+  links[pairIndex].classList.add("hot");
+  for (const mark of selected) mark.el.classList.add("selected");
+  const [a,b] = selected;
+  const rows = a.r === b.r ? "Row " + (a.r+1) : "Rows " + (a.r+1) + " and " + (b.r+1);
+  $("where").textContent = "Pair " + (pairIndex+1) + " of " + pairs.length + " · " + rows;
+  $("names").textContent = format(a.n) + " → " + format(b.n);
+}
+
+function connect(a,b) {
+  const edge = document.createElement("div");
+  edge.className = "link";
+  const scale = n => (100*n/13) + "%";
+  // A row can contain several interleaved pairs. Keep their lines separate.
+  const crossing = pairs.filter(([u,v]) => u.r === a.r && a.r === b.r &&
+    (u.c < a.c && a.c < v.c || a.c < u.c && u.c < b.c));
+  const lane = crossing.reduce((shift, [u]) => shift + Math.sign(a.c-u.c), 0);
+  edge.style.left = scale(a.c+.5);
+  edge.style.top = scale(a.r+.5+.18*lane);
+  edge.style.width = a.c === b.c ? "3px" : scale(b.c-a.c);
+  edge.style.height = a.r === b.r ? "3px" : scale(b.r-a.r);
+  $("field").append(edge);
+  return edge;
+}
+
+function draw() {
+  const start = Number($("start").value);
+  $("field").replaceChildren();
+  marks = [];
+  selected = [];
+  $("inspect").textContent = "Select a prime to inspect its row and column.";
+  document.documentElement.style.setProperty("--active", colors[gap]);
+  for (let r = 0; r < 13; ++r) {
+    for (let c = 0; c < 13; ++c) {
+      const n = start + r*30030 + c-6;
+      const isPrime = prime(n);
+      const el = document.createElement(isPrime ? "button" : "span");
+      el.className = "cell" + (c === 6 ? " center" : "");
+      if (isPrime) {
+        const mark = {n,r,c,el};
+        marks.push(mark);
+        el.classList.add("prime");
+        el.title = describe(mark);
+        el.setAttribute("aria-label", el.title);
+        el.onclick = () => inspect(mark);
+      }
+      $("field").append(el);
+    }
+  }
+  const middle = marks.filter(mark => mark.c === 6).length;
+  $("summary").innerHTML = "First center <strong>" + format(start) + "</strong><br>" +
+      marks.length + " prime cells, " + middle + " in the center column";
+  const byValue = new Map(marks.map(mark => [mark.n,mark]));
+  for (const btn of buttons) {
+    const step = Number(btn.dataset.gap);
+    const group = marks.filter(mark => byValue.has(mark.n+step))
+                       .map(mark => [mark,byValue.get(mark.n+step)]);
+    btn.querySelector("b").textContent = group.length;
+    btn.setAttribute("aria-pressed", step === gap);
+    if (step === gap) pairs = group;
+  }
+  links = pairs.map(([a,b]) => connect(a,b));
+  const degrees = new Map();
+  for (const mark of pairs.flat()) degrees.set(mark, (degrees.get(mark) || 0)+1);
+  for (const [mark,count] of degrees) {
+    mark.el.classList.add("endpoint");
+    if (count === 2) mark.el.classList.add("shared");
+  }
+  $("detail").textContent = pairs.length + " pairs use " + degrees.size + " distinct primes";
+  const onAxis = pairs.filter(([a,b]) => a.c === 6 || b.c === 6).length;
+  const offAxis = pairs.length - onAxis;
+  if (gap === 30030) {
+    $("reason").textContent = onAxis + " pairs link adjacent rows in the center column. " +
+      offAxis + " more run down the other columns.";
+  } else {
+    $("reason").textContent = onAxis + " pairs touch the center column. " +
+      (offAxis === 1 ? "One links two side columns." : offAxis + " link primes on side columns.");
+  }
+  selectPair(0);
+}
+
+for (const btn of buttons) {
+  btn.onclick = () => { gap = Number(btn.dataset.gap); draw(); };
+}
+$("start").onchange = draw;
+function stepPair(delta) {
+  selectPair(pairIndex+delta);
+  $("inspect").textContent = "Select a prime to inspect its row and column.";
+}
+$("prev").onclick = () => stepPair(-1);
+$("next").onclick = () => stepPair(1);
+draw();
+</script>
+</body>
+</html>

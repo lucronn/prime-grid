@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuilding thirteen primes</title>
+<style>
+:root {
+  --ink:#132d51; --muted:#476080; --haze:#e2eafa; --blue:#1a50bf;
+  --teal:#006b5c; --gold:#ffd355; --red:#a82b4a; --paper:#f6f9ff
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums }
+main { max-width:1170px; margin:auto; padding:32px 36px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(30px,3.8vw,46px); line-height:1.12; letter-spacing:-.045em }
+h2 { font-size:20px; letter-spacing:-.025em }
+p { color:var(--muted) }
+button { color:inherit; background:none; font:inherit; cursor:pointer; border:0; padding:0 }
+button:focus-visible { outline:3px solid #c05005; outline-offset:1px; z-index:5 }
+button:disabled { cursor:default; opacity:.45 }
+[hidden] { display:none !important }
+header,nav,.heading,.steps,.key,.ticks,.legend { display:flex; align-items:center; gap:10px }
+header,.heading,.steps { justify-content:space-between }
+nav { border:1px solid #a9bedb; border-radius:9px; gap:2px; background:white; padding:3px; width:fit-content }
+nav button,.ctrl { padding:7px 13px; border-radius:6px; font-size:15px; font-weight:600 }
+nav button[aria-pressed=true] { color:white; background:var(--ink) }
+nav button[aria-pressed=false]:hover,.ctrl:enabled:hover { background:var(--haze) }
+#intro { font-size:17px; margin:12px 0 24px; max-width:79ch }
+.layout { display:grid; grid-template-columns: minmax(0, .96fr) minmax(0,1fr); gap:clamp(22px,4vw,54px) }
+.heading { min-height:44px; margin-bottom:12px }
+.heading span { color:var(--muted); font-size:14px }
+.board { position:relative }
+.row,.end { display:grid; grid-template-columns:24px minmax(0,1fr) 112px; align-items:center; gap:10px;
+  position:relative; font-size:16px; width:100%; border-radius:5px }
+.row { margin:3px 0 }
+.row:hover,.row.parent,.end.parent { background:#d5f4eb }
+.row[aria-pressed=true] { color:var(--ink); background:#fff0bf }
+.axis { color:var(--muted); font-size:13px; text-align:right }
+.pixels { display:grid; grid-template-columns:repeat(13,1fr); gap:3px; align-items:center }
+.pixel { display:flex; justify-content:center; align-items:center; aspect-ratio:1; border-radius:4px; background:#e2eaf7;
+  font-size:clamp(14px,1.45vw,19px); font-weight:700; line-height:1 }
+.other { background:#9eb6d9 }
+.seed,.parent .middle:not(.lost) { position:relative; z-index:2; background:var(--teal); color:white }
+.middle { color:var(--blue); border:1px solid #95afd9; border-radius:50%; background:white }
+.hit { background:var(--blue); color:white; border-color:var(--blue) }
+.lost { color:var(--red); background:#ffe2e9; border-color:#e3a6b5 }
+.row.parent:has(.lost) { background:#fae1e8 }
+.pixel.chosen,.row[aria-pressed=true] .middle { background:var(--gold); color:var(--ink); border:1px solid #ca9200; z-index:3; position:relative }
+.row .val,.end .val { text-align:right; padding-right:5px; font-weight:560; letter-spacing:-.025em }
+.row.future .val { color:var(--muted); font-weight:400 }
+.row[aria-pressed=true] .val { font-weight:750 }
+.end { color:var(--teal); min-height:38px }
+.end .pixels { position:relative }
+.end .seed { grid-column:7 }
+.end .caption { grid-column:8/14; text-align:left; padding-left:6px; font-size:13px; line-height:1.1 }
+.end:first-child { margin-bottom:6px; border-bottom:1px dashed #a5b9d6 }
+.end:last-child { margin-top:6px; border-top:1px dashed #a5b9d6 }
+canvas { position:absolute; inset:0; pointer-events:none; z-index:1; width:100%; height:100% }
+.key { margin:14px 0 0; flex-wrap:wrap; column-gap:14px; row-gap:6px; font-size:14px; color:var(--muted) }
+.legend { gap:6px }
+.legend i { width:13px; height:13px; border-radius:3px }
+.legend .round { background:var(--blue); border-radius:50% }
+.legend .yellow { background:var(--gold); border:1px solid #ca9200 }
+.ctrl { background:white; border:1px solid #a9bedb; min-width:38px }
+#chart { display:grid; gap:4px; margin-top:13px }
+.band { display:grid; grid-template-columns:52px repeat(13,minmax(0,1fr)) 28px; gap:3px; align-items:center; text-align:center }
+.band button { border-radius:5px; background:#e4ebf7; font-weight:650; color:var(--muted); min-height:38px; font-size:15px }
+.band .turn { background:white; border:1px solid #b7c9df; color:var(--ink) }
+.band .now { background:var(--blue); color:white }
+.band .seen { background:#cadbf9; color:#365c96 }
+.band .miss { background:#ffe2e9; color:var(--red) }
+.band .chosen { background:var(--gold); color:var(--ink) }
+.band .active { background:var(--ink); color:white; border-color:var(--ink) }
+.band .later { opacity:.43 }
+.band .empty { cursor:default; background:#e5ebf6; border-radius:5px; height:100% }
+.band button:hover { box-shadow:inset 0 0 0 2px var(--ink) }
+.band span { color:var(--muted); font-size:13px }
+.band b { font-size:14px; font-weight:600; color:var(--muted) }
+.steps { margin:14px 0; gap:7px }
+#status { font-weight:650; text-align:center }
+.ticks { gap:5px }
+#explain { font-size:15px; margin:10px 0 20px }
+.math { background:white; border:1px solid #c5d6ed; border-radius:10px; padding:15px 16px 14px; text-align:center }
+.math h2 { font-size:17px; margin-bottom:8px }
+#lhs { font-size:clamp(17px,1.9vw,22px); font-weight:550; letter-spacing:-.03em }
+#rhs { display:block; font-size:clamp(25px,2.4vw,32px); font-weight:700; color:var(--blue); letter-spacing:-.035em }
+#rhs.failed { color:var(--red) }
+#reason { margin-top:6px; font-size:15px }
+#note { font-size:15px; padding-top:13px }
+#inspect { color:var(--blue); text-decoration:underline; text-underline-offset:3px; font-size:15px; margin-top:9px }
+@media(max-width:1000px) {
+  main { padding:26px 20px }
+  .row,.end { grid-template-columns:19px minmax(0,1fr) 97px; gap:6px; font-size:14px }
+  .pixels { gap:2px }
+  .band { grid-template-columns:46px repeat(13,minmax(0,1fr)) 24px; gap:2px }
+  .heading { flex-wrap:wrap }
+  .band button { font-size:14px }
+  .ctrl { padding:7px 10px }
+  .end .caption { font-size:12px }
+}
+@media(max-width:820px) {
+  main { max-width:590px; padding:20px 16px }
+  header { align-items:start; flex-direction:column; gap:14px }
+  #intro { margin:10px 0 16px; font-size:15px }
+  .layout { display:flex; flex-direction:column; gap:22px }
+  .heading { min-height:28px; margin-bottom:7px }
+  .row,.end { font-size:15px; grid-template-columns:19px minmax(0,1fr) 100px }
+  .pixel { font-size:15px }
+  .end { min-height:32px }
+  .key { margin-top:9px; font-size:13px }
+  .steps { margin:10px 0 }
+  #chart { margin-top:9px }
+  .ticks { gap:4px }
+}
+@media(max-width:440px) {
+  main { padding:16px 12px }
+  .row,.end { grid-template-columns:15px minmax(0,1fr) 91px; font-size:14px; gap:5px; min-height:22px }
+  .row { margin:1px 0 }
+  .end { min-height:30px }
+  .axis,.end .caption { font-size:11px }
+  .pixel { font-size:12px; border-radius:3px }
+  .middle { border-radius:50% }
+  .band { grid-template-columns:34px repeat(13,minmax(0,1fr)) 19px; gap:2px }
+  .band button,.band b,.band span { font-size:12px; min-height:30px }
+  .band span { min-height:0 }
+  nav button,.ctrl { font-size:14px; padding:7px 9px }
+  #status { font-size:14px }
+  .math { padding:11px 6px }
+}
+@media(max-width:360px) {
+  .row,.end { grid-template-columns:14px minmax(0,1fr) 86px; font-size:13px; gap:4px }
+  .key { font-size:12px; column-gap:9px }
+  .legend { gap:4px }
+  .legend i { width:11px; height:11px }
+  .pixels,.band { gap:1px }
+  .pixel { font-size:11px }
+  .band button,.band span { font-size:11px }
+  nav button { padding:6px 8px }
+  #lhs { font-size:16px }
+  #status { font-size:13px }
+  .ctrl { font-size:13px; min-width:32px; padding:6px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Rebuilding thirteen primes</h1>
+    <nav aria-label="Grid location">
+      <button id="original">Original line</button>
+      <button id="empty">Counterexample</button>
+    </nav>
+  </header>
+  <p id="intro"></p>
+  <div class="layout">
+    <section>
+      <div class="heading"><h2>Center column</h2><span>Row step 30,030</span></div>
+      <div class="board"><div id="grid"></div><canvas aria-hidden="true"></canvas></div>
+      <div class="key">
+        <span class="legend"><i class="seed"></i>Start</span>
+        <span class="legend"><i class="other"></i>Other prime</span>
+        <span class="legend"><i id="symbol" class="round"></i><span id="keyText">Round reached</span></span>
+        <span class="legend"><i class="yellow"></i>Selected</span>
+      </div>
+    </section>
+    <section>
+      <div class="heading">
+        <nav aria-label="Starting primes">
+          <button id="two">Two outside primes</button>
+          <button id="six">Six side primes</button>
+        </nav>
+      </div>
+      <div id="chart" aria-label="Round by position"></div>
+      <div class="steps">
+        <button class="ctrl" id="play">Replay</button>
+        <output id="status" aria-live="polite"></output>
+        <div class="ticks">
+          <button class="ctrl" id="back" aria-label="Previous round">←</button>
+          <button class="ctrl" id="next" aria-label="Next round">→</button>
+        </div>
+      </div>
+      <p id="explain"></p>
+      <div class="math">
+        <h2 id="label"></h2>
+        <div id="lhs"></div>
+        <output id="rhs"></output>
+        <p id="reason"></p>
+        <button id="inspect">Use another pair</button>
+      </div>
+      <p id="note"></p>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const fmt = value => value.toLocaleString("en-US");
+const first = 14933623, step = 30030;
+const rows = Array.from({length:13}, (_,i) => i);
+const line = i => first + step*i;
+const outside = [line(-8), line(24)];
+const corners = [first-6, first+6, line(4)-6, line(8)+6, line(12)-6, line(12)+6];
+const otherStart = 369694883;
+let empty, six, shift, seeds, waves, turn, selected, choice, timer;
+const positions = new Map();
+
+function divisor(n) {
+  if (n%2 === 0) return 2;
+  for (let p=3; p*p<=n; p+=2) if (n%p === 0) return p;
+  return 1;
+}
+
+function add(parent, tag, cls, text) {
+  const element = document.createElement(tag);
+  element.className = cls;
+  if (text !== undefined) element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+// Store one fixed reference schedule. In the counterexample, test the
+// translated equations explicitly, with no reuse of composite inputs.
+function schedule() {
+  const known = new Set(seeds);
+  const result = [];
+  while (true) {
+    const next = new Map();
+    for (const i of rows) {
+      const m = line(i);
+      if (known.has(m) || divisor(m) !== 1) continue;
+      const pairs = [];
+      for (const p of known) {
+        const q = 2*m-p;
+        if (p < q && known.has(q)) pairs.push([p,q]);
+      }
+      if (six) pairs.sort(([a,b], [c,d]) => (b-a)-(d-c));
+      if (pairs.length) next.set(i,pairs);
+    }
+    if (!next.size) break;
+    result.push(next);
+    for (const i of next.keys()) known.add(line(i));
+  }
+  return result;
+}
+
+function setTurn(n, i) {
+  turn = n;
+  selected = i ?? waves[turn-1].keys().next().value;
+  choice = 0;
+  draw();
+}
+
+function pick(i) {
+  stop();
+  setTurn(waves.findIndex(w => w.has(i))+1, i);
+}
+
+function makeBoard(pair) {
+  const grid = $("#grid");
+  grid.replaceChildren();
+  positions.clear();
+  function endpoint(value, label) {
+    const el = add(grid, "div", "end" + (pair.includes(value) ? " parent" : ""));
+    add(el, "span", "axis");
+    const track = add(el,"div","pixels");
+    positions.set(value, add(track,"span","pixel seed","•"));
+    add(track,"span","caption",label);
+    add(el,"span","val",fmt(value+shift));
+  }
+  if (!six) endpoint(outside[0],"8 steps above");
+  for (const i of rows) {
+    const value = line(i);
+    const arrival = waves.findIndex(w => w.has(i))+1;
+    const el = add(grid,"button","row");
+    el.onclick = () => pick(i);
+    el.setAttribute("aria-pressed",String(selected===i));
+    el.setAttribute("aria-label","Position "+(i+1)+", "+fmt(value+shift)+
+      (empty ? ", composite" : ", round "+arrival));
+    el.classList.toggle("parent", pair.includes(value));
+    el.classList.toggle("future", arrival>turn);
+    add(el,"span","axis",i+1);
+    const pixels = add(el,"span","pixels");
+    for (let j=-6; j<=6; j++) {
+      const p = value+j;
+      const site = add(pixels,"span","pixel");
+      positions.set(p,site);
+      if (!j) {
+        site.classList.add("middle");
+        if (empty) {
+          site.classList.add("lost");
+          site.textContent = "×";
+        } else if (arrival<=turn) {
+          site.classList.add("hit");
+          site.textContent = arrival;
+        }
+      } else if (seeds.includes(p)) {
+        site.classList.add("seed");
+        site.textContent = "•";
+      } else if (divisor(p+shift)===1) {
+        site.classList.add("other");
+      }
+      site.title = fmt(p+shift);
+    }
+    add(el,"span","val",fmt(value+shift));
+  }
+  if (!six) endpoint(outside[1],"12 steps below");
+}
+
+function connect() {
+  const canvas = $("canvas");
+  const rect = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(rect.width*ratio);
+  canvas.height = Math.round(rect.height*ratio);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(ratio,ratio);
+  const mid = line(selected);
+  function center(n) {
+    const r = positions.get(n).getBoundingClientRect();
+    return [r.left+r.width/2-rect.left,r.top+r.height/2-rect.top];
+  }
+  for (const p of waves[turn-1].get(selected)[choice]) {
+    const [x,y] = center(p);
+    const [cx,cy] = center(mid);
+    const bend = Math.abs(x-cx)<1 ? Math.min(50,Math.abs(cy-y)*.54) : 0;
+    const side = y<cy ? -1 : 1;
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.quadraticCurveTo(x+side*bend,(cy+y)/2,cx,cy);
+    ctx.strokeStyle = empty ? "#a82b4a" : "#006b5c";
+    ctx.lineWidth = 2.3;
+    ctx.setLineDash(empty ? [4,3] : []);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x,y,Math.max(3,positions.get(p).offsetWidth/2-1),0,Math.PI*2);
+    ctx.stroke();
+  }
+}
+
+function timeline() {
+  const chart = $("#chart");
+  chart.replaceChildren();
+  const head = add(chart,"div","band");
+  for (const label of ["Round", ...rows.map(i=>i+1), empty ? "×" : "New"])
+    add(head,"span","",label);
+  waves.forEach((wave,k) => {
+    const band = add(chart,"div","band");
+    const t = add(band,"button","turn",k+1);
+    t.setAttribute("aria-label","Inspect round "+(k+1));
+    t.classList.toggle("active",turn===k+1);
+    t.setAttribute("aria-pressed",String(turn===k+1));
+    t.onclick = () => { stop(); setTurn(k+1); };
+    for (const i of rows) {
+      const arrived = waves.findIndex(w=>w.has(i));
+      if (arrived>k || (empty && arrived<k)) {
+        add(band,"span","empty");
+        continue;
+      }
+      const cell = add(band,"button",empty ? "miss" : arrived===k ? "now" : "seen",
+        empty ? "×" : arrived===k ? i+1 : "·");
+      cell.classList.toggle("chosen",selected===i && turn===k+1);
+      cell.classList.toggle("later",k+1>turn);
+      cell.setAttribute("aria-label","Inspect position "+(i+1)+", original round "+(arrived+1));
+      cell.onclick = () => pick(i);
+    }
+    add(band,"b","",wave.size);
+  });
+}
+
+function draw() {
+  const pairs = waves[turn-1].get(selected);
+  const pair = pairs[choice];
+  const value = line(selected)+shift;
+  const [p,q] = pair.map(n => n+shift);
+  const count = waves.slice(0,turn).reduce((n,w) => n+w.size,0);
+  const factor = divisor(value);
+  const focus = document.activeElement;
+  const rowFocus = [...document.querySelectorAll(".row")].indexOf(focus);
+  const chartFocus = [...document.querySelectorAll(".band button")].indexOf(focus);
+  makeBoard(pair);
+  timeline();
+  $("#status").textContent = empty ? "0 of 13 prime" : "Round "+turn+" · "+count+" of 13";
+  $("#back").disabled = turn===1;
+  $("#next").disabled = turn===waves.length;
+  $("#label").textContent = "Position "+(selected+1)+" · "+(empty ? "Original round " : "Round ")+turn;
+  $("#lhs").textContent = "("+fmt(p)+" + "+fmt(q)+") ÷ 2";
+  $("#rhs").textContent = "= "+fmt(value);
+  $("#rhs").classList.toggle("failed",empty);
+  $("#reason").textContent = empty ? fmt(value)+" = "+fmt(factor)+" × "+fmt(value/factor)+". "+
+    (turn===1 ? "This average fails the prime check." : "This pair requires an earlier composite.")
+    : "Both inputs and their average are prime.";
+  $("#inspect").hidden = pairs.length<2;
+  $("#inspect").textContent = "Change pair ("+(choice+1)+" of "+pairs.length+")";
+  if (rowFocus>=0) document.querySelectorAll(".row")[rowFocus].focus({preventScroll:true});
+  if (chartFocus>=0) document.querySelectorAll(".band button")[chartFocus].focus({preventScroll:true});
+  connect();
+}
+
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  $("#play").textContent = "Replay";
+}
+
+function load() {
+  stop();
+  empty = location.hash.includes("empty");
+  six = location.hash.includes("six");
+  shift = empty ? otherStart-first : 0;
+  seeds = six ? corners : outside;
+  waves = schedule();
+  for (const [name,on] of [["original",!empty],["empty",empty],["two",!six],["six",six]]) {
+    $("#"+name).setAttribute("aria-pressed",String(on));
+  }
+  $("#symbol").className = empty ? "lost" : "round";
+  $("#keyText").textContent = empty ? "Composite" : "Round reached";
+  $("#intro").textContent = empty ?
+    "The same eight outside positions are prime here. All thirteen centers are composite. Select a cross to inspect its divisor." :
+    "Keep each prime average for the next round. Select a center to trace the pair that produced it.";
+  $("#explain").textContent = empty ?
+    "The process stops in round one. The crosses show where the original line gained primes, so you can check the same equations here." :
+    six ? "Six side primes give every other position in the first round. Adjacent pairs of those seven primes fill the six gaps." :
+    "Each blue number marks a new position. Dots mark earlier results. Once all thirteen appear, none of the 105 pairs produces another prime.";
+  $("#note").textContent = empty ?
+    "The ten odd averages just outside the original line are also composite at this location." :
+    six ? "Only this square among the 596 windows has six side primes that fill exactly positions 1, 3, 5, 7, 9, 11 and 13 first." :
+    "Of 596 lines, 18 can be generated by two starting primes without ever producing an extra prime. This is one of the two that take five rounds.";
+  $("#play").hidden = empty;
+  setTurn(empty ? 1 : waves.length, empty ? undefined : 5);
+}
+
+function locationFor(isEmpty, useSix) {
+  location.hash = (isEmpty ? "empty" : "original") + (useSix ? "-six" : "-two");
+}
+$("#original").onclick = () => locationFor(false,six);
+$("#empty").onclick = () => locationFor(true,six);
+$("#two").onclick = () => locationFor(empty,false);
+$("#six").onclick = () => locationFor(empty,true);
+$("#back").onclick = () => { stop(); setTurn(turn-1); };
+$("#next").onclick = () => { stop(); setTurn(turn+1); };
+$("#inspect").onclick = () => {
+  stop();
+  choice = (choice+1)%waves[turn-1].get(selected).length;
+  draw();
+};
+$("#play").onclick = () => {
+  if (timer) { stop(); return; }
+  setTurn(1);
+  $("#play").textContent = "Pause";
+  timer = setInterval(() => {
+    setTurn(turn+1);
+    if (turn===waves.length) stop();
+  },1400);
+};
+window.addEventListener("hashchange",load);
+window.addEventListener("resize",connect);
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "controls": {
+    "checked": 31,
+    "prime_hits_through_index_25": [
+      {
+        "j": 1,
+        "bits": 13,
+        "x_mod_100000": 2061
+      },
+      {
+        "j": 3,
+        "bits": 54,
+        "x_mod_100000": 92781
+      },
+      {
+        "j": 25,
+        "bits": 501,
+        "x_mod_100000": 71181
+      }
+    ]
+  },
+  "sieve": {
+    "bound": 1048576,
+    "counts": {
+      "residue": 10192,
+      "cm": 5084,
+      "both": 4443,
+      "direct_period_checks": 62,
+      "actual": 2404
+    },
+    "progressions_if_both": {
+      "0": 2039,
+      "4": 1372,
+      "2": 552,
+      "8": 468,
+      "12": 7,
+      "6": 5
+    }
+  }
+}

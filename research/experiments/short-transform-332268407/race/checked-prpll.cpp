@@ -1,0 +1,190 @@
+// Checked base-3 segments of M332268407, using PRPLL for the arithmetic.
+#include "Args.h"
+#include "Gpu.h"
+#include "TrigBufCache.h"
+
+#include <algorithm>
+#include <bit>
+#include <charconv>
+#include <chrono>
+#include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <thread>
+
+namespace {
+constexpr unsigned exponent = 332268407;
+constexpr unsigned block = 64, phase = exponent % block, interval = 2048;
+constexpr unsigned origin = 15479, firstProof = (exponent + 127) / 128;
+constexpr size_t wordCount = (exponent + 31) / 32, bytes = (exponent + 7) / 8;
+using Clock = std::chrono::steady_clock;
+static_assert(std::endian::native == std::endian::little && phase == 55);
+
+unsigned number(std::string_view s) {
+    unsigned value = 0;
+    const auto end = s.data() + s.size();
+    const auto result = std::from_chars(s.data(), end, value);
+    if (result.ec != std::errc{} || result.ptr != end) throw std::invalid_argument("invalid count");
+    return value;
+}
+
+void validate(const Words& words) {
+    constexpr u32 top = (1u << (exponent % 32)) - 1;
+    if (words.size() != wordCount || words.back() > top ||
+        std::all_of(words.begin(), words.end(), [](u32 w) { return w == 0; }) ||
+        (words.back() == top && std::all_of(words.begin(), words.end() - 1,
+                                             [](u32 w) { return w == UINT32_MAX; })))
+        throw std::runtime_error("noncanonical or zero register");
+}
+
+Words loadValue(const fs::path& name) {
+    Words words(wordCount);
+    auto* data = reinterpret_cast<char*>(words.data());
+    std::ifstream file(name, std::ios::binary);
+    if (fs::file_size(name) != bytes || !file.read(data, bytes))
+        throw std::runtime_error("failed to read " + name.string());
+    std::reverse(data, data + bytes);
+    validate(words);
+    return words;
+}
+
+void saveValue(const fs::path& name, Words& words) {
+    if (fs::exists(name)) {
+        if (loadValue(name) != words) throw std::runtime_error("existing endpoint differs");
+        return;
+    }
+    auto* data = reinterpret_cast<char*>(words.data());
+    std::reverse(data, data + bytes);
+    const fs::path partial = name.string() + ".pending";
+    std::ofstream file(partial, std::ios::binary);
+    file.write(data, bytes);
+    file.close();
+    if (!file) throw std::runtime_error("failed to save register");
+    fs::rename(partial, name);
+}
+
+void expect(const Words& seen, const Words& expected, const char* label) {
+    if (seen != expected) throw std::runtime_error(std::string("mismatch in ") + label);
+    std::printf("PASS %s\n", label);
+}
+} // namespace
+
+struct CheckedBlock {
+    Gpu& gpu;
+    fs::path work;
+    bool paced;
+
+    fs::path file(unsigned step, bool product, bool control = false) const {
+        std::string stem = control ? "gmp-" : "segment-";
+        if (product) stem += "product-";
+        return work / (stem + std::to_string(step) + ".bin");
+    }
+
+    void restore(unsigned start) {
+        const auto x = loadValue(file(start, false));
+        const auto d = loadValue(file(start, true));
+        gpu.writeIn(gpu.bufData, x);
+        gpu.writeIn(gpu.bufCheck, d);
+        expect(gpu.readData(), x, "restored residue");
+        expect(gpu.readCheck(), d, "restored Gerbicz product");
+    }
+
+    void squares(Buffer<Word>& buf, unsigned count, bool tripleLast = false) {
+        // Keep the leading transform live across queue drains, as in PRPLL.
+        auto lead = Gpu::LEAD_NONE;
+        auto begin = Clock::now();
+        for (unsigned i = 1; i <= count; ++i) {
+            const auto out = gpu.useLongCarry || i == count ? Gpu::LEAD_NONE : Gpu::LEAD_WIDTH;
+            gpu.square(buf, buf, lead, out, tripleLast && i == count);
+            lead = out;
+            if (i % 8 == 0 || i == count) {
+                gpu.queue.finish();
+                const auto duration = Clock::now() - begin;
+                const double ms = std::chrono::duration<double, std::milli>(duration).count();
+                if (paced) {
+                    std::printf("ARITHMETIC 1 %u %.5f\n", (i-1) % 8 + 1, ms);
+                    std::this_thread::sleep_for(3 * duration);
+                }
+                begin = Clock::now();
+            }
+        }
+    }
+
+    void segment(unsigned start, unsigned end, bool control) {
+        // Transfers use bufAux. The unused asynchronous staging register
+        // holds the product from just before the last update instead.
+        for (unsigned k = start + block; k <= end; k += block) {
+            squares(gpu.bufData, block);
+            if (k == end) gpu.bufStage << gpu.bufCheck;
+            gpu.modMul(gpu.bufCheck, gpu.bufData);
+            if (control && k == origin + block) {
+                expect(gpu.readData(), loadValue(file(k, false, true)), "GMP residue");
+                expect(gpu.readCheck(), loadValue(file(k, true, true)), "GMP product");
+            }
+        }
+        // D_new = D_previous^(2^64) * 3^(2^55). Compare complete canonical
+        // values on the host before making either register available.
+        squares(gpu.bufStage, block - phase, true);
+        squares(gpu.bufStage, phase);
+        auto d = gpu.readCheck();
+        validate(d);
+        expect(gpu.readAndCompress(gpu.bufStage), d, "cumulative base-3 Gerbicz identity");
+        auto x = gpu.readData();
+        validate(x);
+        saveValue(file(end, false), x);
+        saveValue(file(end, true), d);
+        std::printf("PASS checked segment %u..%u\n", start, end);
+    }
+};
+
+int run(int argc, char** argv) {
+    if (argc != 5 && argc != 6) throw std::invalid_argument("expected stream or advance");
+    const bool stream = std::string_view(argv[2]) == "stream";
+    const bool control = stream && argc == 6;
+    if (!stream && (argc != 6 || std::string_view(argv[2]) != "advance" ||
+                    std::string_view(argv[3]) != "portable"))
+        throw std::invalid_argument("expected advance portable");
+    const auto start = number(argv[stream ? 3 : 4]);
+    const auto limit = number(argv[stream ? 4 : 5]);
+    if (start < origin || start >= firstProof || start % block != phase ||
+        (control && (start != origin || std::string_view(argv[5]) != "gmp-control")))
+        throw std::invalid_argument("invalid start or control");
+    if (stream ? (limit <= start || limit >= firstProof || (limit - start) % interval)
+               : (!limit || limit > (firstProof - 1 - start) / block))
+        throw std::invalid_argument("invalid length or proof boundary");
+    const unsigned end = stream ? limit : start + limit * block;
+    Args args;
+    args.proofResultDir = args.proofToVerifyDir = args.cacheDir = ".";
+    args.setDefaults();
+    Context context(getDevice(args.device));
+    Background background;
+    TrigBufCache cache(&context);
+    GpuCommon shared{&context, &args, &cache, &background};
+    const FFTConfig plan{"1:512:9:1K:101"};
+    if (plan.maxExp() < exponent) throw std::runtime_error("transform too short");
+    auto gpu = Gpu::make(exponent, shared, plan);
+    CheckedBlock worker{*gpu, argv[1], !stream};
+    worker.restore(start);
+    for (unsigned k = start; k < end; k += interval) {
+        worker.segment(k, stream ? k + interval : end, control);
+        if (!stream || k + interval == end) break;
+        std::string command;
+        if (!std::getline(std::cin, command) || std::cin.eof() || command != "continue") break;
+    }
+    return 0;
+}
+
+int main(int argc, char** argv) {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
+    try {
+        return run(argc, argv);
+    } catch (const std::exception& e) {
+        std::fprintf(stderr, "%s\n", e.what());
+    } catch (const std::string& error) {
+        std::fprintf(stderr, "%s\n", error.c_str());
+    } catch (const char* error) {
+        std::fprintf(stderr, "%s\n", error);
+    }
+    return 1;
+}

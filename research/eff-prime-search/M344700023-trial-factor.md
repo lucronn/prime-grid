@@ -1,0 +1,38 @@
+# Apple M4 trial factoring of M344700023
+
+The GPU found no prime factor in the checked portions of the 77-bit band. Three complete intervals together covered **87,313,121,280** consecutive-index entries across those intervals. Two further searches covered explicitly listed residue classes in disjoint ranges. The three longer timing runs support a projection of **about 11.2 hours of continuous M4 factoring** for the entire band. This estimate concerns one trial-factoring band for one candidate. [Compressed process logs](M344700023-trial-factor.json.gz) · [Independent audit](M344700023-trial-factor.py)
+
+## Exact coverage
+
+For prime exponent \(p=344700023\), each possible prime factor has the form \(q=2pk+1\). The 77-bit band contains 109,599,446,887,641 possible integer indices, from 109,599,446,887,642 through 219,198,893,775,282. Every interval listed here has inclusive endpoints.
+
+- The first complete search covered \(k=109{,}599{,}446{,}889{,}240\) through \(109{,}599{,}560{,}430{,}359\), a total of 113,541,120 indices. The trial-factoring phase took 2.226977 seconds.
+- The first sparse search covered \(k=109{,}599{,}560{,}430{,}360+c+4620j\) for \(0\le j<23{,}592{,}960\). The client completed the first 24 admissible classes in ascending order, totaling 566,231,040 class entries in 1.049856 seconds.
+- Two adjacent complete searches covered \(k=109{,}708{,}559{,}905{,}560\) through \(109{,}752{,}159{,}695{,}639\), then \(109{,}752{,}159{,}695{,}640\) through \(109{,}795{,}759{,}485{,}719\). Each contained 43,599,790,080 indices and completed all 960 admissible classes. They took 18.376370 and 16.754129 seconds.
+- The production-size batch search covered \(k=109{,}795{,}759{,}485{,}720+c+4620j\) for \(0\le j<100{,}663{,}296\). The first 160 admissible classes in ascending order completed in 25.262245 seconds. Each used the client's full 96-Mib sieve batch. This covered 16,106,127,360 class entries.
+
+For each aligned base, a class \(0\le c<4620\) is admissible if \(q=2p(\mathrm{base}+c)+1\) is 1 or 7 modulo 8 and is coprime to \(3\times5\times7\times11\). This leaves 960 classes. The independent audit reconstructs the classes from this formula and checks every completed class number against the original output.
+
+## Correctness checks
+
+The stock native ARM64 build of mfakto 0.16.0-beta.5 passed its 30 startup tests on the Apple M4 and entered the real 77-bit band before a six-second cutoff. All credited coverage above comes from subsequent completed searches. A small host patch selected known 77-bit factors from the upstream table, set the exact bounds, logged completed classes and suppressed the ordinary whole-band result. The GPU sieve and modular arithmetic came directly from the pinned source. All measured searches used the Apple OpenCL 1.2 GPU device and kernel `cl_barrett15_82_gs_2`. The probes ran without network access or a PrimeNet reservation. [Pinned mfakto source](https://github.com/primesearch/mfakto/tree/2cd7081ffae8bd83562fc4eabc13c4acfa6ead05) · [Host patch](M344700023-trial-factor.patch)
+
+Before each of the three longer runs, the GPU recovered the 77-bit factors 77,850,684,812,475,802,805,663 of \(M_{51027377}\), 112,448,968,016,327,722,795,751 of \(M_{53084827}\), and 144,566,016,021,914,953,546,103 of \(M_{53113309}\). These controls span the low, middle and upper portions of the band. The earlier runs recovered two additional 77-bit factors. The audit independently verifies all five with Python's modular exponentiation. [Upstream fixtures](https://github.com/primesearch/mfakto/blob/2cd7081ffae8bd83562fc4eabc13c4acfa6ead05/src/selftest-data.h)
+
+An independent CPU implementation exhaustively replayed the first 113,541,120-entry interval. Its own small-prime sieve through 16,384 left 6,562,459 modular powers for GMP. It found no factor in 15.565795 seconds. The Python audit also checked 29,952 indices spread across both larger complete intervals and every sampled sparse class. Run `python3 M344700023-trial-factor.py` beside the compressed logs to verify the controls, exact class counts, spot checks and timing calculation. [CPU interval verifier](verify_factor_interval.py)
+
+## Timing
+
+Across the three longer searches, the process wall clock was **73.635 seconds**, including three separate launches and three sets of controls. The actual factoring phases totaled **60.392744 seconds**. To compare sparse and complete runs, the timing estimate scales each completed admissible class entry by \(4620/960\), the ratio of raw indices to admissible classes. The measured aggregate rate was 2.727 billion raw-index equivalents per second. Applying it to the entire 77-bit band gives 11.16 hours. The three individual factoring-phase projections ranged from 9.92 to 12.83 hours. Longer runs can differ with thermal conditions and competing workloads.
+
+The timing probes used scratch-only builds with checkpoints disabled. For a resumable full-band run, the unmodified client's command in a dedicated stock checkout is `./mfakto -d g -v 2 -tf 344700023 76 77`, with `Checkpoints=1` and `CheckpointDelay=0` in its own `mfakto.ini`. Issuing one interrupt lets the current class finish and saves a checkpoint. Repeating that command in the same directory resumes from the last saved class. [Upstream checkpoint configuration](https://github.com/primesearch/mfakto/blob/2cd7081ffae8bd83562fc4eabc13c4acfa6ead05/src/mfakto.ini)
+
+## How far to factor on this Mac
+
+In the stock production log, the 40 most recent completed classes ending at class 417 had a median time of 26.6465 seconds. There are 960 classes. Assuming constant throughput as the interval doubles, the estimated total times are 14.2 hours for the 78-bit band, 28.4 hours for the 79-bit band, 56.8 hours for the 80-bit band and 113.7 hours for the 81-bit band. Wider operands, kernel selection and competing work can change those times. Stock production log (local file `production.log`)
+
+The GIMPS heuristic makes the conditional chance of primality after a complete trial-factor search through \(2^b\) proportional to \(b-1\) at fixed exponent. A prime survives both of two successive bands, so the model gives a probability of \((b-1)/b\) of surviving the next band, or \(1/b\) of finding a factor there. With a measured GPU arithmetic cost of 224.25 days for a full Lucas–Lehmer test, this gives break-even times of **69.0, 68.1 and 67.3 hours** for the 79-, 80- and 81-bit bands respectively. This estimate uses the trial-factor conditioning alone. The separate Pollard test can find some of the same factors. The local queues therefore extend through \(2^{80}\). [GIMPS heuristic](https://www.mersenne.org/various/math.php) · [GPU benchmark](prmers-target.md)
+
+The one-band 78-bit worker waits for the 77-bit no-factor result. The installed service `local.eff-prime.tf344700023.through80` runs the next two native assignments in order, with separate `mfakto-79` and `mfakto-80` directories. It checks the exponent, bounds, completion flag and stock result CRC for each predecessor. It waits for the native work-file lock before switching workers. A retry preserves each native queue and checkpoint. An independently verified proper divisor from either factoring method ends the sequence and is saved in `mfakto-chain/verified-factor.json`. [Supervisor](tf_chain.py) · [Installer](install_tf_chain.zsh)
+
+The local fixtures exercised an invalid result, a held native lock, an interrupted assignment, a retry, a duplicate launch, both no-factor completions, and a late Pollard factor during the final band. The control divisor 77,850,684,812,475,802,805,663 belongs to \(2^{51,027,377}-1\). Replaying the supervisor fixtures uses no GPU. [Verifier](verify_tf_chain.py)

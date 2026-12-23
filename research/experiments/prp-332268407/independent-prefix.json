@@ -1,0 +1,19 @@
+{
+  "exponent": 332268407,
+  "seed": 3,
+  "verified_step": 55,
+  "live_step": 55,
+  "bytes_compared_per_register": 41533551,
+  "canonical_sha256": {
+    "verified": "223a6a46ef4db71b074da924e68233ba83ef7d4db25adca19a33a17cf72de9d9",
+    "live": "223a6a46ef4db71b074da924e68233ba83ef7d4db25adca19a33a17cf72de9d9"
+  },
+  "native_sha256": "1312e1114977b2f3bc35e3c0f295594082f6c02f4efcd2aa4cdb5284fd494cdc",
+  "decoder_sha256": "d39172f0b1d7b335ab4bf415537837ac9d9bf1d09148904704588b041adb1219",
+  "ordinary_remainder_checked_at": [
+    32,
+    55
+  ],
+  "seconds": 162.973,
+  "checked_utc": "2026-12-09T07:28:24+00:00"
+}

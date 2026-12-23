@@ -1,0 +1,38 @@
+The minimum P-1 Stage 1 bound = 10000; resetting to that.
+Product of Stage 1 prime powers with b1 = 10000 is 14517 bits (227 limbs), vs estimated 15027. Setting PRP_BASE = 3.
+BRed (PM1_S1_PRODUCT sans leading bit) has 227 limbs, Res64 = 6186411060667959129
+INFO: primary restart file p344700023 not found...looking for secondary...
+INFO: no restart file found...starting run from scratch.
+M344700023: using FFT length 20480K = 20971520 8-byte floats, initial residue shift count = 0
+This gives an average   16.436577939987181 bits per digit
+Using complex FFT radices       320        32        32        32
+Received SIGINT signal: writing savefile at Iter = 314 and exiting.
+[2026-12-08 23:06:11] M344700023 S1 bit = 314 [ 2.16% complete] clocks = 00:01:16.749 [244.4241 msec/iter] Res64: 370480CEFC86A234. AvgMaxErr = 0.051160679. MaxErr = 0.078125000. Residue shift count = 0.
+INFO: Successfully read precomputed/bit-reversed Stage 1 prime-powers product savefile for this modulus and B1 = 10000.
+Product of Stage 1 prime powers with b1 = 10000 is 14517 bits (227 limbs), vs estimated 15027. Setting PRP_BASE = 3.
+BRed (PM1_S1_PRODUCT sans leading bit) has 227 limbs, Res64 = 6186411060667959129
+Restarting M344700023 at iteration = 314. Res64: 370480CEFC86A234, residue shift count = 0
+M344700023: using FFT length 20480K = 20971520 8-byte floats, initial residue shift count = 0
+This gives an average   16.436577939987181 bits per digit
+Using complex FFT radices       320        32        32        32
+[2026-12-08 23:10:34] M344700023 S1 bit = 1000 [ 6.89% complete] clocks = 00:03:40.512 [321.4467 msec/iter] Res64: FA5F94821A8E1BFB. AvgMaxErr = 0.056350219. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-08 23:16:53] M344700023 S1 bit = 2000 [13.78% complete] clocks = 00:06:17.526 [377.5265 msec/iter] Res64: BDE061F5F6C84F66. AvgMaxErr = 0.056429687. MaxErr = 0.074218750. Residue shift count = 0.
+[2026-12-08 23:24:18] M344700023 S1 bit = 3000 [20.67% complete] clocks = 00:07:24.233 [444.2332 msec/iter] Res64: 49F0E0FB1111BB3B. AvgMaxErr = 0.056328125. MaxErr = 0.070312500. Residue shift count = 0.
+[2026-12-08 23:31:02] M344700023 S1 bit = 4000 [27.56% complete] clocks = 00:06:42.499 [402.4992 msec/iter] Res64: 71BCC936D4B2984B. AvgMaxErr = 0.056308594. MaxErr = 0.070312500. Residue shift count = 0.
+[2026-12-08 23:39:56] M344700023 S1 bit = 5000 [34.44% complete] clocks = 00:08:53.601 [533.6014 msec/iter] Res64: CA23937BEE20AAC1. AvgMaxErr = 0.056318359. MaxErr = 0.070312500. Residue shift count = 0.
+[2026-12-08 23:46:52] M344700023 S1 bit = 6000 [41.33% complete] clocks = 00:06:54.481 [414.4819 msec/iter] Res64: D0E70813B227575E. AvgMaxErr = 0.056531250. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-08 23:53:05] M344700023 S1 bit = 7000 [48.22% complete] clocks = 00:06:13.005 [373.0052 msec/iter] Res64: E5C27E1ACC0FEE36. AvgMaxErr = 0.056378906. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-08 23:59:44] M344700023 S1 bit = 8000 [55.11% complete] clocks = 00:06:37.616 [397.6165 msec/iter] Res64: 0C00B2B5B43E772D. AvgMaxErr = 0.056210938. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-09 00:07:00] M344700023 S1 bit = 9000 [62.00% complete] clocks = 00:07:15.079 [435.0797 msec/iter] Res64: F4509EB265E055EE. AvgMaxErr = 0.056250000. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-09 00:14:18] M344700023 S1 bit = 10000 [68.89% complete] clocks = 00:07:16.743 [436.7437 msec/iter] Res64: 97EBAF1122719CA1. AvgMaxErr = 0.056351563. MaxErr = 0.070312500. Residue shift count = 0.
+[2026-12-09 00:23:18] M344700023 S1 bit = 11000 [75.78% complete] clocks = 00:08:58.740 [538.7409 msec/iter] Res64: AD51CF72DF1BE566. AvgMaxErr = 0.056445312. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-09 00:34:25] M344700023 S1 bit = 12000 [82.67% complete] clocks = 00:11:06.284 [666.2848 msec/iter] Res64: AE08581FDE67F3E3. AvgMaxErr = 0.055941406. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-09 00:53:06] M344700023 S1 bit = 13000 [89.56% complete] clocks = 00:18:39.541 [1119.5417 msec/iter] Res64: DBC269D740064B06. AvgMaxErr = 0.056179687. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-09 01:07:46] M344700023 S1 bit = 14000 [96.45% complete] clocks = 00:14:34.438 [874.4384 msec/iter] Res64: E1F65CF835BD26CF. AvgMaxErr = 0.056148438. MaxErr = 0.078125000. Residue shift count = 0.
+[2026-12-09 01:18:12] M344700023 S1 bit = 14516 [100.00% complete] clocks = 00:10:24.680 [1210.6219 msec/iter] Res64: 6D6C7EA79B134DDF. AvgMaxErr = 0.056303749. MaxErr = 0.070312500. Residue shift count = 0.
+Stage 1: No factor found.
+Time for GCD = 00:03:53.944
+If using the manual results submission form at mersenne.org, paste the following JSON-formatted results line:
+{"status":"NF", "exponent":344700023, "worktype":"P-1", "fft-length":20971520, "B1":10000, "B2":0, "program":{"name":"Mlucas", "version":"21.0.2"}, "timestamp":"2026-12-09 06:22:06 UTC"}
+
+INFO: Unable to remove stage 2 savefile p344700023.s2.

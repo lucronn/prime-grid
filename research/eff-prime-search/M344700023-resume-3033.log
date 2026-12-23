@@ -1,0 +1,57 @@
+{
+  "exponent": 344700023,
+  "threads": 4,
+  "signal": "SIGINT",
+  "start_utc": "2026-12-09T03:53:42.529881+00:00",
+  "end_utc": "2026-12-09T03:56:43.622012+00:00",
+  "elapsed_seconds": 181.08986779100087,
+  "sigint_at_seconds": 180.0107996250008,
+  "exit": 0,
+  "start_iteration": 3033,
+  "end_iteration": 4610,
+  "completed_iterations": 1577,
+  "wall_milliseconds_per_iteration": 114.83187558085027,
+  "client_clocks": "00:02:59.463",
+  "client_milliseconds_per_iteration": 113.8007,
+  "start_native_sha256": "c34bdd2ae0f4419de64aae4aba295e5476d1cb041658248469e5d5553f864e53",
+  "end_native_sha256": "21774175bc1dbed1059e08a194cf3c18ad9e7fc78362d19ab2c6abe91512bfad",
+  "end_native_bytes": 43087550,
+  "end_low64_hex": "502389CE8BE1AF2F",
+  "end_mod_2p35_minus_1": 16605429436,
+  "end_mod_2p36_minus_1": 20363258687,
+  "primary_equals_secondary_at_SIGINT": true,
+  "archive": "p344700023.iter-4610",
+  "shift": 0,
+  "roundoff_errors": 0,
+  "gerbicz_errors": 0
+}
+
+Restarting M344700023 at iteration = 3033. Res64: 43388E146D69EC55, residue shift count = 0
+M344700023: using FFT length 20480K = 20971520 8-byte floats, initial residue shift count = 0
+This gives an average   16.436577939987181 bits per digit
+Using complex FFT radices       320        32        32        32
+Received SIGINT signal: writing savefile at Iter = 4610 and exiting.
+[2026-12-08 22:56:43] M344700023 Iter# = 4610 [ 0.00% complete] clocks = 00:02:59.463 [113.8007 msec/iter] Res64: 502389CE8BE1AF2F. AvgMaxErr = 0.056186093. MaxErr = 0.078125000. Residue shift count = 0.
+
+Background worker and first automatic checkpoint
+{
+  "service": "gui/501/local.eff-prime-search.mlucas",
+  "pid_observed": 27861,
+  "parent_pid": 1,
+  "nice": 10,
+  "threads": 4,
+  "native_check_interval": 1000,
+  "start_iteration": 4610,
+  "automatic_checkpoint": 5000,
+  "sha256": "02f731e349056d1be89c664fb03af7ec09980c3db476708e45cd2a014b94abf2",
+  "low64": "F3868ED60867DF20",
+  "mod_2p35_minus_1": 11079599435,
+  "mod_2p36_minus_1": 42332801313,
+  "primary_secondary_and_archive_match": true,
+  "archive": "p344700023.iter-5000",
+  "process_start_utc": "2026-12-09T03:56:51Z",
+  "checkpoint_utc": "2026-12-09T03:58:33Z",
+  "elapsed_wall_time_seconds_approximate": 102,
+  "native_milliseconds_per_iteration": 257.2305
+}
+[2026-12-08 22:58:33] M344700023 Iter# = 5000 [ 0.00% complete] clocks = 00:01:40.319 [257.2305 msec/iter] Res64: F3868ED60867DF20. AvgMaxErr = 0.056750801. MaxErr = 0.085937500. Residue shift count = 0.

@@ -1,0 +1,203 @@
+{
+  "source_sha256": "ebd779f777be7bd36f3c7ea6bd895b2c2b3ec78a03f2077dccface25c347e9f5",
+  "D": 30,
+  "shift": 15543,
+  "b1": 2000000,
+  "history": {
+    "stage_one": [
+      335076197,
+      335077747,
+      335081063,
+      335081819,
+      335088227,
+      335089613,
+      335091089,
+      335096327,
+      335097563
+    ],
+    "stage_two": [
+      {
+        "p": 335067919,
+        "extra_prime": 608661821,
+        "giant_index": 20288727,
+        "signed_offset": 11
+      },
+      {
+        "p": 335068081,
+        "extra_prime": 13797151,
+        "giant_index": 459905,
+        "signed_offset": 1
+      },
+      {
+        "p": 335069663,
+        "extra_prime": 46531469,
+        "giant_index": 1551049,
+        "signed_offset": -1
+      },
+      {
+        "p": 335071369,
+        "extra_prime": 9131593,
+        "giant_index": 304386,
+        "signed_offset": 13
+      },
+      {
+        "p": 335074643,
+        "extra_prime": 207713087,
+        "giant_index": 6923770,
+        "signed_offset": -13
+      },
+      {
+        "p": 335077417,
+        "extra_prime": 7819601,
+        "giant_index": 260653,
+        "signed_offset": 11
+      },
+      {
+        "p": 335079413,
+        "extra_prime": 3319117,
+        "giant_index": 110637,
+        "signed_offset": 7
+      },
+      {
+        "p": 335081059,
+        "extra_prime": 9542069,
+        "giant_index": 318069,
+        "signed_offset": -1
+      },
+      {
+        "p": 335082731,
+        "extra_prime": 23374229,
+        "giant_index": 779141,
+        "signed_offset": -1
+      },
+      {
+        "p": 335083579,
+        "extra_prime": 1223829883,
+        "giant_index": 40794329,
+        "signed_offset": 13
+      },
+      {
+        "p": 335088893,
+        "extra_prime": 4998437,
+        "giant_index": 166615,
+        "signed_offset": -13
+      },
+      {
+        "p": 335089357,
+        "extra_prime": 487779857,
+        "giant_index": 16259329,
+        "signed_offset": -13
+      },
+      {
+        "p": 335089457,
+        "extra_prime": 691459487,
+        "giant_index": 23048650,
+        "signed_offset": -13
+      },
+      {
+        "p": 335089831,
+        "extra_prime": 208164773,
+        "giant_index": 6938826,
+        "signed_offset": -7
+      },
+      {
+        "p": 335091481,
+        "extra_prime": 1547581603,
+        "giant_index": 51586053,
+        "signed_offset": 13
+      },
+      {
+        "p": 335091487,
+        "extra_prime": 15713183,
+        "giant_index": 523773,
+        "signed_offset": -7
+      },
+      {
+        "p": 335091661,
+        "extra_prime": 75314299,
+        "giant_index": 2510477,
+        "signed_offset": -11
+      },
+      {
+        "p": 335093219,
+        "extra_prime": 115286063,
+        "giant_index": 3842869,
+        "signed_offset": -7
+      },
+      {
+        "p": 335093897,
+        "extra_prime": 82145891,
+        "giant_index": 2738196,
+        "signed_offset": 11
+      },
+      {
+        "p": 335095567,
+        "extra_prime": 2280710099,
+        "giant_index": 76023670,
+        "signed_offset": -1
+      },
+      {
+        "p": 335096071,
+        "extra_prime": 995515153,
+        "giant_index": 33183838,
+        "signed_offset": 13
+      },
+      {
+        "p": 335097317,
+        "extra_prime": 94517317,
+        "giant_index": 3150577,
+        "signed_offset": 7
+      }
+    ]
+  },
+  "toy_b1": 15,
+  "toy_b2": 135,
+  "examples": {
+    "mersenne": {
+      "n": "604462909807314587353087",
+      "p": 79,
+      "primes": 26,
+      "pairs": 15,
+      "batch_gcd": "2687",
+      "recovered": []
+    },
+    "no_hit": {
+      "n": "124573",
+      "p": 79,
+      "primes": 26,
+      "pairs": 15,
+      "batch_gcd": "1",
+      "recovered": []
+    },
+    "different_pairs": {
+      "n": "2773",
+      "p": 79,
+      "primes": 26,
+      "pairs": 15,
+      "batch_gcd": "2773",
+      "recovered": [
+        47,
+        59
+      ]
+    },
+    "opposite_signs": {
+      "n": "7003",
+      "p": 79,
+      "primes": 26,
+      "pairs": 15,
+      "batch_gcd": "7003",
+      "recovered": [
+        47,
+        149
+      ]
+    },
+    "inconclusive": {
+      "n": "6533",
+      "p": 79,
+      "primes": 26,
+      "pairs": 15,
+      "batch_gcd": "6533",
+      "recovered": []
+    }
+  }
+}

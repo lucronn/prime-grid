@@ -1,0 +1,38 @@
+{
+  "count": 311522,
+  "classes": 15625,
+  "minimum": 5,
+  "maximum": 48,
+  "simple_precision": 3906,
+  "cardinal_checks": 1463,
+  "branch_counts": {
+    "1": {
+      "smallest_n": 46873,
+      "largest_n": 46873,
+      "guaranteed_precision": 11712,
+      "denominator_exponent": 11664,
+      "nodes_sha256": "2bbb2f04a5b2daba916eca20399fb3bfb0873b6b6d4163d839c93621cf257618"
+    },
+    "4": {
+      "smallest_n": 12494,
+      "largest_n": 12499,
+      "guaranteed_precision": 3118,
+      "denominator_exponent": 3070,
+      "nodes_sha256": "c0523707870d2d6002ff7af7c1701e8d6fbba4fa495df37cdd6f113c00c4c162"
+    },
+    "32": {
+      "smallest_n": 1874,
+      "largest_n": 2489,
+      "guaranteed_precision": 464,
+      "denominator_exponent": 416,
+      "nodes_sha256": "7682bae28b285108c78459d6cb0612268f8e3beea950eb832ba817792d79fca4"
+    },
+    "128": {
+      "smallest_n": 374,
+      "largest_n": 619,
+      "guaranteed_precision": 90,
+      "denominator_exponent": 42,
+      "nodes_sha256": "ca0592226441bf14812427e1d437c72f29b373b67a9b36e9b56d450928cc334a"
+    }
+  }
+}

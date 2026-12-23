@@ -1,0 +1,142 @@
+{
+  "result": {
+    "constants": {
+      "2": {
+        "profile_norm_squared": "7/12",
+        "nominal_pass": "19/24",
+        "limiting_ceiling": "19/24"
+      },
+      "4": {
+        "profile_norm_squared": "90389/286720",
+        "nominal_pass": "377109/573440",
+        "limiting_ceiling": "85/128"
+      }
+    },
+    "all_tables_and_windows": 448,
+    "composites": [
+      {
+        "n": 27263,
+        "pairs": 23228076,
+        "hits": 15482300,
+        "smoothed": "40505810955556/60791405641341"
+      },
+      {
+        "n": 60031,
+        "pairs": 112618156,
+        "hits": 74721220,
+        "smoothed": "67606172329676212/101461102341591979"
+      }
+    ],
+    "primes": [
+      {
+        "p": 1279,
+        "pairs": 51160,
+        "omit_1": {
+          "masks": 8,
+          "first": 40232,
+          "minimum": 39188,
+          "maximum": 40232,
+          "total": 317996
+        },
+        "omit_2": {
+          "masks": 28,
+          "first": 33092,
+          "minimum": 32556,
+          "maximum": 33904,
+          "total": 933316
+        }
+      },
+      {
+        "p": 5119,
+        "pairs": 819040,
+        "omit_1": {
+          "masks": 10,
+          "first": 642164,
+          "minimum": 635604,
+          "maximum": 649904,
+          "total": 6435988
+        },
+        "omit_2": {
+          "masks": 45,
+          "first": 538172,
+          "minimum": 527388,
+          "maximum": 543960,
+          "total": 24140680
+        }
+      },
+      {
+        "p": 13567,
+        "pairs": 5752408,
+        "omit_1": {
+          "masks": 8,
+          "first": 4553196,
+          "minimum": 4495612,
+          "maximum": 4582720,
+          "total": 36341408
+        },
+        "omit_2": {
+          "masks": 28,
+          "first": 3760880,
+          "minimum": 3733320,
+          "maximum": 3814660,
+          "total": 105550648
+        }
+      },
+      {
+        "p": 20479,
+        "pairs": 13106560,
+        "omit_1": {
+          "masks": 12,
+          "first": 10265120,
+          "minimum": 10265120,
+          "maximum": 10352228,
+          "total": 123634128
+        },
+        "omit_2": {
+          "masks": 66,
+          "first": 8580112,
+          "minimum": 8526260,
+          "maximum": 8660364,
+          "total": 567057172
+        }
+      },
+      {
+        "p": 21247,
+        "pairs": 14108008,
+        "omit_1": {
+          "masks": 8,
+          "first": 11131100,
+          "minimum": 11116284,
+          "maximum": 11172376,
+          "total": 89143108
+        },
+        "omit_2": {
+          "masks": 28,
+          "first": 9278760,
+          "minimum": 9226796,
+          "maximum": 9319988,
+          "total": 259718348
+        }
+      },
+      {
+        "p": 35839,
+        "pairs": 40139680,
+        "omit_1": {
+          "masks": 10,
+          "first": 31641624,
+          "minimum": 31552276,
+          "maximum": 31823116,
+          "total": 316624968
+        },
+        "omit_2": {
+          "masks": 45,
+          "first": 26349636,
+          "minimum": 26140520,
+          "maximum": 26483628,
+          "total": 1186146616
+        }
+      }
+    ]
+  },
+  "seconds": 1.704095832988969
+}

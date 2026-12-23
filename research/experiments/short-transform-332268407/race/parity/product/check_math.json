@@ -1,0 +1,31 @@
+{
+  "weights": {
+    "q": 4294967279,
+    "order": 2147483639,
+    "root": 3290487356,
+    "regular": 3608312031,
+    "on_wrap": 2921656783,
+    "sampled_steps": 1024
+  },
+  "small_products": 60,
+  "wraps": {
+    "crt_syndrome_at_zero": 1879048448,
+    "single_unit_detected": true,
+    "two_unit_detected": true,
+    "undetected_three_units": [
+      [
+        0,
+        1
+      ],
+      [
+        8057157,
+        1
+      ],
+      [
+        4523608,
+        -1
+      ]
+    ]
+  },
+  "cpu_shader_assertions": 474
+}

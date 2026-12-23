@@ -1,0 +1,964 @@
+{
+  "source": "https://www.mersenne.org/report_prp/?exp_lo=332192807&exp_hi=1999999973&txt=2&ver=-1&rel=-1&unv=-1&bad=-1&fac=1",
+  "cofactor_source": "https://www.mersenne.org/report_prpcf/?exp_lo=332192807&exp_hi=1999999973&txt=2",
+  "controls": {
+    "positive": 14,
+    "negative": 2,
+    "ll_positive": 3,
+    "mlucas_m109": "D3E39298A8821951"
+  },
+  "screened_cofactors": 34,
+  "total_driver_seconds": 150.16298,
+  "total_arithmetic_operations": 3248,
+  "reports": 33,
+  "unique_exponents": 31,
+  "below_threshold": [
+    {
+      "p": 332192863,
+      "digits": 99999970,
+      "factors": [
+        2147935798657591,
+        3105904939962553,
+        9768915776057407
+      ]
+    }
+  ],
+  "eligible": 30,
+  "absent_from_verified_cf": 29,
+  "elapsed_seconds": 126.22541,
+  "powers": 31,
+  "squares": 2634,
+  "matches": [],
+  "results": [
+    {
+      "p": 332193887,
+      "digits": 100000298,
+      "factors": [
+        638486171021483456707680607
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332193887&exp_hi=332193887&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "AC9004B9C3C6070B",
+          "published": [
+            "70F4DDAD2CBE51D1"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 5.03392,
+          "squares": 86,
+          "log_sha256": "a2195ee77d7d9b361517a706ccf490485f52bdf7b95d4ccfece7d09263884afb"
+        }
+      ]
+    },
+    {
+      "p": 332226161,
+      "digits": 100010012,
+      "factors": [
+        10914283959697681148261575673
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332226161&exp_hi=332226161&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "329D07F40624B527",
+          "published": [
+            "6433AEDE0BE21B4E"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.98701,
+          "squares": 90,
+          "log_sha256": "89dc40ff1ca387f8c3037a27a2f9ff55c7c3aeb55d0ca6996daf3c5c86abc9e2"
+        }
+      ]
+    },
+    {
+      "p": 332247557,
+      "digits": 100016455,
+      "factors": [
+        316410118594961763453483887
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332247557&exp_hi=332247557&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "BF8B635FE0A23B06",
+          "published": [
+            "03A3A4E524DA8725"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.88718,
+          "squares": 85,
+          "log_sha256": "5ca3825ba215d2514699a8d7d2c640a85ee561db09d9ec65014175b540d23f59"
+        }
+      ]
+    },
+    {
+      "p": 332255771,
+      "digits": 100018930,
+      "factors": [
+        1996269799197240656524033
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332255771&exp_hi=332255771&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "4F4D248FC328682C",
+          "published": [
+            "8E1D09052BFCB7AA"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.68602,
+          "squares": 77,
+          "log_sha256": "7ed49f253c611e565b091e3130d92bb6034018979a4dcbd1ab38d70c7b604501"
+        }
+      ]
+    },
+    {
+      "p": 332269681,
+      "digits": 100023117,
+      "factors": [
+        467728459240799310406417
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332269681&exp_hi=332269681&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "FFC67399376AB326",
+          "published": [
+            "E85F286609DC87BE"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.72311,
+          "squares": 75,
+          "log_sha256": "5cae4b23d73acd5668e2773de98a6beef62481b8cfd909996832d902521d4604"
+        }
+      ]
+    },
+    {
+      "p": 332299993,
+      "digits": 100032242,
+      "factors": [
+        1165620860770068383912929
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332299993&exp_hi=332299993&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 4,
+          "predicted": "4EE026F33530A0F5",
+          "published": [
+            "E7AD0DDDD78CD94C"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.7918,
+          "squares": 75,
+          "log_sha256": "70b4410c36a8356f74897c9681e1a38b1ab109edcbac0bd08b7aad05e7820a3c"
+        }
+      ]
+    },
+    {
+      "p": 332311627,
+      "digits": 100035744,
+      "factors": [
+        1270848358935770320572289
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332311627&exp_hi=332311627&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "BD9D38DFB236CDB1",
+          "published": [
+            "105A3DF5DD5150E8"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.73094,
+          "squares": 77,
+          "log_sha256": "b11d02e2023c2f19fac550550fe5be40bd26519271465f79e0434238dffd8c17"
+        }
+      ]
+    },
+    {
+      "p": 332316059,
+      "digits": 100037078,
+      "factors": [
+        900122549132974004335159
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332316059&exp_hi=332316059&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "2E66D1C2986DF0A6",
+          "published": [
+            "0BA6BE2BB540E566"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.64444,
+          "squares": 76,
+          "log_sha256": "71b3c727510172a1b996547693b31aec45ff8d7618b279c87bc78cdaeeca073c"
+        }
+      ]
+    },
+    {
+      "p": 332332993,
+      "digits": 100042176,
+      "factors": [
+        699346300629954552005863
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332332993&exp_hi=332332993&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 4,
+          "predicted": "29AF13B1970D4908",
+          "published": [
+            "0FA1A8760EF78612"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.76695,
+          "squares": 75,
+          "log_sha256": "fe16707ed90cd9815e1231ddbccb28a35ce1aace7ce07d664c0e11386428ae71"
+        }
+      ]
+    },
+    {
+      "p": 332347039,
+      "digits": 100046405,
+      "factors": [
+        465234196890486653198311
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332347039&exp_hi=332347039&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "AE8870268694D4BA",
+          "published": [
+            "A47F56A57DA05EC3"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.81811,
+          "squares": 75,
+          "log_sha256": "42eb6f893daa454ff2bbb3d01bd40b84b554abda66cbe0d66c88271e26c06876"
+        }
+      ]
+    },
+    {
+      "p": 332356571,
+      "digits": 100049273,
+      "factors": [
+        1352787127979749179135377
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332356571&exp_hi=332356571&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 4,
+          "predicted": "CFDB1CBF4EEDC16A",
+          "published": [
+            "68A57E9CC03128C0"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.6963,
+          "squares": 76,
+          "log_sha256": "84e201f83e7ab5de970ff574eceeefa316d5f2139112ec0544d9dc368ebc96be"
+        }
+      ]
+    },
+    {
+      "p": 332356909,
+      "digits": 100049376,
+      "factors": [
+        303137787270437861164351
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332356909&exp_hi=332356909&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 4,
+          "predicted": "20429F3A60E5A286",
+          "published": [
+            "33C532E2CDD40CC0"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.72584,
+          "squares": 74,
+          "log_sha256": "2dfc18a5e7510cae4f74ae403c825f99ed3640d975bdcba0594b2f4a7a16facb"
+        }
+      ]
+    },
+    {
+      "p": 332370713,
+      "digits": 100053531,
+      "factors": [
+        448299531017649818196623
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332370713&exp_hi=332370713&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "48646DE858225C0B",
+          "published": [
+            "E6A4BD50BC6469F4"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.69297,
+          "squares": 75,
+          "log_sha256": "ef7f3db23a4c56c7032d4091cea0fa51751ca4d4055c5e490233968cd07e42c1"
+        }
+      ]
+    },
+    {
+      "p": 332380393,
+      "digits": 100056445,
+      "factors": [
+        434753019810025375079087
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332380393&exp_hi=332380393&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "89341EBE14A40D5E",
+          "published": [
+            "2DC868507A665440"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.87323,
+          "squares": 75,
+          "log_sha256": "c0c2b89a5beea2db42711c30a1b8a9d6f3d0b7ac3e75dc3c731f02cc4bf298d3"
+        }
+      ]
+    },
+    {
+      "p": 332413547,
+      "digits": 100066425,
+      "factors": [
+        2244713655666817581316943
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332413547&exp_hi=332413547&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "DAFC22D48228FACC",
+          "published": [
+            "6936D68EEBD904A9"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.74091,
+          "squares": 77,
+          "log_sha256": "944b4dc373dcbeebf9902c79183c1b8500ab60c93bfd906cf7b204d8c6eab8ea"
+        }
+      ]
+    },
+    {
+      "p": 332431381,
+      "digits": 100071794,
+      "factors": [
+        911949588313268907509599
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332431381&exp_hi=332431381&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "A28333B089AC50F5",
+          "published": [
+            "A4893D497C966834"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.86151,
+          "squares": 76,
+          "log_sha256": "68cc54358a559c13505dfd38fbdc99da9be202c1911716518a949ead2b3ccf58"
+        }
+      ]
+    },
+    {
+      "p": 332466011,
+      "digits": 100082218,
+      "factors": [
+        1409639486584086794503903
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332466011&exp_hi=332466011&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "9CED41E7D3B9B81C",
+          "published": [
+            "C4F208C94528DB7B"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.91168,
+          "squares": 77,
+          "log_sha256": "8ce47c5bbfef7005864c177c82aa98fc9ec1a8e9a424adf6398d5010aa904d0e"
+        }
+      ]
+    },
+    {
+      "p": 332725651,
+      "digits": 100160378,
+      "factors": [
+        1317993323821966951559831
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332725651&exp_hi=332725651&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "B5321902702898D3",
+          "published": [
+            "D14462C0A4F9341E"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.83217,
+          "squares": 77,
+          "log_sha256": "a3da29b18605d600c5e6bd5ae4927275045614fe4c7f3f8abce6c7c6b35e7a77"
+        }
+      ]
+    },
+    {
+      "p": 332805959,
+      "digits": 100184553,
+      "factors": [
+        1768565375393657108946079
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332805959&exp_hi=332805959&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "33F374E4849E6064",
+          "published": [
+            "CDA8426154F1A169"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.76952,
+          "squares": 77,
+          "log_sha256": "6dce7ec71f85e88423dc3e01a115c36daa8f4598274372354bf331b32923c442"
+        }
+      ]
+    },
+    {
+      "p": 332897017,
+      "digits": 100211962,
+      "factors": [
+        291657972172293467212385113
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332897017&exp_hi=332897017&txt=1&dispdate=1",
+      "prior_cofactor_report": true,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "18ACD22C7E4AA6E2",
+          "published": [
+            "6DF2AF7299BF2F37",
+            "6DF2AF7299BF2F37"
+          ],
+          "error_codes": [
+            "",
+            ""
+          ],
+          "match": false,
+          "seconds": 3.90352,
+          "squares": 84,
+          "log_sha256": "6725422d57f202255faa62d9b4b2fabe9b8b50e5c5fefe3ba30802558c01d9cb"
+        },
+        {
+          "kind": 4,
+          "predicted": "8D2416101C880B94",
+          "published": [
+            "FBD367A00224F7D1"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 2.45191,
+          "squares": 83,
+          "log_sha256": "ebb2c2ee5bc05c5e2be93c1066315776d9146953f1cda24ab1e9b220ba5892c3"
+        }
+      ]
+    },
+    {
+      "p": 333008749,
+      "digits": 100245599,
+      "factors": [
+        708079846326198935233759
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=333008749&exp_hi=333008749&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "C1449C1A3B55962C",
+          "published": [
+            "2A6BC7F78AF75901"
+          ],
+          "error_codes": [
+            "00100000"
+          ],
+          "match": false,
+          "seconds": 3.83071,
+          "squares": 76,
+          "log_sha256": "1f388196a8f35df34188496f59838cb52ac67ab05eb6ae7778b9a410009e24e0"
+        }
+      ]
+    },
+    {
+      "p": 333008861,
+      "digits": 100245633,
+      "factors": [
+        867978157900776724232303
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=333008861&exp_hi=333008861&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "3397E8AA2C85A455",
+          "published": [
+            "A613B0E3898B41EE"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.75134,
+          "squares": 76,
+          "log_sha256": "42e224a5fa65b443ba51a2ee12335d0e75cb2aad5c8e339769e6808bbf53864f"
+        }
+      ]
+    },
+    {
+      "p": 333015569,
+      "digits": 100247652,
+      "factors": [
+        1848996689868654111380449
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=333015569&exp_hi=333015569&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "D4DA4BD5085AE214",
+          "published": [
+            "7FCCBB9A2A705A40"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.77661,
+          "squares": 77,
+          "log_sha256": "b404e4aabf00f676aeb9f8948511dfab89cd8376eb5d3945bbfa195e5b00e80d"
+        }
+      ]
+    },
+    {
+      "p": 333464941,
+      "digits": 100382919,
+      "factors": [
+        18860081928866392311514445724481
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=333464941&exp_hi=333464941&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "49D5B24E87AF09EB",
+          "published": [
+            "5D8034268A30696F"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 4.12019,
+          "squares": 100,
+          "log_sha256": "10243572d4b66a6b9f2f8608f0ba11dbb5c11f7e864b0cd1714a57e4ae90adcc"
+        }
+      ]
+    },
+    {
+      "p": 333999539,
+      "digits": 100543822,
+      "factors": [
+        16974100501238662612907062823,
+        376002172188629077257369258199
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=333999539&exp_hi=333999539&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "41BE528BC7C0A477",
+          "published": [
+            "91E0677F9E180C55"
+          ],
+          "error_codes": [
+            "00100000"
+          ],
+          "match": false,
+          "seconds": 5.42962,
+          "squares": 189,
+          "log_sha256": "81c55f6f21c80c9c905e150f6b895815933e181c819a49d7db42585eb685058e"
+        }
+      ]
+    },
+    {
+      "p": 335000777,
+      "digits": 100845252,
+      "factors": [
+        6234785069756301344543235772993
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=335000777&exp_hi=335000777&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "BBAF2E34C7E7FC94",
+          "published": [
+            "62DCDA37EBE2CA38"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 4.53233,
+          "squares": 99,
+          "log_sha256": "a40150596bc488745f20de9c9e550cc1ae220d45d99ecf883533c144fc7503fe"
+        }
+      ]
+    },
+    {
+      "p": 339589931,
+      "digits": 102226730,
+      "factors": [
+        679179863,
+        299031684054157553
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=339589931&exp_hi=339589931&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "D844AB67915FECC4",
+          "published": [
+            "4238E34C17E50DB7"
+          ],
+          "error_codes": [
+            "00000900"
+          ],
+          "match": false,
+          "seconds": 3.83778,
+          "squares": 84,
+          "log_sha256": "6f73aa0ffef55ab5dfe2c648b5037c94cbe346d815b2713554e66cd743c9920f"
+        }
+      ]
+    },
+    {
+      "p": 350021701,
+      "digits": 105367008,
+      "factors": [
+        741682240381208821942417
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=350021701&exp_hi=350021701&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "DF8243E54909E983",
+          "published": [
+            "2150A4533BCA5BC7"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 3.86978,
+          "squares": 76,
+          "log_sha256": "8fc5c7eeb67c5c294e0d15c78cddf13b3df0bdf5e74637213131eda2cd2a1ade"
+        }
+      ]
+    },
+    {
+      "p": 500000009,
+      "digits": 150514960,
+      "factors": [
+        12391000223039,
+        102660001847881,
+        119979002159623
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=500000009&exp_hi=500000009&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "F9A85F8E990453B6",
+          "published": [
+            "6D15DACC26B62F07"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 8.4774,
+          "squares": 133,
+          "log_sha256": "bcc719574576115ad506e57e355471e573591a45cf2aff92df73abbe509af5c8"
+        }
+      ]
+    },
+    {
+      "p": 503807377,
+      "digits": 151661107,
+      "factors": [
+        48899529238125210088796567
+      ],
+      "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=503807377&exp_hi=503807377&txt=1&dispdate=1",
+      "prior_cofactor_report": false,
+      "tests": [
+        {
+          "kind": 1,
+          "predicted": "4320456376721E82",
+          "published": [
+            "6E04D4DDD3BAAD92"
+          ],
+          "error_codes": [
+            ""
+          ],
+          "match": false,
+          "seconds": 5.07061,
+          "squares": 82,
+          "log_sha256": "67f7f0df36ec0bee5141a5870afb7289b83ace849133d362673c299c2ca2f05a"
+        }
+      ]
+    }
+  ],
+  "lucas_lehmer": {
+    "source": "https://www.mersenne.org/report_ll/?exp_lo=332192807&exp_hi=1999999973&txt=2&ver=-1&rel=-1&unv=-1&bad=-1&fac=1",
+    "results": [
+      {
+        "p": 332227127,
+        "digits": 100010308,
+        "factors": [
+          334944388340965732477567
+        ],
+        "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332227127&exp_hi=332227127&txt=1&dispdate=1",
+        "predicted": [
+          "8C7EFA83505B0746",
+          "DA5ABA5891B75AFD"
+        ],
+        "published": "06183D34798C4E63",
+        "error_code": "",
+        "match": false,
+        "operations": 152,
+        "seconds": 6.0336,
+        "log_sha256": "76d0989eb170ab4b9248cdd6c95b8376a21ee192ac1ce6904abeaa25fd6c8e6f"
+      },
+      {
+        "p": 332253373,
+        "digits": 100018208,
+        "factors": [
+          286570599343631097475303
+        ],
+        "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332253373&exp_hi=332253373&txt=1&dispdate=1",
+        "predicted": [
+          "2F97ED88EBD61769",
+          "F749824788B8C81B"
+        ],
+        "published": "5C675C5CEB553D7E",
+        "error_code": "",
+        "match": false,
+        "operations": 150,
+        "seconds": 5.69397,
+        "log_sha256": "3707dce0b3023798bc645636942a0d673f4851e4549cf2df01db71d134b4a8e6"
+      },
+      {
+        "p": 332254801,
+        "digits": 100018638,
+        "factors": [
+          1893496150418899504405351
+        ],
+        "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=332254801&exp_hi=332254801&txt=1&dispdate=1",
+        "predicted": [
+          "3C66296F03167276",
+          "F63F45B7ADED3199"
+        ],
+        "published": "B6237EF20594F389",
+        "error_code": "",
+        "match": false,
+        "operations": 156,
+        "seconds": 6.20902,
+        "log_sha256": "5825c2df3319f8a243d779cf5bbbe83c80ba3ffb8808ac9a1c8db939b8371eee"
+      },
+      {
+        "p": 333070799,
+        "digits": 100264278,
+        "factors": [
+          1411887887092098333447199
+        ],
+        "factor_source": "https://www.mersenne.org/report_factors/?exp_lo=333070799&exp_hi=333070799&txt=1&dispdate=1",
+        "predicted": [
+          "FC74C3DB2E42121D",
+          "1F893BDB5EA4A788"
+        ],
+        "published": "05FA363C2D20A56C",
+        "error_code": "",
+        "match": false,
+        "operations": 156,
+        "seconds": 6.00098,
+        "log_sha256": "582f060d35826251da272512ddc93c9b2a05aece8285e6fb22d17c9975262ba0"
+      }
+    ],
+    "outside_method": [
+      {
+        "p": 332196427,
+        "digits": 100001063,
+        "c24": 23
+      },
+      {
+        "p": 332221009,
+        "digits": 100008465,
+        "c24": 17
+      },
+      {
+        "p": 332247361,
+        "digits": 100016398,
+        "c24": 7
+      },
+      {
+        "p": 332250749,
+        "digits": 100017394,
+        "c24": 17
+      },
+      {
+        "p": 332268133,
+        "digits": 100022652,
+        "c24": 17
+      },
+      {
+        "p": 332305537,
+        "digits": 100033910,
+        "c24": 7
+      },
+      {
+        "p": 332313089,
+        "digits": 100036184,
+        "c24": 17
+      },
+      {
+        "p": 332333819,
+        "digits": 100042425,
+        "c24": 17
+      },
+      {
+        "p": 332379847,
+        "digits": 100056281,
+        "c24": 23
+      },
+      {
+        "p": 332401787,
+        "digits": 100062885,
+        "c24": 23
+      },
+      {
+        "p": 332501137,
+        "digits": 100092792,
+        "c24": 7
+      },
+      {
+        "p": 333009373,
+        "digits": 100245787,
+        "c24": 17
+      },
+      {
+        "p": 333068807,
+        "digits": 100263679,
+        "c24": 17
+      },
+      {
+        "p": 333260407,
+        "digits": 100321356,
+        "c24": 7
+      },
+      {
+        "p": 336168817,
+        "digits": 101196874,
+        "c24": 23
+      },
+      {
+        "p": 337641659,
+        "digits": 101640226,
+        "c24": 17
+      }
+    ],
+    "matches": []
+  }
+}

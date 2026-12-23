@@ -1,0 +1,145 @@
+{
+  "controls": [
+    {
+      "n": 7,
+      "units": 6,
+      "soluble": 6
+    },
+    {
+      "n": 15,
+      "units": 8,
+      "soluble": 4
+    },
+    {
+      "n": 23,
+      "units": 22,
+      "soluble": 22
+    },
+    {
+      "n": 63,
+      "units": 36,
+      "soluble": 18
+    },
+    {
+      "n": 175,
+      "units": 120,
+      "soluble": 60
+    },
+    {
+      "n": 231,
+      "units": 120,
+      "soluble": 30
+    },
+    {
+      "n": 255,
+      "units": 128,
+      "soluble": 32
+    },
+    {
+      "n": 495,
+      "units": 240,
+      "soluble": 60
+    }
+  ],
+  "pair_controls": 28,
+  "perfect_independent": {
+    "rounds": 144,
+    "trial_cap": 8618865,
+    "maximum_positions": 8618722,
+    "campaign_success_per_trillion_floor": 500000039036,
+    "microseconds_per_trial_floor": 3135444
+  },
+  "perfect_pairwise": {
+    "rounds": 144,
+    "positions": 4311732,
+    "trial_cap": 8623607,
+    "workload_risk_ppb_ceiling": 190598,
+    "campaign_success_per_trillion_floor": 500000062951,
+    "microseconds_per_trial_floor": 3133720
+  },
+  "perfect_common": {
+    "rounds": 144,
+    "positions": 4311753,
+    "trial_cap": 8623649,
+    "workload_risk_ppb_ceiling": 192300,
+    "campaign_success_per_trillion_floor": 500000049691,
+    "microseconds_per_trial_floor": 3133705,
+    "microseconds_after_two_ten_second_setups_per_round": 3133371
+  },
+  "noisy_accept": 100,
+  "noisy_independent": [
+    {
+      "prime_percent": 99,
+      "reject_hundredths": -1,
+      "rounds": 272,
+      "trial_cap": 9328189,
+      "prime_keep_ppb_floor": 939399443,
+      "composite_mean_microtrials_ceiling": 2033394,
+      "cohort_exhaustion_ppb_ceiling": 1,
+      "campaign_success_per_trillion_floor": 500000008889,
+      "microseconds_per_trial_floor": 2897022
+    },
+    {
+      "prime_percent": 95,
+      "reject_hundredths": -1,
+      "rounds": 416,
+      "trial_cap": 11761786,
+      "prime_keep_ppb_floor": 791919167,
+      "composite_mean_microtrials_ceiling": 2161340,
+      "cohort_exhaustion_ppb_ceiling": 1,
+      "campaign_success_per_trillion_floor": 500000010852,
+      "microseconds_per_trial_floor": 2297608
+    },
+    {
+      "prime_percent": 75,
+      "reject_hundredths": -17,
+      "rounds": 1792,
+      "trial_cap": 40071445,
+      "prime_keep_ppb_floor": 415968252,
+      "composite_mean_microtrials_ceiling": 3867621,
+      "cohort_exhaustion_ppb_ceiling": 1,
+      "campaign_success_per_trillion_floor": 500000008429,
+      "microseconds_per_trial_floor": 674394
+    },
+    {
+      "prime_percent": 60,
+      "reject_hundredths": -44,
+      "rounds": 11200,
+      "trial_cap": 270650640,
+      "prime_keep_ppb_floor": 399630374,
+      "composite_mean_microtrials_ceiling": 25096773,
+      "cohort_exhaustion_ppb_ceiling": 1,
+      "campaign_success_per_trillion_floor": 500000000468,
+      "microseconds_per_trial_floor": 99848
+    }
+  ],
+  "extra_factor_hypotheses": [
+    {
+      "minimum_distinct_factors": 3,
+      "fewer_factors_allowed": 1000,
+      "assumed_profile_failure_percent_ceiling": 1,
+      "trial_cap": 5914095,
+      "maximum_positions": 5913952,
+      "campaign_success_per_trillion_floor": 500000015666,
+      "microseconds_per_trial_floor": 4569418
+    },
+    {
+      "minimum_distinct_factors": 5,
+      "fewer_factors_allowed": 100000,
+      "assumed_profile_failure_percent_ceiling": 1,
+      "trial_cap": 4824105,
+      "maximum_positions": 4823962,
+      "campaign_success_per_trillion_floor": 500000034639,
+      "microseconds_per_trial_floor": 5601863
+    },
+    {
+      "minimum_distinct_factors": 8,
+      "fewer_factors_allowed": 100000,
+      "assumed_profile_failure_percent_ceiling": 1,
+      "trial_cap": 4569241,
+      "maximum_positions": 4569098,
+      "campaign_success_per_trillion_floor": 500000035392,
+      "microseconds_per_trial_floor": 5914325
+    }
+  ]
+}
