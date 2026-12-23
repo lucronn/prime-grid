@@ -106854,3 +106854,155 @@ modeled discovery and proof. No timing credit for traffic.
 Retire these permutations. Next bound the work saved by
 commuting the middle operations across the last butterfly
 layer while preserving signed ranges and paired outputs.
+
+## 2026-12-23 · Testing one 16-word square against two 8-word squares
+
+[Identities, signed bounds and linked results](gfn_family_four_parent.md)
+
+The [shared parent square](gfn_family_four_parent.py) uses 108
+wide products and 36 additional operand operations. It removes
+28 products from the direct square but adds 36 to the two
+children. With one linear factor per endpoint, any strict
+pair using only two products requires both original signs.
+Polarization shows why that restriction matters. A corrected
+wrapped subtotal eliminates an overflow of exactly q in the
+old finish.
+
+The [arithmetic checks](gfn_family_four_parent_check.py) passed
+46,148,608 terminal words and the separate dense replay passed
+46,137,344 signed coefficients over two endpoint radices.
+Each endpoint caught all 704 orientation and 320 prefix faults.
+A connected run on the 100,042,392-digit composite passed the
+×3 and ×1 long-division checks, three restores and 295 faults.
+
+The [native audit](gfn_family_four_parent_link.py) rejected nine
+alternatives for register spills. Only changing the signed finish
+of the 72-product control passed. Over 1,584 steps it removed
+0.585002% of visits, 0.029906% of encoded spacing and 1.953668%
+of dependency-wait sites versus the linked fourth-power control.
+Against the timed B build the new code has 0.467977% fewer visits
+but 1.937360% more spacing. Independent instruction counts agreed.
+The two compiler panels took 48.47 guest CPU seconds. Final host
+replays, PTX and audits used 36.81 M4 CPU seconds. Zero GPU use.
+
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof. The instruction counts provide
+no elapsed-time credit. Retire this parent implementation.
+Next bound how many complete tests a deeper shared screen could
+avoid. [Free late screening through 85 bits](gfn_family_four_mark.md)
+still costs 91,200.385025 T4-years under the prior stress price.
+For 85–96 bits first invert the price per window needed for 5%
+savings at nominal and 99% yield with proof and recovery included.
+Check supply and prefix exposure before using any deeper schedule.
+
+## 2026-12-23 · How many full tests can deeper screening avoid?
+
+[Supply transfer, cost bounds and reproduction](gfn_family_four_depth.md)
+
+The [price replay](gfn_family_four_depth.py) checked 1,062
+schedules from 85 through 96 bits. Under field GRH and the
+existing coordinate model, every mean floor exceeds its revised
+cap by at least 216,003. The ten-job shortage debit suffices.
+The nominal 88.6875-bit plan removes 64,000 primary tests from
+the 85-bit quota. At the old spacing premium a 5% total saving
+would require a 22.0061× reduction in the late bill including
+setup, or 40.9817× at 99% yield. Paying the old price through
+85 bits raises these requirements to 122.4845× and 233.5794×
+for the extension alone.
+
+The [continuous bound](gfn_family_four_depth_floor.py) permits
+arbitrary retry caps under the same recovery score. Even free
+timed work with access to all shallow candidates and the
+width-stress setup price costs at least 88,828.0162 T4-years
+at the original spacing premium. The target is 88,816.1699.
+An independent subdivision confirmed the bound. Waiving setup
+instead requires at least 4.523 trillion word products per
+second under the unit-price graph and cyclotomic GRH.
+
+For 1% at supported width, 85 bits, fixed setup and nominal
+yield require 45.59646525 ms per window or faster. At 99%
+yield the limit is 11.78408027 ms. The two price calculations
+verified both neighboring job quotas and the raw rate crossings.
+Final M4 runs took 21.84 and 1.42 CPU seconds. No GPU work or
+new candidate labels. Retain 93,490.705158 conditional T4-years
+at .500089126765061 modeled discovery and proof.
+
+Retire simply extending the width under this tariff. Next
+evaluate whether the best existing 85-bit screen and a lower
+arithmetic premium can clear the 1% price at matched yield.
+Include the actual setup frequency and retained checks. Compare
+against the independent yield stress before allocating hardware.
+
+## 2026-12-23 · Pricing both searches by width and transferring the price order
+
+[Protocol, convex hull proof and results](gfn_family_four_joint.md)
+
+The [joint calculation](gfn_family_four_joint.py) checked the
+two archived T4 comparisons and an instrumented third run.
+The slowest 70.374079 ms window came at width 77 with 0.97035%
+of incumbent late work. The weighted maximum by stratum gives
+61.055571 ms, lowering the incumbent price by 204.218261 years.
+Applying the same method to the 85-bit proposal lowers its
+price by 173.880799 years under the M4 wide-panel extrapolation.
+
+The four-rate packing bound is below 9.415628 jobs across the
+full multiplier box at quotas through 1,620,000. With a 0.7%
+eligible mixed premium, the old 1.967854% on the other phases
+and .99 yield, the fixed order misses a 1% saving by 1.922469
+T4-years in the stratified comparison. A lower convex hull
+transfers every original prefix exposure bound to the revised
+price order. The [Decimal check](gfn_family_four_joint_check.py)
+matched all 337 floors and primary budgets at all 49 depths
+for both yields. At 85 bits the revised budget releases
+49.362291 years at nominal yield and 49.860298 years at .99.
+
+At .99 the stratified estimate becomes 92,305.684199 vs
+93,286.486897 years, 1.05139% conditional savings. With
+warmup every 32 launches the margin above 1% disappears
+with 3 extra microseconds per proposal window. Under the
+portable screen stress only 0.17797% is saved. These changes
+are conditional on unmeasured timings and prime yield.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Final replay used 11.52 M4 CPU seconds.
+No GPU or held-out candidate outcomes.
+
+Retain the order-transfer rule for any future phase timing.
+Next bound the advantage of perfect selection by arithmetic
+cost over this new order. Compare that ceiling with reducing
+the number of required primary tests before allocating compute.
+
+## 2026-12-23 · Can more power residues replace full primality tests?
+
+[Protocol, cost ceiling, matched tests and model bounds](gfn_family_four_profile.md)
+
+Granting every shallow candidate to the [cheapest-list calculation](gfn_family_four_choice.py)
+saves at most 98.167403 and 99.997308 T4-years under flexible
+lengths at the two 85-bit quotas. Allowing ten fewer purchases
+at the larger quota raises the bound to 100.557296, below 0.11%
+of the reference with other charges fixed.
+
+The [order-120 score](gfn_family_four_profile.py) found 6.36%
+and 6.11% excess primes on two reduced panels. After an exact
+screen using the same primes, lifts fell to .98605 and .97631,
+with one-sided p .8141 and .9047. A sign diagnostic on two
+fresh input sets gave 1.00669 and 1.00906, p .2969 and .2617.
+The [independent product and Pocklington replay](gfn_family_four_profile_check.py)
+matched both screens and 17,337 proved primes across 524,083
+eligible inputs. Neither decision rule passed.
+
+The [single-field calculation](gfn_family_four_profile_bound.py)
+matched 310,272 local unit cases. Under Dedekind GRH, uniform
+independent residual coordinates and yield proportional to the
+survival product, the modeled mean gain on lists of at least
+1.5 million is under 1% for all fixed joint orders through 1,390.
+Even omitting every exclusion through 4,194,434 bits and counting
+each surviving position as a prime, 18 tests reach at most .454556
+under the model for a joint order at most 2 raised to 2,097,152.
+
+Retire this predictor. Keep 93,490.705158 conditional T4-years
+at .500089126765061 modeled delivery. The four final runs used
+15.56 M4 CPU seconds. No GPU, reserved outcomes or full-size
+primality tests. Next test whether the existing base-neighbor
+support features transfer to historical large generalized
+Fermat reports under matched screening. Keep unresolved values
+unlabeled and the separate level-18 interval sealed.

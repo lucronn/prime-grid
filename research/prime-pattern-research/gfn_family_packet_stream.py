@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from hashlib import sha256
+from pathlib import Path
 from random import Random
 from re import findall
 from struct import pack
@@ -11,7 +12,10 @@ from mersenne_guarded_replay import RACE
 
 
 ATTEMPT = "7d96d05952734a24b3580122d42ff0ba"
-SOURCE = RACE / "cuda-gfn-family-column-middle-confirm" / ATTEMPT / "source"
+RUN = Path("cuda-gfn-family-column-middle-confirm") / ATTEMPT / "source"
+SOURCE = Path(__file__).resolve().parents[1] / "experiments" / "short-transform-332268407" / "race" / RUN
+if not SOURCE.is_dir():
+    SOURCE = RACE / RUN
 DIGESTS = {
     "gfn_family_column.inc": "02cb287f7e5040398be7777960796cd57fef19d6a520d50f3df33a1ba38465e2",
     "gfn_family_column_link.cu": "4989f42a08b9f58e3f2f3bafcb0b38cc36810f3a9681e5a32499f0323de155d7",

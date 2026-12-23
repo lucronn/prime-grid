@@ -14,6 +14,8 @@ Can we identify promising prime candidates cheaply enough to save more computati
 | [Mersenne search](research/eff-prime-search/README.md) | Candidate comparisons, screening and verification tools |
 | [13-prime study](research/prime-pattern-research/prime_line_13.md) · [Interactive source](patterns/prime-thirteen.canvas.tsx) | The original line, its spacing and the grid visualization |
 | [Experiments](research/experiments/) · [Figures](research/figures/) | Supporting reports, datasets, benchmarks and plots |
+| [Full grid](research/figures/Prime%20Grid.png) · [Right and down](research/figures/Prime%20Grid%20-%20Right%20and%20Down.png) · [Both directions](research/figures/Prime%20Grid%20-%20Both%20Directions.png) | Original 32,767 × 32,767 pixel maps |
+| [Candidate census](research/experiments/even-census/) · [Replay instructions](research/prime-pattern-research/gfn_family_four_even_census.md#replay) | 4,093,353 surviving candidates and two independent rank samples |
 
 The research folders are a snapshot. The [activity tracker](research/README.md) updates separately. Open large journals locally or use GitHub’s **Raw** button. References marked “local file” point to machine-specific logs, account records or saved runs.
 
@@ -77,16 +79,23 @@ This scan finds **405 recurring prime sequences** across eight layouts. The long
 
 ## Run locally
 
-For the three interactive studies, install Node.js with npm and run the following from the project root. Open **patterns/index.html** after building. GitHub Pages builds the same TSX files and bundles the controls for browser use.
+Extract the [project ZIP](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip) and open any of these files directly in a browser. The ZIP includes the compiled studies and all 154 decimal tiles.
+
+| File | Offline view |
+| --- | --- |
+| `Explore Prime Grid.html` | Interactive grid and both scanners |
+| `patterns/index.html` | Prime squares, the 596 lines of 13 primes and the Mersenne comparison |
+| `digits/index.html` | All 100,022,758 digits of the candidate at five zoom levels |
+| `milestones/index.html` | Timeline and a saved snapshot of ledger activity |
+
+To rebuild the interactive studies from TSX, install Node.js with npm and run these commands from the project root. The bundled app uses [Preact](patterns/preact-LICENSE.txt).
 
 ```sh
 npm --prefix patterns ci
 npm --prefix patterns run build
 ```
 
-Download the [project archive](https://github.com/lucronn/prime-grid/archive/refs/heads/main.zip), extract it and open **Explore Prime Grid.html** in a browser. The file includes its scripts and fonts. The grid and both scanners run offline. Open **milestones/index.html** for the timeline with a saved snapshot of ledger activity.
-
-GitHub Pages builds the decimal tiles with GMP at deployment. For offline access, run these commands from the project folder with a C compiler and the GMP development library installed, then open **digits/index.html**. On Apple Silicon with Homebrew, add `-I/opt/homebrew/include -L/opt/homebrew/lib` to the compiler flags.
+To regenerate the decimal tiles, use a C compiler and the GMP development library. On Apple Silicon with Homebrew, add `-I/opt/homebrew/include -L/opt/homebrew/lib` to the compiler flags.
 
 ```sh
 cc -O2 -std=c11 digits/build.c -lgmp -o /tmp/prime-grid-tiles

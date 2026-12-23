@@ -196,6 +196,18 @@ All 336 short connected squares and 378 checkpoint pairs passed.
 
 ## Replay
 
+The [archived census](../experiments/even-census/) contains the
+40-bit survivor list (`live.bin`) and both rank samples (`ranks.bin`
+and `check-ranks.bin`). To replay the price order directly, run from
+`research/prime-pattern-research` in the [single-thread environment](gfn_family_four_even.md#reproduction).
+
+~~~sh
+census=../experiments/even-census
+python -B gfn_family_four_even_order.py "$census/live.bin" "$census/ranks.bin" "$census/check-ranks.bin"
+~~~
+
+### Regenerate the census
+
 Use the [previous environment](gfn_family_four_even.md#reproduction)
 with low priority and a single thread. Place the four binary
 outputs in a scratch directory. Here the paths are relative.
