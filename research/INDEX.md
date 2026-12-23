@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>91 entries</summary>
+<summary>95 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -100,6 +100,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Carrying a shortened sum into the next square dot
 - A single 15-prime line realizes both closest orders of the thirteen
 - Native T4 instruction counts reverse the PTX result
+- A freely chosen second candidate for a shared square
+- Seven visible primes can recover all 156 square answers
+- A range failure for the sixteen-field ternary power
+- Two composites reproduce every product answer of the thirteen primes
 
 </details>
 
