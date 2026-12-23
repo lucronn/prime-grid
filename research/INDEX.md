@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>76 entries</summary>
+<summary>78 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -85,6 +85,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Replicated screening gain and 8,756 fewer full tests at matched odds
 - The scaled prefix failed the paired T4 timing test
 - Reopening the single-dot carry when free hardware returned
+- Folding the high word of 23 reductions in a digit
+- Research note
 
 </details>
 
