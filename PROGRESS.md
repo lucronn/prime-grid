@@ -8,7 +8,7 @@ The search aims to find and prove a prime with at least 100 million decimal digi
 
 ### Current search estimate
 
-**December 22, 2026.** The generalized Fermat search now projects **93,924 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
+**December 23, 2026.** The generalized Fermat search now projects **93,538 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
 
 Two T4 trials compared a screen using six products with the previous cached calculation across 32 synthetic windows of 4,194,304 positions each. The new screen won all 64 paired timings. Total screening time fell from 4.8873 to 3.9612 seconds, **18.95%**. Both methods found all 6,482 known hits in the control.
 
@@ -19,8 +19,21 @@ Two T4 trials compared a screen using six products with the previous cached calc
 | Faster screen at 82.6875 bits | 1,582,313 | 95,411.991 |
 | Same screen with shared memory for arithmetic | 1,582,313 | 94,033.005 |
 | Faster arithmetic in more blocks | 1,582,313 | 93,923.732 |
+| Reuse roots in the middle transform | 1,582,313 | 93,537.531 |
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
+
+### Middle transform trials
+
+**December 23, 2026.** The revised GPU routine computes the negative modulus directly and reuses values from a table of roots of unity. It won all 12 paired comparisons on the same known composite, with 9,504 scored steps per method in each trial. The second run reversed the order and used a different seed. All 36 saved states matched an independent reference. [Compare both trials](https://lucronn.github.io/prime-grid/milestones/#middle-transform)
+
+| Trial | Previous GPU time | Revised GPU time | GPU time saved | Elapsed time saved with recovery |
+| --- | ---: | ---: | ---: | ---: |
+| First | 35.8445 s | 35.6161 s | 0.6371% | 0.6273% |
+| Reversed | 30.5865 s | 30.0633 s | 1.7105% | 1.6977% |
+| Combined | 66.4310 s | 65.6795 s | 1.1313% | 1.1201% |
+
+The weakest timing group saved 0.46565%. Applying that gain only to eligible mixed steps and charging the higher setup cost saves **386.201 T4-years (0.411%)** at the same modeled odds. The estimate assumes the gain extends to other inputs and full runs. Screening to 82.6875 bits still costs the least among 14 tested depths. Each Colab session closed with zero billed units. [December 23 research index](research/INDEX.md#2026-12-23)
 
 ### Longer trial of the 130-round schedule
 

@@ -8,15 +8,27 @@ const resultsUrl = repository + "/blob/main/PROGRESS.md";
 // The optional third field in a chart row highlights the series under test.
 const milestones = [
   {
-    id: "current-cost", date: "2026-12-22", kind: "Modeled",
-    label: "Current estimate", value: "93,924 yr",
+    id: "current-cost", date: "2026-12-23", kind: "Modeled",
+    label: "Current estimate", value: "93,538 yr",
     headline: "A 50% chance of discovery and proof",
-    metric: "93,924", unit: "years on one NVIDIA T4",
+    metric: "93,538", unit: "years on one NVIDIA T4",
     chart: "Where the projected savings come from · T4-years",
-    rows: [["Shared memory", 1378.99, true], ["Faster screening", 258.53], ["More accelerated steps", 109.27], ["Deeper screening", 79.96]],
-    finding: "Screening and shared memory brought the estimate from 95,750 to 94,033 T4-years. Applying the faster methods to more steps in each test saves another 109 T4-years in the model.",
+    rows: [["Shared memory", 1378.99], ["Faster middle transform", 386.2, true], ["Faster screening", 258.53], ["More accelerated steps", 109.27], ["Deeper screening", 79.96]],
+    finding: "The new routine saved 1.13% of GPU time across two trials. The model uses the weakest group result, a 0.466% gain on eligible steps. That saves about 386 T4-years across the search.",
     limit: "The model includes 1,582,313 primary tests, retries, recovery and independent verification. It assumes enough candidates survive, the estimated prime rate holds and the GPU sustains its speed.",
-    evidence: "current-search-estimate", related: "coverage", link: "See the revised schedule",
+    evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
+  },
+  {
+    id: "middle-transform", date: "2026-12-23", kind: "Measured",
+    label: "Middle transform", value: "12/12",
+    headline: "The faster transform won all 12 comparisons",
+    metric: "1.13%", unit: "less GPU time across both trials",
+    chart: "GPU time saved on 9,504 mixed steps per method in each trial",
+    rows: [["First trial", 0.637078], ["Reversed order", 1.710471], ["Combined", 1.131295, true]],
+    suffix: "%", precision: 2,
+    finding: "The updated routine reuses values from a table of roots of unity. Reversing the order of each run and changing the random seed confirmed the gain. All 36 saved states matched the reference.",
+    limit: "Both trials used the same known composite. Including checkpoint recovery, elapsed time fell 1.12%. The projection assumes the speedup carries over to other candidates.",
+    evidence: "middle-transform-trials", related: "coverage", link: "See where the savings apply",
   },
   {
     id: "thirteen-primes", date: "2026-12-22", kind: "Validation",
@@ -56,8 +68,8 @@ const milestones = [
     headline: "When does a shallower screen pay off?",
     metric: "1.65%", unit: "less mixed-step time at the first switch",
     chart: "Projected T4-years at the best of 14 screening depths",
-    rows: [["Current rates", 93924, true], ["5% less mixed time", 89776], ["50% less mixed time", 52345], ["Free mixed intervals", 10707]],
-    finding: "The model favors screening to 82.6875 bits today. At 1.65% less time per eligible mixed step, it shifts to 82.625 bits. The shallower screen needs 1,197 more primary tests.",
+    rows: [["Dec 22 rates", 93924, true], ["5% less mixed time", 89776], ["50% less mixed time", 52345], ["Free mixed intervals", 10707]],
+    finding: "At the December 22 rates the model favors screening to 82.6875 bits. At 1.65% less time per eligible mixed step, it shifts to 82.625 bits. The shallower screen needs 1,197 more primary tests.",
     limit: "These scenarios vary the time for eligible mixed steps only. Even at zero cost for those steps, the model charges for plain squares, other intervals, screening, retries and verification.",
     evidence: "screening-depth-and-mixed-step-time", related: "current-cost", link: "See the current estimate",
   },
@@ -511,12 +523,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,543. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,545. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 103 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 1 },
 ];
 drawActivity(activitySnapshot, true);
 
