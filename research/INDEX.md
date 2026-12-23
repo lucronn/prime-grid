@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>126 entries</summary>
+<summary>128 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -135,6 +135,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - The original 13 rows as a predictor
 - NVCC comparison failed at step 3,196
 - Perfect 13-prime lines can select composite Mersenne numbers
+- Independent test of the 13 rows around the output
+- Matched Mersenne screen for the 13-prime lines
 
 </details>
 
