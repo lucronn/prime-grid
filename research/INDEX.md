@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>59 entries</summary>
+<summary>60 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -68,6 +68,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Native 128-row screen finds a 33.69% issue penalty
 - Every remaining 13-prime pattern gives twelve matches at every shift
 - Four power sums identify the thirteen primes with every entry hidden
+- Exactly 21 lines let six primes change while keeping five sums
 
 </details>
 
