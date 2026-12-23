@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>62 entries</summary>
+<summary>63 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -71,6 +71,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Limiting the number of paid survivors at the original prime rate
 - One fresh search on each flag and a reserve per fault
 - One weighted check for three spans, with connected fault recovery
+- When an endpoint disagreement can end a primary
 
 </details>
 
