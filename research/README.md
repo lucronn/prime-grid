@@ -10,7 +10,7 @@ The pattern research ledger contains **1,552 dated entries**. The direct search 
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 05:44:47 UTC |
+| Pattern research ledger | 2026-12-23 05:45:08 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,7 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
-| 2026-12-23 | Wider checkpoints cut 232 transfers per mixed span in a host replay | 0 | 3 | 2.03 / 2.44 · 5.69 / 6.32 · 2.27 / 3.42 |
+| 2026-12-23 | Wider checkpoints cut 232 transfers per mixed span in a host replay | 1 | 3 | 2.03 / 2.44 · 5.69 / 6.32 · 2.27 / 3.42 |
 | 2026-12-23 | Counting checkpoints by candidate removes 21.55 T4-years of excess reserve | 1 | 1 | 11.89 / 12.58 |
 | 2026-12-23 | Packing four GPU jobs costs 45 memory requests instead of 32 | 1 | 1 | 0.75 / 0.85 |
 | 2026-12-23 | A 21-word forward packet and the cost of changing readers | 1 | 1 | — |
