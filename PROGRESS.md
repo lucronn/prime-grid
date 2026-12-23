@@ -8,7 +8,7 @@ The search aims to find and prove a prime with at least 100 million decimal digi
 
 ### Current search estimate
 
-**December 22, 2026.** The generalized Fermat search now projects **94,033 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
+**December 22, 2026.** The generalized Fermat search now projects **93,924 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
 
 Two T4 trials compared a screen using six products with the previous cached calculation across 32 synthetic windows of 4,194,304 positions each. The new screen won all 64 paired timings. Total screening time fell from 4.8873 to 3.9612 seconds, **18.95%**. Both methods found all 6,482 known hits in the control.
 
@@ -18,8 +18,17 @@ Two T4 trials compared a screen using six products with the previous cached calc
 | Faster screen at the same depth | 1,591,069 | 95,491.952 |
 | Faster screen at 82.6875 bits | 1,582,313 | 95,411.991 |
 | Same screen with shared memory for arithmetic | 1,582,313 | 94,033.005 |
+| Faster arithmetic in more blocks | 1,582,313 | 93,923.732 |
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
+
+### Faster arithmetic in more blocks
+
+**December 22, 2026.** Each test divides the work into blocks of up to 1,048,576 steps. Some steps square a number and may multiply it by three. Later steps only square it. The earlier schedule counted the minimum number of blocks for each phase separately. Those minima occur on different candidates. Checking the phase lengths of all **3,603,715** candidates showed that the two phases together always support at least **315 blocks** of faster intervals, up from 299.
+
+The revised model uses the measured shared-memory rate for eligible intervals in the first phase and the earlier GPU rate for eligible intervals in the second. It counts 315 blocks for 2,508,986 candidates and 316 for 1,094,729. The same 1,582,313 primary tests and 3,152,037 retry grants now cost **109.272 fewer T4-years** in the model, a **0.116%** decrease. Two independent calculations agreed. [Compare the schedules](https://lucronn.github.io/prime-grid/milestones/#coverage)
+
+The compiler checks covered the smallest and largest surviving bases for each of 61 multipliers. Both longer shared-memory trials used the same known composite at multiplier 484. If the improvement disappears for multiplier 512 alone, at most 37,368 distinct tests are affected, adding at most 34.21 T4-years to a fixed list. The conservative budget allows each block of jobs to repeat its most expensive test. That allowance would rise to **95,372 T4-years** in this scenario.
 
 ### Sustained GPU trials
 

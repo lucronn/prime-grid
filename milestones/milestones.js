@@ -9,14 +9,14 @@ const resultsUrl = repository + "/blob/main/PROGRESS.md";
 const milestones = [
   {
     id: "current-cost", date: "2026-12-22", kind: "Modeled",
-    label: "Current estimate", value: "94,033 yr",
+    label: "Current estimate", value: "93,924 yr",
     headline: "A 50% chance of discovery and proof",
-    metric: "94,033", unit: "years on one NVIDIA T4",
+    metric: "93,924", unit: "years on one NVIDIA T4",
     chart: "Where the projected savings come from · T4-years",
-    rows: [["Shared memory", 1378.99, true], ["Faster screening", 258.53], ["Deeper screening", 79.96]],
-    finding: "Faster screening reduced the projected cost from 95,750 to 95,412 T4-years. Two longer GPU trials support a further 1.45% reduction to 94,033 T4-years, including checkpoint and recovery costs.",
+    rows: [["Shared memory", 1378.99, true], ["Faster screening", 258.53], ["More accelerated steps", 109.27], ["Deeper screening", 79.96]],
+    finding: "Screening and shared memory brought the estimate from 95,750 to 94,033 T4-years. Applying the faster methods to more steps in each test saves another 109 T4-years in the model.",
     limit: "The model includes 1,582,313 primary tests, retries, recovery and independent verification. It assumes enough candidates survive, the estimated prime rate holds and the GPU sustains its speed.",
-    evidence: "current-search-estimate", related: "sustained", link: "See the longer trials",
+    evidence: "current-search-estimate", related: "coverage", link: "See the revised schedule",
   },
   {
     id: "thirteen-primes", date: "2026-12-22", kind: "Validation",
@@ -27,6 +27,17 @@ const milestones = [
     finding: "Up to 536,838,145, we found 494 runs of at least 13 equally spaced primes. They form 596 squares with a full prime column down the middle. The square centered on 15,113,803 led with 35 primes. The runner-up had 32.",
     limit: "When we include every square at width 30,030, the record is 40 primes around 440,177. The 13-prime line hasn’t shown a reliable advantage for predicting primes.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
+  },
+  {
+    id: "coverage", date: "2026-12-22", kind: "Modeled",
+    label: "Revised schedule", value: "−109 yr",
+    headline: "More of each test can use the faster code",
+    metric: "109", unit: "projected T4-years saved at the same odds",
+    chart: "Blocks eligible for faster arithmetic per test",
+    rows: [["Previous schedule", 299], ["Revised minimum", 315, true], ["Revised maximum", 316, true]],
+    finding: "We checked the phase lengths for 3,603,715 candidates. Each test can use the faster methods in 315 or 316 blocks of arithmetic between checkpoints. The number of primary tests stays at 1,582,313.",
+    limit: "The compiler checks covered all 61 multipliers. The longer GPU timings came from one known composite. If the extra blocks see no speedup, the estimate returns to 94,033 T4-years.",
+    evidence: "faster-arithmetic-in-more-blocks", related: "sustained", link: "See the longer trials",
   },
   {
     id: "sustained", date: "2026-12-22", kind: "Measured",
@@ -383,12 +394,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the public index through entry 1,532. Each day links to the journal.
+// Offline fallback from the public index through entry 1,533. Each day links to the journal.
 drawActivity([
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 92 },
+  { date: "2026-12-22", count: 93 },
 ], true);
 
 async function refreshActivity() {

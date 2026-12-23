@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>92 entries</summary>
+<summary>93 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -101,6 +101,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Fixed K control and two typed loads pass a second short test
 - Offline checks for the sustained shared memory comparison
 - Shared memory wins both sustained trials and saves 1,379 projected T4-years
+- More full intervals per test save 109 projected T4-years
 
 </details>
 
