@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,543 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,544 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 04:50:55 UTC |
+| Pattern research ledger | 2026-12-23 04:57:54 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Short polynomial folds cannot certify failure of a central coefficient | 1 | 1 | — |
 | 2026-12-22 | The 130-round schedule loses all six sustained T4 comparisons | 1 | 4 | — |
 | 2026-12-22 | Screening depth across every faster mixed-step rate | 1 | 2 | — |
 | 2026-12-22 | All 64 conjugate character patterns occur in both prime panels | 1 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | Eliminating 48 column selects raises compiled instruction counts | 1 | 1 | — |
 | 2026-12-22 | Moving a layer preserves all signed words but spills on the T4 | 0 | 2 | — |
 | 2026-12-22 | Wider rows halve column line touches at a higher memory cost | 0 | 1 | — |
-| 2026-12-22 | Two words per column access miss the T4 repeat threshold | 0 | 2 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 103 | 45 | 214 |
+| [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
