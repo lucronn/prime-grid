@@ -81,6 +81,21 @@ def check_thirteen(page):
         expected = THIRTEEN if direction == "both" else THIRTEEN[::-1]
         assert [p["n"] for p in hit["points"]] == expected
         expect(page.locator("#layout-members button")).to_have_text([f"{n:,}" for n in expected])
+        expect(page.locator("#thirteen-square")).to_have_attribute(
+            "href", "https://lucronn.github.io/prime-grid/milestones/#thirteen-primes")
+        expect(page.locator("#thirteen-square")).to_be_visible()
+    page.set_viewport_size({"width": 681, "height": 812})
+    page.goto(VIEWER.as_uri())
+    page.click("#grid")
+    expect(page.locator("#unpin")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#trace-thirteen")
+    expect(page.locator("#trace-thirteen")).to_be_hidden()
+    expect(page.locator("#thirteen")).to_be_focused()
+    expect(page.locator("#layout-members button")).to_have_text([f"{n:,}" for n in THIRTEEN])
+    page.set_viewport_size({"width": 375, "height": 812})
+    expect(page.locator("#thirteen-square")).to_be_in_viewport(ratio=1)
+    page.set_viewport_size({"width": 1440, "height": 850})
 
 
 def check_square(page, centers, total, middle):
@@ -123,6 +138,14 @@ def check_milestones(page):
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("93,512")
     expect(page.locator("#chart b")).to_have_text(["1,378.99", "386.2", "258.53", "109.27", "79.96", "25.27"])
+    page.click('#events a[href="#memory-packing"]')
+    expect(page.locator("#kind")).to_have_text("Validation")
+    expect(page.locator("#metric")).to_have_text("21")
+    expect(page.locator("#chart b")).to_have_text(["704", "666", "667", "668"])
+    expect(page.locator("#limit")).to_contain_text("5,767,168")
+    page.click('#events a[href="#pattern-check"]')
+    expect(page.locator("#metric")).to_have_text("4,041")
+    expect(page.locator("#chart b")).to_have_text(["0", "4,041", "4,041", "4,041"])
     page.click('#events a[href="#search-reserve"]')
     expect(page.locator("#kind")).to_have_text("Modeled")
     expect(page.locator("#metric")).to_have_text("25.27")
@@ -379,6 +402,7 @@ def main():
         page.click("#layout-scan")
         page.wait_for_selector("#layout-selected")
         result = page.evaluate("layoutResults")
+        expect(page.locator("#thirteen-square")).to_be_hidden()
         check_runs(result)
         check_rates(result)
         page.click("#layout-shared")

@@ -127,11 +127,13 @@ footer{padding:15px 0 18px;min-height:68px;font-size:13px}
 #value{font:15px Plex,monospace;color:var(--white)}
 #note{color:var(--dim);line-height:1.4}
 footer .actions{gap:20px}
-#trace,#straight,#curve,#lattice,#ray-trace{color:var(--teal);background:transparent;border:0;padding:0;height:32px}
+#trace,#straight,#trace-thirteen,#curve,#lattice,#ray-trace{color:var(--teal);background:transparent;border:0;padding:0;height:32px}
 #straight{color:var(--match)}
+#trace-thirteen{color:#d6c6ff}
+main:has(#layouts:not([hidden])) #trace-thirteen{display:none}
 #curve{color:var(--gold)}
 #lattice{color:#c5adff}
-#trace:hover,#straight:hover,#curve:hover,#lattice:hover,#ray-trace:hover{text-decoration:underline}
+#trace:hover,#straight:hover,#trace-thirteen:hover,#curve:hover,#lattice:hover,#ray-trace:hover{text-decoration:underline}
 .ray-tools{display:flex;align-items:center;color:#9bcaff}
 #ray-previous{width:28px;height:32px;color:inherit;background:transparent;border:0;padding:0}
 #ray-previous:hover{background:#192940}
@@ -245,7 +247,7 @@ footer .actions{gap:20px}
  .tip{display:none}
 }
 @media(min-width:681px) and (max-width:960px){
- footer .actions{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:4px}
+ footer .actions{grid-column:1/-1;grid-row:2;flex-wrap:wrap;justify-content:space-between;gap:4px}
  #gaps{grid-column:2;grid-row:1;font-size:11px;gap:8px}
  #gaps.both .unit{display:none}
 }
@@ -323,7 +325,7 @@ footer .actions{gap:20px}
  .status{grid-column:1/-1;gap:9px;font-size:12px}.status #value{font-size:13px}
  footer{padding:6px 0;min-height:121px;gap:3px;align-content:center}
  footer .actions{grid-column:1/-1;grid-row:2;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
- #straight,#curve,#lattice,#ray-trace,#trace,.ray-picker{font-size:12px;gap:4px;height:28px}
+ #straight,#trace-thirteen,#curve,#lattice,#ray-trace,#trace,.ray-picker{font-size:12px;gap:4px;height:28px}
  footer.tracking #note{font-size:11px}
  footer.tracking:has(#unpin:not([hidden])) #trace{display:none}
  #gaps{grid-row:3;justify-content:space-between;gap:4px;font-size:11px;flex-wrap:wrap}
@@ -451,7 +453,7 @@ footer .actions{gap:20px}
   padding:1px 5px 6px 2px;scrollbar-width:thin;scrollbar-color:#415b79 transparent;
   font-size:12px;color:var(--dim);line-height:1.45}
 #patterns-panel h2{font-size:17px;margin:0;color:var(--white);letter-spacing:-.03em}
-#patterns-panel .studies{color:var(--teal);text-underline-offset:3px}
+#patterns-panel .studies,#thirteen-square{color:var(--teal);text-underline-offset:3px}
 #patterns-panel button{font-size:12px;height:30px;padding:0 9px;gap:6px}
 #patterns-panel button:focus-visible{outline-offset:-2px}
 .pattern-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -661,6 +663,12 @@ header #route{gap:7px}
  #layouts{width:100%;height:275px;padding:0 2px 10px}
  #layouts .layout-row{margin:5px 0}
  #layouts h2{font-size:15px}
+ #layouts:has(#layout-output:not([hidden]) #thirteen-square:not([hidden])){
+   display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;
+ }
+ #layout-output:has(#thirteen-square:not([hidden])){display:contents}
+ #layout-selected:has(#thirteen-square:not([hidden])){grid-row:2;margin-top:0}
+ #layouts #layout-members button{padding:0 4px}
 }
 @media(min-width:576px) and (max-width:720px){
  header .mark,#layout-toggle .icon{display:none}
@@ -916,6 +924,7 @@ header #route{gap:7px}
       <div class="pattern-line"><strong id="layout-title"></strong><button id="layout-fit">Fit run</button></div>
       <div id="layout-rule"></div>
       <div id="layout-members"></div>
+      <a id="thirteen-square" href="https://lucronn.github.io/prime-grid/milestones/#thirteen-primes" target="_blank" rel="noopener" hidden>See all 35 primes in the 13 × 13 square ↗</a>
       <div id="layout-check"></div>
       <details id="layout-method">
         <summary>How the prime rate is checked</summary>
@@ -1031,6 +1040,7 @@ header #route{gap:7px}
     </div>
     <button id="lattice" title="Visit nine primes in three rows. The gaps across and down are 3,678,360 and 251,650,560.">Trace 3×3</button>
     <button id="curve" title="Follow seven primes on t(t + 1) + 2,141. Each gap grows by two.">Trace 7 primes</button>
+    <button id="trace-thirteen" aria-controls="layouts" title="Show the 13 primes spaced 30,030 apart, centered on 15,113,803">Trace 13 primes</button>
     <button id="straight" title="Follow 16 equally spaced primes. Each step adds 9,699,690.">Trace 16 primes</button>
     <button id="trace" title="Explore all 38,289 up-right runs of four primes"><span id="trace-text">Trace four primes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 19 5M6 5h13v13"/></svg></button>
   </div>
@@ -5163,6 +5173,7 @@ function scanLayouts({widths,anchor,pin,both,downward}){
 const layoutPanel=$('layouts');
 const layoutInput=$('layout-input');
 const layoutPin=$('layout-pin');
+const thirteenCenter=15113803, thirteenStep=30030;
 const widthPresets=[210,2310,30030,32760,originalWidth,32768,60060,510510];
 const minWidth=180,maxWidth=1000000;
 let layoutWorker=null, layoutResults=null, layoutHit=null;
@@ -5276,8 +5287,8 @@ function manualWidth(columns){
 }
 function traceThirteen(){
   if(layoutPanel.hidden) $('layout-toggle').click();
-  manualWidth(30030);
-  go(15113803,20,both || downward);
+  manualWidth(thirteenStep);
+  go(thirteenCenter,20,both || downward);
   pinned=true;
   layoutPin.checked=true;
   $('layout-scope').value='presets';
@@ -5300,6 +5311,8 @@ function showLayoutHit(hit){
   if(!layoutHit) return;
   $('layout-title').textContent=hit.points.length+' primes · '+format(hit.stride)+' wide';
   $('layout-rule').textContent=patternRule(hit);
+  $('thirteen-square').hidden=!(hit.stride===thirteenStep && hit.step===thirteenStep &&
+    hit.points.length===13 && hit.points[6].n===thirteenCenter);
   $('layout-members').replaceChildren(...hit.points.map(p=>{
     const button=document.createElement('button');
     button.textContent=format(p.n);
@@ -5442,6 +5455,10 @@ $('layout-edit').onsubmit=e=>{
 $('layout-default').onclick=()=>manualWidth(originalWidth);
 $('layout-close').onclick=closeLayouts;
 $('thirteen').onclick=traceThirteen;
+$('trace-thirteen').onclick=()=>{
+  traceThirteen();
+  $('thirteen').focus({preventScroll:true});
+};
 $('layout-scan').onclick=scanGridWidths;
 $('layout-pin').onchange=changeLayoutScope;
 $('layout-scope').onchange=changeLayoutScope;

@@ -24,6 +24,18 @@ Two T4 trials compared a screen using six products with the previous cached calc
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
 
+### Packing GPU data
+
+**December 23, 2026.** Packing 11 pairs of remainders into 21 words instead of 22 preserved every value across two implementations and 32,768 test values. The simulation counted the 32-byte memory requests for 11 groups of 512 values, one group per field. Each narrow field needs 60 requests and each wide field needs 61, compared with 64 before packing. [View the memory comparison](https://lucronn.github.io/prime-grid/milestones/#memory-packing)
+
+With aligned groups, six to eight wide fields bring the count down from 704 to **666–668 requests**. In the current GPU routine, each column job sends only 16 words to any one reader. Sharing a 32-byte block saves a write but requires another read. With fixed addresses and independent fields, the transfer still needs at least **5,767,168 reads and writes**. This result adds zero speedup to the search estimate. [December 23 research index](research/INDEX.md#2026-12-23)
+
+### Testing a prime pattern
+
+**December 23, 2026.** The test squares the polynomial with coefficients from row (N − 1)/2 of Pascal’s triangle. For prime N, the coefficients of the square alternate between 1 and −1 modulo N. At the composite **266,257**, the actual square missed that pattern at all **4,041** positions around the center. [Compare the four rows](https://lucronn.github.io/prime-grid/milestones/#pattern-check)
+
+Three constructed rows preserved the known ends and the sums of the even and odd coefficients. Their middle coefficients were 0, 2 and 266,256. All three matched the alternating pattern and a second product identity at every tested position. That gives 24,246 successful checks across three different answers. The shortcut leaves the middle coefficient undetermined. [December 23 research index](research/INDEX.md#2026-12-23)
+
 ### Search reserve
 
 **December 23, 2026.** The earlier budget repeatedly charged the most expensive eligible candidate in each block. Each primary test uses a distinct candidate. Applying that rule to both recovery scenarios reduced the budget from 93,537.531109 to **93,512.259829 T4-years**. The difference of **25.271280 T4-years (0.027%)** comes entirely from the reserve. Running the same tests saves zero GPU time. The estimate includes 1,582,313 primary tests, 3,152,037 retry grants and 442,688,211,600 screening windows. [Compare the scenarios](https://lucronn.github.io/prime-grid/milestones/#search-reserve)

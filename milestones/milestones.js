@@ -19,6 +19,28 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "memory-packing", date: "2026-12-23", kind: "Validation",
+    label: "GPU memory layout", value: "22 → 21",
+    headline: "Why smaller packets didn’t cut traffic",
+    metric: "21", unit: "32-bit words per packet, down from 22",
+    chart: "32-byte requests for 5,632 values in an aligned stream",
+    rows: [["Original", 704], ["Packed · 6 wide fields", 666, true], ["Packed · 7 wide fields", 667], ["Packed · 8 wide fields", 668]],
+    finding: "Two implementations agreed on all 32,768 test values. In a simulation, packing pairs of remainders cut memory requests by 5.11% to 5.40% when readers and writers grouped the data the same way.",
+    limit: "The current GPU routine splits the data among different readers. Their extra reads offset the savings, leaving 5,767,168 reads and writes per transfer. We credited zero time saved.",
+    evidence: "packing-gpu-data", related: "wide-layout", link: "Compare the wider layout",
+  },
+  {
+    id: "pattern-check", date: "2026-12-23", kind: "Validation",
+    label: "False prime pattern", value: "4,041",
+    headline: "Three different rows pass the same checks",
+    metric: "4,041", unit: "positions matched by each constructed row",
+    chart: "Matches after squaring each row · test number 266,257",
+    rows: [["Actual binomial row", 0, true], ["Constructed · center 0", 4041], ["Constructed · center 2", 4041], ["Constructed · center 266,256", 4041]],
+    finding: "For the composite 266,257, the actual row missed the alternating pattern at every position checked. Three constructed rows matched it everywhere while agreeing with the known ends of the row.",
+    limit: "The three rows have different middle values. Even a second identity at all 4,041 positions left the middle value ambiguous. These checks alone cannot certify a prime.",
+    evidence: "testing-a-prime-pattern", related: "current-cost", link: "See the search estimate",
+  },
+  {
     id: "search-reserve", date: "2026-12-23", kind: "Modeled",
     label: "Search reserve", value: "−25.27 yr",
     headline: "One primary test per candidate",
@@ -47,8 +69,8 @@ const milestones = [
     headline: "13 primes down the middle",
     metric: "35", unit: "primes in the 13 × 13 square",
     chart: "Add 30,030 per row", center: 15113803,
-    finding: "This is the first line of 13 primes at the smallest possible spacing, 30,030. The square centered on 15,113,803 led all 596 squares with 13 primes down the middle. The runner-up had 32 primes.",
-    limit: "We found 494 runs of at least 13 equally spaced primes through 536,838,145. Longer runs contain several 13-prime windows. The saved square also led all 7,748 placements with a full prime line in any column.",
+    finding: "This is the first line of 13 primes at the smallest possible spacing, 30,030. The scan found 494 runs through 536,838,145. Counting every 13-prime window gave 596 squares with a full prime center column. The square centered on 15,113,803 led by three primes.",
+    limit: "This square also led all 7,748 placements with a full prime line in any column. Across all squares at this width, 34 had more primes. The record was 40, with 10 down the middle.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
   },
   {
@@ -534,12 +556,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,547. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,549. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 3 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 5 },
 ];
 drawActivity(activitySnapshot, true);
 
