@@ -10,7 +10,7 @@ The pattern research ledger contains **1,543 dated entries**. The direct search 
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 04:49:18 UTC |
+| Pattern research ledger | 2026-12-23 04:50:55 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,7 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
-| 2026-12-22 | The 130-round schedule loses all six sustained T4 comparisons | 1 | 3 | — |
+| 2026-12-22 | The 130-round schedule loses all six sustained T4 comparisons | 1 | 4 | — |
 | 2026-12-22 | Screening depth across every faster mixed-step rate | 1 | 2 | — |
 | 2026-12-22 | All 64 conjugate character patterns occur in both prime panels | 1 | 1 | — |
 | 2026-12-22 | The 130-round schedule wins 10 of 12 short T4 pairs in each phase | 1 | 2 | — |
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 103 | 45 | 213 |
+| [2026-12-22](INDEX.md#2026-12-22) | 103 | 45 | 214 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
