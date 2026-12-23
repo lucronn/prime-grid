@@ -76,8 +76,9 @@ def check_browser(leading, trailing):
         page.click("#full")
         page.wait_for_function("overview && !frame && !rasterBusy && !rasterTarget")
         assert page.evaluate("""() => {
-            const {x, y} = mapBounds();
-            const rgb = pen.getImageData(Math.ceil(x)+15, Math.ceil(y)+15, 120, 120);
+            // Use the interior of the top edge, clear of the sloped sides.
+            const {centerX, top} = plotBounds();
+            const rgb = pen.getImageData(Math.round(centerX)-60, Math.ceil(top)+15, 120, 120);
             const values = new Set(new Uint32Array(rgb.data.buffer));
             return !pen.imageSmoothingEnabled && values.size >= 3 &&
                    [...values].every(color => rgba.includes(color));
