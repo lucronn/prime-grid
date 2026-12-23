@@ -112,20 +112,21 @@ class Inventory:
     shortage: D
     credits: Callable[[int], D]
 
+    def prefix_floor(self, p, k, fill, method):
+        floor = fill*(1-(1-p)**k)
+        if method in ("tallest", "prefix"):
+            padded = 1-(1-p*H*k/self.tallest_sum(k))**k - self.shortage*p*H/self.shortest
+            floor = max(floor, padded)
+        if method == "prefix":
+            floor = max(floor, gain_bound(p, k, fill, self.credits(k), H-self.shortest))
+        return floor
+
     def scores(self, n, density, method):
         p = SCREEN.PROBABILITY*density*self.bits
         fill = 1-self.shortage/n
         result = D(0)
         for weight, k in joint.primary.risks(n):
-            uniform = fill*(1-(1-p)**k)
-            padded = 1-(1-p*H*k/self.tallest_sum(k))**k - self.shortage*p*H/self.shortest
-            floor = uniform
-            if method in ("tallest", "prefix"):
-                floor = max(floor, padded)
-            if method == "prefix":
-                credit = self.credits(k)
-                floor = max(floor, gain_bound(p, k, fill, credit, H-self.shortest))
-            result += weight*floor
+            result += weight*self.prefix_floor(p, k, fill, method)
         return result-self.debit
 
     def crossing(self, density, reference, method):
@@ -177,8 +178,8 @@ def b_inventory():
     bits = bit_lengths(columns, rows, cells)
     low, high = int(bits.min()), int(bits.max())
     print("B height extremes", low, high)
-    # Cover the old quota and its two successors at the same released final rank.
-    endings = incumbent.coverage.deadlines(incumbent.PLANS[D(1)].jobs+2, MENU.RANK)
+    # The shortest screen needs the largest final block at the same released rank.
+    endings = incumbent.coverage.deadlines(MENU.grid.OLD[0], MENU.RANK)
     ranks = [rank for _, rank in endings]
     shortage = MENU.blocks.loss(incumbent.PLANS[D(1)].jobs)
     maxima = np.maximum.accumulate(bits)
@@ -194,7 +195,7 @@ def b_inventory():
                      low, distinct(bits), shortage, guaranteed)
     reduced = keys-rebates[groups]
 
-    def bill(jobs):
+    def bill(jobs, windows=incumbent.WINDOWS):
         limits = incumbent.coverage.deadlines(jobs, MENU.RANK)
         assert [r for _, r in limits] == ranks and MENU.blocks.loss(jobs) == shortage
         grants = joint.primary.grants(jobs)
@@ -206,6 +207,15 @@ def b_inventory():
     return data, bill
 
 
+def fourth_heights(live):
+    """Bound the sum of the tallest distinct jobs by descending rank blocks."""
+    low, high = height(live[0])+1, height(live[-1])+1
+    assert (low, high) == (332_193_014, 333_190_974)
+    lengths = [height(z)+1 for z in live[::-BLOCK]]
+    tallest = staircase([BLOCK*(i+1) for i in range(len(lengths))], lengths)
+    return low, high, tallest
+
+
 def fourth_inventory(paths):
     for path, digest in zip(paths[1:], joint.order.RANKS, strict=True):
         assert sha256(path.read_bytes()).hexdigest() == digest
@@ -213,10 +223,7 @@ def fourth_inventory(paths):
         keys, floors, primary = joint.independent.verify_order(paths)
         counts, _ = census(paths[0], paths[1:])
     live = np.memmap(paths[0], mode="r", dtype="<u8")
-    low, high = height(live[0])+1, height(live[-1])+1
-    assert (low, high) == (332_193_014, 333_190_974)
-    lengths = [height(z)+1 for z in live[::-BLOCK]]
-    tallest = staircase([BLOCK*(i+1) for i in range(len(lengths))], lengths)
+    low, high, tallest = fourth_heights(live)
     # Each class encloses floor(log2(C^N))-38. Its actual height is at most top+39.
     gains = list(accumulate((H-top-39 for _, top, _ in keys), min))
     credit = staircase(floors, gains)

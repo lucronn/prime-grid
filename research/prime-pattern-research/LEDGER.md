@@ -107323,3 +107323,64 @@ One Linux core used 111.48 child CPU seconds for four batches.
 M4 scalar checks used 0.89 CPU / 0.90 wall seconds, connected
 checks 13.93 CPU / 14.89 wall seconds, the audit 6.47 CPU / 6.99
 wall seconds and pricing 10.50 CPU / 11.03 wall seconds.
+
+## 2026-12-23 · Counting shorter survivors at 49 prime search depths
+
+[Short-subset estimate and matched bills](gfn_family_join_height.md)
+
+Use the two public samples directly to bound the expected number
+of shorter candidates surviving within each price prefix. Across
+60 height thresholds and 337 price classes the 40,440 additional
+Chernoff events keep the joint sampling debit below 7.243e−11.
+Truncating before deducting the variance and packing penalties
+keeps the expected credit valid. The [driver](gfn_family_join_height.py)
+uses two neighboring entries per threshold. The [independent
+calculation](gfn_family_join_height_check.py) checks all prefixes.
+
+Recompute the [height quotas](gfn_family_four_height_floor.py)
+in the price order of the [incremented quotient](gfn_family_join_bias.md).
+At the chosen 84.375-bit width screen the earlier height rule
+takes 1,548,819 jobs, the subset rule 1,548,391. The gain from
+this proof is 428 jobs or 25.002940 conditional T4-years. At .99
+yield the reduction is 434 jobs. The matched incumbent at its
+best of 14 depths takes 1,578,725 jobs and 93,282.741276 years.
+Assuming arithmetic follows encoded spacing, the new plan takes
+92,103.710266 years at nominal yield and 93,017.964066 at .99.
+Relative savings are 1.263933% and 0.283844% at the same strict
+.500089126765061 delivery target. At nominal yield a 1% overall
+saving requires a common arithmetic premium at most 0.883924%.
+
+Initial M4 run 22.68 CPU / 23.28 wall seconds. Existing public
+inputs only. Even granting every job the shortest admissible
+height and full supply would save under another 0.152% over
+the 49 depths at the same tariff. Prioritize arithmetic costs
+and prime yield over further refinements of this height bound.
+
+## 2026-12-23 · Does field GRH save full primality tests?
+
+[Conditional comparison](gfn_family_join_height.md#what-field-grh-changes)
+
+Assume GRH for the Dedekind zeta functions in the [sign
+calculation](gfn_family_square_sign.md) and uniform remaining
+coordinates. Dividing tail products in reverse raises the
+supply floors at shallower depths. The [joint calculation](gfn_family_join_height.py)
+saves six further tests at the selected width cutoff, worth
+0.350532 conditional T4-years. Under .99 yield it saves eight.
+This affects which candidates reach the list. The [Miller
+calculation](mersenne_miller_depth.md) still requires the power.
+
+Apply the adverse sign-product errors and the assumed terminal
+thinning on both families. At the selected depths the errors
+round up to 78 ppm on B and 95 ppm on fourth powers. This adds
+123 and 147 tests respectively at nominal yield. The resulting
+comparison is 93,289.870675 versus 92,111.947095 conditional
+T4-years, a 1.262649% saving or 1.012788×. At .99 relative
+fourth-power yield the modeled saving falls to 0.282634%.
+
+The [independent checks](gfn_family_join_height_check.py) covered
+13,608 small lists, 648 two-point laws, 7,644 credit queries
+and 980 prices. Rational error bounds checked all 63 physical
+cutoffs. The extended M4 run used 28.40 CPU / 29.18 wall seconds.
+Keep 93,490.705158 conditional T4-years as the reference. No
+new device timing or candidate outcomes. The next decisive
+checks remain matched GPU timing and terminal-yield evidence.
