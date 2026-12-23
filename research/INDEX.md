@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>155 entries</summary>
+<summary>160 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -164,6 +164,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Research note
 - Fourth-power arithmetic time needed to save 1%
 - Full-size fourth-power squares, recovery and a matched control
+- Adaptive 13-row forecasts at 46 pairs of spacings
+- Common-script T4 pilot prepared, allocation unavailable
+- Fourth-power calibration and independent parity replication
+- Supply for the next universal divisor progression
+- The original line fails on every fourth-power placement
 
 </details>
 

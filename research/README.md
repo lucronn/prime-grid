@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,699 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,704 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 20:20:51 UTC |
+| Pattern research ledger | 2026-12-23 20:36:39 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | The original line fails on every fourth-power placement | 2 | 0 | — |
+| 2026-12-23 | Supply for the next universal divisor progression | 1 | 0 | — |
+| 2026-12-23 | Fourth-power calibration and independent parity replication | 1 | 0 | — |
+| 2026-12-23 | Common-script T4 pilot prepared, allocation unavailable | 1 | 0 | — |
+| 2026-12-23 | Adaptive 13-row forecasts at 46 pairs of spacings | 1 | 0 | — |
 | 2026-12-23 | Full-size fourth-power squares, recovery and a matched control | 1 | 0 | — |
 | 2026-12-23 | Fourth-power arithmetic time needed to save 1% | 1 | 0 | — |
 | 2026-12-23 | Research note | 1 | 0 | — |
 | 2026-12-23 | The 13-row ranking after requiring Q prime and counting actual divisors | 1 | 5 | — |
 | 2026-12-23 | Chained terminal on the staged 142-round schedule | 1 | 4 | — |
-| 2026-12-23 | What any ordering of the twelve neighboring pixels can predict | 1 | 1 | — |
-| 2026-12-23 | Combining the 13-prime line with the record square | 1 | 2 | — |
-| 2026-12-23 | One high multiply-add per terminal reduction | 1 | 2 | — |
-| 2026-12-23 | Upper bound for short orbits at arbitrary tower depth | 1 | 1 | — |
-| 2026-12-23 | Which input choices can the reflected square remove? | 1 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 155 | 143 | 432 |
+| [2026-12-23](INDEX.md#2026-12-23) | 160 | 148 | 432 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
