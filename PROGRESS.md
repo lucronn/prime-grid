@@ -22,6 +22,30 @@ Two T4 trials compared a screen using six products with the previous cached calc
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
 
+### Fewer GPU rounds
+
+**December 22, 2026.** Eight of the 40 GPU blocks now process an additional eight columns each in the main rounds. Each block keeps one table of arithmetic constants in shared memory. The schedule covers all 15,360 operations in **130 rounds**, down from 142. All 92,274,688 signed values matched in a CPU replay of the column arithmetic with both multipliers. The check detected all 96 deliberate errors in the tables. [Compare the schedules](https://lucronn.github.io/prime-grid/milestones/#fewer-rounds)
+
+| Per square | Current schedule | Revised schedule |
+| --- | ---: | ---: |
+| Synchronization points across all blocks | 141 | 129 |
+| Copies of tables in shared memory | 78 | 40 |
+| 128-byte line touches in the column passes | 5,767,168 | 6,287,360 |
+| 32-byte sector touches in the column passes | 11,534,336 | 11,534,336 |
+
+Replaying the compiled instructions over 1,584 steps with one successful poll per synchronization gives **2.33% fewer instructions**. The narrower groups of columns touch more memory lines per instruction. These counts include repeated requests before cache reuse. The effect on GPU time is still open. [December 22 research index](research/INDEX.md#2026-12-22)
+
+### Column timing
+
+**December 22, 2026.** Reusing a base address for each group of memory accesses brought the two column passes down from 1,232 to 1,150 instructions per group of 32 threads. All **36 state checks** passed in a short NVIDIA T4 trial on a known composite. [View the trial](https://lucronn.github.io/prime-grid/milestones/#column-timing)
+
+| Operation | Existing method, µs/step | Revised method, µs/step | Mean time saved | Paired wins |
+| --- | ---: | ---: | ---: | ---: |
+| Squaring with occasional ×3 | 2,907.436 | 2,881.878 | 0.88% | 8/12 |
+| Plain squaring | 2,906.640 | 2,866.121 | 1.39% | 9/12 |
+
+The revised method took 17.019 µs longer per mixed step when the existing method ran first and saved 68.136 µs in the opposite order. The trial required at least nine wins in each phase and a consistent advantage across both orders. The search projection still uses the sustained results. [Sustained GPU trials](#sustained-gpu-trials)
+
 ### Column exchanges
 
 **December 22, 2026.** Two ways of exchanging data between GPU threads eliminated 48 instructions that select between values. Both matched **92,274,688 signed values** in separate arithmetic checks. The compiler generated more instructions to calculate memory addresses. The smaller increase was 113 instructions per group of 32 threads, or **9.17%**. [Compare the compiled code](https://lucronn.github.io/prime-grid/milestones/#column-exchanges)

@@ -39,6 +39,28 @@ const milestones = [
     evidence: "the-13-prime-square", study: "squares", link: "Compare all 69 squares",
   },
   {
+    id: "fewer-rounds", date: "2026-12-22", kind: "Validation",
+    label: "Fewer GPU rounds", value: "142 → 130",
+    headline: "The GPU synchronizes 12 fewer times per square",
+    metric: "130", unit: "rounds per square, down from 142",
+    chart: "Points where all 40 blocks synchronize per square",
+    rows: [["Current schedule", 141], ["Revised schedule", 129, true]],
+    finding: "Eight blocks handle an extra eight columns each. The revised schedule covers every column and carry in 130 rounds. All 92,274,688 values in the arithmetic replay matched.",
+    limit: "The compiled code uses 2.33% fewer instructions in the model. The column passes touch 9.02% more 128-byte memory lines. A GPU trial is needed to measure the net effect.",
+    evidence: "fewer-gpu-rounds", related: "column-timing", link: "See the previous GPU trial",
+  },
+  {
+    id: "column-timing", date: "2026-12-22", kind: "Measured",
+    label: "Column timing", value: "8/12 · 9/12",
+    headline: "The timing advantage depended on run order",
+    metric: "8/12", unit: "mixed timing pairs won on an NVIDIA T4",
+    chart: "Wins in 12 paired timings", scale: 12,
+    rows: [["Squaring with occasional ×3", 8, true], ["Plain squaring", 9, true], ["Required in each phase", 9]],
+    finding: "Reusing memory addresses cut average GPU time by 0.88% on mixed steps and 1.39% on plain squares. All 36 checks on the known composite passed.",
+    limit: "When the existing method ran first, the new one took 17 microseconds longer per mixed step. It fell one win short of the required nine, so the search estimate excludes this gain.",
+    evidence: "column-timing", related: "column-exchanges", link: "Compare the earlier builds",
+  },
+  {
     id: "column-exchanges", date: "2026-12-22", kind: "Validation",
     label: "Column exchanges", value: "+9.17%",
     headline: "Address calculations outweighed the savings",
@@ -454,12 +476,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,537. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,539. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 97 },
+  { date: "2026-12-22", count: 99 },
 ];
 drawActivity(activitySnapshot, true);
 
