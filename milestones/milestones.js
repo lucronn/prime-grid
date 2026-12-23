@@ -39,6 +39,17 @@ const milestones = [
     evidence: "the-13-prime-square", study: "squares", link: "Compare all 69 squares",
   },
   {
+    id: "column-exchanges", date: "2026-12-22", kind: "Validation",
+    label: "Column exchanges", value: "+9.17%",
+    headline: "Address calculations outweighed the savings",
+    metric: "9.17%", unit: "more instructions in the smaller of two builds",
+    chart: "GPU instructions per group of 32 threads · both column passes",
+    rows: [["Current method", 1232, true], ["Sign during multiplication", 1345], ["Sign after rounding", 1353]],
+    finding: "Both versions removed 48 instructions that choose between values. The compiler then calculated 16 memory addresses separately in each direction. The smaller increase was 113 instructions overall.",
+    limit: "Both versions matched all 92,274,688 values in the arithmetic check. The instruction counts come from compiled code. Neither version advanced to GPU timing.",
+    evidence: "column-exchanges", related: "wide-layout", link: "Compare wider rows",
+  },
+  {
     id: "wide-layout", date: "2026-12-22", kind: "Validation",
     label: "Wider rows", value: "1 vs 2 lines",
     headline: "One memory line per column access",
@@ -46,7 +57,7 @@ const milestones = [
     chart: "128-byte lines touched per square · column operations",
     rows: [["512 × 4,096", 5767168], ["256 × 8,192", 2883584, true]],
     finding: "In an offline check, widening the rows lets 32 GPU threads read adjacent values in one line. Both layouts still touch 11,534,336 smaller 32-byte sectors per square.",
-    limit: "The wider layout needs more temporary storage, rising from 2.78 to 3.56 MiB. Its arithmetic and GPU speed still need testing. The search estimate gives it zero time savings.",
+    limit: "All 69,206,016 arithmetic checks passed. The column passes saved 239 instructions per group, but the middle stage added 316.5 on average and ran out of registers. We stopped before GPU timing.",
     evidence: "wider-rows", related: "paired-access", link: "See the preceding GPU test",
   },
   {
@@ -321,6 +332,7 @@ const links = milestones.map(item => {
   add(picker, "option", date + " · " + item.label).value = item.id;
   return link;
 });
+byId("timeline-title").textContent = milestones.length + " milestones";
 byId("range").textContent = dateLabel(milestones.at(-1).date) + " – " + dateLabel(milestones[0].date, true);
 
 function drawPrimeSquare(chart, item) {
@@ -442,12 +454,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,535. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,537. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 95 },
+  { date: "2026-12-22", count: 97 },
 ];
 drawActivity(activitySnapshot, true);
 

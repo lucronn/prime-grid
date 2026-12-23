@@ -22,6 +22,18 @@ Two T4 trials compared a screen using six products with the previous cached calc
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
 
+### Column exchanges
+
+**December 22, 2026.** Two ways of exchanging data between GPU threads eliminated 48 instructions that select between values. Both matched **92,274,688 signed values** in separate arithmetic checks. The compiler generated more instructions to calculate memory addresses. The smaller increase was 113 instructions per group of 32 threads, or **9.17%**. [Compare the compiled code](https://lucronn.github.io/prime-grid/milestones/#column-exchanges)
+
+| Method | Inverse pass | Forward pass | Instructions across both passes |
+| --- | ---: | ---: | ---: |
+| Current method | 641 | 591 | 1,232 |
+| Sign during multiplication | 698 | 647 | 1,345 |
+| Sign after rounding | 698 | 655 | 1,353 |
+
+The counts cover the usual execution path in code compiled for the NVIDIA T4. Two disassemblers agreed across nine builds covering three known composites and both multipliers. Both alternatives exceeded the instruction budget, so we stopped before GPU timing. [December 22 research index](research/INDEX.md#2026-12-22)
+
 ### Wider rows
 
 **December 22, 2026.** An offline replay compared two layouts for the same 2,097,152 values. For each read or write in a column, a group of 32 GPU threads accessed two 128-byte lines in the original layout and one in the wider layout. The counts below include repeated accesses to the same line. [Compare the layouts](https://lucronn.github.io/prime-grid/milestones/#wide-layout)
@@ -31,7 +43,9 @@ The deeper screen trades extra checks for **8,756 fewer full tests**. The two sc
 | 512 × 4,096 | 5,767,168 | 11,534,336 | 2.78125 MiB |
 | 256 × 8,192 | 2,883,584 | 11,534,336 | 3.5625 MiB |
 
-The wider layout fits the existing 142 rounds. With at most L live buffers, the first and last four rounds each hold at most L + 22 jobs. The other 134 rounds hold at most 40 each. Scheduling all 5,632 jobs therefore needs at least **114 buffers** of 32 KiB. The replay attained that bound. The GPU still has to perform the moved arithmetic, and the number of bytes fetched from device memory depends on caching. The search model credits zero time savings pending arithmetic checks and GPU timings.
+The wider layout fits the existing 142 rounds. With at most L live buffers, the first and last four rounds each hold at most L + 22 jobs. The other 134 rounds hold at most 40 each. Scheduling all 5,632 jobs therefore needs at least **114 buffers** of 32 KiB. The replay attained that bound.
+
+The follow-up arithmetic check matched **69,206,016 signed values** across three checkpoints. The two column passes dropped from 1,232 to 993 instructions per group of 32 threads. The middle stage rose from 1,327 to 1,643.5 instructions on average. Together that adds **3,491,840 instructions per square** across 45,056 groups. With two blocks resident, the compiled code also wrote eight bytes per thread to local memory and read them back because it ran out of registers. We stopped before GPU timing. The search projection credits neither layout change with a saving. [December 22 research index](research/INDEX.md#2026-12-22)
 
 ### Paired memory access
 
