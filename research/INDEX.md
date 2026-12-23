@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>46 entries</summary>
+<summary>47 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -55,6 +55,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Pruning the square-family screen on the host
 - Eight primes generate the saved thirteen as averages
 - Two primes generate exactly the original thirteen
+- A ten-barrier kernel for the 116-cut square grid
 
 </details>
 
