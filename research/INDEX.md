@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>183 entries</summary>
+<summary>186 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -192,6 +192,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Does field GRH save full primality tests?
 - Sharing 96 power chains across the fourth-power prime screen
 - How much faster must screening get to skip full prime tests?
+- Can signed powers share work in a fourth-power prime proof?
+- How much precision can a fourth-power prime test omit?
+- One fewer Lucas–Lehmer square and a limit on sparse endpoints
 
 </details>
 

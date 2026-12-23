@@ -107443,3 +107443,86 @@ timings in 10.22 CPU / 10.34 wall seconds.
 Keep 93,490.705158 conditional T4-years as the reference.
 The current evidence covers host timings. Matched device
 throughput and terminal yield still need measurement.
+
+## 2026-12-23 · Can signed powers share work in a fourth-power prime proof?
+
+[Prefix proof](gfn_family_four_prefix.md)
+· [Independent support scans and small controls](gfn_family_four_prefix.py)
+
+For the fourth-power proof with witness three, the sign and
+all odd side checks force the index of the witness order
+to divide W/R, where R is the radical of the odd part of z.
+Grant multiplication by all powers of the fourth root B of
+the radix, as well as inversion. Two nontrivially equal
+prefixes of the certificate then need R to divide 2^b ± 1
+for some gap b from 1 through 23. This applies to signed
+digits with magnitude below a quarter of the odd part of
+the main exponent.
+
+Of the 4,093,353 public survivors, only 19 satisfy the
+difference condition and seven the sum condition, with at
+most 11 updates left when both states are available. These
+are necessary conditions on a successful certificate.
+Direct enumeration matched 1,786,351 small comparisons.
+Dropping a side requirement gave 14 exceptions.
+One M4 thread used 1.93 CPU / 2.06 wall seconds, repeated
+in 1.93 CPU / 2.01 wall seconds.
+
+## 2026-12-23 · How much precision can a fourth-power prime test omit?
+
+[Uniform guard proof](gfn_family_four_guard.md)
+· [Interval replay](gfn_family_four_guard.py)
+· [Integer check](gfn_family_four_guard_check.py)
+
+For a valid all-half input, two reflection matchings in a
+negacyclic square give paths and alternating cycles. Bounding
+their joint moments gives a necessary normalized half-width
+above 4392.5 minus 2^-100 for independent midpoint draws,
+at the current per-attempt guard allowance. The old threshold
+3432 tested a single coefficient. In 180 of 400 exact short
+joint moments the outputs differed from independence.
+
+Ten native fields with parity and 29 extra bits can cover
+at most 805,381 shallow jobs versus a nominal 1,548,532
+after screening. At that rank only 6,348 of 2,097,152 positions
+could retain 29 extra bits in a fixed allocation, and no
+position could use fewer. On the optimistic 85-bit rate the
+smaller pool would have 30.721695% independent discovery odds.
+The obstruction concerns uniform centered recovery. A
+post-draw decoder or a proved restriction to reachable states
+would require a separate check. The interval and integer runs
+used 0.13 and 0.35 CPU seconds on one M4 thread.
+
+## 2026-12-23 · One fewer Lucas–Lehmer square and a limit on sparse endpoints
+
+[Endpoint proof and scope](mersenne_ll_endpoint.md)
+· [Signed-weight replay](mersenne_ll_endpoint.py)
+· [GRH comparison](mersenne_miller_depth.md)
+
+At p = 334,424,399, granting GRH gives a classical Miller
+witness cutoff of 107,467,421,362,718,841. The shifted
+base-three check takes 334,424,398 consecutive squares.
+The ordinary Lucas–Lehmer verdict takes 334,424,397 steps.
+At 334,424,396 steps compare the canonical residue with
+the singleton at bit 167,212,200 and its p-bit complement.
+Either match proves primality by the ordinary final zero.
+For a prime these are the only roots of two.
+
+For every prime exponent above 322,961,408, a state passing
+two steps before the end needs at least 23 signed powers
+of two. A rational lift of the short binary carry equations
+would otherwise make 2 ± √2 a square in a pure radical field.
+The bound concerns sparse targets, leaving dense formulas
+and unrelated screening methods open.
+
+The [Miller replay](mersenne_miller_depth.py) matched 17,140
+small checks. Both Lucas–Lehmer endings agreed on 206 prime
+exponents through 1,279. Six positive and eight negative
+endpoints passed. The new script checked 10,403 signed
+weights by shortest paths and 1,818,300 small minors.
+It used 2.69 CPU / 2.71 wall seconds on one M4 thread.
+Independent FLINT decisions and interval bounds agreed.
+The one-square saving is about 0.000000299% of the standard
+step count. Keep 93,490.705158 conditional T4-years as the
+working reference pending a measured campaign improvement.
+No target verdict, GPU work or new candidate labels.

@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,727 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,730 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 23:38:29 UTC |
+| Pattern research ledger | 2026-12-23 23:47:04 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | One fewer Lucas–Lehmer square and a limit on sparse endpoints | 2 | 2 | 2.69 / 2.71 |
+| 2026-12-23 | How much precision can a fourth-power prime test omit? | 1 | 2 | — |
+| 2026-12-23 | Can signed powers share work in a fourth-power prime proof? | 1 | 1 | 1.93 / 2.06 · 1.93 / 2.01 |
 | 2026-12-23 | How much faster must screening get to skip full prime tests? | 1 | 1 | 10.19 / 10.26 · 10.22 / 10.34 |
 | 2026-12-23 | Sharing 96 power chains across the fourth-power prime screen | 2 | 3 | 11.25 / 11.67 · 11.03 / 11.68 |
 | 2026-12-23 | Does field GRH save full primality tests? | 2 | 2 | 28.40 / 29.18 |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Removing a uniform load from the fourth-power prime test | 1 | 6 | 0.89 / 0.90 · 13.93 / 14.89 · 6.47 / 6.99 · 10.50 / 11.03 |
 | 2026-12-23 | How much can candidate bit length reduce the test count? | 1 | 1 | 10.41 / 10.79 |
 | 2026-12-23 | Does predicting the Miller sign remove the power calculation? | 1 | 1 | 0.52 / 0.53 |
-| 2026-12-23 | Can two prime-test outputs share a reduction? | 1 | 7 | 31.50 / 33.46 · 6.02 / 6.28 |
-| 2026-12-23 | Which repeated GPU root loads can a square avoid? | 1 | 4 | 4.60 / 4.77 |
-| 2026-12-23 | Does GRH shorten the Mersenne primality test? | 1 | 1 | 0.52 / 0.66 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 183 | 164 | 490 |
+| [2026-12-23](INDEX.md#2026-12-23) | 186 | 167 | 494 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
