@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,679 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,681 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 18:42:20 UTC |
+| Pattern research ledger | 2026-12-23 18:56:33 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Can the 13-prime pattern put a discovery first? | 0 | 3 | — |
+| 2026-12-23 | Exact sparse product count across the last split | 1 | 3 | — |
 | 2026-12-23 | Minimum products for terminal squares in a batch | 1 | 2 | — |
 | 2026-12-23 | What the 13-prime line predicts about divisors | 0 | 1 | — |
 | 2026-12-23 | Perfect selection within a five-prime product | 1 | 2 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Exact minimum for two lookup labels per base | 1 | 2 | — |
 | 2026-12-23 | Prime spacing around the base and 65 prize-sized candidates | 1 | 0 | — |
 | 2026-12-23 | Matched Mersenne screen for the 13-prime lines | 0 | 2 | — |
-| 2026-12-23 | Independent test of the 13 rows around the output | 0 | 0 | — |
-| 2026-12-23 | Perfect 13-prime lines can select composite Mersenne numbers | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 135 | 123 | 381 |
+| [2026-12-23](INDEX.md#2026-12-23) | 137 | 124 | 387 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
