@@ -106819,3 +106819,38 @@ Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled discovery and proof. Defer a dedicated timing run.
 Next bound the transfer and synchronization cost of combining
 the middle and the repeated pipeline on the staged layout.
+
+## 2026-12-23 · Limits on merging the middle and reordering the carry
+
+[Protocol, proofs and replay tables](gfn_family_four_handoff.md)
+
+The [address audit](gfn_family_four_incidence.py) found 1,441,792
+intersections per direction. Each row needs two final forward
+owners and feeds three first inverse owners. Both synchronization
+points are necessary under the fixed jobs without peer signaling.
+The [ordered LRU bound](gfn_family_four_handoff.py) passed 242,304
+tiny cases and an independent recount. At 4 MiB the ceiling is
+3.33 µs at 320 GB/s across both cuts. A 1% reduction needs
+57.4203 to 57.4669 µs per eligible internal boundary.
+
+The [two-sided cut bound](gfn_family_four_sweep.py) passed 59,238
+small scheduling and storage states. At 4 MiB a full field sweep
+retains at most 96 MiB across four links. The current schedule
+guarantees at least 169.28125 MiB with the modeled auxiliary
+traffic. Deferring four whole field directions already loses.
+
+The [FIFO trials](gfn_family_four_fifo.py) missed the traffic gate.
+Two [boundary exchanges](gfn_family_four_relay.py) together saved
+1,416 / 4,372 / 0 phase and 8,192 / 0 / 0 striped sectors at
+3 / 3.5 / 4 MiB. All 30 packed physical replays agreed. Including
+auxiliary footprints, the guarantee gains two halves at 4 MiB
+and loses four at 3 MiB. Any within-pool reassignment preserving
+the 3 MiB phase result saves at most 1.6384 µs at 4 MiB in
+phase order. Five final runs took 12.53 CPU seconds / 12.96
+elapsed seconds on one low-priority M4 thread. Zero GPU use.
+
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof. No timing credit for traffic.
+Retire these permutations. Next bound the work saved by
+commuting the middle operations across the last butterfly
+layer while preserving signed ranges and paired outputs.
