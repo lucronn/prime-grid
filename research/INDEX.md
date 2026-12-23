@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>129 entries</summary>
+<summary>133 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -138,6 +138,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Independent test of the 13 rows around the output
 - Matched Mersenne screen for the 13-prime lines
 - Prime spacing around the base and 65 prize-sized candidates
+- Exact minimum for two lookup labels per base
+- Can the 13-row density itself predict a prime?
+- Choosing a multiplier after identical screening
+- Perfect selection within a five-prime product
 
 </details>
 
