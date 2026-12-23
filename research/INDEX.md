@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>103 entries</summary>
+<summary>104 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -112,6 +112,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - The 13 primes need 20 clues to fit a surviving base line
 - Six fewer reductions in one proof square
 - The 13 primes stay unique through 90,900,316,782 starts
+- Five product tests reach the next matching line of thirteen primes
 
 </details>
 
