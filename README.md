@@ -16,6 +16,8 @@ The December 23 model projects **93,491 T4-years** for a 50% chance of finding a
 
 ## Explore the grid
 
+Each hexagon represents one integer. Alternate columns sit half a cell apart vertically, so a step down a column still adds or subtracts the grid width. Pick **Full grid** to see the hexagonal overview. The outer rows narrow toward the top and bottom, keeping the entire range accessible. Click a sample to zoom to its number.
+
 Select **Trace 13 primes** below the grid or in **Grid width** to highlight the line from 14,933,623 to 15,293,983. Each row adds 30,030. Click any prime in the list to zoom in, then choose **Fit run** to see all thirteen. [Trace the line on the grid](https://lucronn.github.io/prime-grid/?example=thirteen)
 
 Compare the **35-prime square** centered on 15,113,803 with the **40-prime square** centered on 440,177. Switch the sieve to 13 and mirror the comparison to align all 65 eligible positions. [Compare the squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [Explore 596 prime lines](https://lucronn.github.io/prime-grid/patterns/#lines) · [Mersenne pilot](https://lucronn.github.io/prime-grid/patterns/#mersenne) · [TSX sources](patterns/)

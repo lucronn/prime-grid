@@ -66,6 +66,45 @@ def check_runs(result):
             assert second["y"] - first["y"] == run["dy"]
 
 
+def check_hex_grid(page):
+    """Click the tips and sloping edges, then check the sampled hexagonal map."""
+    page.fill("#number", "1")
+    page.press("#number", "Enter")
+    page.wait_for_function("selected === 1 && !frame")
+    grid = page.locator("#grid")
+    width, height, zoom = page.evaluate("[width, height, view.zoom]")
+    # All four clicks are inside the old square for 1. The sloping sides
+    # distinguish 1 from both mirrored copies of 2 and the row below.
+    for dx, dy, expected in [
+        (.46, -.04, [1, False]),
+        (.46, -.37, [2, True]),
+        (.46, .37, [32_769, True]),
+        (-.46, -.37, [2, False]),
+    ]:
+        grid.click(position={"x": width / 2 + dx * zoom, "y": height / 2 + dy * zoom})
+        assert page.evaluate("[selected, selectedLower]") == expected
+
+    page.click("#full")
+    page.wait_for_function("overview && !rasterBusy && !frame")
+    x, y, expected = page.evaluate("""() => {
+        const rect=canvas.getBoundingClientRect();
+        const radius=Math.min((height-38)/Math.sqrt(3),(width-38)/2);
+        const clientX=Math.round(rect.left+width/2+.82*radius);
+        const clientY=Math.round(rect.top+height/2-.15*radius);
+        const {x,y}=pointer({clientX,clientY});
+        const outside=height/2-.65*radius;
+        const pixel=(x,y)=>new Uint32Array(pen.getImageData(x*ratio,y*ratio,1,1).data.buffer)[0];
+        if(pixel(x,y)===rgba[0] || pixel(x,outside)!==rgba[0]) throw Error('Map outline');
+        const cell=sampleAt(x,y);
+        const n=valueAt(cell.x,cell.y);
+        if(pixel(x,y)!==rgba[cellColor(n,smallFactor(n))]) throw Error('Wrong sample');
+        return [clientX,clientY,n];
+    }""")
+    page.mouse.click(x, y)
+    assert page.evaluate("[selected, selectedLower, overview]") == [expected, False, False]
+    page.click("#origin")
+
+
 def check_thirteen(page):
     """Verify the pinned scan and the mirrored run through the dashboard controls."""
     page.click("#layout-toggle")
@@ -432,6 +471,7 @@ def main():
         page.set_default_timeout(20_000)
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(os.environ.get("GRID_URL", VIEWER.as_uri()))
+        check_hex_grid(page)
         page.click("#layout-toggle")
         page.fill("#number", "332268407")
         page.press("#number", "Enter")
