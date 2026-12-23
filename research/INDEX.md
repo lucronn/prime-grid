@@ -4,6 +4,15 @@
 
 Entries use the dates recorded in the research ledger. Expand a day to browse its headings in journal order.
 
+## 2026-12-23
+
+<details>
+<summary>1 entries</summary>
+
+- Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
+
+</details>
+
 ## 2026-12-22
 
 <details>
