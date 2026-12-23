@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,610 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,611 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 11:59:52 UTC |
+| Pattern research ledger | 2026-12-23 12:07:18 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Six digits is optimal across all lines of thirteen primes | 1 | 4 | — |
 | 2026-12-23 | Six cube digits reveal the middle prime on 196 of 596 lines | 0 | 1 | — |
 | 2026-12-23 | Six digits identify the center prime and thirteen minimum swaps preserve three totals | 1 | 5 | — |
 | 2026-12-23 | The simpler 15-bit controls beat the three wrapped carries | 0 | 2 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Exactly 21 lines let six primes change while keeping five sums | 1 | 6 | — |
 | 2026-12-23 | Four power sums identify the thirteen primes with every entry hidden | 1 | 6 | — |
 | 2026-12-23 | Every remaining 13-prime pattern gives twelve matches at every shift | 1 | 2 | — |
-| 2026-12-23 | Native 128-row screen finds a 33.69% issue penalty | 1 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 66 | 61 | 184 |
+| [2026-12-23](INDEX.md#2026-12-23) | 67 | 62 | 188 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

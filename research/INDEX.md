@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>66 entries</summary>
+<summary>67 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -75,6 +75,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - The simpler 15-bit controls beat the three wrapped carries
 - Six digits identify the center prime and thirteen minimum swaps preserve three totals
 - Six cube digits reveal the middle prime on 196 of 596 lines
+- Six digits is optimal across all lines of thirteen primes
 
 </details>
 
