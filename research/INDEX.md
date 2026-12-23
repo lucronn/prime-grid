@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>87 entries</summary>
+<summary>90 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -96,6 +96,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Nine shared primes guarantee free single-cell moves
 - The thirteen cannot belong to any single proper prime cube
 - Three primes at either end recover the shuffled thirteen
+- Sharing the fourth-power multiplier saves 307 products
+- Carrying a shortened sum into the next square dot
+- A single 15-prime line realizes both closest orders of the thirteen
 
 </details>
 
