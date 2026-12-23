@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1b">
   <title>Search milestones · Prime Grid</title>
-  <meta name="description" content="Explore the experiments, GPU timings and cost estimates behind the search for a 100-million-digit prime.">
+  <meta name="description" content="Explore the 13-prime column and the latest GPU timings and cost estimates for finding a 100-million-digit prime.">
   <link rel="stylesheet" href="style.css">
   <script defer src="milestones.js"></script>
 </head>
@@ -16,14 +16,15 @@
         <span class="mark" aria-hidden="true"></span>Prime Grid
       </a>
       <a href="https://lucronn.github.io/prime-grid/">Explore grid</a>
+      <a href="../patterns/index.html#lines">13 primes</a>
       <a href="https://github.com/lucronn/prime-grid">GitHub ↗</a>
     </nav>
   </header>
   <main>
     <div class="intro">
       <h1>Search milestones</h1>
-      <p>Can one GPU find and prove a <strong>100-million-digit prime</strong> in a year?
-        The search targets a 50% chance on one NVIDIA T4.</p>
+      <p>Follow the search for a <strong>100-million-digit prime</strong> and explore the
+        <a href="#thirteen-primes">13 primes in a line</a> spaced exactly 30,030 apart.</p>
     </div>
     <section class="activity" aria-labelledby="activity-title">
       <div>
@@ -60,13 +61,17 @@
           <h2 id="headline"></h2>
           <div class="stat"><strong id="metric"></strong><span id="unit"></span></div>
           <figure>
-            <figcaption id="chart-title"></figcaption>
+            <figcaption>
+              <span id="chart-title"></span>
+              <a id="trace-grid" href="https://lucronn.github.io/prime-grid/?example=thirteen" hidden>Trace on grid →</a>
+            </figcaption>
             <div id="chart"></div>
           </figure>
           <p id="finding"></p>
           <p id="limit"></p>
           <div class="sources">
             <a id="related"></a>
+            <a id="squares" href="../patterns/index.html#squares" hidden>Compare squares →</a>
             <a id="source"></a>
           </div>
         </div>

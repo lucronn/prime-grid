@@ -1,6 +1,6 @@
 # Prime Grid and the search for a 100-million-digit prime
 
-[Search milestones](https://lucronn.github.io/prime-grid/milestones/) · [100M digits](https://lucronn.github.io/prime-grid/digits/) · [Main search tracker](research/README.md) · [Live dashboard](https://lucronn.github.io/prime-grid/) · [Experiment log](PROGRESS.md) · [Commit history](https://github.com/lucronn/prime-grid/commits/main/) · [Dashboard checks](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
+[Search milestones](https://lucronn.github.io/prime-grid/milestones/) · [13 primes](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes) · [100M digits](https://lucronn.github.io/prime-grid/digits/) · [Main search tracker](research/README.md) · [Live dashboard](https://lucronn.github.io/prime-grid/) · [Experiment log](PROGRESS.md) · [Commit history](https://github.com/lucronn/prime-grid/commits/main/) · [Dashboard checks](https://github.com/lucronn/prime-grid/actions/workflows/pages.yml)
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
@@ -8,11 +8,13 @@ Can we identify promising prime candidates cheaply enough to save more computati
 
 The timeline follows the initial Mersenne shortlist, tests of prediction models and GPU benchmarks at 100 million digits. Select a milestone to see the comparison and its assumptions. The daily activity chart reads the public ledger on page load. The timeline highlights selected results from both research journals. [Open the interactive timeline](https://lucronn.github.io/prime-grid/milestones/)
 
-[![Research timeline showing 288 GPU timing wins and a 10.04% reduction in projected work against a matched baseline.](docs/milestones.png)](https://lucronn.github.io/prime-grid/milestones/)
+[![Search timeline and the 13 × 13 square with 13 primes down the middle and 22 more on either side.](docs/milestones.png)](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
 
-In two trials on an NVIDIA T4, cooperative squaring used **15.44% and 10.38% less time** than the paired controls. At the same modeled chance of discovery and proof, that reduced the projected cost from 125,908 to 113,262 T4-years. The one-year goal remains open. [Timings and assumptions](PROGRESS.md#matched-search-cost) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
+The December 22 model projects **95,412 T4-years** for a 50% chance of finding and proving a 100-million-digit prime. Faster screening and a deeper factor search together save an estimated **338 T4-years**. The estimate excludes the preliminary shared-memory pilot. [Timings and assumptions](PROGRESS.md#current-search-estimate) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
 
 ## Explore the grid
+
+Open **Grid width** and select **Trace 13 primes** to highlight the line from 14,933,623 to 15,293,983. Each row adds 30,030. Click any prime in the list to zoom in, then choose **Fit run** to see all thirteen. [Trace the line on the grid](https://lucronn.github.io/prime-grid/?example=thirteen)
 
 Compare the **35-prime square** centered on 15,113,803 with the **40-prime square** centered on 440,177. The first has a complete column of 13 primes. The second leads all squares at width 30,030. Switch the sieve to 13 and mirror the comparison to align all 65 eligible positions. [Compare the squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [Explore 596 prime lines](https://lucronn.github.io/prime-grid/patterns/#lines) · [Mersenne pilot](https://lucronn.github.io/prime-grid/patterns/#mersenne) · [TSX sources](patterns/)
 
@@ -41,7 +43,7 @@ Going down eight rows, the line moves four cells right on one grid and four left
 8 × 32,768 − 4 = 262,140
 ```
 
-This scan finds **405 recurring prime sequences** across eight layouts. The longest run at any one width contains nine primes. In a separate interval, its step produced a 59.97% prime rate among eligible endpoints, compared with a 61.17% baseline. The visual pattern gave no measurable advantage in that check. [See the counts and method](PROGRESS.md#checking-a-pattern-on-new-numbers)
+This scan finds **405 recurring prime sequences** across eight layouts. The longest run in this window contains nine primes. In a separate interval, its step produced a 59.97% prime rate among eligible endpoints, compared with a 61.17% baseline. The visual pattern gave no measurable advantage in that check. [See the counts and method](PROGRESS.md#checking-a-pattern-on-new-numbers)
 
 ## How it works
 

@@ -24,15 +24,22 @@ header{border-bottom:1px solid #203047;padding:23px 0;flex-wrap:wrap}
 .mark i:nth-child(2),.mark i:nth-child(5),.mark i:nth-child(12),.mark i:nth-child(15){background:var(--gold)}
 h1{font-size:26px;letter-spacing:-.04em;line-height:1.15;margin:0;font-weight:600}
 .brand-title{display:flex;gap:12px;align-items:baseline;white-space:nowrap}
+.brand-title nav{display:flex;gap:12px;align-items:baseline}
 .brand-title a{color:var(--teal);font-size:12px;text-underline-offset:3px}
+.brand-title a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.brand-title #lines-link{color:#bda8ff}
 .brand-title #digits-link{color:var(--gold)}
-@media(max-width:1090px){.brand-title{gap:8px}.brand-title a{font-size:11px}}
-@media(min-width:576px) and (max-width:710px),(min-width:801px) and (max-width:1065px),(min-width:1311px) and (max-width:1360px){
- .brand-title{flex-wrap:wrap;max-width:236px;row-gap:2px}
- .brand-title h1{width:100%}
+@media(max-width:1600px){.brand-title,.brand-title nav{gap:8px}.brand-title a{font-size:11px}}
+@media(min-width:576px) and (max-width:800px),(min-width:906px) and (max-width:1270px),(min-width:1311px) and (max-width:1430px){
+ .brand-title{flex-direction:column;gap:3px}
 }
-@media(max-width:399px){.brand-title{gap:6px}.brand-title h1{font-size:17px}.brand-title a{font-size:10px}}
 @media(max-width:575px){.brand-title{grid-column:1/-1;justify-content:space-between}}
+@media(max-width:399px){.brand-title h1{font-size:17px}.brand-title nav{gap:7px}}
+@media(max-width:355px){
+ .brand-title{flex-wrap:wrap;row-gap:4px}
+ .brand-title nav{width:100%;justify-content:space-between}
+ .brand-title a{font-size:12px}
+}
 .count{color:var(--dim);font-size:12px;white-space:nowrap}
 #route{display:flex;align-items:center;gap:9px;margin-top:4px}
 #direction{width:auto;font-size:12px;appearance:auto;-webkit-appearance:menulist;color:#a3f5e5;background:var(--field);padding:2px 4px;border-radius:5px}
@@ -610,6 +617,8 @@ header #route{gap:7px}
 #layouts .layout-row:first-child{margin-top:0;justify-content:space-between}
 #layouts #layout-close,#layouts #layout-default{background:transparent;border:0;color:#a8d9ff}
 #layouts #layout-close:hover,#layouts #layout-default:hover{background:#162b44}
+#layouts #thirteen{margin-left:auto;color:#d6c6ff;background:#271f3d;border-color:#58477d}
+#layouts #thirteen:hover{background:#403060}
 #layout-edit{padding:0;border:none;background:transparent;height:auto}
 #layout-edit button{width:auto}
 #layouts select{padding:0 5px;border:1px solid var(--edge);background:var(--field);border-radius:7px}
@@ -736,8 +745,11 @@ header #route{gap:7px}
     <div class="brand">
       <div class="brand-title">
         <h1>Prime patterns</h1>
-        <a href="https://lucronn.github.io/prime-grid/milestones/" target="_blank" rel="noopener">Milestones ↗</a>
-        <a id="digits-link" href="digits/index.html" title="Explore all 100,022,758 digits of the Mersenne candidate">100M digits →</a>
+        <nav aria-label="Research and visualizations">
+          <a href="https://lucronn.github.io/prime-grid/milestones/" target="_blank" rel="noopener" title="View the latest search estimate and experiment timeline">Milestones ↗</a>
+          <a id="lines-link" href="https://lucronn.github.io/prime-grid/patterns/#lines" target="_blank" rel="noopener" title="Inspect the 13-prime column and compare all 596 runs">13 primes ↗</a>
+          <a id="digits-link" href="digits/index.html" title="Explore all 100,022,758 digits of the Mersenne candidate">100M digits →</a>
+        </nav>
       </div>
       <div id="route">
         <select id="direction" aria-label="Counting direction from the center">
@@ -871,6 +883,7 @@ header #route{gap:7px}
 <aside id="layouts" hidden aria-labelledby="layouts-title">
   <div class="layout-row">
     <h2 id="layouts-title">Grid width</h2>
+    <button id="thirteen" title="Find the column of 13 primes centered on 15,113,803 at width 30,030">Trace 13 primes</button>
     <button id="layout-close" title="Close (Esc)" aria-label="Close grid width panel">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
@@ -5261,6 +5274,15 @@ function manualWidth(columns){
   clearLayoutResults();
   applyWidth(columns,anchor);
 }
+function traceThirteen(){
+  if(layoutPanel.hidden) $('layout-toggle').click();
+  manualWidth(30030);
+  go(15113803,20,both || downward);
+  pinned=true;
+  layoutPin.checked=true;
+  $('layout-scope').value='presets';
+  scanGridWidths();
+}
 function changeLayoutScope(){
   const anchor=layoutResults?.fitted?layoutResults.anchor:null;
   clearLayoutResults();
@@ -5419,6 +5441,7 @@ $('layout-edit').onsubmit=e=>{
 };
 $('layout-default').onclick=()=>manualWidth(originalWidth);
 $('layout-close').onclick=closeLayouts;
+$('thirteen').onclick=traceThirteen;
 $('layout-scan').onclick=scanGridWidths;
 $('layout-pin').onchange=changeLayoutScope;
 $('layout-scope').onchange=changeLayoutScope;
@@ -5433,9 +5456,10 @@ new ResizeObserver(resize).observe($('stage'));
 resize();
 if(hasAstra && location.hash==='#history') showLinkedHistory();
 else if(hasAstra && location.hash==='#astra' && window.opener) receiveAstraView();
+else if(options.get('example')==='thirteen') traceThirteen();
 else restoreScan();
 const initialGridWidth=Number(options.get('gridWidth'));
-if(!scan && !comparing && validWidth(initialGridWidth)){
+if(layoutPanel.hidden && !scan && !comparing && validWidth(initialGridWidth)){
   $('layout-toggle').click();
   if(initialGridWidth!==W) manualWidth(initialGridWidth);
 }

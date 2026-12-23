@@ -4,7 +4,33 @@
 
 ## Prime shortcut research
 
-The search aims to find and prove a prime with at least 100 million decimal digits. The working benchmark is a 50% chance within one year on a single NVIDIA T4. The public tracker follows two research journals. Git history for the grid began on December 20, 2026. The December 21 research import includes earlier entries under their original dates. [Browse the research chronology](research/INDEX.md)
+The search aims to find and prove a prime with at least 100 million decimal digits. We look for substantial, reproducible reductions in the GPU time needed for a 50% chance of success. The public tracker follows two research journals. Git history for the grid began on December 20, 2026. The December 21 research import includes earlier entries under their original dates. [Browse the research chronology](research/INDEX.md)
+
+### Current search estimate
+
+**December 22, 2026.** The generalized Fermat search now projects **95,412 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance.
+
+Two T4 trials compared a screen using six products with the previous cached calculation across 32 synthetic windows of 4,194,304 positions each. The new screen won all 64 paired timings. Total screening time fell from 4.8873 to 3.9612 seconds, **18.95%**. Both methods found all 6,482 known hits in the control.
+
+| Screening plan | Primary tests | Projected T4-years |
+| --- | ---: | ---: |
+| Previous estimate | 1,591,069 | 95,750.485 |
+| Faster screen at the same depth | 1,591,069 | 95,491.952 |
+| Faster screen at 82.6875 bits | 1,582,313 | 95,411.991 |
+
+The deeper screen trades extra checks for **8,756 fewer full tests**. At matched odds the two changes together save **338.494 T4-years**, or **0.354%** of the projected total. [December 22 research index](research/INDEX.md#2026-12-22)
+
+### Testing shared memory
+
+**December 22, 2026 · Preliminary.** Loading arithmetic tables into shared memory cut GPU time per step by **4.37%** when some squares also required multiplication by three and **4.93%** for plain squaring. The new version won 11 of 12 and 12 of 12 comparisons respectively. All 36 output checks passed, including warmup.
+
+The native code check found 20 byte-load instructions where it expected four. The compiled control also differed from the archived version. The estimate excludes this pilot pending an instruction comparison and independent replication. [December 22 research index](research/INDEX.md#2026-12-22)
+
+### Full-width parity checks
+
+**December 21, 2026.** A parity-based squaring method took 66.537 seconds on a T4 versus 81.552 seconds for the previous implementation, a saving of **18.41%**. Each ran 18,726 steps using its own base and exponent. The parity input had 100,157,849 digits. All 38 full-width checks against the GMP arithmetic library passed. [December 21 research index](research/INDEX.md#2026-12-21)
+
+**December 22, 2026.** A separate warm-start test on a 100,094,048-digit input reduced arithmetic corrections and cut the number of calls per interval from 48 to one. It won all 16 scored pairs, reducing time from 104.714 to 102.059 seconds over 24,968 steps per method (**2.54%**). All 44 GMP checks passed. The longest continuous check covered 4,780 of 332,504,890 steps. [December 22 research index](research/INDEX.md#2026-12-22)
 
 ### Matched search cost
 
@@ -50,7 +76,7 @@ The December 20 Mersenne report projects 2,032,622 tests and 165,480 T4 GPU-year
 
 The December 21 generalized Fermat model estimates 110,115.26 T4 GPU-years for 1,659,085 jobs including proof, capped retries and independent replay. It assumes that shorter surviving candidates are more likely to be prime in inverse proportion to bit length. That assumption saves about 0.104% against the same model at constant bit length. A relative drop of 1,066 parts per million in the assumed prime rate erases the gain.
 
-These are projections for different candidate families and cost models. The one-year target remains open. [Follow subsequent research](research/README.md)
+These are projections for different candidate families and cost models. Both exceed the original one-year benchmark. [Follow subsequent research](research/README.md)
 
 ### Early experiments
 
@@ -76,6 +102,17 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 ## Prime Grid experiments
 
 The December 18–19 entries draw on saved figures and the original dashboard.
+
+### The 13-prime square
+
+**December 22, 2026.** The saved line runs from **14,933,623** to **15,293,983** in twelve equal steps of **30,030**. It is the first run of 13 primes at the smallest possible spacing. A 13 × 13 square centered on **15,113,803** contains the entire line and 22 other primes.
+
+| Which 13 × 13 squares qualify? | Cases checked | Highest prime count | Next highest |
+| --- | ---: | ---: | ---: |
+| A full prime line in the center column | 596 | 35 | 32 |
+| A full prime line in any column | 7,748 | 35 | 34 |
+
+The saved square alone reached 35 in both comparisons through 536,838,145. Allowing any square at width 30,030 changes the record. Of 536,281,258 distinct squares, 34 beat the saved square. The leader contains **40 primes** around **440,177**, with ten primes in the center column. [Explore the 13 primes](https://lucronn.github.io/prime-grid/patterns/#lines) · [Compare the squares](https://lucronn.github.io/prime-grid/patterns/#squares) · [December 22 research index](research/INDEX.md#2026-12-22)
 
 ## December 20, 2026 · A reproducible width scan
 

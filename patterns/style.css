@@ -53,7 +53,8 @@ nav a { color: var(--muted); text-decoration: none; font-weight: 500 }
 }
 [role="tab"]:hover { color: var(--ink); text-decoration: none }
 [role="tab"][aria-selected="true"] { color: var(--mint); border-bottom-color: currentColor }
-.source { margin-left: auto; font-size: 13px }
+.links { display: flex; margin-left: auto; gap: clamp(12px, 2vw, 24px); font-size: 13px }
+.links a { white-space: nowrap }
 .source span { color: var(--mint) }
 
 main { padding-block: clamp(20px, 4vw, 38px) 56px }
@@ -83,10 +84,14 @@ section { overflow-wrap: anywhere }
 .button:active { background: var(--open) }
 select { max-width: 100%; min-width: 0; text-overflow: ellipsis }
 
-@media (max-width: 640px) {
+@media (max-width: 710px) {
   nav { flex-wrap: wrap; gap: 0; padding-top: 14px }
   [role="tablist"] { order: 1; width: 100%; gap: 26px }
   [role="tab"] { min-height: 48px }
   .button, select { min-height: 42px; padding-inline: 10px }
   select { font-size: 16px }
+}
+@media (max-width: 370px) {
+  .brand { gap: 6px; font-size: 18px }
+  .links { font-size: 12px; gap: 10px }
 }

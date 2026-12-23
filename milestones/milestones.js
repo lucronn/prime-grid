@@ -8,14 +8,82 @@ const resultsUrl = repository + "/blob/main/PROGRESS.md";
 // The optional third field in a chart row highlights the series under test.
 const milestones = [
   {
+    id: "current-cost", date: "2026-12-22", kind: "Modeled",
+    label: "Current estimate", value: "95,412 yr",
+    headline: "A 50% chance of discovery and proof",
+    metric: "95,412", unit: "years on one NVIDIA T4",
+    chart: "Where the projected savings come from · T4-years",
+    rows: [["Faster screening", 258.53, true], ["Screening more deeply", 79.96]],
+    finding: "Faster screening lets us check a wider range of factors in the generalized Fermat search. The model projects 8,756 fewer full tests, cutting the estimate from 95,750 to 95,412 T4-years, a 0.35% reduction.",
+    limit: "The model includes 1,582,313 primary tests, retries, recovery and independent verification. It assumes enough candidates survive, the estimated prime rate holds and the GPU sustains its speed.",
+    evidence: "current-search-estimate", related: "screening", link: "See the screening trials",
+  },
+  {
+    id: "thirteen-primes", date: "2026-12-22", kind: "Validation",
+    label: "13 primes in a line", value: "35 in 169",
+    headline: "Thirteen primes down the middle",
+    metric: "35", unit: "primes in the 13 × 13 square",
+    chart: "Center column · add 30,030 each row",
+    finding: "Among numbers up to 536,838,145, we found 596 squares with 13 primes down the middle across all spacings. Only this square, centered on 15,113,803, reached 35 primes. The runner-up had 32.",
+    limit: "Counting every square at width 30,030 gives a record of 40 primes around 440,177. The 13-prime line hasn’t shown a reliable advantage for predicting primes.",
+    evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
+  },
+  {
+    id: "shared-memory", date: "2026-12-22", kind: "Measured",
+    label: "Shared memory pilot", value: "23/24",
+    headline: "A faster pilot awaits verification",
+    metric: "23/24", unit: "timing comparisons won",
+    chart: "GPU time saved per step · preliminary",
+    rows: [["Squaring with occasional ×3", 4.365545, true], ["Plain squaring", 4.929092, true]],
+    suffix: "%", precision: 2,
+    finding: "Keeping frequently used numbers in shared GPU memory reduced time in 11 of 12 mixed trials and all 12 plain trials. All 36 output comparisons, including warmup, matched exactly.",
+    limit: "The compiler emitted 20 byte loads where we expected four, and the control differed from its archived build. The search estimate excludes this result pending investigation and a repeat.",
+    evidence: "testing-shared-memory", related: "current-cost", link: "See the current estimate",
+  },
+  {
+    id: "screening", date: "2026-12-22", kind: "Measured",
+    label: "Screening time", value: "−18.95%",
+    headline: "A faster way to rule out candidates",
+    metric: "18.95%", unit: "less time spent screening",
+    chart: "Total time across two T4 trials · seconds",
+    rows: [["Previous screen", 4.887309386], ["Six-product screen", 3.961236652, true]],
+    precision: 3,
+    finding: "The new method won all 64 paired timings across 32 synthetic windows of 4,194,304 positions each. Both methods recovered all 6,482 known hits in a separate 41-bit control.",
+    limit: "Screening accounts for only part of the search. Most of the work goes into testing the candidates that survive.",
+    evidence: "current-search-estimate", related: "current-cost", link: "See the modeled savings",
+  },
+  {
+    id: "warm-start", date: "2026-12-22", kind: "Measured",
+    label: "Warm-start repeat", value: "16/16",
+    headline: "One call replaced 48 per interval",
+    metric: "2.54%", unit: "less time on a 100,094,048-digit input",
+    chart: "Elapsed time for 24,968 steps · seconds",
+    rows: [["Previous method", 104.714], ["One call per interval", 102.059, true]],
+    precision: 3,
+    finding: "The new method reduced arithmetic corrections and grouped more work into each call. It won all 16 timing pairs on the same input. All 44 independent arithmetic checks passed.",
+    limit: "The longest continuous check covered 4,780 steps. A full test on this input would need 332,504,890 steps.",
+    evidence: "full-width-parity-checks", related: "parity", link: "See the parity method",
+  },
+  {
+    id: "parity", date: "2026-12-21", kind: "Measured",
+    label: "Parity checks", value: "−18.41%",
+    headline: "Using parity to speed up squaring",
+    metric: "18.41%", unit: "less time over equal step counts",
+    chart: "Elapsed time for 18,726 steps · seconds",
+    rows: [["Earlier method", 81.552], ["Using parity", 66.537, true]], precision: 3,
+    finding: "Tracking whether each digit was odd or even reduced the work per square. The parity method ran on a 100,157,849-digit input. All 38 independent checks passed.",
+    limit: "The two methods used different bases and exponents. The later warm-start trial tested both versions of its calculation on the same input.",
+    evidence: "full-width-parity-checks", related: "warm-start", link: "See the warm-start repeat",
+  },
+  {
     id: "search-cost", date: "2026-12-21", kind: "Modeled",
-    label: "Projected search cost", value: "−10.04%",
+    label: "Cooperative squaring", value: "−10.04%",
     headline: "Faster squaring cuts the projected cost",
     metric: "10.04%", unit: "less GPU time at the same odds",
     chart: "Work for a 50% chance · T4 GPU-years",
     rows: [["Matched baseline", 125908], ["Cooperative squaring", 113262, true]],
     finding: "The new GPU timings cut the estimate by 12,646 T4-years for the generalized Fermat search. Both estimates include screening, retries, proof and independent verification.",
-    limit: "An earlier estimate using faster baseline timings was lower at 112,354 T4-years. The 10.04% saving applies only to the matched comparison. The one-year goal remains open.",
+    limit: "An earlier estimate using faster baseline timings was lower at 112,354 T4-years. The 10.04% saving applies only to this December 21 comparison.",
     evidence: "matched-search-cost", related: "gpu-replication", link: "See the measured timings",
   },
   {
@@ -200,10 +268,35 @@ const links = milestones.map(item => {
 });
 byId("range").textContent = dateLabel(milestones.at(-1).date) + " – " + dateLabel(milestones[0].date, true);
 
+function drawPrimeSquare(chart) {
+  const square = add(chart, "div", undefined, "prime-square");
+  for (let row = -6; row <= 6; row++) {
+    const center = 15113803 + row * 30030;
+    const line = add(square, "div", undefined, "prime-row");
+    for (let offset = -6; offset <= 6; offset++) {
+      const value = center + offset;
+      let factor = 2;
+      while (factor * factor <= value && value % factor !== 0) factor++;
+      const prime = factor * factor > value;
+      const cell = add(line, "i", undefined, prime ? "prime" : "composite");
+      cell.title = number(value) + (prime ? " · prime" : " · divisible by " + factor);
+      cell.setAttribute("aria-hidden", "true");
+    }
+    add(line, "span", number(center));
+  }
+  const key = add(chart, "div", undefined, "prime-key");
+  add(key, "span", "13 in the center");
+  add(key, "span", "22 other primes");
+}
+
 function drawChart(item) {
   byId("chart-title").textContent = item.chart;
   const chart = byId("chart");
   chart.replaceChildren();
+  if (item.study === "lines") {
+    drawPrimeSquare(chart);
+    return;
+  }
   const max = item.scale || Math.max(...item.rows.map(row => row[1]));
   for (const [label, value, highlighted] of item.rows) {
     const row = add(chart, "div", undefined, "row");
@@ -233,7 +326,9 @@ function render() {
   drawChart(item);
   byId("source").href = resultsUrl + "#" + item.evidence;
   byId("source").textContent = "Results and method ↗";
-  byId("related").href = "#" + item.related;
+  byId("related").href = item.study ? "../patterns/index.html#" + item.study : "#" + item.related;
+  byId("trace-grid").hidden = item.study !== "lines";
+  byId("squares").hidden = item.study !== "lines";
   byId("related").textContent = item.link + " →";
   document.title = item.label + " · Search milestones · Prime Grid";
 }
@@ -276,11 +371,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the public index at 6d92bae. Each day links to the journal.
+// Offline fallback from the public index at 6820cf0. Each day links to the journal.
 drawActivity([
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
-  { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 227 },
+  { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
+  { date: "2026-12-22", count: 89 },
 ], true);
 
 async function refreshActivity() {

@@ -13,6 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 VIEWER = ROOT / "Explore Prime Grid.html"
 LAUNCHER = ROOT / "Prime Grid with Astra.command"
+THIRTEEN = [15_113_803 + row * 30_030 for row in range(-6, 7)]
 
 
 def is_prime(n):
@@ -65,12 +66,49 @@ def check_runs(result):
             assert second["y"] - first["y"] == run["dy"]
 
 
+def check_thirteen(page):
+    """Verify the pinned scan and the mirrored run through the dashboard controls."""
+    page.click("#layout-toggle")
+    page.click("#thirteen")
+    for direction in ("both", "up"):
+        if direction == "up":
+            page.goto(VIEWER.as_uri() + "?example=thirteen&direction=up")
+        expect(page.locator("#layout-selected")).to_be_visible()
+        expect(page.locator("#layout-pin")).to_be_checked()
+        expect(page.locator("#layout-title")).to_have_text("13 primes · 30,030 wide")
+        hit = page.evaluate("layoutHit")
+        assert (hit["dx"], hit["dy"], hit["step"]) == (0, 1, 30_030)
+        expected = THIRTEEN if direction == "both" else THIRTEEN[::-1]
+        assert [p["n"] for p in hit["points"]] == expected
+        expect(page.locator("#layout-members button")).to_have_text([f"{n:,}" for n in expected])
+
+
 def check_milestones(page):
-    """Check the matched projection, its timing evidence and mobile navigation."""
+    """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
     assert milestones.get_attribute("href").endswith("/prime-grid/milestones/")
+    assert page.locator("#lines-link").get_attribute("href").endswith("/prime-grid/patterns/#lines")
     page.goto((ROOT / "milestones" / "index.html").as_uri())
     expect(page.locator("#kind")).to_have_text("Modeled")
+    expect(page.locator("#metric")).to_have_text("95,412")
+    expect(page.locator("#chart b")).to_have_text(["258.53", "79.96"])
+    page.click("#related")
+    expect(page.locator("#kind")).to_have_text("Measured")
+    expect(page.locator("#metric")).to_have_text("18.95%")
+    page.click('.intro a[href="#thirteen-primes"]')
+    expect(page.locator("#metric")).to_have_text("35")
+    expect(page.locator(".prime-row span")).to_have_text([f"{n:,}" for n in THIRTEEN])
+    cells = page.locator(".prime-row i").evaluate_all(
+        "cells => cells.map(cell => cell.classList.contains('prime'))"
+    )
+    assert cells == [is_prime(n + offset) for n in THIRTEEN for offset in range(-6, 7)]
+    assert sum(cells) == 35 and all(cells[6::13])
+    expect(page.locator("#related")).to_have_attribute("href", "../patterns/index.html#lines")
+    expect(page.locator("#squares")).to_have_attribute("href", "../patterns/index.html#squares")
+    expect(page.locator("#trace-grid")).to_have_attribute(
+        "href", "https://lucronn.github.io/prime-grid/?example=thirteen")
+    page.click('#events a[href="#search-cost"]')
+    expect(page.locator("#trace-grid")).to_be_hidden()
     expect(page.locator("#metric")).to_have_text("10.04%")
     expect(page.locator("#chart b")).to_have_text(["125,908", "113,262"])
     page.click("#related")
@@ -78,6 +116,9 @@ def check_milestones(page):
     expect(page.locator("#kind")).to_have_text("Measured")
     expect(page.locator("#chart b")).to_have_text(["15.44%", "10.38%"])
     page.set_viewport_size({"width": 375, "height": 812})
+    page.select_option("#picker", "thirteen-primes")
+    expect(page.locator(".prime-square")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.select_option("#picker", "binary-ranking")
     expect(page.locator("#metric")).to_have_text("104")
     expect(page.locator("#chart b")).to_have_text(["213", "227", "317"])
@@ -257,6 +298,7 @@ def main():
         page.click("#compare")
         page.click("#composite-lines")
         assert page.locator("#composite-lines").get_attribute("aria-pressed") == "false"
+        check_thirteen(page)
         check_milestones(page)
         check_astra(browser, launcher)
         browser.close()

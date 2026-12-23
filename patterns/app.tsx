@@ -61,9 +61,12 @@ function App() {
             </a>
           )}
         </div>
-        <a class="source" href={"https://github.com/lucronn/prime-grid/blob/main/patterns/" + active.file}>
-          TSX source <span aria-hidden="true">↗</span>
-        </a>
+        <div class="links">
+          <a href={"../milestones/index.html" + (active.id === "lines" ? "#thirteen-primes" : "")}>Milestones</a>
+          <a class="source" href={"https://github.com/lucronn/prime-grid/blob/main/patterns/" + active.file}>
+            TSX source <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </nav>
     </header>
     <main>
