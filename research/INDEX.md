@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>65 entries</summary>
+<summary>67 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -74,6 +74,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - When an endpoint disagreement can end a primary
 - A 130-epoch parity square reaches the schedule bound
 - Every strict triple in the mixed prime test
+- Retire the 130-epoch boundary after matched T4 timing
+- Two compact middle transforms fit four T4 blocks
 
 </details>
 
