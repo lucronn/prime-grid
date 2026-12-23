@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,495 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,497 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-22 23:53:50 UTC |
+| Pattern research ledger | 2026-12-23 00:08:24 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Which three-checkpoint digit patterns can rule out a prime? | 2 | 0 | — |
+| 2026-12-22 | Native carry comparison across all exponent words | 0 | 2 | — |
 | 2026-12-22 | Shared coefficients in the first carry conversion | 0 | 4 | — |
 | 2026-12-22 | Combining adjacent verification scans within one candidate | 0 | 5 | — |
 | 2026-12-22 | Shared instructions across the 13-member families | 0 | 4 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | The first line of thirteen primes at minimum spacing | 0 | 2 | — |
 | 2026-12-22 | Native test of paired Montgomery layers | 0 | 0 | — |
 | 2026-12-22 | Paired Montgomery reduction and campaign sanity check | 0 | 0 | — |
-| 2026-12-22 | Sharing multiplications across four transform outputs | 0 | 2 | — |
-| 2026-12-22 | How much of the saving depends on sustained speed? | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 55 | 22 | 135 |
+| [2026-12-22](INDEX.md#2026-12-22) | 57 | 24 | 137 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |
