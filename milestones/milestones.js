@@ -39,6 +39,29 @@ const milestones = [
     evidence: "the-13-prime-square", study: "squares", link: "Compare all 69 squares",
   },
   {
+    id: "long-trial", date: "2026-12-22", kind: "Measured",
+    label: "Longer T4 trial", value: "0/6",
+    headline: "The 130-round schedule lost all six pairs",
+    metric: "1.11%", unit: "more GPU time on mixed steps",
+    chart: "GPU seconds for 9,504 mixed steps per method",
+    rows: [["142 rounds", 33.948066406, true], ["130 rounds", 34.324702148]],
+    precision: 3, suffix: " s",
+    finding: "The 130-round schedule won 10 of 12 short comparisons. In the longer test it took more time in both run orders. All 18 saved states matched the verified reference.",
+    limit: "Including checkpoint recovery, the new schedule took 1.13% longer on the same known composite. The search estimate uses the 142-round schedule.",
+    evidence: "longer-trial-of-the-130-round-schedule", related: "short-trial", link: "Compare the short trial",
+  },
+  {
+    id: "screen-depth", date: "2026-12-22", kind: "Modeled",
+    label: "Screening depth", value: "14 options",
+    headline: "When does a shallower screen pay off?",
+    metric: "1.65%", unit: "less mixed-step time at the first switch",
+    chart: "Projected T4-years at the best of 14 screening depths",
+    rows: [["Current rates", 93924, true], ["5% less mixed time", 89776], ["50% less mixed time", 52345], ["Free mixed intervals", 10707]],
+    finding: "The model favors screening to 82.6875 bits today. At 1.65% less time per eligible mixed step, it shifts to 82.625 bits. The shallower screen needs 1,197 more primary tests.",
+    limit: "These scenarios vary the time for eligible mixed steps only. Even at zero cost for those steps, the model charges for plain squares, other intervals, screening, retries and verification.",
+    evidence: "screening-depth-and-mixed-step-time", related: "current-cost", link: "See the current estimate",
+  },
+  {
     id: "short-trial", date: "2026-12-22", kind: "Measured",
     label: "130-round T4 trial", value: "10/12",
     headline: "Fewer rounds saved time in both phases",
@@ -47,8 +70,8 @@ const milestones = [
     rows: [["Squaring with occasional ×3", 3.731628, true], ["Plain squaring", 3.571603, true]],
     suffix: "%", precision: 2,
     finding: "The 130-round schedule saved 118 microseconds per mixed step and 112 per plain square on a known composite. It was faster on average in both run orders. All 36 state comparisons passed.",
-    limit: "This short trial used one NVIDIA T4. The search estimate still uses the earlier sustained timings pending longer trials with checkpoint recovery.",
-    evidence: "short-trial-of-the-130-round-schedule", related: "fewer-rounds", link: "Compare the schedules",
+    limit: "The longer follow-up on the same composite reversed the result. The 130-round schedule took 1.11% more GPU time on mixed steps.",
+    evidence: "short-trial-of-the-130-round-schedule", related: "long-trial", link: "See the longer trial",
   },
   {
     id: "fewer-rounds", date: "2026-12-22", kind: "Validation",
@@ -488,12 +511,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,540. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,543. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 100 },
+  { date: "2026-12-22", count: 103 },
 ];
 drawActivity(activitySnapshot, true);
 

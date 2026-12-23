@@ -22,6 +22,30 @@ Two T4 trials compared a screen using six products with the previous cached calc
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
 
+### Longer trial of the 130-round schedule
+
+**December 22, 2026.** On the same known composite, the 130-round schedule lost **all six** longer NVIDIA T4 comparisons. Each method completed 9,504 scored mixed steps, including repeated intervals. The test reached step 6,364 with three cold restarts. All 18 saved states matched the reference. [View the comparison](https://lucronn.github.io/prime-grid/milestones/#long-trial)
+
+| Clock | 142 rounds | 130 rounds | Extra time |
+| --- | ---: | ---: | ---: |
+| GPU | 33.948 s | 34.325 s | 1.11% |
+| Host with redraw and checkpoint recovery | 34.159 s | 34.544 s | 1.13% |
+
+The new schedule took 1.13% more GPU time when the existing method ran first and 1.08% more in the opposite order. Removing any one pair left a slowdown of 1.04% to 1.19%. The model retains the 142-round timings. [Current estimate](#current-search-estimate)
+
+### Screening depth and mixed-step time
+
+**December 22, 2026.** A replay of 3,603,715 candidates compared 14 choices for how far to check for small factors before the main tests. Holding other rates and fees fixed, a **1.648883%** reduction in eligible mixed-step time makes the first two choices tie. Reducing the depth from 82.6875 to 82.625 bits then saves enough screening work to offset 1,197 extra tests. [Explore the scenarios](https://lucronn.github.io/prime-grid/milestones/#screen-depth)
+
+| Hypothetical reduction in eligible mixed time | Best depth in bits | Projected T4-years | Saving from changing depth alone, T4-years |
+| ---: | ---: | ---: | ---: |
+| 0% | 82.6875 | 93,923.732 | 0 |
+| 5% | 82.625 | 89,775.634 | 2.107 |
+| 50% | 82.232432 | 52,345.398 | 157.754 |
+| 100% | 82.232432 | 10,707.206 | 386.898 |
+
+The last row sets the cost of eligible mixed steps to zero. The model still charges for screening, plain squaring, other intervals, retries, recovery and independent verification. [December 22 research index](research/INDEX.md#2026-12-22)
+
 ### Short trial of the 130-round schedule
 
 **December 22, 2026.** On a known composite, the 130-round schedule won **10 of 12** paired timings in each phase against the existing 142-round schedule. The NVIDIA T4 and host clocks agreed on the win counts. All 36 state comparisons and both wrap checks passed. [View the short trial](https://lucronn.github.io/prime-grid/milestones/#short-trial)
@@ -31,7 +55,7 @@ The deeper screen trades extra checks for **8,756 fewer full tests**. The two sc
 | Squaring with occasional ×3 | 3,149.540 | 3,032.011 | 3.73% |
 | Plain squaring | 3,140.159 | 3,028.005 | 3.57% |
 
-An independent recount confirmed that the new schedule saved time in both orders. With the existing schedule first, it saved 69.647 µs per mixed step and 64.241 µs per plain square. In the reverse order, the savings were 165.411 and 160.067 µs. Longer trials with checkpoint recovery will test whether the savings hold. The current estimate uses the earlier sustained timings. [Current search estimate](#current-search-estimate)
+An independent recount confirmed that the new schedule saved time in both orders. With the existing schedule first, it saved 69.647 µs per mixed step and 64.241 µs per plain square. In the reverse order, the savings were 165.411 and 160.067 µs. The subsequent longer trial reversed the mixed-step result. [Longer trial](#longer-trial-of-the-130-round-schedule)
 
 ### Fewer GPU rounds
 
