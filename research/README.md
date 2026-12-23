@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,559 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,562 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 06:50:25 UTC |
+| Pattern research ledger | 2026-12-23 07:01:25 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Four extra prime positions force the line to stop at exactly thirteen | 1 | 4 | — |
+| 2026-12-23 | The four-prime L removes zero generalized Fermat tests | 1 | 0 | — |
+| 2026-12-23 | Four-span T4 control recovered and the local link checked on the host | 1 | 0 | — |
 | 2026-12-23 | Four neighboring primes limit the 13-prime line and ten locate it | 0 | 2 | — |
 | 2026-12-23 | Three 13-prime squares share three neighboring prime positions after reflection | 3 | 1 | 32.48 / 48.38 |
 | 2026-12-23 | Four launches for a twelve-field square pass full-length host checks | 3 | 2 | 48.04 / 55.44 |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | The 13-prime line forces four breaks and seven aligned pairs give 14 primes | 0 | 5 | 9.85 / 10.63 |
 | 2026-12-23 | Correcting a skipped leading term and testing 171 interrupted scans | 0 | 4 | 1.87 / 2.25 · 5.31 / 6.92 |
 | 2026-12-23 | One shared final check for four spans at 3,102 steps | 1 | 4 | 21.25 / 22.44 · 40.72 / 42.62 |
-| 2026-12-23 | Wider checkpoints cut 232 transfers per mixed span in a host replay | 1 | 3 | 2.03 / 2.44 · 5.69 / 6.32 · 2.27 / 3.42 |
-| 2026-12-23 | Counting checkpoints by candidate removes 21.55 T4-years of excess reserve | 1 | 1 | 11.89 / 12.58 |
-| 2026-12-23 | Packing four GPU jobs costs 45 memory requests instead of 32 | 1 | 1 | 0.75 / 0.85 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 15 | 15 | 40 |
+| [2026-12-23](INDEX.md#2026-12-23) | 18 | 18 | 44 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

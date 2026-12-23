@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>15 entries</summary>
+<summary>18 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -24,6 +24,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Four launches for a twelve-field square pass full-length host checks
 - Three 13-prime squares share three neighboring prime positions after reflection
 - Four neighboring primes limit the 13-prime line and ten locate it
+- Four-span T4 control recovered and the local link checked on the host
+- The four-prime L removes zero generalized Fermat tests
+- Four extra prime positions force the line to stop at exactly thirteen
 
 </details>
 
