@@ -131,9 +131,10 @@ extern "C" __global__ void interior_{int(inverse)}_4(
 """
 
 
-def interior(folder):
+def interior(folder, data=None):
     """Keep the generated layer21 fusion. Supply unpacked roots on both arms."""
-    data = joint.sources("both",joint.RADICES[0])
+    if data is None:
+        data = joint.sources("both",joint.RADICES[0])
     header = data[rounded.LAYOUT]
     start = header.index("PAIR_INLINE S fold(")
     end = header.index("\n}", header.index("PAIR_INLINE void join(",start))+2
@@ -161,8 +162,9 @@ using namespace oriented;
         total = sum(n for op,n in counts.items()
                     if not op.startswith(("ld.","st.","cvta.","ret")))
         products = sum(n for op,n in counts.items() if op.startswith(("mad.","mul.")))
-        assert products == 112 and counts["mul.wide.s32"] == counts["mul.hi.s32"] == 16
-        result.append((total,products,counts["mul.wide.s32"],counts["mov.b64"]))
+        wide = counts["mul.wide.s32"]+counts["mad.wide.s32"]
+        assert products == 112 and wide == counts["mul.hi.s32"] == 16
+        result.append((total,products,wide,counts["mov.b64"]))
     assert len(result) == 2
     return tuple(sum(column) for column in zip(*result,strict=True))
 

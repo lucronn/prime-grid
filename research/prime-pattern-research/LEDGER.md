@@ -106778,3 +106778,44 @@ can reduce work inside the current eleven signed fields,
 keeping the existing terminal, replay and proof. Compare
 against the actual fused pair with both high-product prices
 before proposing a hardware run.
+
+## 2026-12-23 · Shorter signed products in the repeated square
+
+[Protocol, independent checks and native measurements](gfn_family_four_sign.md)
+
+The [rounding census](gfn_family_four_phase.py) found a signed
+interval obstruction for every one of 961,191 root classes.
+Translated quotients passed 5,767,146 comparisons but cost
+103,809,024 extra input additions per square. The [word
+audit](gfn_family_four_sign_check.py) matched 725,648 signed
+words. At the inverse fold an odd sum translation misses a
+jump of q, ruling out a fixed repair preserving the difference.
+
+The [native audit](gfn_family_four_sign.py) checked ten pinned
+sm_75 images at both stress radices. Forced wide rounding
+removed 70 PTX arithmetic sites but increased plain instruction
+visits by 13.311501%. The reversed subtraction variant saved
+0.105339% of visits and 0.405104% of encoded spacing. The
+[dispatch checks](gfn_discovery_direct_paths.py) cover both
+register allocations. The [block pricing replay](gfn_family_four_repack_price.py)
+also reproduced the earlier 3.06154% sensitivity.
+
+Replacing only the repeated pipeline saved 0.226195% of visits,
+0.691693% of spacing and 1.535852% of wait sites over 1,537
+steps. A separate binary recount reproduced all three. Giving
+each metric its own best component mix across these five builds
+saved at most 0.226353% of visits and 0.691954% of spacing.
+These are static counts. The proposed combination needs linked
+timing and independent verification.
+
+Both dense endpoints passed 23,068,672 coefficients each and
+both connected ×3, ×1 replays passed. The staged 100,042,392-digit
+composite passed both long-division checks, three cold restores
+and 295 fault controls. Native builds used 16.14 guest CPU
+seconds. The matched replay used 12.92 CPU seconds / 13.35
+elapsed seconds on one low-priority M4 thread. Zero GPU use.
+
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof. Defer a dedicated timing run.
+Next bound the transfer and synchronization cost of combining
+the middle and the repeated pipeline on the staged layout.

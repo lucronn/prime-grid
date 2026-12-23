@@ -127,9 +127,11 @@ def roles(code, fixed, *, variable=None):
         # and hoists an extra address operation into the epoch prologue.
         if dispatch == 82 and code[column] == "LOP3.LUT R7, R6, 0x3, RZ, 0xc0, !PT":
             operand, start, header = "R7", 74, 8
-        if dispatch == 82 and code[column] == "LOP3.LUT R0, R5, 0x3, RZ, 0xc0, !PT":
-            assert code[dispatch-1] == "LDC R5, c[0x3][R5]"
-            operand = "R0"
+        if dispatch == 82:
+            for source in ("R5", "R7"):
+                if code[column] == f"LOP3.LUT R0, {source}, 0x3, RZ, 0xc0, !PT":
+                    assert code[dispatch-1] == f"LDC {source}, c[0x3][{source}]"
+                    operand = "R0"
         assert f"ISETP.NE.AND P0, PT, {operand}, 0x1, PT" in code[column:column+8]
         assert code[column+9] == f"ISETP.NE.AND P0, PT, {operand}, 0x2, PT"
         route = {"I": [dispatch], "F": [dispatch, column+8], "idleI": [dispatch, column+10],
