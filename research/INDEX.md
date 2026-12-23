@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>153 entries</summary>
+<summary>155 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -162,6 +162,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Chained terminal on the staged 142-round schedule
 - The 13-row ranking after requiring Q prime and counting actual divisors
 - Research note
+- Fourth-power arithmetic time needed to save 1%
+- Full-size fourth-power squares, recovery and a matched control
 
 </details>
 
