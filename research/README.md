@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,572 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,574 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 07:39:25 UTC |
+| Pattern research ledger | 2026-12-23 07:49:39 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Three 27-position matches to the 13-prime square | 1 | 4 | 9.56 / 10.01 |
+| 2026-12-23 | A 0.195% margin on the fourth-power family | 1 | 2 | — |
 | 2026-12-23 | Fewer address instructions failed to save device time | 1 | 2 | — |
 | 2026-12-23 | Test the hidden-line clues beyond the known grid | 0 | 1 | 0.61 / 0.68 |
 | 2026-12-23 | Recover the thirteen with every original term hidden | 1 | 3 | 2.75 / 3.08 |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Repricing against individually optimized checks | 1 | 1 | 12.43 / 13.75 |
 | 2026-12-23 | Four matching pixels and a ninth prime locate the hidden line | 1 | 3 | 4.90 / 5.37 |
 | 2026-12-23 | Three prime lines share 15,143,833 | 1 | 3 | 25.41 / 30.03 |
-| 2026-12-23 | Fewer grid barriers increase the distance between dependent operations | 0 | 1 | 4.89 / 5.68 |
-| 2026-12-23 | T4 link measurements and matched costs for 3,603,715 public ranks | 0 | 1 | 26.96 / 37.79 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 28 | 24 | 63 |
+| [2026-12-23](INDEX.md#2026-12-23) | 30 | 26 | 69 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

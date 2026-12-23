@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>28 entries</summary>
+<summary>30 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -37,6 +37,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Recover the thirteen with every original term hidden
 - Test the hidden-line clues beyond the known grid
 - Fewer address instructions failed to save device time
+- A 0.195% margin on the fourth-power family
+- Three 27-position matches to the 13-prime square
 
 </details>
 
