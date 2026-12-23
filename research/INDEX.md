@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>50 entries</summary>
+<summary>51 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -59,6 +59,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Three starting primes rebuild the entire 35-prime square
 - Fifty diagonal counts recover the square, row step and orientation
 - Linked 116-cut screen and the three rotated fields
+- Any 21 of 22 neighbors recover the hidden line
 
 </details>
 
