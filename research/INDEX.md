@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>26 entries</summary>
+<summary>28 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -35,6 +35,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A lower bound for local carry exchanges
 - Rotate tile storage and form the index before adding the pointer
 - Recover the thirteen with every original term hidden
+- Test the hidden-line clues beyond the known grid
+- Fewer address instructions failed to save device time
 
 </details>
 
