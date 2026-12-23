@@ -116,6 +116,45 @@ def check_heptagon_grid(page):
     page.click("#origin")
 
 
+def check_heptagon_records(page):
+    """Replay saved copies and the two extremes through the public controls."""
+    page.set_viewport_size({"width": 1280, "height": 850})
+    page.goto((ROOT / "milestones" / "index.html").as_uri() + "#heptagon-ten")
+    expect(page.locator(".hg-cell")).to_have_count(37)
+    copies = [23_632_089, 52_116_699, 85_741_689, 229_874_769]
+    offsets = [-65_536, -32_770, -32_768, -2, 32_764, 32_768, 32_770, 65_534, 98_300, 98_302]
+    for i, n in enumerate(copies):
+        page.locator(".hg-copies a").nth(i).click()
+        expect(page.locator(".hg-detail strong")).to_have_text(f"{n:,}")
+        expect(page.locator(".hg-primes button span")).to_have_text([f"{n+d:,}" for d in offsets])
+        assert all(is_prime(n + d) for d in offsets)
+    page.reload()
+    expect(page.locator(".hg-detail strong")).to_have_text("229,874,769")
+    page.locator(".hg-cell.prime").first.click()
+    expect(page.locator(".hg-readout")).to_contain_text("Prime")
+    for name, groups, total, winners in [
+        ("nine", 2011, 37, 9), ("empty", 11, 397, 0),
+        ("isolated", 15, 331, 1), ("exceptions", 2, 37, 10),
+    ]:
+        page.locator(f'.hg-tabs a[href="#heptagon-{name}"]').click()
+        expect(page.locator(".hg-controls option")).to_have_count(groups)
+        expect(page.locator(".hg-cell")).to_have_count(total)
+        expect(page.locator(".hg-cell.prime:not(.outside)")).to_have_count(winners)
+        if name in ("empty", "isolated"):
+            assert page.locator(".hg-cell.prime.outside").count() > 0
+    expect(page.locator(".hg-seven .allowed")).to_have_count(2)
+    page.set_viewport_size({"width": 375, "height": 812})
+    page.get_by_role("link", name="Next pattern", exact=True).click()
+    expect(page.locator(".hg-detail strong")).to_have_text("267,748,472")
+    record = page.evaluate("""() => JSON.parse(decodeURIComponent(
+        document.querySelector('.hg-actions a[download]').href.split(',')[1]))""")
+    assert record["allowedMod210"] == [32, 152]
+    assert all(is_prime(cell["n"]) == cell["prime"] for cell in record["cells"])
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(VIEWER.as_uri() + "?patch=L267748472&radius=3")
+    page.wait_for_function("selected === 267748472 && selectedLower && !frame")
+
+
 def check_thirteen(page):
     """Verify the pinned scan and the mirrored run through the dashboard controls."""
     page.click("#layout-toggle")
@@ -965,6 +1004,7 @@ def main():
         assert page.locator("#composite-lines").get_attribute("aria-pressed") == "false"
         check_thirteen(page)
         check_milestones(page)
+        check_heptagon_records(page)
         check_astra(browser, launcher)
         browser.close()
     assert not errors, errors

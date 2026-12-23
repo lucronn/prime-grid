@@ -52,6 +52,8 @@ jobs:
           cp digits/{index.html,viewer.js,style.css} _site/digits/
           mv digits/tiles _site/digits/
           cp milestones/{index.html,style.css,milestones.js} _site/milestones/
+          mkdir -p _site/milestones/heptagons
+          cp milestones/heptagons/*.{js,css} _site/milestones/heptagons/
           # Reuse the viewer's typefaces and license notices.
           awk '
             /^@font-face/ { print }

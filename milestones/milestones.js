@@ -18,6 +18,7 @@ const milestones = [
     limit: "The model includes 1,582,313 primary tests, retries, recovery and independent verification. It assumes enough candidates survive, the estimated prime rate holds and the GPU sustains its speed.",
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
+  ...heptagonStudies,
   {
     id: "rank-crossing", date: "2026-12-23", kind: "Validation",
     label: "Two lines of 13 primes", value: "Gap 4",
@@ -1541,6 +1542,10 @@ function drawChart(item) {
   const chart = byId("chart");
   chart.replaceChildren();
   byId("square-choices").hidden = !item.center;
+  if (item.catalog) {
+    drawHeptagons(chart, item, location.hash.split("/")[1]);
+    return;
+  }
   if (item.id === "rank-crossing") {
     drawRankCrossing(chart);
     return;
@@ -1582,8 +1587,11 @@ function drawChart(item) {
 }
 
 function render() {
-  const index = Math.max(0, milestones.findIndex(item => "#" + item.id === location.hash));
+  const anchor = location.hash.split("/")[0];
+  const index = Math.max(0, milestones.findIndex(item => "#" + item.id === anchor));
   const item = milestones[index];
+  const sameStudy = item.catalog && links[index].hasAttribute("aria-current");
+  const scroll = sameStudy ? byId("result").scrollTop : 0;
   links.forEach(link => link.removeAttribute("aria-current"));
   links[index].setAttribute("aria-current", "step");
   picker.value = item.id;
@@ -1596,20 +1604,22 @@ function render() {
     byId(name).textContent = item[name];
   }
   drawChart(item);
-  byId("source").href = resultsUrl + "#" + item.evidence;
+  byId("source").href = item.catalog
+    ? repository + "/blob/main/milestones/heptagons/README.md#" + item.id
+    : resultsUrl + "#" + item.evidence;
   byId("source").textContent = "Results and method ↗";
   byId("related").href = item.study ? "../patterns/index.html#" + item.study : "#" + item.related;
   byId("trace-grid").hidden = item.study !== "lines";
   byId("squares").hidden = item.study !== "lines";
   byId("related").textContent = item.link + " →";
-  byId("result").scrollTop = 0;
+  byId("result").scrollTop = scroll;
   document.title = item.label + " · Search milestones · Prime Grid";
 }
 
 function showResult() {
   const result = byId("result");
   const rect = result.getBoundingClientRect();
-  if (rect.top < 0 || rect.top > window.innerHeight / 2) {
+  if (rect.top < 0 || rect.top > window.innerHeight / 2 || (rect.top > 32 && result.querySelector(".hg-board"))) {
     result.scrollIntoView({ block: "start" });
   }
 }
@@ -1625,6 +1635,7 @@ byId("older").onclick = () => { location.hash = milestones[picker.selectedIndex 
 byId("newer").onclick = () => { location.hash = milestones[picker.selectedIndex - 1].id; };
 picker.onchange = () => { location.hash = picker.value; };
 render();
+if (byId("result").querySelector(".hg-board")) showResult();
 
 const entryCount = records => records.reduce((sum, record) => sum + record.count, 0);
 

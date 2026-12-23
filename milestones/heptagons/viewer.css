@@ -1,0 +1,137 @@
+#chart:has(.hg-board) { grid-template-columns: minmax(0,1fr); gap: 12px }
+#result:has(.hg-board) { scroll-margin-top: 16px }
+#result:has(.hg-board) #headline { margin: 12px 0 6px; font-size: clamp(21px,2vw,27px) }
+#result:has(.hg-board) .stat { margin-bottom: 12px; gap: 12px; flex-wrap: nowrap }
+#result:has(.hg-board) #metric { font-size: 44px }
+#result:has(.hg-board) #unit { max-width: 370px; font-size: 14px }
+#result:has(.hg-board) figure { padding: 11px 0 14px }
+#result:has(.hg-board) figcaption { margin-bottom: 8px }
+.hg-tabs, .hg-controls, .hg-copies, .hg-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.hg-tabs { flex-wrap: wrap; gap: 5px }
+.hg-tabs a, .hg-controls a, .hg-copies a {
+  text-align: center;
+  border: 1px solid #344961;
+  border-radius: 6px;
+  background: #15263c;
+  color: #cbdaf0;
+}
+.hg-tabs a { flex: auto; white-space: nowrap; padding: 5px 7px }
+.hg-tabs a[aria-current], .hg-copies a[aria-current] {
+  background: #113c40;
+  border-color: #359689;
+  color: var(--mint);
+}
+.hg-controls a, .hg-copies a { min-width: 32px; line-height: 32px }
+.hg-controls a { font: 24px/34px system-ui, sans-serif }
+.hg-controls select {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0 8px;
+  height: 36px;
+  border: 1px solid #344961;
+  border-radius: 6px;
+  background: #101f33;
+}
+.hg-copies { flex-wrap: wrap; color: var(--muted) }
+.hg-copies span { margin-right: 5px }
+.hg-panel {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0,1fr) minmax(145px, 31%);
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+  background: #091321;
+}
+.hg-board {
+  position: relative;
+  width: 100%;
+  max-width: min(360px, max(265px, 39dvh));
+  aspect-ratio: 1;
+  margin: auto;
+  container-type: inline-size;
+}
+.hg-cell {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  font: 600 clamp(10px,4.3cqw,16px)/1 var(--mono);
+  color: #071521;
+  background: #263d56;
+  clip-path: polygon(50% 0,90.1% 19.8%,100% 64.3%,72.25% 100%,27.75% 100%,0 64.3%,9.9% 19.8%);
+}
+.hg-cell.outside { background: #142338 }
+.hg-cell.prime { background: var(--mint) }
+.hg-cell.origin { background: white }
+.hg-cell.origin.prime { color: #0b2335 }
+.hg-cell.origin:not(.prime)::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  background: #1e334c;
+  clip-path: inherit;
+}
+.hg-cell.chosen:not(.origin), .hg-cell:focus-visible { background: var(--gold) }
+.hg-cell.chosen.origin:not(.prime)::after { background: #875a24 }
+.hg-detail { display: grid; gap: 5px; min-width: 0 }
+.hg-detail > span {
+  text-transform: uppercase;
+  font: 11px/1.4 var(--mono);
+  color: var(--muted);
+  letter-spacing: .05em;
+}
+.hg-detail > strong { font: 600 18px/1.35 var(--mono) }
+.hg-detail p { color: var(--muted); font-size: 12px; white-space: pre-line; margin-top: 6px }
+.hg-primes { display: grid; margin-top: 5px; gap: 1px }
+.hg-primes button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  padding: 2px 5px;
+  font: 13px/1.4 var(--mono);
+  border-radius: 4px;
+}
+.hg-primes b { font-weight: 500; color: var(--mint); font-size: 12px }
+.hg-primes .chosen { background: #473728; color: var(--gold) }
+.hg-readout { font: 13px/1.5 var(--mono); text-align: center; color: var(--gold); overflow-wrap: anywhere }
+.hg-actions { justify-content: space-between; flex-wrap: wrap; color: var(--mint) }
+.hg-actions a:last-child { color: var(--muted) }
+.hg-seven { font: 12px/1.65 var(--mono); text-align: center; border-spacing: 3px }
+.hg-seven caption { font: 14px/1.45 Inter, sans-serif; margin-bottom: 6px }
+.hg-seven th { font-weight: 400; color: var(--muted) }
+.hg-seven th[scope=row] { text-align: left; width: 11ch }
+.hg-seven td { border-radius: 4px; background: #1c3048 }
+.hg-seven td.allowed { color: var(--mint); background: #143c3c; box-shadow: inset 0 0 0 1px #35887c }
+@media (max-width: 555px), (min-width: 836px) and (max-width: 920px) {
+  .hg-panel { grid-template-columns: minmax(0,1fr); padding: 10px }
+  .hg-detail { text-align: center }
+  .hg-primes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px 9px }
+  .hg-primes button { padding: 2px; font-size: 12px }
+  .hg-primes b { font-size: 10px }
+  .hg-detail p { white-space: pre-line }
+  .hg-controls select { padding: 0 2px; font-size: 12px }
+  .hg-controls a { min-width: 29px }
+  .hg-copies { gap: 4px }
+  .hg-copies a { min-width: 26px }
+  .hg-tabs a { font-size: 12px; padding-inline: 5px }
+  .hg-tabs { display: grid; grid-template-columns: repeat(6,1fr) }
+  .hg-tabs a { grid-column: span 2 }
+  .hg-tabs a:nth-last-child(-n+2) { grid-column: span 3 }
+  #result:has(.hg-board) #metric { font-size: 35px }
+  #result:has(.hg-board) #unit { font-size: 13px }
+}
+@media (max-width: 358px) {
+  .hg-primes { gap: 4px }
+  .hg-primes button { font-size: 11px }
+}

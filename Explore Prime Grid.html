@@ -949,6 +949,7 @@ header #route{gap:7px}
       <label id="pattern-pin" title="Pin a prime on the grid to find patterns through it"><input id="pattern-only" type="checkbox" disabled>Through pin</label>
     </div>
     <span id="pattern-scope" role="status"></span>
+    <a class="studies" href="https://lucronn.github.io/prime-grid/milestones/#heptagon-ten" target="_blank" rel="noopener">Heptagon repeats and outliers ↗</a>
   </div>
   <div id="pattern-astrabox" hidden>
     <div class="pattern-line">
@@ -5641,9 +5642,14 @@ setDirection(options.get('direction'));
 setMode('axes');
 new ResizeObserver(resize).observe($('stage'));
 resize();
+const patchLink=/^([UL])(\d{1,9})$/.exec(options.get('patch'));
 if(hasAstra && location.hash==='#history') showLinkedHistory();
 else if(hasAstra && location.hash==='#astra' && window.opener) receiveAstraView();
 else if(options.get('example')==='thirteen') traceThirteen();
+else if(patchLink && both && Number(patchLink[2])>1 && Number(patchLink[2])<=last){
+  const radius=clamp(Number(options.get('radius'))||3,3,11);
+  go(Number(patchLink[2]),clamp(Math.floor(Math.min(width,height)/(2*radius+3)),6,104),patchLink[1]==='L');
+}
 else restoreScan();
 const initialGridWidth=Number(options.get('gridWidth'));
 if(layoutPanel.hidden && !scan && !comparing && validWidth(initialGridWidth)){

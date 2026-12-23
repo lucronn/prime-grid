@@ -20,6 +20,8 @@ Two larger lines let you replace six primes while keeping the first four power s
 
 ## Explore the grid
 
+The December 23 heptagon scan checked every complete 37-cell patch in each half at width 32,767. One arrangement of ten primes has four copies using 40 distinct primes. Each stored placement has an interactive grid, a link and a JSON download. [Ten-prime repeats](https://lucronn.github.io/prime-grid/milestones/#heptagon-ten) · [Nine-prime repeats](https://lucronn.github.io/prime-grid/milestones/#heptagon-nine) · [Empty patches](https://lucronn.github.io/prime-grid/milestones/#heptagon-empty) · [Isolated primes](https://lucronn.github.io/prime-grid/milestones/#heptagon-isolated) · [Two exceptions](https://lucronn.github.io/prime-grid/milestones/#heptagon-exceptions) · [Counts and method](milestones/heptagons/README.md)
+
 Each heptagon represents one integer. Clicking a gap selects the nearest cell. Alternate columns sit half a cell apart vertically, so a step down a column still adds or subtracts the grid width. Pick **Full grid** to see the seven-sided overview, then click a sample to zoom to its number.
 
 Select **Trace 13 primes** below the grid or in **Grid width** to highlight the line from 14,933,623 to 15,293,983. Each row adds 30,030. Click any prime in the list to zoom in, then choose **Fit run** to see all thirteen. [Trace the line on the grid](https://lucronn.github.io/prime-grid/?example=thirteen)
