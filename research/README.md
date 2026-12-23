@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,657 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,659 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 16:37:21 UTC |
+| Pattern research ledger | 2026-12-23 16:51:02 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Three diagonal pairs repeat five rows later on the 13-prime line | 1 | 7 | — |
+| 2026-12-23 | Two packed inverse rows also need six signed sums | 1 | 4 | — |
 | 2026-12-23 | Seven, thirteen and nineteen pairs identify the original square | 2 | 10 | — |
 | 2026-12-23 | Two byte conversions removed, but 16 columns still fall short | 3 | 5 | — |
 | 2026-12-23 | The 13-prime crossing repeats four integers apart | 0 | 3 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Four sums cannot serve two staged transform outputs | 1 | 3 | — |
 | 2026-12-23 | Second center at 232,600,229 with two moves of 38 | 0 | 3 | — |
 | 2026-12-23 | Three rows determine two prime lists meeting at 15,113,803 | 1 | 5 | — |
-| 2026-12-23 | Compiled five-field exchange loses against the best control | 1 | 3 | — |
-| 2026-12-23 | Five product tests reach the next matching line of thirteen primes | 1 | 3 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 113 | 107 | 320 |
+| [2026-12-23](INDEX.md#2026-12-23) | 115 | 109 | 331 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

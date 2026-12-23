@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>113 entries</summary>
+<summary>115 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -122,6 +122,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - The 13-prime crossing repeats four integers apart
 - Two byte conversions removed, but 16 columns still fall short
 - Seven, thirteen and nineteen pairs identify the original square
+- Two packed inverse rows also need six signed sums
+- Three diagonal pairs repeat five rows later on the 13-prime line
 
 </details>
 
