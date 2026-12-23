@@ -19,6 +19,16 @@ const milestones = [
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "rank-crossing", date: "2026-12-23", kind: "Validation",
+    label: "Two lines of 13 primes", value: "Gap 4",
+    headline: "Two lists of prime ranks meet on row 7",
+    metric: "4", unit: "smallest column gap for a crossing with 13 new primes",
+    chart: "Select a row to compare its ranks",
+    finding: "Rank is a prime’s position in the list starting with 2. For each set of 13 primes, fit two lists of evenly spaced ranks. One minimizes the largest move in rank, the other the largest move in value. The chart shows the first fitted rank minus the second.",
+    limit: "The original fits step by 1,815 and 1,814 ranks. The new fits step by 1,537 and 1,538. Their gaps run in opposite directions. In both examples, the fits agree exactly on the chosen middle prime.",
+    evidence: "two-rank-crossings", related: "thirteen-primes", link: "See the original square",
+  },
+  {
     id: "square-clues", date: "2026-12-23", kind: "Validation",
     label: "Find the 13 primes", value: "18 clues",
     headline: "How few clues pinpoint the 13 primes?",
@@ -1431,11 +1441,110 @@ function drawPrimePaths(chart) {
   update();
 }
 
+function drawRankCrossing(chart) {
+  // Each fit advances by a constant number of places in the prime list.
+  // The offsets give the actual ranks relative to each column's middle prime.
+  const examples = [
+    {
+      start: 14933623, shifted: [], middle: 977585, rankStep: 1815, valueStep: 1814,
+      offsets: [-10881, -9069, -7256, -5446, -3617, -1828, 0, 1802, 3652, 5423, 7242, 9081, 10910],
+    },
+    {
+      start: 280540567, shifted: [1, 3, 9, 11], middle: 15263189, rankStep: 1537, valueStep: 1538,
+      offsets: [-9252, -7717, -6145, -4612, -3043, -1514, 0, 1543, 3089, 4631, 6180, 7686, 9192],
+    },
+  ];
+  const control = add(chart, "label", undefined, "cross-toggle");
+  const move = add(control, "input");
+  move.type = "checkbox";
+  control.append("Add 4 to row 4 on both lines");
+  const board = add(chart, "div", undefined, "cross-board");
+  add(board, "p", "Count by 30,030, then add 4 at each underlined position.", "cross-guide");
+  const header = add(board, "div", undefined, "cross-line cross-head");
+  add(header, "span", "#");
+  add(header, "span", "Original");
+  const axis = add(header, "span", undefined, "cross-axis");
+  for (const label of ["−6", "Rank gap", "+6"]) add(axis, "span", label);
+  add(header, "span", "New strip");
+
+  const rankGaps = i => examples.map(e => (i - 6) * (e.rankStep - e.valueStep));
+  const rows = Array.from({ length: 13 }, (_, i) => {
+    const row = add(board, "button", undefined, "cross-line");
+    add(row, "span", i + 1);
+    add(row, "span", undefined, "cross-prime");
+    const track = add(row, "span", undefined, "cross-track");
+    track.setAttribute("aria-hidden", "true");
+    const gaps = rankGaps(i);
+    for (let gap = -6; gap <= 6; gap++) {
+      const dot = add(track, "span");
+      if (gap === gaps[0]) dot.classList.add("cross-original");
+      if (gap === gaps[1]) dot.classList.add("cross-new");
+    }
+    add(row, "span", undefined, "cross-prime");
+    row.onclick = () => inspect(i);
+    return row;
+  });
+  const details = add(chart, "table", undefined, "cross-ranks");
+  const note = add(chart, "p", undefined, "cross-note");
+
+  function inspect(index) {
+    rows.forEach((row, i) => row.setAttribute("aria-pressed", i === index));
+    const actual = examples.map(e => e.middle + e.offsets[index] + Number(move.checked && index === 3));
+    const byRank = examples.map(e => e.middle + (index - 6) * e.rankStep);
+    const byValue = examples.map(e => e.middle + (index - 6) * e.valueStep);
+    details.replaceChildren();
+    const heading = add(details, "tr");
+    for (const title of ["Row " + (index + 1), "Original", "New strip"]) add(heading, "th", title).scope = "col";
+    for (const [label, ranks] of [["Actual rank", actual], ["Rank fit", byRank], ["Value fit", byValue]]) {
+      const line = add(details, "tr");
+      add(line, "th", label).scope = "row";
+      ranks.forEach((rank, j) => {
+        const match = ranks !== actual && rank === actual[j];
+        add(line, "td", number(rank), match ? "cross-match" : "");
+      });
+    }
+    if (index === 3) {
+      note.textContent = move.checked
+        ? "Both primes moved up one place to meet the rank fit. The two fits still cross on row 7."
+        : "Both primes sit one place below the rank fit. Adding 4 takes each to the very next prime.";
+    } else if (index === 6) {
+      note.textContent = "Both fits pick 15,113,803 on the original line and 280,720,747 on the new strip.";
+    } else {
+      const gap = Math.abs(index - 6);
+      note.textContent = "The two fits are " + gap + (gap === 1 ? " place" : " places") +
+        " apart. The rank fit comes first on the " + (index < 6 ? "original line." : "new strip.");
+    }
+  }
+
+  function update() {
+    rows.forEach((row, i) => {
+      const cells = row.querySelectorAll(".cross-prime");
+      examples.forEach((example, j) => {
+        const shifted = example.shifted.includes(i + 1) || (i === 3 && move.checked);
+        cells[j].textContent = number(example.start + 30030 * i + (shifted ? 4 : 0));
+        cells[j].classList.toggle("cross-shift", shifted);
+      });
+      row.setAttribute("aria-label", "Row " + (i + 1) + ", original " + cells[0].textContent +
+        ", new strip " + cells[1].textContent + ", rank gaps " + rankGaps(i).join(" and "));
+    });
+  }
+  move.onchange = () => {
+    update();
+    inspect(3);
+  };
+  update();
+  inspect(6);
+}
+
 function drawChart(item) {
   byId("chart-title").textContent = item.chart;
   const chart = byId("chart");
   chart.replaceChildren();
   byId("square-choices").hidden = !item.center;
+  if (item.id === "rank-crossing") {
+    drawRankCrossing(chart);
+    return;
+  }
   if (item.id === "square-clues") {
     drawSquareClues(chart);
     return;

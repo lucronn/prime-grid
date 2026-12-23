@@ -542,6 +542,43 @@ def check_square_clues(page):
     assert failures() == (THIRTEEN[0], set())
 
 
+def check_rank_crossing(page):
+    page.click('.intro a[href="#rank-crossing"]')
+    expect(page.locator("#source")).to_have_attribute(
+        "href", "https://github.com/lucronn/prime-grid/blob/main/PROGRESS.md#two-rank-crossings")
+    rows = page.locator("button.cross-line")
+    expect(rows).to_have_count(13)
+    expect(rows.nth(6)).to_have_attribute("aria-pressed", "true")
+    toggle = page.get_by_label("Add 4 to row 4 on both lines")
+    factors = [p for p in range(2, math.isqrt(280_900_927)+1) if is_prime(p)]
+    for column, (first, middle, step, second_step) in enumerate((
+        (14_933_623, 977_585, 1815, 1814), (280_540_567, 15_263_189, 1537, 1538)
+    )):
+        # Count the primes between each row and the known middle rank.
+        primes = sieve(first, 12*30_030+1, factors)
+        for i in range(13):
+            row = rows.nth(i)
+            offset = i*30_030 + (4 if column and i in (0, 2, 8, 10) else 0)
+            assert primes[offset]
+            expect(row.locator(".cross-prime").nth(column)).to_have_text(f"{first+offset:,}")
+            row.click()
+            rank = middle + primes.count(1, 0, offset) - primes.count(1, 0, 6*30_030)
+            fitted = [middle+(i-6)*s for s in (step, second_step)]
+            cells = page.locator(f".cross-ranks td:nth-child({column+2})")
+            expect(cells).to_have_text([f"{r:,}" for r in [rank, *fitted]])
+            dot = row.locator(".cross-original" if column == 0 else ".cross-new")
+            assert dot.evaluate("el => [...el.parentElement.children].indexOf(el)") == 6+fitted[0]-fitted[1]
+        assert primes[3*30_030:3*30_030+5] == bytes([1, 0, 0, 0, 1])
+    toggle.check()
+    expect(rows.nth(3).locator(".cross-prime")).to_have_text(["15,023,717", "280,630,661"])
+    expect(page.locator(".cross-match")).to_have_text(["972,140", "15,258,578"])
+    rows.nth(6).click()
+    expect(page.locator(".cross-match")).to_have_count(4)
+    toggle.uncheck()
+    expect(rows.nth(3).locator(".cross-prime")).to_have_text(["15,023,713", "280,630,657"])
+    expect(page.locator(".cross-match")).to_have_count(0)
+
+
 def check_milestones(page):
     """Check the current estimate, the 13-prime square and earlier comparisons."""
     milestones = page.get_by_role("link", name="Milestones")
@@ -553,6 +590,7 @@ def check_milestones(page):
     expect(page.locator("#metric")).to_have_text("93,491")
     expect(page.locator("#chart b")).to_have_text(
         ["1,378.99", "386.2", "258.53", "109.27", "79.96", "25.27", "21.55"])
+    check_rank_crossing(page)
     check_prime_paths(page)
     check_prime_swaps(page)
     check_four_sum_swaps(page)
@@ -727,6 +765,10 @@ def check_milestones(page):
     expect(page.locator("#kind")).to_have_text("Measured")
     expect(page.locator("#chart b")).to_have_text(["15.44%", "10.38%"])
     page.set_viewport_size({"width": 375, "height": 812})
+    page.select_option("#picker", "rank-crossing")
+    page.get_by_label("Add 4 to row 4 on both lines").check()
+    expect(page.locator(".cross-match")).to_have_count(2)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.select_option("#picker", "square-clues")
     page.get_by_role("button", name="Hide clue at row 2, column 9", exact=True).click()
     expect(page.locator(".clue-summary")).to_contain_text("139,300,327")

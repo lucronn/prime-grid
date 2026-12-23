@@ -306,6 +306,32 @@ For an earlier candidate with exponent 344,700,023, an A100 averaged 2.3335 ms p
 
 The December 18–19 entries draw on saved figures and the original dashboard.
 
+### Two rank crossings
+
+**December 23, 2026.** On two different sets of 13 primes, adding **4** to the fourth prime gives the very next prime in the ordered list. Both moves land exactly on the rank picked by the first fit below. The two fits still meet on row 7. [Compare the primes and move row 4](https://lucronn.github.io/prime-grid/milestones/#rank-crossing)
+
+| | Original | New strip |
+| --- | ---: | ---: |
+| Starting column | 14,933,623 | 280,540,567 |
+| Rows shifted right by 4 initially | None | 1, 3, 9, 11 |
+| Row 4 before the move | 15,023,713 | 280,630,657 |
+| Row 4 after the move | 15,023,717 | 280,630,661 |
+| Middle prime | 15,113,803 | 280,720,747 |
+| Middle rank | 977,585 | 15,263,189 |
+| Rank fit, first rank and step | 966,695 + 1,815i | 15,253,967 + 1,537i |
+| Value fit, first rank and step | 966,701 + 1,814i | 15,253,961 + 1,538i |
+| Largest move under each fit | 22 ranks, 426 in value | 32 ranks, 550 in value |
+
+Number the primes starting with 2 at rank 1. For row i + 1, start with the column number plus 30,030i and apply the shifts in the table. For each set choose a first rank and a positive integer step to minimize the largest change across the 13 rows. The first fit counts the change in places on the prime list. The second counts the change in the prime values. Each optimum is unique even when the starting rank, step and middle are all free. Subtract the second fitted rank from the first. The gap increases from −6 to +6 on the original line and decreases from +6 to −6 on the new strip.
+
+**Four is the smallest possible spread** for a crossing with 13 primes outside the original set. Require different steps and both fits to pick the selected seventh prime. On the grid through 536,838,145, two columns separated by 2 give 7,583 mixed selections. All seven crossings use the original column. At separation 4 there are 7,226 mixed selections. Of 33 crossings, 31 use the original and two use the new strip. Those two differ only on row 4. The new strip has four or five shifted entries, so its successive prime differences vary.
+
+This minimum holds even with every intermediate position available. Take the leftmost and rightmost columns actually used. Above 3, parity forces an even separation. For separation 4 the three odd choices cover every residue modulo 3. The step 30,030 preserves those residues. Both outer columns contribute primes, so the middle column is divisible by 3. If row 1 contains 2 or 3, row 3 would have to lie between 60,058 and 60,067, all composite. The original is the only complete single column at this step.
+
+**Rows 2, 5, 11 and 13 suffice** to force both fits on the new strip. For example, relative to its middle rank, their ranks are −7,717, −3,043, 6,180 and 9,192. Within 32 places, rows 2 and 11 force a step of at least 13,833 / 9 = 1,537. Rows 5 and 13 bound it above by 12,299 / 8, below 1,538. Equality on the first pair fixes the starting rank. Reducing the budget to 31 breaks the lower bound. Each of the four rows is necessary for this unique rank fit. The original needs only rows 9, 10 and 13.
+
+Two independent searches checked every pair of columns at separations 1 through 38 using a sieve over residues and a second sieve over all odd integers. One search bounded the step with rank intervals. The other enumerated possible endpoint pairs. Both returned 242 crossings among 214,938 mixed selections. Excluding the original primes leaves 76 selections with 21 distinct middle primes. Only one of those 21 allows row 4 to sit exactly one rank and four integers below its rank fit, just like the original. The comparison uses the known prime table and was chosen after inspecting the two examples.
+
 ### Eighteen square clues
 
 **December 23, 2026.** Hide the starting number of the thirteen primes and keep the step of 30,030. At row i and column j, ask whether the column number is a square modulo the row number. The original line gives 87 positive answers off the diagonal. **Just 18 single out the line starting at 14,933,623 among 536,477,785 possible starts.** Every choice of 17 leaves another line. [Hide one clue](https://lucronn.github.io/prime-grid/milestones/#square-clues)

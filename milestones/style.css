@@ -219,6 +219,76 @@ figure { padding: 18px 0 24px; border-block: 1px solid var(--line) }
 figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 14px }
 #trace-grid { font: 500 13px/1.5 Inter, system-ui, sans-serif; text-transform: none; letter-spacing: normal }
 #chart { display: grid; gap: 14px }
+.cross-toggle, .cross-note {
+  text-align: center;
+  font-size: 14px;
+  text-wrap: balance;
+}
+.cross-toggle {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-self: center;
+  min-height: 36px;
+  cursor: pointer;
+}
+.cross-toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--mint) }
+.cross-board, .cross-ranks { width: min(100%, 500px); margin-inline: auto }
+.cross-guide { color: var(--muted); font-size: 13px; text-align: center; text-wrap: balance; margin-bottom: 7px }
+.cross-line {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2ch 10ch minmax(0, 1fr) 11ch;
+  align-items: center;
+  text-align: right;
+  gap: clamp(6px, 1.6vw, 16px);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: 13px/1 var(--mono);
+  padding: 0 5px;
+  min-height: 26px;
+}
+.cross-line > :first-child, .cross-axis, .cross-ranks th { color: var(--muted) }
+.cross-line[aria-pressed]:hover { background: #1c3048 }
+.cross-line[aria-pressed="true"] { background: #263e59; box-shadow: inset 3px 0 var(--accent) }
+.cross-line:focus-visible { outline-offset: 0 }
+.cross-head > :nth-child(2), .cross-ranks th:nth-child(2) { color: var(--mint) }
+.cross-head > :last-child, .cross-ranks th:nth-child(3) { color: var(--gold) }
+.cross-axis { display: flex; justify-content: space-between; font-size: 11px }
+.cross-track { display: grid; grid-template-columns: repeat(13, 1fr); justify-items: center }
+.cross-track span { width: 3px; height: 3px; align-self: center; border-radius: 50%; background: #40556e }
+.cross-track .cross-original, .cross-track .cross-new { width: min(85%, 10px); height: auto; aspect-ratio: 1 }
+.cross-track .cross-original { background: var(--mint) }
+.cross-track .cross-new { background: var(--gold); border-radius: 1px }
+.cross-track .cross-original.cross-new { background: #fff; box-shadow: 0 0 0 2px var(--accent) }
+.cross-shift { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gold) }
+.cross-ranks { border-collapse: collapse; text-align: right; font: 13px/1.6 var(--mono) }
+.cross-ranks th { font: 13px/1.6 Inter, system-ui, sans-serif }
+.cross-ranks th:first-child { text-align: left }
+.cross-ranks tr:first-child { border-block: 1px solid var(--line) }
+.cross-head { white-space: nowrap }
+.cross-head > :nth-child(2)::before, .cross-head > :last-child::before {
+  content: "";
+  display: inline-block;
+  width: .6em;
+  height: .6em;
+  margin-right: .33em;
+  background: currentColor;
+}
+.cross-head > :nth-child(2)::before { border-radius: 50% }
+.cross-head > :last-child::before { border-radius: 1px }
+.cross-ranks .cross-match { color: var(--mint); font-weight: 600 }
+@media (max-width: 465px) {
+  .cross-line { font-size: 11px; gap: 5px; padding-inline: 3px; min-height: 28px }
+  .cross-ranks, .cross-ranks th { font-size: 12px }
+  .cross-axis { font-size: 10px }
+  .cross-toggle, .cross-note { font-size: 13px }
+}
+@media (max-width: 368px) {
+  .cross-axis span:nth-child(2) { font-size: 0 }
+  .cross-axis span:nth-child(2)::after { content: "0"; font-size: 10px }
+}
 .square-choices:not([hidden]) {
   width: fit-content;
   margin: 0 auto 14px;
