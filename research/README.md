@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,562 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,563 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 07:01:25 UTC |
+| Pattern research ledger | 2026-12-23 07:08:23 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | T4 link measurements and matched costs for 3,603,715 public ranks | 0 | 1 | 26.96 / 37.79 |
 | 2026-12-23 | Four extra prime positions force the line to stop at exactly thirteen | 1 | 4 | — |
 | 2026-12-23 | The four-prime L removes zero generalized Fermat tests | 1 | 0 | — |
 | 2026-12-23 | Four-span T4 control recovered and the local link checked on the host | 1 | 0 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | The 13-prime square leads through a trillion starts and two columns reach nine pairs | 1 | 8 | — |
 | 2026-12-23 | The 13-prime line forces four breaks and seven aligned pairs give 14 primes | 0 | 5 | 9.85 / 10.63 |
 | 2026-12-23 | Correcting a skipped leading term and testing 171 interrupted scans | 0 | 4 | 1.87 / 2.25 · 5.31 / 6.92 |
-| 2026-12-23 | One shared final check for four spans at 3,102 steps | 1 | 4 | 21.25 / 22.44 · 40.72 / 42.62 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 18 | 18 | 44 |
+| [2026-12-23](INDEX.md#2026-12-23) | 19 | 18 | 45 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

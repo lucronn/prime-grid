@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>18 entries</summary>
+<summary>19 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -27,6 +27,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Four-span T4 control recovered and the local link checked on the host
 - The four-prime L removes zero generalized Fermat tests
 - Four extra prime positions force the line to stop at exactly thirteen
+- T4 link measurements and matched costs for 3,603,715 public ranks
 
 </details>
 
