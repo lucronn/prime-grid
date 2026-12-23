@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>120 entries</summary>
+<summary>124 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -129,6 +129,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Reusing unfinished matrix sums in the prime-test columns
 - Thirteen covers of the thirteen center primes
 - Five neighbors keep two 13-prime squares apart
+- Four possible overlap areas at every row step
+- Testing the five neighbors as a prize predictor
+- Two complete resident byte replays and SM75 comparison
+- The original 13 rows as a predictor
 
 </details>
 
