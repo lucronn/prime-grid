@@ -22,6 +22,17 @@ Two T4 trials compared a screen using six products with the previous cached calc
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
 
+### Short trial of the 130-round schedule
+
+**December 22, 2026.** On a known composite, the 130-round schedule won **10 of 12** paired timings in each phase against the existing 142-round schedule. The NVIDIA T4 and host clocks agreed on the win counts. All 36 state comparisons and both wrap checks passed. [View the short trial](https://lucronn.github.io/prime-grid/milestones/#short-trial)
+
+| Operation | 142 rounds, GPU µs/step | 130 rounds, GPU µs/step | Time saved |
+| --- | ---: | ---: | ---: |
+| Squaring with occasional ×3 | 3,149.540 | 3,032.011 | 3.73% |
+| Plain squaring | 3,140.159 | 3,028.005 | 3.57% |
+
+An independent recount confirmed that the new schedule saved time in both orders. With the existing schedule first, it saved 69.647 µs per mixed step and 64.241 µs per plain square. In the reverse order, the savings were 165.411 and 160.067 µs. Longer trials with checkpoint recovery will test whether the savings hold. The current estimate uses the earlier sustained timings. [Current search estimate](#current-search-estimate)
+
 ### Fewer GPU rounds
 
 **December 22, 2026.** Eight of the 40 GPU blocks now process an additional eight columns each in the main rounds. Each block keeps one table of arithmetic constants in shared memory. The schedule covers all 15,360 operations in **130 rounds**, down from 142. All 92,274,688 signed values matched in a CPU replay of the column arithmetic with both multipliers. The check detected all 96 deliberate errors in the tables. [Compare the schedules](https://lucronn.github.io/prime-grid/milestones/#fewer-rounds)
@@ -33,7 +44,7 @@ The deeper screen trades extra checks for **8,756 fewer full tests**. The two sc
 | 128-byte line touches in the column passes | 5,767,168 | 6,287,360 |
 | 32-byte sector touches in the column passes | 11,534,336 | 11,534,336 |
 
-Replaying the compiled instructions over 1,584 steps with one successful poll per synchronization gives **2.33% fewer instructions**. The narrower groups of columns touch more memory lines per instruction. These counts include repeated requests before cache reuse. The effect on GPU time is still open. [December 22 research index](research/INDEX.md#2026-12-22)
+Replaying the compiled instructions over 1,584 steps with one successful poll per synchronization gives **2.33% fewer instructions**. The narrower groups of columns touch more memory lines per instruction. These counts include repeated requests before cache reuse. [Short T4 trial](#short-trial-of-the-130-round-schedule) · [December 22 research index](research/INDEX.md#2026-12-22)
 
 ### Column timing
 

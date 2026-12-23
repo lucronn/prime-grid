@@ -24,7 +24,7 @@ const milestones = [
     headline: "13 primes down the middle",
     metric: "35", unit: "primes in the 13 × 13 square",
     chart: "Add 30,030 per row", center: 15113803,
-    finding: "From 14,933,623 to 15,293,983, every step of 30,030 lands on a prime. The square centered on 15,113,803 led all 596 squares with 13 primes down the middle. The runner-up had 32 primes.",
+    finding: "This is the first line of 13 primes at the smallest possible spacing, 30,030. The square centered on 15,113,803 led all 596 squares with 13 primes down the middle. The runner-up had 32 primes.",
     limit: "We found 494 runs of at least 13 equally spaced primes through 536,838,145. Longer runs contain several 13-prime windows. The saved square also led all 7,748 placements with a full prime line in any column.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
   },
@@ -39,6 +39,18 @@ const milestones = [
     evidence: "the-13-prime-square", study: "squares", link: "Compare all 69 squares",
   },
   {
+    id: "short-trial", date: "2026-12-22", kind: "Measured",
+    label: "130-round T4 trial", value: "10/12",
+    headline: "Fewer rounds saved time in both phases",
+    metric: "10/12", unit: "timing pairs won in each phase",
+    chart: "GPU time saved per step against the 142-round schedule",
+    rows: [["Squaring with occasional ×3", 3.731628, true], ["Plain squaring", 3.571603, true]],
+    suffix: "%", precision: 2,
+    finding: "The 130-round schedule saved 118 microseconds per mixed step and 112 per plain square on a known composite. It was faster on average in both run orders. All 36 state comparisons passed.",
+    limit: "This short trial used one NVIDIA T4. The search estimate still uses the earlier sustained timings pending longer trials with checkpoint recovery.",
+    evidence: "short-trial-of-the-130-round-schedule", related: "fewer-rounds", link: "Compare the schedules",
+  },
+  {
     id: "fewer-rounds", date: "2026-12-22", kind: "Validation",
     label: "Fewer GPU rounds", value: "142 → 130",
     headline: "The GPU synchronizes 12 fewer times per square",
@@ -46,7 +58,7 @@ const milestones = [
     chart: "Points where all 40 blocks synchronize per square",
     rows: [["Current schedule", 141], ["Revised schedule", 129, true]],
     finding: "Eight blocks handle an extra eight columns each. The revised schedule covers every column and carry in 130 rounds. All 92,274,688 values in the arithmetic replay matched.",
-    limit: "The compiled code uses 2.33% fewer instructions in the model. The column passes touch 9.02% more 128-byte memory lines. A GPU trial is needed to measure the net effect.",
+    limit: "The compiled code uses 2.33% fewer instructions in the model. The column passes touch 9.02% more 128-byte memory lines. The short T4 trial measured how these changes worked together.",
     evidence: "fewer-gpu-rounds", related: "column-timing", link: "See the previous GPU trial",
   },
   {
@@ -476,12 +488,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,539. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,540. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 99 },
+  { date: "2026-12-22", count: 100 },
 ];
 drawActivity(activitySnapshot, true);
 
