@@ -153,7 +153,7 @@ def confirm(restored=False):
         yield name+"_combined", combined(files)
 
 
-def connected():
+def connected(variants=None):
     """Two dense squares per combination at the previously struck test input."""
     from gfn_family_four_connected import FACTOR, N, checkpoint, proof_prefix, tables
     from gfn_fourth_link import port_data, record
@@ -163,9 +163,11 @@ def connected():
     assert pow(radix, N, FACTOR) == FACTOR-1
     bits = proof_prefix(BALANCED)
     constants = tables(radix)
-    for restored in (False, True):
-        print("Checking restored roots" if restored else "Checking chained finish")
-        host_files = combined(port_data(radix, False), restored)
+    if variants is None:
+        variants = {"chained finish": combined, "restored roots": lambda data: combined(data, True)}
+    for name, build in variants.items():
+        print("Checking", name)
+        host_files = build(port_data(radix, False))
         host_files.update(constants)
         host_files["replay.hpp"] = staged_columns(host_files[rounded.LAYOUT])
         with TemporaryDirectory() as tmp:
@@ -176,7 +178,7 @@ def connected():
             checkpoint.host(work, True)
         with TemporaryDirectory() as tmp:
             launch = Path(tmp)
-            for key, body in combined(linked(radix, False), restored).items():
+            for key, body in build(linked(radix, False)).items():
                 (launch/key).write_text(body)
             record(launch, bits[1:])
 

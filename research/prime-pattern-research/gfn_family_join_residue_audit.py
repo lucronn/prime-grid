@@ -79,18 +79,27 @@ def score_path(body, control, path, join):
 
 
 def uniform_branch(body, branch):
-    """In the two restored builds the field test moves to a uniform register."""
-    expected = {
-        2: "UMOV UR12, 0x433380", 3: "ULDC.64 UR6, c[0x0][0x168]",
-        5: "S2UR UR9, SR_CTAID.Y", 14: "UIMAD.WIDE UR6, UR9, UR12, UR6",
-        25: "LDG.E.CONSTANT.SYS R2, [UR6]", 105: "R2UR UR12, R2",
-        761: f"UISETP.GT.AND UP1, UPT, UR12, {max(VARIABLE):#x}, UPT",
-        771: "PLOP3.LUT P0, PT, PT, PT, UP1, 0x80, 0x0",
-        795: "@P0 BRA 0x3870",
-    }
-    assert branch == 795 and max(VARIABLE) < min(FIXED)
-    assert all(body[i] == op for i, op in expected.items())
-    for start, end, reg in ((25,105,"R2"), (105,761,"UR12"), (761,771,"UP1"), (771,795,"P0")):
+    """Trace the field predicate despite changes to the register allocation."""
+    def locate(pattern, stop):
+        result, = [(i, match) for i, line in enumerate(body[:stop])
+                   if (match := re.fullmatch(pattern, line))]
+        return result
+
+    assert body[branch].startswith("@P0 BRA ") and max(VARIABLE) < min(FIXED)
+    gate = body.index("PLOP3.LUT P0, PT, PT, PT, UP1, 0x80, 0x0", 0, branch)
+    test = body.index(f"UISETP.GT.AND UP1, UPT, UR12, {max(VARIABLE):#x}, UPT", 0, gate)
+    move, source = locate(r"R2UR UR12, (R\d+)", test)
+    q = source[1]
+    load = body.index(f"LDG.E.CONSTANT.SYS {q}, [UR6]", 0, move)
+    addr, operands = locate(r"UIMAD\.WIDE UR6, (UR\d+), (UR\d+), UR6", load)
+    field, stride = operands.groups()
+    index = body.index(f"S2UR {field}, SR_CTAID.Y", 0, addr)
+    width = body.index(f"UMOV {stride}, 0x433380", 0, addr)
+    bank = body.index("ULDC.64 UR6, c[0x0][0x168]", 0, addr)
+    for start, end, reg in ((index, addr, field), (width, addr, stride), (bank, addr, "UR6"),
+                            (bank, addr, "UR7"), (addr, load, "UR6"), (addr, load, "UR7"),
+                            (load, move, q), (move, test, "UR12"), (test, gate, "UP1"),
+                            (gate, branch, "P0")):
         assert not any(re.match(rf"(?:@!?P\d+ )?\S+ {reg},", op) for op in body[start+1:end])
 
 
@@ -294,6 +303,13 @@ def linked_result(path):
     return LinkedResult(data, images, digest, dispatch, memory, traffic, (stats, loads, live, ops))
 
 
+def extra_carry_products():
+    """Count extra signed wide products from the direct length-five and six dots."""
+    # Each exit warp uses the first matrix. Of the 65,536 resident
+    # carries, 32 seed warps add 23 products instead of 13.
+    return (65_536*13 + 32*10)*(LENGTH-1) + EXIT_BLOCKS*8*13
+
+
 def extra_work(original, direct, trial, upper, restored):
     """Weight the two middle paths, including load traffic outside the global path."""
     changes = Counter()
@@ -310,9 +326,7 @@ def extra_work(original, direct, trial, upper, restored):
     print("Changes per interval in middle loads, constants and wide operations", dict(changes))
     print("Additional uniform loads", changes["ULDC.64"])
 
-    # Every exit warp, including the three short ones, uses the first matrix.
-    # Of the 65,536 resident carries, 32 seed warps add 23 products each.
-    carry = (65_536*13 + 32*10)*(LENGTH-1) + EXIT_BLOCKS*8*13
+    carry = extra_carry_products()
     signed = carry + changes["IMAD.WIDE"]
     uniform = changes["UIMAD.WIDE"]
     print("Extra signed and uniform wide operations", signed, uniform)

@@ -77,7 +77,8 @@ def check_small():
         assert (residue == 0) == (first is None)
         if p == 11:
             assert n == 23 * 89 and residue == 1736 and first == 3
-            assert pow(3, d, n) == 1565
+            assert limit == 116 and shifted_miller(3, p, n) == (False, 10)
+            assert pow(3, d, n) == 1565 and pow(3, d + 1, n) == 601
             # Multiplication by a nonunit can mask a failed Miller test.
             assert pow(89, d + 1, n) == n - 89
             assert shifted_miller(89, p, n) == (False, 0)

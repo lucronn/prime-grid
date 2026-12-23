@@ -11,7 +11,11 @@ import gfn_family_four_step_margin as margin
 from gfn_fourth_link_cost import BASE
 
 
-SPACING = {"chained": 496_798_001_666, "restored": 493_456_648_706}
+SPACING = {
+    "chained": 496_798_001_666,
+    "restored": 493_456_648_706,
+    "plus_both": 492_295_285_250,
+}
 
 
 def reprice(paths):

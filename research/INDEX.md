@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>177 entries</summary>
+<summary>179 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -186,6 +186,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Which repeated GPU root loads can a square avoid?
 - Can two prime-test outputs share a reduction?
 - Does predicting the Miller sign remove the power calculation?
+- How much can candidate bit length reduce the test count?
+- Removing a uniform load from the fourth-power prime test
 
 </details>
 

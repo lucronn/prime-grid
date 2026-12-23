@@ -107256,3 +107256,70 @@ Combined M4 cost 0.52 CPU / 0.53 wall seconds. Even granting
 GRH, the ordinary base-3 power for p = 334,424,399 still needs
 334,424,398 consecutive squares. Lucas–Lehmer gives a definitive
 result in 334,424,397 steps. Retire this sign-only shortcut.
+
+## 2026-12-23 · How much can candidate bit length reduce the test count?
+
+[Inverse-height estimates](gfn_family_four_height_floor.md)
+
+Test the assumption that each retained candidate of bit length
+B_i has conditional prime probability at least pH/B_i, where
+H = 333,192,839. The [quota replay](gfn_family_four_height_floor.py)
+bounded credit at all 13 recovery checkpoints using the public
+42-bit incumbent and 40-bit fourth-power inventories. It priced
+both controls including shortage, retry and verification charges.
+All 5,184 small prefix checks passed.
+
+The published 1,582,313 jobs deliver .5000891267650605254 in
+the model. The rounded decimal .500089126765061 as an exact
+threshold costs one more job and two grants. At this stricter
+target, B falls from 1,582,314 to 1,578,725 tests and from
+93,490.763123 to 93,282.741276 conditional T4-years. Nominal
+fourth-power demand falls from 1,539,276 to 1,537,725 jobs.
+At .99 yield the fourth-power advantage under stratified pricing
+shrinks from 1.051449% to 0.928452%. Under the portable screen
+it costs 0.124503% more. This comparison fixes the fourth-power
+depth at 85 bits and uses the earlier mixed-rate assumptions.
+
+M4 replay 10.41 CPU / 10.79 wall seconds using archived data.
+The existing yield panels lack the precision needed to validate
+the marginal assumption at these sizes. Retain the uniform
+model pending stronger evidence on the selected populations.
+
+## 2026-12-23 · Removing a uniform load from the fourth-power prime test
+
+[Exact decoding, linked schedules and pricing](gfn_family_join_bias.md)
+
+For R = 2³² and t = round(Rw/q), the signed high word of
+(t+1)q recovers the centered root w for all eligible q. Keep t
+for the inverse multiplication. The [scalar replay](gfn_family_join_bias_check.py)
+passed 4,456,448 bias checks and rejected all 128 out-of-range
+endpoints. The [linked trials](gfn_family_join_bias.py) covered
+23 choices and three further radices. Two trials spilled and
+eight qualified. The [binary audit](gfn_family_join_bias_audit.py)
+confirmed the extra load disappeared at both levels. The prior
+48 builds also passed their original [checks](gfn_family_join_residue_audit.py).
+
+Over 1,584 steps, visits, encoded spacing and wait sites fall
+1.693949%, 1.341588% and 0.249616% against the old fourth power.
+Spacing is still 0.599866% above B. The selected middle wins
+314 of 400 delay settings against the old fourth power but
+191 against restoration. Two full-size host squares passed
+on the known 100,042,392-digit composite with 295 faults caught
+and three cold restores. The [timing driver](gfn_family_join_timing.py)
+matched all 14 compiled kernel digests. One free T4 request
+returned Service Unavailable during assignment after 64.37 s.
+The release meter and fresh status were idle with zero billed CU.
+
+If elapsed arithmetic scales exactly with spacing, the
+[49-depth replay](gfn_family_join_price.py) projects 92,237.311647
+T4-years at nominal yield under the costlier screen, a 1.340661%
+saving or 1.013589×. At .99 yield it projects 93,152.387948
+T4-years, a 0.361873% saving. Keep 93,490.705158 conditional
+T4-years for modeled delivery .500089126765061. The next test
+needs matched physical timing on a free T4 and independent
+replication. Screen rates and prime yield also remain open.
+
+One Linux core used 111.48 child CPU seconds for four batches.
+M4 scalar checks used 0.89 CPU / 0.90 wall seconds, connected
+checks 13.93 CPU / 14.89 wall seconds, the audit 6.47 CPU / 6.99
+wall seconds and pricing 10.50 CPU / 11.03 wall seconds.

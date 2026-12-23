@@ -61,6 +61,10 @@ $p\mid d$ and $2^p\equiv1\pmod N$, so $2^d\equiv1\pmod N$
 for every prime exponent here. Skipping base 2 is free and loses
 no information. For example, $M_{11}=2047=23\cdot89$ passes it.
 At base 3 the direct residue is 1565, which rejects 2047.
+This small example separates the three quantities. The GRH cutoff
+is 116, the first rejecting base is 3, and the shifted test still
+uses 10 squarings to obtain $3^{1024}\equiv601\pmod{2047}$.
+Lucas–Lehmer reaches its verdict in 9 steps.
 
 | Computation at p = 334,424,399 | Sequential steps | Result |
 | --- | ---: | --- |
