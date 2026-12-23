@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>100 entries</summary>
+<summary>101 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -109,6 +109,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Restored column offsets pass native checks but lose mixed timing consistency
 - A 130-round GPU schedule passes arithmetic checks with 12 fewer synchronizations
 - The 130-round schedule wins 10 of 12 short T4 pairs in each phase
+- All 64 conjugate character patterns occur in both prime panels
 
 </details>
 
