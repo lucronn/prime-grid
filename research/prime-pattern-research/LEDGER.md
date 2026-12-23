@@ -107006,3 +107006,49 @@ primality tests. Next test whether the existing base-neighbor
 support features transfer to historical large generalized
 Fermat reports under matched screening. Keep unresolved values
 unlabeled and the separate level-18 interval sealed.
+
+## 2026-12-23 · Can nearby divisors predict million-digit prime reports?
+
+[Protocol, results, proof and reproduction](gfn_discovery_history_support.md)
+
+The [pairwise ranking](gfn_discovery_history_support.py) trained
+on 33,808,658 eligible bases and 960 positive reports at n=16.
+On n=17 it retained 250 of 309 reported primes at the 80% quota,
+versus 247.200329 expected. Lift 1.01133, p .37669. Extending
+the screen from 30 to 31 bits removed 653,869 bases with no
+reported positives lost. Uniform selection after extension would
+keep 255.580140 in expectation. Reranking gave 254, lift .99382
+and p .62841. The fixed priority kept 260 and 265 respectively.
+The [independent sieve and ranking](gfn_discovery_history_support_check.cpp)
+matched all 50,331,648 mask bytes and all 48 block reports.
+Retire this score. Unreported survivors remain unresolved.
+
+The [residue census](gfn_discovery_history_support_domain.py)
+checked 10,462 local residues against exact fourth-power root
+counts. All 1,553 possible pair cells occur among the 4,093,353
+physical 40-bit survivors. Only 559,554 rows share a whole
+fourteen-code tuple with either historical input set.
+
+The [campaign calculation](gfn_discovery_history_support_price.py)
+bounds a random-order policy within the highest 80% and within
+the remainder. Under conditional independence, lower bounds on
+the whole and high group means suffice. The fourth-moment bound
+can use the realized survivor count without a fixed pool cap.
+Direct calculations checked 22,129 heterogeneous prefixes,
+30,555 rounded shortages and 2,268 random-stock cases.
+
+A hypothetical 1.10 high-group multiplier gives 1,488,015
+primaries and 2,964,638 grants for 88,112.239 conditional
+T4-years, versus 1,521,349 primaries at a 1,673,750 cap.
+A 1.027680 multiplier suffices for 1% modeled savings in
+the flexible calculation. Neither multiplier was established.
+A simple 309-report binomial test has 13.27% power at the
+smaller effect. The 1.10 alternative gives 96.24% power.
+
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Final runs used 29.02 M4 CPU seconds, with
+no paid or GPU time and no new full-size prime tests. Keep n=18
+and all deeper target outcomes sealed. Next derive the retention
+fraction that minimizes the independent evidence needed for a
+useful campaign saving, including the cost of buying lower-ranked
+survivors when the selected group is too small.

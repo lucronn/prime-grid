@@ -64,17 +64,22 @@ def population(power, cutoff):
 
 def features(cores):
     # Only powers 1, 2, 4 and 8 divide the true two-part of these cores exactly.
-    codes = [((cores%2 == 0)*1+(cores%4 == 0)+(cores%8 == 0))]
+    valuation = (cores%2 == 0)*1+(cores%4 == 0)+(cores%8 == 0)
     assert not np.any(cores%16 == 0)
+    return [valuation, *odd_features(16*cores)]
+
+
+def odd_features(bases):
+    codes = []
     for r in primes_through(47)[1:]:
-        x = 16*cores % (r*r)
+        x = bases % (r*r)
         code = np.zeros(len(x), dtype=np.int64)
         for position, term in enumerate((x, x-1, x+1, x*x+1), 1):
             hit = term%r == 0
             assert not code[hit].any()
             code[hit] = position+4*(term[hit] % (r*r) == 0)
         codes.append(code)
-    assert len(codes) == 15
+    assert len(codes) == 14
     return codes
 
 

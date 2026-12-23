@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>170 entries</summary>
+<summary>171 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -179,6 +179,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - How many full tests can deeper screening avoid?
 - Pricing both searches by width and transferring the price order
 - Can more power residues replace full primality tests?
+- Can nearby divisors predict million-digit prime reports?
 
 </details>
 
