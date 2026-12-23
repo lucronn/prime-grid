@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>83 entries</summary>
+<summary>87 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -92,6 +92,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Can three family members share late states after rotations?
 - Six consecutive shared transitions at most on a passing lane
 - Are five common residue planes enough?
+- Single-dot carry failed independent T4 replication
+- Follow-up before testing the 13-lane interpolation
+- Extending the line test before counting actual groups
+- Ten shared updates at most across any ten fixed eligible lanes
 
 </details>
 
