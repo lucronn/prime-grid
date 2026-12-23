@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,643 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,644 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 14:46:23 UTC |
+| Pattern research ledger | 2026-12-23 15:00:20 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Five changes give the 13 primes their longest range with 18 clues | 1 | 3 | — |
 | 2026-12-23 | Six of the fixed clues already conflict on the prize grid | 1 | 1 | — |
 | 2026-12-23 | Twenty-one lists of 22 cells last as far as all 40 on the three crosshairs | 0 | 1 | — |
 | 2026-12-23 | Exactly eighteen clues locate the thirteen primes | 1 | 4 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Seven visible primes can recover all 156 square answers | 1 | 2 | — |
 | 2026-12-23 | A freely chosen second candidate for a shared square | 1 | 1 | — |
 | 2026-12-23 | Native T4 instruction counts reverse the PTX result | 0 | 2 | — |
-| 2026-12-23 | A single 15-prime line realizes both closest orders of the thirteen | 1 | 2 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 99 | 93 | 268 |
+| [2026-12-23](INDEX.md#2026-12-23) | 100 | 94 | 269 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
