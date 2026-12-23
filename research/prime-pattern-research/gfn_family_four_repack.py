@@ -3,9 +3,11 @@
 from argparse import ArgumentParser
 from collections import Counter
 from contextlib import redirect_stdout
+from dataclasses import replace
 from decimal import Decimal, localcontext
 from fractions import Fraction as F
 from hashlib import sha256
+from itertools import accumulate
 from math import prod
 from pathlib import Path
 
@@ -184,6 +186,75 @@ def layouts(live):
             carry.study(live, s, narrow[:22 if s == 20 else 6])
 
 
+def fixed_order_crossing(plan, target, screen, original, slopes, budget):
+    """Cover every class by the most expensive member of its original prefix."""
+    def charges(factor):
+        return [p + (factor-prices.primary.RATIO)*slopes[key] for p, key, _ in original]
+
+    factor = plan.crossing(target, screen)
+    while True:
+        rates = charges(factor)
+        slope = offset = paid = owner = 0
+        for i, stop in enumerate(budget.floors):
+            if rates[i] > rates[owner]:
+                owner = i
+            take = min(plan.jobs, stop)-paid
+            p, key, _ = original[owner]
+            slope += take*slopes[key]
+            offset += take*(p-prices.primary.RATIO*slopes[key])
+            paid += take
+            if paid == plan.jobs:
+                break
+        assert paid == plan.jobs and slope > 0
+        # Each active affine sum is a lower bound on the envelope at any
+        # other factor. Its last affordable point is a new upper bound.
+        active = replace(plan, steps=slope, correction=offset)
+        limit = active.crossing(target, screen)
+        if limit == factor:
+            return factor, charges
+        assert 0 < limit < factor
+        factor = limit
+
+
+def verify_crossing(paths, plan, factor, charges, target, screen, original, budget,
+                    samples, hazard, variance):
+    """Rebuild the upper price staircase with two distinct inventories."""
+    check = prices.check
+    with redirect_stdout(None):
+        counts, hits = check.audit.census(paths[0], paths[1:])
+        exposure = max(check.audit.exposure(h.total())[0] for h in hits)
+    for r in (factor, factor+F(1, 10**14)):
+        rates = charges(r)
+        upper = list(accumulate(rates, max))
+        rows = [(fee, key, size) for fee, (_, key, size) in zip(upper, original, strict=True)]
+        with redirect_stdout(None):
+            capped = prices.order.budget(rows, samples, hazard, variance, False)
+        assert capped.floors == budget.floors and capped.loss == budget.loss
+        actual = capped.charge(plan.jobs) - prices.order.SORT
+        actual += plan.other + plan.retry*r + screen*plan.late
+        assert (actual <= target) == (r == factor)
+        # Avoid a Decimal tie at a whole-second jump by testing on
+        # either side. The rational budget above checks the jump itself.
+        side = r-F(1, 10**15)
+        independent = {key: fee for fee, key in check.ranked_classes(counts, prices.decimal(side))}
+        ordered = []
+        peak = Decimal(0)
+        for _, key, _ in original:
+            peak = max(peak, independent[key])
+            ordered.append((peak, key))
+        with redirect_stdout(None):
+            batches, loss = check.audit.packing(ordered, counts, hits, exposure,
+                                                check.audit.variance_rate(), True)
+        assert loss == budget.loss
+        decimal_price = check.quote(plan.windows, prices.decimal(screen),
+                                    prices.decimal(side), check.prefix_price(batches))(plan.jobs)
+        assert (decimal_price < prices.decimal(target)) == (r == factor)
+        if r == factor:
+            excess = [a-b for a,b in zip(upper, rates, strict=True)]
+            print("Capped rows, peak markup ms, debit, slack ms",
+                  sum(x > 0 for x in excess), float(max(excess)), loss, float(target-actual))
+
+
 def price(paths):
     with redirect_stdout(None):
         classes, samples, hazard, variance, fees = prices.order.prepare(paths)
@@ -199,12 +270,18 @@ def price(paths):
     print("Primary arithmetic, retries, other charges, total years",
           *(prices.annual(x) for x in (plan.steps*prices.TRIAL, plan.retry*prices.TRIAL,
                                        cost-mixed, cost)))
-    for target in (prices.TARGETS["reference"], prices.TARGETS["one_percent"],
-                   prices.TARGETS["reference"]*F(95, 100)):
+    for target in prices.TARGETS.values():
         factor = plan.crossing(target, screen)
+        assert prices.LOW <= factor <= prices.HIGH
         assert plan.bill(factor, screen) <= target < plan.bill(factor+F(1,10**14), screen)
         print("Target, step change % relative to 0.9% case", prices.annual(target),
               prices.percent(factor/prices.TRIAL))
+    target = prices.TARGETS["reference"]*F(95, 100)
+    factor, charges = fixed_order_crossing(plan, target, screen, original, slopes, budget)
+    verify_crossing(paths, plan, factor, charges, target, screen, original, budget,
+                    samples, hazard, variance)
+    print("5% target, factor, relative step change %", prices.annual(target),
+          prices.decimal(factor), prices.percent(factor/prices.TRIAL))
 
 
 if __name__ == "__main__":

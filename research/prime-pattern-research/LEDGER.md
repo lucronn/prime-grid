@@ -106735,3 +106735,46 @@ Next quantify the arithmetic saving available from changing
 the outer exponent at fixed candidate value. Charge the longer
 plain suffix, changed radix and proof, and check which candidates
 can share a screen before considering a hardware comparison.
+
+## 2026-12-23 · Changing the radix at fixed fourth-power targets
+
+[Proof, price and reproduction](gfn_family_four_repack.md#results)
+
+The [three layouts](gfn_family_four_repack.py) share all
+4,093,353 surviving z, proof bits, triplings and square count.
+The [deterministic 22 and 6 field carries](gfn_family_four_repack_carry.py)
+passed 1,280 short updates and 215,040 residue checks.
+Two carry passes restored all 1,368 checkpoints. One pass
+missed the bound on 852. Both layouts lose at the primary
+add price even granting free input scales and rotations.
+
+The [21-field carry](gfn_family_four_repack_mixed.py)
+needs a conditional guard. The 19 wide plus 2 signed and
+18 wide plus 3 signed parity versions meet the independent
+midpoint bound and passed 768 updates and 24 edge panels.
+The [connected octet test](gfn_family_four_repack_terminal.py)
+exposed signed overflow with the old folds and joint sibling
+sums. Centering wrapped words too and reducing siblings
+separately passed 144 connected squares at lengths 16, 32,
+64 and all 112,896 output residues. Both possible full-size
+singular fields cleared every z.
+
+[Signed differences](gfn_family_four_repack_signs.py) save
+20 PTX sites over the [fused wide block](gfn_family_four_repack_tiles.py).
+The first comparison used an older signed kernel. With the
+current fused inverse the [matched price](gfn_family_four_repack_price.py)
+gives a best 3.06154% step cut before extra centering and
+memory. Charging high products as wide removes the gain.
+An independent audit reproduced the price crossings. A
+5% campaign cut at 84.375 bits needs a 4.203633% step cut
+from the 0.9% case after preserving the class order with
+prefix maxima. Six replay runs used about 24 M4 CPU seconds.
+No GPU measurement or change to prime yield.
+
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Retire this repacking for device testing.
+Next test whether the same signed-difference cancellation
+can reduce work inside the current eleven signed fields,
+keeping the existing terminal, replay and proof. Compare
+against the actual fused pair with both high-product prices
+before proposing a hardware run.
