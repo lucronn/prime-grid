@@ -107087,3 +107087,44 @@ pool. Keep 93,490.705158 conditional T4-years at modeled
 delivery .500089126765061. Next quantify tolerance to
 variation in the selected share across survivor pools and
 unequal reporting of retained versus omitted primes.
+
+## 2026-12-23 · When mixing the two groups beats trying the top ranks first
+
+[Protocol, proofs, prices and replay](gfn_discovery_history_pool.md)
+
+The [mixed order](gfn_discovery_history_pool.py) caps high draws
+at each recovery prefix. With 87.7% of discovery probability
+in the highest five sixths when averaged across pools, taking
+1,415,430 high and 149,270 low at nominal stock certifies
+.500101594590307 modeled delivery at the 1% budget. The
+assumptions include independent labels conditional on the pool,
+a whole-pool rate between one and four times the floor, the
+original stock moments and no minimum share within each pool.
+
+In an [independent counterexample](gfn_discovery_history_pool_check.py)
+the high-first order gives .500076562712876 at that quota.
+At an assumed .85 share the mixed upper price beats even the
+counterexample's lower high-first tariff by 351.53 T4-years.
+At 11/12 pooled retention, no rank-only policy can guarantee
+the 5% budget from this information alone. A sufficient extra
+condition is at most .781605 chance of missing a second draw
+from the same pool after a first miss. A 10% advantage in
+reporting retained positives cuts this limit to .480436.
+
+The [five-sixths replay](gfn_discovery_history_pool_rank.py)
+matched the prior training digest and masks. It kept 255 of
+309 historical n=17 reports against 257.500 expected, p .6812.
+The direct extension with fixed priority kept 276. Within
+that extension the score kept 269 against 266.229 expected,
+p .3606. Retire the score. Four archived T4 comparisons also
+gave zero saving by choosing an implementation after warm-up.
+
+The two calculations checked 91,800 integer prefixes, 4,239
+two-pool laws, 2,916 allocations and 384 adaptive trees.
+Final runs used 20.32 CPU / 21.76 wall seconds on one M4
+thread. No fresh labels, GPU or paid compute. Retain
+93,490.705158 conditional T4-years at .500089126765061.
+Next test whether one can eliminate a repeated load or
+arithmetic operation across whole layers of the measured
+middle transform. Compare against its physical instruction
+and sector counts before considering a device run.

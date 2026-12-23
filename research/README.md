@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,716 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,717 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 22:28:49 UTC |
+| Pattern research ledger | 2026-12-23 22:39:32 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | When mixing the two groups beats trying the top ranks first | 1 | 3 | 20.32 / 21.76 |
 | 2026-12-23 | How many prime reports would justify a cheaper search? | 1 | 2 | 5.71 / 5.86 · 2.51 / 2.59 |
 | 2026-12-23 | Can nearby divisors predict million-digit prime reports? | 1 | 4 | — |
 | 2026-12-23 | Can more power residues replace full primality tests? | 1 | 4 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Limits on merging the middle and reordering the carry | 1 | 5 | — |
 | 2026-12-23 | Shorter signed products in the repeated square | 1 | 5 | — |
 | 2026-12-23 | Changing the radix at fixed fourth-power targets | 0 | 7 | — |
-| 2026-12-23 | A common pool for four universal divisor families | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 172 | 156 | 465 |
+| [2026-12-23](INDEX.md#2026-12-23) | 173 | 157 | 468 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
