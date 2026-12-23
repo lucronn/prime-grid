@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>165 entries</summary>
+<summary>166 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -174,6 +174,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A common pool for four universal divisor families
 - Changing the radix at fixed fourth-power targets
 - Shorter signed products in the repeated square
+- Limits on merging the middle and reordering the carry
 
 </details>
 
