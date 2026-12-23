@@ -1,22 +1,22 @@
 # The search for a 100-million-digit prime
 
-Can a cheap screen improve the odds of finding a prime enough to justify its own cost? The target is a 50% chance of finding and proving a qualifying prime within a year on one T4 GPU. The search compares candidate ranking, shared calculations and faster primality tests.
+Can a cheap screen improve the odds of finding a prime enough to justify its own cost? We measure how much GPU time each method saves at a 50% chance of finding and proving a qualifying prime. The search compares candidate ranking, shared calculations and faster primality tests.
 
-[Search milestones](https://lucronn.github.io/prime-grid/milestones/) · [Research index](INDEX.md) · [Worked results](../PROGRESS.md#prime-shortcut-research) · [Update history](https://github.com/lucronn/prime-grid/commits/main/research/) · [Interactive grid](https://lucronn.github.io/prime-grid/)
+[Search milestones](https://lucronn.github.io/prime-grid/milestones/) · [13 primes in a line](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes) · [Research index](INDEX.md) · [Worked results](../PROGRESS.md#prime-shortcut-research) · [Update history](https://github.com/lucronn/prime-grid/commits/main/research/) · [Interactive grid](https://lucronn.github.io/prime-grid/)
 
 ## Research activity
 
-The pattern research ledger contains **1,529 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,530 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 02:24:52 UTC |
+| Pattern research ledger | 2026-12-23 02:36:58 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
 
 - **Direct Mersenne search** · 165,480 T4 GPU-years across 2,032,622 tests for a modeled 50% discovery chance before confirmation. The report extrapolates a measured step rate.
-- **Generalized Fermat search** · The 2026-12-21 entry “Neighboring shifts on private GFN axes” retained 110,115.26 T4 GPU-years for 50% under its inverse-height assumptions.
+- **Generalized Fermat search** · The 2026-12-22 model projects 95,411.991247 T4 GPU-years for a 50.00891% chance of discovery and proof with 1,582,313 primary tests. [Screening and verification costs](../PROGRESS.md#current-search-estimate)
 
 These models use different assumptions and accounting for proof and verification. A T4 GPU-year represents one NVIDIA T4 working continuously for a year.
 
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-22 | Fixed K control and two typed loads pass a second short test | 0 | 1 | — |
 | 2026-12-22 | Resident column roots pass short timing thresholds, fail native checks | 0 | 1 | — |
 | 2026-12-22 | Eight independent powers share root tables on a T4 | 2 | 3 | — |
 | 2026-12-22 | Ten shared updates at most across any ten fixed eligible lanes | 1 | 2 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-22 | Are five common residue planes enough? | 0 | 0 | — |
 | 2026-12-22 | Six consecutive shared transitions at most on a passing lane | 1 | 2 | — |
 | 2026-12-22 | Can three family members share late states after rotations? | 1 | 0 | — |
-| 2026-12-22 | Independent restarts for a connected carry test | 0 | 4 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-22](INDEX.md#2026-12-22) | 89 | 40 | 183 |
+| [2026-12-22](INDEX.md#2026-12-22) | 90 | 40 | 184 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
 | [2026-12-19](INDEX.md#2026-12-19) | 235 | 748 | 617 |

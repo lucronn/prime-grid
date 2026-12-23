@@ -22,9 +22,14 @@ The deeper screen trades extra checks for **8,756 fewer full tests**. At matched
 
 ### Testing shared memory
 
-**December 22, 2026 · Preliminary.** Loading arithmetic tables into shared memory cut GPU time per step by **4.37%** when some squares also required multiplication by three and **4.93%** for plain squaring. The new version won 11 of 12 and 12 of 12 comparisons respectively. All 36 output checks passed, including warmup.
+**December 22, 2026.** On a second T4, loading arithmetic tables into shared memory won **24 of 24** short timing comparisons on a known composite. All 36 output checks passed, including warmup. An independent recount reproduced both savings.
 
-The native code check found 20 byte-load instructions where it expected four. The compiled control also differed from the archived version. The estimate excludes this pilot pending an instruction comparison and independent replication. [December 22 research index](research/INDEX.md#2026-12-22)
+| Operation | Original GPU µs/step | Shared memory µs/step | Time saved | Wins |
+| --- | ---: | ---: | ---: | ---: |
+| Squaring with occasional multiplication by three | 3,171.445 | 3,011.986 | 5.03% | 12/12 |
+| Plain squaring | 3,157.727 | 3,013.909 | 4.55% | 12/12 |
+
+The first pilot won 23 of 24 comparisons, saving 4.37% and 4.93% respectively. The compiler reversed two tables and emitted 16 extra byte loads. Fixing the table order restored the original control byte for byte. Two typed loads replaced the extra instructions. The search estimate excludes these short-run savings pending longer trials with checkpoint recovery. [See the repeat](https://lucronn.github.io/prime-grid/milestones/#shared-memory) · [December 22 research index](research/INDEX.md#2026-12-22)
 
 ### Full-width parity checks
 

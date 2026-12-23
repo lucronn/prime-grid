@@ -10,7 +10,7 @@ The timeline follows the initial Mersenne shortlist, tests of prediction models 
 
 [![Search timeline and the 13 × 13 square with 13 primes down the middle and 22 more on either side.](docs/milestones.png)](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
 
-The December 22 model projects **95,412 T4-years** for a 50% chance of finding and proving a 100-million-digit prime. Faster screening and a deeper factor search together save an estimated **338 T4-years**. The estimate excludes the preliminary shared-memory pilot. [Timings and assumptions](PROGRESS.md#current-search-estimate) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
+The December 22 model projects **95,412 T4-years** for a 50% chance of finding and proving a 100-million-digit prime. Faster screening and a deeper factor search together save an estimated **338 T4-years**. The shared-memory repeat won **24 of 24** short comparisons. Its savings await longer trials before entering the model. [Timings and assumptions](PROGRESS.md#current-search-estimate) · [Shared memory repeat](https://lucronn.github.io/prime-grid/milestones/#shared-memory) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
 
 ## Explore the grid
 

@@ -24,20 +24,20 @@ const milestones = [
     headline: "Thirteen primes down the middle",
     metric: "35", unit: "primes in the 13 × 13 square",
     chart: "Center column · add 30,030 each row",
-    finding: "Among numbers up to 536,838,145, we found 596 squares with 13 primes down the middle across all spacings. Only this square, centered on 15,113,803, reached 35 primes. The runner-up had 32.",
-    limit: "Counting every square at width 30,030 gives a record of 40 primes around 440,177. The 13-prime line hasn’t shown a reliable advantage for predicting primes.",
+    finding: "Scanning all spacings among numbers up to 536,838,145 revealed 596 squares with 13 primes down the middle. The square centered on 15,113,803 led with 35 primes. The runner-up had 32.",
+    limit: "When we include every square at width 30,030, the record is 40 primes around 440,177. The 13-prime line hasn’t shown a reliable advantage for predicting primes.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
   },
   {
     id: "shared-memory", date: "2026-12-22", kind: "Measured",
-    label: "Shared memory pilot", value: "23/24",
-    headline: "A faster pilot awaits verification",
-    metric: "23/24", unit: "timing comparisons won",
-    chart: "GPU time saved per step · preliminary",
-    rows: [["Squaring with occasional ×3", 4.365545, true], ["Plain squaring", 4.929092, true]],
+    label: "Shared memory repeat", value: "24/24",
+    headline: "Shared memory won every short trial",
+    metric: "24/24", unit: "timing comparisons won",
+    chart: "GPU time saved per step on a T4",
+    rows: [["Squaring with occasional ×3", 5.027967, true], ["Plain squaring", 4.554479, true]],
     suffix: "%", precision: 2,
-    finding: "Keeping frequently used numbers in shared GPU memory reduced time in 11 of 12 mixed trials and all 12 plain trials. All 36 output comparisons, including warmup, matched exactly.",
-    limit: "The compiler emitted 20 byte loads where we expected four, and the control differed from its archived build. The search estimate excludes this result pending investigation and a repeat.",
+    finding: "After correcting the table layout, we reproduced the original control and repeated the test on another T4. Shared memory saved 159 microseconds per mixed step and 144 per plain square. All 36 output checks passed.",
+    limit: "These were short runs on a known composite. The search estimate excludes the savings until longer runs confirm them with checkpoint recovery.",
     evidence: "testing-shared-memory", related: "current-cost", link: "See the current estimate",
   },
   {
@@ -371,12 +371,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the public index at 6820cf0. Each day links to the journal.
+// Offline fallback from the public index through entry 1,530. Each day links to the journal.
 drawActivity([
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 89 },
+  { date: "2026-12-22", count: 90 },
 ], true);
 
 async function refreshActivity() {

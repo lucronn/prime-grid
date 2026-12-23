@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-22
 
 <details>
-<summary>89 entries</summary>
+<summary>90 entries</summary>
 
 - Warm-start replication reduces the conditional T4 budget
 - Signed forward splits and a partial inverse shortcut
@@ -98,6 +98,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Ten shared updates at most across any ten fixed eligible lanes
 - Eight independent powers share root tables on a T4
 - Resident column roots pass short timing thresholds, fail native checks
+- Fixed K control and two typed loads pass a second short test
 
 </details>
 
