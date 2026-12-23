@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>70 entries</summary>
+<summary>73 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -79,6 +79,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Fourth-power twist clears stock, loses under combined price checks
 - Exact cube-ending counts at every width from 25 onward
 - Forty prime curves, a shared ninth row and an eighteen-term run
+- Can the 18-prime curve remove whole divisor positions?
+- Using even inputs to share the fourth-power screen
+- 123,283 prime tables with two fixed column averages
 
 </details>
 

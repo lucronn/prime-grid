@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,614 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,617 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 12:19:05 UTC |
+| Pattern research ledger | 2026-12-23 12:33:03 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | 123,283 prime tables with two fixed column averages | 1 | 1 | — |
+| 2026-12-23 | Using even inputs to share the fourth-power screen | 1 | 4 | — |
+| 2026-12-23 | Can the 18-prime curve remove whole divisor positions? | 1 | 1 | — |
 | 2026-12-23 | Forty prime curves, a shared ninth row and an eighteen-term run | 1 | 0 | — |
 | 2026-12-23 | Exact cube-ending counts at every width from 25 onward | 0 | 2 | — |
 | 2026-12-23 | Fourth-power twist clears stock, loses under combined price checks | 1 | 4 | — |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Six cube digits reveal the middle prime on 196 of 596 lines | 0 | 1 | — |
 | 2026-12-23 | Six digits identify the center prime and thirteen minimum swaps preserve three totals | 1 | 5 | — |
 | 2026-12-23 | The simpler 15-bit controls beat the three wrapped carries | 0 | 2 | — |
-| 2026-12-23 | A wrapped 32-bit carry projection passes seven host fixtures | 1 | 2 | — |
-| 2026-12-23 | The first two 13-prime lines that keep four totals and three pair sums but change the fifth | 1 | 6 | — |
-| 2026-12-23 | The original thirteen require 7, 13 and 53 in every minimum divisor test | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 70 | 64 | 194 |
+| [2026-12-23](INDEX.md#2026-12-23) | 73 | 67 | 199 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
