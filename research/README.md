@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,710 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,712 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 21:37:31 UTC |
+| Pattern research ledger | 2026-12-23 21:55:00 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | How many full tests can deeper screening avoid? | 1 | 2 | — |
+| 2026-12-23 | Testing one 16-word square against two 8-word squares | 2 | 3 | — |
 | 2026-12-23 | Limits on merging the middle and reordering the carry | 1 | 5 | — |
 | 2026-12-23 | Shorter signed products in the repeated square | 1 | 5 | — |
 | 2026-12-23 | Changing the radix at fixed fourth-power targets | 0 | 7 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Fourth-power screen on a single M4 thread | 1 | 0 | — |
 | 2026-12-23 | The original line fails on every fourth-power placement | 2 | 0 | — |
 | 2026-12-23 | Supply for the next universal divisor progression | 1 | 0 | — |
-| 2026-12-23 | Fourth-power calibration and independent parity replication | 1 | 0 | — |
-| 2026-12-23 | Common-script T4 pilot prepared, allocation unavailable | 1 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 166 | 150 | 448 |
+| [2026-12-23](INDEX.md#2026-12-23) | 168 | 152 | 453 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
