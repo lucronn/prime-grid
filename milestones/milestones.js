@@ -9,14 +9,49 @@ const resultsUrl = repository + "/blob/main/PROGRESS.md";
 const milestones = [
   {
     id: "current-cost", date: "2026-12-23", kind: "Modeled",
-    label: "Current estimate", value: "93,512 yr",
+    label: "Current estimate", value: "93,491 yr",
     headline: "A 50% chance of discovery and proof",
-    metric: "93,512", unit: "years on one NVIDIA T4",
+    metric: "93,491", unit: "years on one NVIDIA T4",
     chart: "Reductions in the estimate · T4-years",
-    rows: [["Shared memory", 1378.99], ["Faster middle transform", 386.2], ["Faster screening", 258.53], ["More accelerated steps", 109.27], ["Deeper screening", 79.96], ["Lower reserve", 25.27, true]],
-    finding: "The faster transform saved 1.13% of GPU time across two trials. Counting each candidate once in the search budget removed another 25.27 T4-years of excess reserve.",
+    rows: [["Shared memory", 1378.99], ["Faster middle transform", 386.2], ["Faster screening", 258.53], ["More accelerated steps", 109.27], ["Deeper screening", 79.96], ["Distinct candidates", 25.27], ["Checkpoint reserve", 21.55, true]],
+    finding: "The faster transform saved 1.13% of GPU time across two trials. Counting each candidate once and budgeting for the checkpoints it can use removed 46.83 T4-years of excess reserve.",
     limit: "The model includes 1,582,313 primary tests, retries, recovery and independent verification. It assumes enough candidates survive, the estimated prime rate holds and the GPU sustains its speed.",
     evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
+  },
+  {
+    id: "checkpoint-spacing", date: "2026-12-23", kind: "Modeled",
+    label: "Checkpoint spacing", value: "2,442 steps",
+    headline: "How often should we save progress?",
+    metric: "7.32 s", unit: "potential saving per 1,048,576 steps",
+    chart: "Time for checks and transfers per span · seconds",
+    rows: [["1,584 steps · current", 88.954863], ["2,442 steps · proposed", 81.636796, true], ["3,168 steps", 83.913623]],
+    precision: 2,
+    finding: "Of 3,464 options, saving every 2,442 steps had the lowest modeled cost. The GPU would save 431 states per span instead of 663. Fewer transfers more than cover the extra time spent verifying longer intervals.",
+    limit: "A CPU replay verified the launch sequence. A 0.133% slowdown in GPU arithmetic would erase the projected 109.35 T4-year saving. The estimate excludes it pending a GPU trial.",
+    evidence: "checkpoint-spacing", related: "checkpoint-reserve", link: "See the current checkpoint budget",
+  },
+  {
+    id: "checkpoint-reserve", date: "2026-12-23", kind: "Modeled",
+    label: "Checkpoint reserve", value: "−21.55 yr",
+    headline: "How many checkpoints can each test use?",
+    metric: "21.55", unit: "T4-years removed from the reserve",
+    chart: "Reserve released at each assumed prime rate · T4-years",
+    rows: [["Expected rate", 21.55, true], ["1% fewer primes", 21.75], ["5% fewer primes", 22.58]],
+    precision: 2,
+    finding: "The earlier budget charged every test for the longest checkpoint schedule. Counting possible saves, reloads and checks for each candidate reduced the estimate from 93,512.26 to 93,490.71 T4-years.",
+    limit: "The same 1,582,313 primary tests take the same time to run. The model still covers 3,152,037 retries and independent verification.",
+    evidence: "checkpoint-reserve", related: "current-cost", link: "See the revised estimate",
+  },
+  {
+    id: "packed-reads", date: "2026-12-23", kind: "Validation",
+    label: "Packed GPU reads", value: "32 → 45",
+    headline: "Saving one write cost 14 extra reads",
+    metric: "45", unit: "memory requests per group, up from 32",
+    chart: "Requests for 32-byte blocks · four jobs across two rows",
+    rows: [["Current · 16 writes + 16 reads", 32], ["Packed · 15 writes + 30 reads", 45, true]],
+    finding: "The packed values fit in the available memory. A replay of 684 groups showed that different GPU threads needed parts of the same block, so they read it repeatedly.",
+    limit: "The counts come from replaying memory addresses on the CPU. The current layout already minimizes requests under these access rules.",
+    evidence: "reading-packed-data", related: "memory-packing", link: "See how the values fit",
   },
   {
     id: "memory-packing", date: "2026-12-23", kind: "Validation",
@@ -45,7 +80,7 @@ const milestones = [
     label: "Search reserve", value: "−25.27 yr",
     headline: "One primary test per candidate",
     metric: "25.27", unit: "T4-years removed from the reserve",
-    chart: "Extra T4-years above the revised estimate · separate scenarios",
+    chart: "Extra T4-years above the earlier 93,512-year model",
     rows: [["Previous reserve", 25.27, true], ["Earlier routine for d = 512", 9.12], ["Screening at 82.625 bits", 0.71]],
     finding: "The earlier budget repeatedly charged the most expensive eligible test. Each of the 1,582,313 primary tests uses a different candidate. The model budgets separately for 3,152,037 retries.",
     limit: "The adjustment saves zero GPU time on the same tests. Of 14 screening depths, 82.6875 bits still costs the least. The runner-up needs 1,197 extra tests.",
@@ -69,8 +104,8 @@ const milestones = [
     headline: "13 primes down the middle",
     metric: "35", unit: "primes in the 13 × 13 square",
     chart: "Add 30,030 per row", center: 15113803,
-    finding: "This is the first line of 13 primes at the smallest possible spacing, 30,030. The scan found 494 runs through 536,838,145. Counting every 13-prime window gave 596 squares with a full prime center column. The square centered on 15,113,803 led by three primes.",
-    limit: "This square also led all 7,748 placements with a full prime line in any column. Across all squares at this width, 34 had more primes. The record was 40, with 10 down the middle.",
+    finding: "From 14,933,623 to 15,293,983, every step of 30,030 lands on a prime. This is the first run of 13 at the smallest possible spacing. The scan found 494 runs through 536,838,145, giving 596 squares with a full prime center column.",
+    limit: "The square centered on 15,113,803 led those 596 with 35 primes. The runner-up had 32. Allowing a full prime line in any column gave 7,748 placements and the same winner. Without the line requirement, the record was 40.",
     evidence: "the-13-prime-square", study: "lines", link: "Inspect the 13 primes",
   },
   {
@@ -556,12 +591,12 @@ function drawActivity(records, snapshot) {
   }
 }
 
-// Offline fallback from the ledger through entry 1,549. Each day links to the journal.
+// Offline fallback from the ledger through entry 1,552. Each day links to the journal.
 const activitySnapshot = [
   { date: "2026-12-16", count: 90 }, { date: "2026-12-17", count: 72 },
   { date: "2026-12-18", count: 109 }, { date: "2026-12-19", count: 235 },
   { date: "2026-12-20", count: 449 }, { date: "2026-12-21", count: 485 },
-  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 5 },
+  { date: "2026-12-22", count: 104 }, { date: "2026-12-23", count: 8 },
 ];
 drawActivity(activitySnapshot, true);
 

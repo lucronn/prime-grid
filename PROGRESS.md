@@ -8,7 +8,7 @@ The search aims to find and prove a prime with at least 100 million decimal digi
 
 ### Current search estimate
 
-**December 23, 2026.** The generalized Fermat search now projects **93,512 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
+**December 23, 2026.** The generalized Fermat search now projects **93,491 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
 
 Two T4 trials compared a screen using six products with the previous cached calculation across 32 synthetic windows of 4,194,304 positions each. The new screen won all 64 paired timings. Total screening time fell from 4.8873 to 3.9612 seconds, **18.95%**. Both methods found all 6,482 known hits in the control.
 
@@ -21,8 +21,37 @@ Two T4 trials compared a screen using six products with the previous cached calc
 | Faster arithmetic in more blocks | 1,582,313 | 93,923.732 |
 | Reuse roots in the middle transform | 1,582,313 | 93,537.531 |
 | Count each primary candidate once | 1,582,313 | 93,512.260 |
+| Count possible checkpoints for each candidate | 1,582,313 | 93,490.705 |
 
 The deeper screen trades extra checks for **8,756 fewer full tests**. The two screening changes together save **338.494 T4-years** in the model. Shared memory saves a further **1,378.987 T4-years** at the same odds. [December 22 research index](research/INDEX.md#2026-12-22)
+
+### Checkpoint spacing
+
+**December 23, 2026.** Between saved states, the GPU can run more steps at the cost of a longer verification. Of 3,464 spacings evaluated, **2,442 steps** gave the lowest combined cost. The model changes the first 298 fully mixed spans of each primary test. Each span covers 1,048,576 steps. [Compare the three schedules](https://lucronn.github.io/prime-grid/milestones/#checkpoint-spacing)
+
+| Steps between saves | States saved | Verification (s) | Verification, transfers and startup adjustment (s) |
+| ---: | ---: | ---: | ---: |
+| 1,584 today | 663 | 57.710 | 88.955 |
+| 2,442 proposed | 431 | 61.337 | 81.637 |
+| 3,168 | 332 | 67.996 | 83.914 |
+
+The **7.318 seconds per span** would save 109.35 T4-years across 471,529,274 spans, about 0.117% of the whole search. A CPU replay checked all 1,048,576 steps of a test input at each spacing. Independent arithmetic checks reproduced the endpoints for four small moduli. A 0.133% slowdown on the affected GPU arithmetic would erase the saving. The current estimate excludes it pending GPU timing and recovery tests. [December 23 research index](research/INDEX.md#2026-12-23)
+
+### Checkpoint reserve
+
+**December 23, 2026.** The earlier estimate charged every candidate for the longest checkpoint schedule. Counting the possible saves, reloads, checks and partial intervals for each candidate lowered the reserve by **21.554671 T4-years (0.023%)**. The same tests take the same time to run. The model still covers 1,582,313 distinct primary tests, 3,152,037 retry grants and independent verification. [Compare the three scenarios](https://lucronn.github.io/prime-grid/milestones/#checkpoint-reserve)
+
+| Assumed prime rate | Primary tests | Previous T4-years | Revised T4-years |
+| --- | ---: | ---: | ---: |
+| Expected | 1,582,313 | 93,512.259829 | 93,490.705158 |
+| 1% lower | 1,598,296 | 94,439.063616 | 94,417.313549 |
+| 5% lower | 1,665,597 | 98,342.373155 | 98,319.794839 |
+
+The recount checked all 1,537 ways to split a short final span, plus 42 boundary cases. Two independent calculations agreed on the budget across 14 screening depths and the two lower prime rates. The lowest nominal cost still occurs at 82.6875 bits, 0.693 T4-years below the next option at 82.625 bits. [December 23 research index](research/INDEX.md#2026-12-23)
+
+### Reading packed data
+
+**December 23, 2026.** Grouping four jobs let a writer save one 32-byte memory request across two rows. A replay of 684 groups showed that different groups of GPU threads needed parts of the same block. Reads rose from 16 to 30. Combined requests rose from **32 to 45**, even though the data fit in the available memory. The search keeps the current layout. [Compare reads and writes](https://lucronn.github.io/prime-grid/milestones/#packed-reads)
 
 ### Packing GPU data
 
