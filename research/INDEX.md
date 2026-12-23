@@ -7,10 +7,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>2 entries</summary>
+<summary>3 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
+- Two global coefficient tests and a false prime pattern across 4,041 positions
 
 </details>
 
