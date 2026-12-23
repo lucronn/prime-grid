@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,630 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,631 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-23 13:42:00 UTC |
+| Pattern research ledger | 2026-12-23 13:51:27 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Three primes at either end recover the shuffled thirteen | 1 | 3 | — |
 | 2026-12-23 | The thirteen cannot belong to any single proper prime cube | 1 | 4 | — |
 | 2026-12-23 | Nine shared primes guarantee free single-cell moves | 1 | 1 | — |
 | 2026-12-23 | Native compilation reverses the mirrored transform result | 1 | 3 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Three steps are necessary to share more than nine | 1 | 2 | — |
 | 2026-12-23 | Which reflections can remove a prize-grid lookup? | 1 | 4 | — |
 | 2026-12-23 | Three primes left, three right, and twelve reused | 1 | 4 | — |
-| 2026-12-23 | The two half scans cancel exactly in the linked count | 1 | 3 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 86 | 81 | 242 |
+| [2026-12-23](INDEX.md#2026-12-23) | 87 | 82 | 245 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
