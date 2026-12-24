@@ -271,6 +271,43 @@ def check_opposites(page, url):
     expect(cycle).to_have_count(9)
 
 
+def check_echo(page):
+    page.click("#gap-actual a")
+    left, right = page.locator(".echo-board").all()
+    for group, prefix, run, first, minus, plus in (
+        ("188806", "12,557,611", "7281297", "43", "752656113954", "509793554461"),
+        ("96010", "11,525,188", "369794", "42", "666718104365", "242786235362"),
+    ):
+        page.click(f'[data-echo-group="{group}"]')
+        page.click('[data-sample="1"]')
+        expect(page.locator("#echo-title")).to_contain_text(prefix)
+        expect(left.locator(".match").first).to_be_visible()
+        expect(left.locator('[aria-pressed="true"]')).to_have_text(first)
+        expect(left.locator(".axis")).to_have_count(31)
+        expect(right.locator(".axis")).to_have_count(31)
+        page.click('[data-sample="2"]')
+        expect(left.locator(".match")).to_have_count(256)
+        selected = right.locator("button").all_text_contents()
+        assert selected[128:128+len(run)] == [c+c for c in run]
+        assert all(selected[i][0] != selected[i][1] for i in (127, 128+len(run)))
+        page.click('[data-sample="0"]')
+        expect(page.locator("#echo-position")).to_have_text("Place 1 from the right")
+        cells = left.locator("button").all_text_contents()
+        assert cells[-12:] == [a+b for a, b in zip(minus, plus, strict=True)]
+        expect(left.locator('[aria-pressed="true"]')).to_have_text(minus[-1]+plus[-1])
+        right.locator("button").last.press("Home")
+        expect(left.locator("button").first).to_have_attribute("aria-pressed", "true")
+        page.keyboard.press("ArrowDown")
+        expect(page.locator("#echo-position")).to_contain_text("240 from the right")
+        page.keyboard.press("End")
+        expect(page.locator("#echo-position")).to_contain_text("1 from the right")
+    page.set_viewport_size({"width": 390, "height": 860})
+    page.click("#echo-prev")
+    expect(page.locator("#echo-position")).to_contain_text("2 from the right")
+    page.click("#echo-forward")
+    expect(page.locator("#echo-forward")).to_be_disabled()
+
+
 def check_mirror(page, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -371,7 +408,8 @@ def check_mirror(page, url):
         expect(page.locator("#gap-reading")).to_contain_text("Place 256 from the right")
         page.keyboard.press("End")
         expect(page.locator("#gap-reading")).to_contain_text("Difference 4")
-    for view in ("mirror", "reduction", "stripes", "inverse"):
+    check_echo(page)
+    for view in ("mirror", "reduction", "echo", "echo-188806-run", "stripes", "inverse"):
         page.goto(url+"#"+view)
         for width in (320, 390, 768, 1152):
             page.set_viewport_size({"width": width, "height": 860})
