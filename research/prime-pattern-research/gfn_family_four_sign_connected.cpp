@@ -205,14 +205,20 @@ void carry_pairs(const Lift& lift, const Label& label, int sign) {
 
 template<size_t paths>
 void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
-           const std::array<Path, paths>& arms) {
+           const std::array<Path, paths>& arms, bool span = false) {
     int first, width, interiors;
     std::string bits;
     std::cin >> first >> width >> interiors >> bits;
     const bool fast_carry = arms.back() == Carry;
     const int block = fast_carry ? 12 : 6;
-    assert(first == (fast_carry ? 30 : 12) && width == (fast_carry ? 48 : 30));
-    assert(interiors == 3 && int(bits.size()) == warm+block*visits);
+    const int chunks = span ? interiors+1 : visits;
+    if (span) {
+        assert(fast_carry && paths == 2 && width == 1584 && first > 0 && first < width);
+        assert(interiors >= 2 && interiors < width-1 && bits.size() <= (1u<<20));
+    } else {
+        assert(first == (fast_carry ? 30 : 12) && width == (fast_carry ? 48 : 30));
+        assert(interiors == 3 && int(bits.size()) == warm+block*visits);
+    }
     assert(first+interiors*width == int(bits.size()));
     std::array<Row, 2> rows;
     for (auto& row : rows) row.read();
@@ -242,10 +248,12 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
         draws.measure([&] { fill_midpoints(primary.draws, 2026122310u+index); });
     };
     refresh(0);
-    prefix.measure([&] { advance(primary, folds, Base, bits, 0, first); });
-    checks.measure([&] { verify.push(primary.save_state()); });
-    refresh(1);
-    prefix.measure([&] { advance(primary, folds, Base, bits, first, warm-first); });
+    if (!span) {
+        prefix.measure([&] { advance(primary, folds, Base, bits, 0, first); });
+        checks.measure([&] { verify.push(primary.save_state()); });
+        refresh(1);
+        prefix.measure([&] { advance(primary, folds, Base, bits, first, warm-first); });
+    }
     const auto& plane = primary.images[0];
     const auto active = std::count_if(plane.begin(), plane.end(), [](U x) { return x != 0; });
     std::cout << "start " << n << ' ' << label.k << ' ' << active << std::endl;
@@ -253,42 +261,68 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
     for (size_t i = 1; i < paths; ++i) states[i] = primary.save_state();
     exchange(primary, states[0]);
     // Keep each arm's own state through the whole interval.
-    for (int trial = 0; trial < visits; ++trial) {
+    int pos = span ? 0 : warm;
+    const int restore_at = first+width*(span ? interiors/2 : 1);
+    for (int trial = 0; trial < chunks; ++trial) {
         std::array<int, paths> order;
         std::iota(order.begin(), order.end(), 0);
         const int index = paths == 2 ? trial%2 : std::min(trial, visits-1-trial);
         for (int j = 0; j < index; ++j) std::next_permutation(order.begin(), order.end());
         if (reverse) std::reverse(order.begin(), order.end());
-        const int pos = warm+block*trial;
+        const int length = span ? (trial == 0 ? first : width) : block;
         std::array<Time, paths> cost;
         for (int path : order) {
             exchange(primary, states[path]);
-            cost[path].measure([&] { advance(primary, folds, arms[path], bits, pos, block); });
+            cost[path].measure([&] { advance(primary, folds, arms[path], bits, pos, length); });
             exchange(primary, states[path]);
         }
         same(states);
-        const int done = pos+block;
-        if (done == first+width) {
+        pos += length;
+        if (pos == restore_at) {
             for (int path : order)
                 recover(primary, states[path], restarts[path], fast_carry || path == int(paths)-1);
             same(states);
         }
-        if (done == first+width || done == first+2*width) {
+        if (pos < int(bits.size()) && (pos-first)%width == 0) {
             checks.measure([&] { verify.push(states[0]); });
-            refresh((done-first)/width+1);
+            refresh((pos-first)/width+1);
+            if (span) {
+                // Export agreed samples for the separate integer check.
+                Vec sample(n);
+                exchange(primary, states[0]);
+                primary.leave(sample);
+                exchange(primary, states[0]);
+                std::cout << "sample " << pos;
+                for (const auto& digit : sample) std::cout << ' ' << digit;
+                std::cout << '\n';
+            }
         }
         std::cout << "block " << trial;
         for (int path : order) std::cout << ' ' << path;
         for (const auto& time : cost) report(time);
         std::cout << std::endl;
     }
-    assert(primary.squares == warm + paths*visits*block);
+    assert(pos == int(bits.size()));
+    const size_t initial = span ? 0 : warm;
+    assert(primary.squares == initial+paths*(bits.size()-initial));
     exchange(primary, states.back());
     states = {};
     Vec endpoint(n);
     decode.measure([&] { primary.leave(endpoint); });
-    verdict.measure([&] { assert(verify.verdict(endpoint) == 3); });
-    if (n == 64) {
+    bool matches = false;
+    verdict.measure([&] {
+        assert(verify.verdict(endpoint) == 3);
+        if (span && bits.size() < (1u<<20)) {
+            // All complete reduced controls have P = 5 mod 12, so expect -1.
+            Vec minus_one(n);
+            minus_one[n-1] = primary.u*label.seed.real;
+            minus_one[n/4-1] = -sign*primary.u*label.seed.radical;
+            minus_one[3*n/4-1] = -minus_one[n/4-1];
+            matches = equal(primary, endpoint, minus_one);
+        }
+    });
+    if (span && bits.size() < (1u<<20)) std::cout << "euler " << matches << '\n';
+    if (n == 64 || span) {
         assert(verify.verdict(Vec(n)) == 0);
         ++endpoint[n/2];
         assert(verify.verdict(endpoint) == 0);
@@ -317,16 +351,18 @@ void controls(const Lift& lift, const Label& label, Counts& counts) {
 } // namespace
 
 int main(int argc, char** argv) {
-    bool short_only = false, lanes = false, triage = false, fast_carry = false;
+    bool short_only = false, lanes = false, triage = false, fast_carry = false, span = false;
     for (int i = 1; i < argc; ++i) {
         const std::string option(argv[i]);
         if (option == "--check") short_only = true;
         else if (option == "--lanes") lanes = true;
         else if (option == "--triage") triage = true;
         else if (option == "--carry") fast_carry = true;
+        else if (option == "--span") span = true;
         else std::abort();
     }
     assert(!triage || (lanes && !short_only && !fast_carry));
+    assert(!span || (fast_carry && !lanes && !triage));
     Fields fields;
     for (U& q : fields) std::cin >> q;
     Lift lift(fields, false);
@@ -337,8 +373,14 @@ int main(int argc, char** argv) {
     for (int i = 0; i < count; ++i) {
         int x, y, k, sign, n;
         std::cin >> x >> y >> k >> sign >> n;
-        assert(std::cin && (n == 64 || (n == int(target) && !short_only)));
+        assert(std::cin);
         Label label(x, y, k);
+        if (span) {
+            assert(n >= 64 && n <= 1024 && !(n & (n-1)) && (k == 1 || k == 2));
+            visit(lift, label, sign, n, k == 2, std::array{Lanes, Carry}, true);
+            continue;
+        }
+        assert(n == 64 || (n == int(target) && !short_only));
         if (n == 64) {
             if (fast_carry) controls<true, true>(lift, label, counts);
             else if (lanes) controls<true>(lift, label, counts);

@@ -7,12 +7,13 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>4 entries</summary>
+<summary>5 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
 - A limit on early prime prediction and 2.32% less CPU time on two checked M4 prefixes
 - Testing the whole prime grid and saving 19.59% CPU time on two checked M4 prefixes
+- The 13 by 13 grid saves zero tests at modeled 50% odds and faster carries cut two reduced M4 replays by 42.22%
 
 </details>
 

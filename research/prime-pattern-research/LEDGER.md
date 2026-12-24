@@ -109441,3 +109441,53 @@ one-core compiler guest. Pilots and repeats extra. No GPU
 or cloud runs. Keep 93,490.705158 conditional T4-years at
 .500089126765061 modeled discovery and proof. Next measure
 the carry at ordinary check spacing on larger rings.
+
+## 2026-12-24 · The 13 by 13 grid saves zero tests at modeled 50% odds and faster carries cut two reduced M4 replays by 42.22%
+
+[Joint grid observations](prime_thirteen_four_cross.md)
+· [Incidence counts](prime_thirteen_four_cross.py)
+· [Discovery thresholds](prime_thirteen_four_trials.md)
+· [Probability checks](prime_thirteen_four_trials.py)
+· [Cross-step reuse](gfn_family_plane_reuse.md)
+· [Carry collisions](gfn_family_plane_reuse.py)
+· [Full check spacing](gfn_family_four_sign_spans.md)
+· [Replay](gfn_family_four_sign_spans.py)
+· [Connected arithmetic](gfn_family_four_sign_connected.cpp)
+
+With all 4,093,353 public rows observed jointly, 224 moving
+square offsets are worth less than .000024 expected screen
+slots at equal rates in the shared-coordinate model. Under
+calibrated independent terminal draws, adequate supply and
+binary feedback, reaching 50% gross odds at the proposed
+84.375-bit cut still requires 1,536,830 tests. Giving away
+all 2^30 grid offsets per row and all exceptional coordinates
+saves at most 227 tests at fixed signs or 62 for uniform
+units. The square alone cannot replace one test against the
+top K true priors even with the stated unequal rates. These
+are conditional limits. Incidence took 1.57 CPU / 1.81 wall
+seconds, each threshold replay 1.47 CPU / 1.49 wall seconds.
+
+For the priced family, a cached field can leave every next
+field image possible even with both parity maps known.
+Uniform recovery needs over 7.375 MiB added to the cache for
+one 8 MiB plane. This uses the whole guarded input domain.
+Together the plans passed 1,408 reduced squares in 2.35 CPU
+/ 2.41 wall seconds.
+
+The signed family's four-column carry saved 40.596% elapsed
+on five complete optimized reduced Euler powers, including
+both live checks and restart. All seven controls including
+UBSan agreed with GMP and were composite. The first 1,048,576
+updates of two actual target exponents on reduced 512- and
+1,024-word rings took 83.830521 versus 48.437603 elapsed
+seconds, down 42.220%. Including preparation and the third
+integer check saved 34.545% CPU. Complete tests took
+38.03 CPU / 38.53 wall seconds, streams 51.73 CPU / 51.80
+wall seconds and 104.91 CPU / 104.99 wall seconds. Full width
+still covers only 174 updates per input. Both targets open.
+
+One low-priority M4 thread, no accelerator or cloud use.
+Pilots and repeats extra. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled discovery and proof.
+Next compare both signed paths over ordinary check intervals
+at larger widths with independent state and memory traffic.
