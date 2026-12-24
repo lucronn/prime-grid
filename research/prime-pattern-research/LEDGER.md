@@ -110297,3 +110297,49 @@ comparison 31.14 CPU / 31.96 wall seconds. Controls and
 replays extra. No GPU or new candidate labels. Keep
 93,490.705158 conditional T4-years at .500089126765061
 modeled discovery and delivery.
+
+## 2026-12-24 · Full proof exponents reverse a prefix ranking and 65.38% of measured T4 time goes to columns and carry
+
+[Protocol, proof and results](gfn_family_join_stage.md)
+· [Full exponents](gfn_family_join_stage_bits.py)
+· [Worker](gfn_family_join_stage.py)
+· [Host events](gfn_family_join_stage.cuh)
+· [Archived controls](gfn_family_join_stage_control.py)
+· [Scorer](gfn_family_join_stage_score.py)
+· [T4 log](gfn_family_join_stage.txt)
+
+Take the median z at each valuation in the released 40-bit
+census. In the first 1,048,576 steps the valuation-three
+input has the fewest multiplications by 3. Over the entire
+mixed exponent it has the highest fraction. Full densities
+range from 49.992573% to 50.006709%. At equal mixed length,
+for any two common nonnegative step costs the maximum saving
+from changing this fraction among the seven is .028269%.
+All seven and the composite control matched separate
+reconstruction and checks at both ends. The large trailing
+power of two is already priced by class.
+
+One supervised free T4 compared two visits to the same
+restored state and draw. Reuse five prior B images to skip
+the ordinary preheat. All 18 checkpoint checks, 14 native
+kernels and both dispatch tables passed. Across 9,504
+scored steps per arm the six instrumented visits put
+65.22–65.48% of GPU time in the cooperative inverse, carry
+and next forward columns. The middle took 34.47–34.72%.
+The multiplier premium changed sign three times.
+
+The scored GPU warmed from 50 to 65 C. Both arms drifted
+over 6% between halves. J/B was 1.010109 with B first and
+.990520 with J first. Use this for profiling only. At the
+observed shares, saving 5% overall in the earlier scenarios
+needs 6.33–8.20% less cooperative time or 11.98–15.50%
+less middle time with other costs fixed. Next isolate work
+inside the cooperative kernel and check sustained results
+with actual scripts. No new prime labels.
+
+T4 build 28.319 s, trial 121.505 s, released at 162.260 s,
+zero metered CU. M4 low-priority preflight 9.90 CPU / 11.56
+wall seconds, seven scripts 8.06 CPU / 8.20 wall seconds,
+separate reconstruction 7.08 CPU / 7.32 wall seconds.
+Development, supervision and replays extra. Keep 93,490.705158
+conditional T4-years at target delivery .500089126765061.

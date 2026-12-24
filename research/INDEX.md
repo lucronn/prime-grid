@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>24 entries</summary>
+<summary>25 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -33,6 +33,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Fresh prime labels test the four grid directions and every single band
 - Periodic spacing skips 3,417,324 preliminary checks in the archived grid
 - Wider transforms and a shorter folded square tested on the 100-million-digit chain
+- Full proof exponents reverse a prefix ranking and 65.38% of measured T4 time goes to columns and carry
 
 </details>
 
