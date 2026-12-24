@@ -110398,3 +110398,59 @@ preflight 11.48 CPU / 13.00 wall seconds.
 T4 build 35.713 s, trial 275.794 s, reconciled idle
 at 531.082 s, zero metered CU. Keep 93,490.705158
 conditional T4-years at modeled delivery .500089126765061.
+
+## 2026-12-24 · Three bitmap bits save 7.04% of screening time on two T4 runs and 13-cell rankings miss primes
+
+[Lookup proof and costs](gfn_family_four_filter.md)
+· [Model and replay](gfn_family_four_filter_model.py)
+· [Paired trial](gfn_family_four_filter.py)
+· [First run](gfn_family_four_filter.txt)
+· [Replication](gfn_family_four_filter_repeat.txt)
+· [Repricing](gfn_family_four_filter_price.py)
+· [13-cell test](prime_thirteen_residual.md)
+· [Selection replay](prime_thirteen_residual.py)
+
+Divide each 32-bit lookup word into 8, 8 and 16 bits.
+Require a mark in all three regions, bypassing the mask
+when a 12-unit interval crosses a 4,096-value cell.
+The same prefix contains every possible rounded hit on
+an interior query. On 171,200 synthetic queries linked
+reads fell 61.40%, summed warp maxima 39.13%. The
+27,080,216-byte reference replay matched exactly,
+including 1,505,438 released hits through 40 bits.
+
+The 159-start three-bit join won all 32 visits on each
+of two separate T4 allocations with mutually disjoint
+scored windows. Multiplier 20, shared controls. Both runs
+were cold at 60–66 and 43–50 °C. Timed screening fell
+7.136% and 6.953%, pooled 4.977258 to 4.626624 seconds.
+At fixed depth the candidate count is identical.
+
+At nominal yield and measured width ratios the best
+fourth-power cutoff moves from 84.3125 to 84.4375 bits
+on both panels. The model saves 2,299 of 1,549,682 full
+tests and about 105 T4-years or .114% with proof and
+replay. The estimate depends on sustained speed and
+the assumed terminal prime rate. Keep the separate
+93,490.705158 conditional T4-year estimate at modeled
+delivery .500089126765061.
+
+On 1,421 uncertain omissions after 18-bit screening in
+the first reduced panel, the four directions lost 67
+of 8,713 primes versus 72.49 expected, exact lower tail
+.27364. Shuffled training lost only 51, tail .00360.
+That result failed on a separate released panel. Among
+1,554 uncertain omissions the shuffled model lost 78
+of 43,744 primes versus 78.91 expected, tail .48749.
+The directions lost 84 and seeded uniform lost 76.
+With pooled quotas the exact screen already supplies
+enough known composites on both panels.
+
+One low-priority M4 thread. Paired preflight used
+20.97 CPU / 22.52 wall seconds and pricing used
+24.26 CPU / 24.77 wall seconds. The first selection
+used 40.05 CPU / 40.90 wall seconds and the second
+105.23 CPU / 106.57 wall seconds. T4 trials ran for 8.480 and 8.421 seconds,
+reconciled idle in 27.097 and 28.638 seconds with
+zero metered CU. Next test sustained screening at
+operating temperature with the same mirrored orders.
