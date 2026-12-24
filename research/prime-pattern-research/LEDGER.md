@@ -109870,3 +109870,54 @@ Preflight 6.81 CPU / 7.52 wall seconds. Offline receipt
 and price checks 7.50 CPU / 8.06 wall seconds, one
 low-priority M4 thread. Development, supervision and
 repeats extra. No new candidate labels.
+
+## 2026-12-24 · Testing row and column predictions across powers and timing 81,791 fewer Euler tests
+
+[Prime transfer and proof](gfn_family_four_axis.md)
+· [Rankings](gfn_family_four_axis.py)
+· [Host timings](gfn_family_four_axis_time.py)
+· [Joint bound](gfn_family_four_pilot_bound.py)
+· [Setup prices](gfn_family_four_batch.md)
+· [Price replay](gfn_family_four_batch.py)
+
+Learn excess prime counts per row and column from
+587,518 products at n = 2. On disjoint products after
+the 16-bit screen, the highest 90% recovered 31,212
+primes versus 31,349.62 expected at n = 2. At n = 4
+the same rule picked 7,869 versus 7,835.15. Shuffled
+training gave 7,860. The change of sign persisted
+after omitting any single key at fixed weights.
+
+At half quotas on the 14-bit lists, prioritizing
+the deeper survivors recovered 24,911 primes versus
+21,567 by axis score. Using the full 16-bit lists
+removed 81,791 of 663,185 Euler calls and retained
+all 43,561 evaluation primes. In eight chunks, elapsed
+time rose 8.92% and 10.50% at n = 2 but fell 7.77%
+and 6.40% at n = 4 in opposite orders. A single
+batch failed the repeatability rule.
+
+Each smaller dyadic power hit forces the same +1
+output at the target power. Even giving all such
+flags across 4,093,353 products changes the modeled
+joint law of winning sets and pilot records from
+independence by less than 2.650e-9 in total variation
+under the specified fresh-column and terminal model.
+This cannot replace one job against known top priors
+in the stated range. The prior rates remain uncertain.
+
+At 512 windows per setup the working schedule could
+save 67.867347 conditional T4-years before extra costs.
+Break-even is 4.838745 charged ms per window. In a
+separate fourth-power scenario across 49 depths,
+the same assumption moves 84.375 to 84.4375 bits,
+avoids 1,149 primaries and saves 66.301986 years.
+Half reuse removes the nominal depth change.
+
+One low-priority M4 thread. Ranking 33.58 CPU /
+33.71 wall seconds, timing trials 38.18 / 38.57,
+39.17 / 40.04, 38.97 / 40.71 and 38.83 / 40.14,
+bound .21 / .23 and pricing 11.07 / 11.72. Initial
+freeze, digest checks and repeats extra. No new
+target outcomes or GPU measurements. Keep 93,490.705158
+conditional T4-years at .500089126765061 modeled delivery.
