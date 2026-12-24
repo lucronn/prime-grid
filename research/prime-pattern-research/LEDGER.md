@@ -110075,3 +110075,46 @@ optimizations with two-sided rounding and rational dual
 bounds. One M4 thread, freeze and final labeled run
 5.34 and 28.34 CPU seconds. Keep 93,490.705158 conditional
 T4-years at .500089126765061 modeled delivery.
+
+## 2026-12-24 · A warmed T4 comparison and how fast mixed squaring must be to save 5%
+
+[Results and proof](gfn_family_join_warm.md)
+· [Driver](gfn_family_join_warm.py)
+· [Reference replay](gfn_family_join_warm.cuh)
+· [Control](gfn_family_join_warm_control.py)
+· [Scorer](gfn_family_join_warm_score.py)
+· [Public trial](gfn_family_join_warm.txt)
+· [Reserve prices](gfn_family_join_warm_price.py)
+· [Shift and boundaries](gfn_family_join_warm_shift.py)
+
+Tested 9,504 scored mixed steps per worker on known
+100-million-digit composites with the same script. All
+18 comparisons matched and 48 injected faults were
+caught. Reusing the archived K images saved 6,364
+ordinary reference transitions. Scored readings were
+76–77 °C with half drifts under .38%. Pooled B took
+.08936% longer. By order it moved from .1415% faster
+to .3210% slower. Worst mirrored span cost .3887% more.
+
+At .500089126765061 modeled delivery, matched control
+93,289.870675 conditional T4-years and 1,578,848 primary
+jobs. Under the static floor, width-specific screen prices
+and nominal yield, 1,549,682 jobs cost 92,165.830 years,
+saving 1.2049%. Allowing the pooled mixed ratio gives
+91,774.298 years, saving 1.6246%. At .99 yield and uniform
+screen prices the floor saves .1633%, the worst paired
+span .3400%. The saving depends on needing fewer tests.
+
+Across 337 price classes, prepaying 813 slots at later
+prices is the smallest shift passing this sufficient
+ten-job shortage bound from .90 to 1.03. Checked 4,097
+shifts and 17,746 finite cases. Repriced 49 depths and
+verified thresholds independently. A 5% total reduction
+needs mixed time 4.05–5.27% below the paired control,
+4.14–5.36% below the pooled ratio with other costs fixed.
+
+One supervised free T4. Same assignment reconciled at
+725.255 s after the meter lagged the endpoint. Zero CU
+billed and zero assignments. M4 pricing 26.23 and 28.75
+CPU seconds. Keep 93,490.705158 conditional T4-years
+pending actual-script sustained timings and yield support.
