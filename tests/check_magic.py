@@ -117,10 +117,42 @@ def check(page, url):
     assert not errors, errors
 
 
+def check_shifts(page, url):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url+"#4751")
+    expect(page.locator("#factor")).to_contain_text("167,772,161 divides 10 numbers")
+    expect(page.locator("#board .shared")).to_have_count(10)
+    expect(page.locator("#meta")).to_contain_text("100,170,547 digits each")
+    for width in (320, 390, 768, 1152):
+        page.set_viewport_size({"width": width, "height": 860})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    page.click('[data-id="298"]')
+    expect(page.locator("#board .open")).to_have_count(18)
+    page.click('[data-id="264284"]')
+    expect(page.locator("#board .open")).to_have_count(2)
+    page.locator("#board .other").first.click()
+    expect(page.locator("#factor")).to_contain_text("1,711,276,033")
+    page.locator("#board .open").first.click()
+    expect(page.locator("#factor")).to_have_text("Primality open")
+    for group, boundary in [(1, "#prev"), (311037, "#next")]:
+        page.fill("#group", str(group))
+        page.press("#group", "Enter")
+        expect(page.locator(boundary)).to_be_disabled()
+    page.locator("#nearby button").nth(11).click()
+    expect(page.locator("#group")).to_have_value("311036")
+    page.click("#next")
+    expect(page.locator("#group")).to_have_value("311037")
+    assert not errors, errors
+
+
 if __name__ == "__main__":
     payload = VIEWER.with_name("prime_thirteen_magic_scan_data.js").read_bytes()
     assert sha256(payload).hexdigest() == "221bd2febeb0277e6e909b90ed293289d2f4784327c7a7ff2bfb6ec853a55229"
+    data = VIEWER.with_name("gfn_family_four_sign_pell24_data.js").read_bytes()
+    assert sha256(data).hexdigest() == "c6d64229055c09821283618f6b3f7b8c74d98b59d00fd650d6e727f4eadd4760"
     with sync_playwright() as driver:
         browser = driver.chromium.launch()
         check(browser.new_page(), VIEWER.as_uri())
+        check_shifts(browser.new_page(), VIEWER.with_name("gfn_family_four_sign_pell24.html").as_uri())
         browser.close()

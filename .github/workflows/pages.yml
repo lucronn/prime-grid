@@ -8,6 +8,8 @@ on:
       - '!research/**'
       - 'research/prime-pattern-research/prime_thirteen_magic_lift.html'
       - 'research/prime-pattern-research/prime_thirteen_magic_scan_data.js'
+      - 'research/prime-pattern-research/gfn_family_four_sign_pell24.html'
+      - 'research/prime-pattern-research/gfn_family_four_sign_pell24_data.js'
   pull_request:
   workflow_dispatch:
 
@@ -46,15 +48,17 @@ jobs:
         run: python3 tests/check_digits.py
       - name: Verify the three prime studies
         run: python3 tests/check_patterns.py
-      - name: Check the 100-million-digit square and its 41 switches
+      - name: Check the 100-million-digit square, switches and shared divisors
         run: python3 tests/check_magic.py
       - name: Prepare the grid and research timeline
         if: github.ref == 'refs/heads/main'
         run: |
-          mkdir -p _site/milestones _site/digits _site/patterns _site/map _site/magic
+          mkdir -p _site/milestones _site/digits _site/patterns _site/map _site/magic _site/pell
           cp 'Explore Prime Grid.html' _site/index.html
           cp research/prime-pattern-research/prime_thirteen_magic_lift.html _site/magic/index.html
           cp research/prime-pattern-research/prime_thirteen_magic_scan_data.js _site/magic/
+          cp research/prime-pattern-research/gfn_family_four_sign_pell24.html _site/pell/index.html
+          cp research/prime-pattern-research/gfn_family_four_sign_pell24_data.js _site/pell/
           cp map/{index.html,style.css,counts.js,viewer.js} _site/map/
           cp patterns/{index.html,style.css,app.js} _site/patterns/
           cp digits/{index.html,viewer.js,style.css} _site/digits/

@@ -12,6 +12,10 @@ The 35 marked grid positions and six additional magic-square positions have no p
 
 On 393,216 smaller examples, the first divisors of a number’s twelve neighbors helped predict which centers were prime. With 98,304 selections, the rule found **4,213 proved primes**. Checking the same small divisors on the center directly found **5,881**. [Compare the results](https://lucronn.github.io/prime-grid/magic/#prediction)
 
+## One divisor, ten hits
+
+The prime **167,772,161** divides ten numbers in each of 752 groups. Select a cell to see which other numbers share its smallest divisor. The browser checks every possible prime divisor below 2³⁸ for your group. Across all 311,037 groups, 1,818,107 numbers are confirmed composite and 3,780,559 still need primality tests. [Alternating columns](https://lucronn.github.io/prime-grid/pell/#4751) · [All 18 open](https://lucronn.github.io/prime-grid/pell/#298) · [Two left](https://lucronn.github.io/prime-grid/pell/#264284)
+
 ## Full research project
 
 [Download the complete project · primetime-patterns.zip](https://github.com/lucronn/prime-grid/releases/download/primetime-patterns-2026-12-23/primetime-patterns.zip) (758 MB). The December 23, 2026 release contains 14,058 files, including both research projects, the offline viewers, the 13-prime study, maps, journals and experiment data. Extract the entire archive so the relative links and shared source files work.
