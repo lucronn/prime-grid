@@ -110898,3 +110898,403 @@ prevented one launch and a separate watchdog setup timed out
 before the replay. All three assignments released idle with
 zero metered units. Next measure sustained speed above 74 °C
 with the same controls.
+
+## 2026-12-24 · A selective extension through 85 bits saves at most 0.052% under the fitted cost model
+
+[Protocol, bounds and reproduction](gfn_family_four_selective24.md)
+· [Address calculation](gfn_family_four_selective_graph24.py)
+· [Pricing](gfn_family_four_selective24.py)
+· [Independent price and stock checks](gfn_family_four_selective_stock24.py)
+· [Exchange proof](gfn_family_four_selective_exchange24.md)
+· [Finite controls](gfn_family_four_selective_exchange24.py)
+
+**Question.** Could choosing a different subgrid on each
+later window save 0.1% of total work at matched gross odds?
+Even grant free selection with advance knowledge of survivors.
+Use the 2,675-square fourth-power grid, 4,093,353 distinct
+40-bit products and all 4,963,847 live addresses. For a
+rectangle on fraction t of the 5,350 keys, a centered Gram
+bound gives at most 4,442,222 t² + 585,447 t live addresses.
+Covering 1,547,383 distinct tests needs at least 2,825 keys.
+
+**Price limit.** Compare on the same inventory to the K
+best ratios of cost to log miss reduction at the base
+depth, subject to the stated conditional hazard law. Allow
+at most K tests, arbitrary mixtures of subsequent complete
+windows through 85 bits, and the actual height range.
+Charge setup, warmed arithmetic and marginal retry grants.
+Fixed proof and independent replay costs cancel. On the
+two immediate tariffs from 84.4375 bits, even making every
+extension free saves under 606.717 nominal or 612.849
+at .99 yield in conditional T4-years. At a common height
+the corresponding test reductions cannot exceed 10,264
+and 10,368. Both fall short of a 1% gain.
+
+The M4 trim fit assigns .54051353 of timed work to fixed
+costs. Across both yields and both immediate tariffs its
+largest ceiling is 42.802 T4-years. The new deferred trials
+start at 84.5625 or 84.625 bits and raise this ceiling to
+47.606 years. Across all eight scenarios the limit is
+.052% or 1.000519×. A fixed share of .350 suffices to
+exclude a 0.1% saving. This extrapolation needs sustained
+device timing, the assumed terminal law, field GRH and
+adequate stock. Pathwise gross odds do not certify delivery.
+
+**Challenge.** The old .688760 sufficient timed fraction
+fails on deferred nominal panel 8. Use .692427 there.
+Even at zero fixed share, saving 0.1% requires some
+rectangle containing at least 60.9515% distinct base
+survivors per live address. The simultaneous tail check
+excludes that concentration if joint survival of any d
+distinct products is at most .55 to the power d. Marginal
+rates alone permit a shared coin counterexample. Next
+test the concentration with shared higher coordinates.
+A separate exact four-row example reaches 50% with mixed
+depths at budget 15 versus 16 at uniform depth.
+
+**Checks and cost.** Passed 87,376 rectangle, 1,663 price,
+456 pathwise and 486 fractional controls. Two formulas
+agreed at every sign-error step. The main single-thread
+M4 replay took 16.69 CPU / 17.06 wall seconds with
+462,585,856 bytes peak RSS. Independent prices took .58 /
+.60 seconds. Development and all replays totaled 57.93
+CPU seconds. No new GPU or cloud allocation or prime labels.
+
+Zero funded tests removed, 0% credited saving, 1×.
+The [separate working campaign](gfn_family_intervals.md#recount-of-the-existing-schedule)
+still prices 3,603,715 public 42-bit ranks, 442,688,211,600
+windows, 1,582,313 primaries and 3,152,037 retry grants,
+setup, incidents, deterministic proof and independent replay
+at 93,490.705158 conditional T4-years for .500089126765061
+delivery, or 94,417.313549 at .99 yield. The December 24
+EFF rules check applies.
+
+## 2026-12-24 · Shared higher coordinates still exclude a 0.1% saving from selective screening
+
+[Protocol, proof and repro](gfn_family_four_freedman24.md)
+· [Sign samples and prices](gfn_family_four_freedman24.py)
+· [Independent arithmetic and gate tree](gfn_family_four_freedman24_check.py)
+
+**Question.** Could common higher coordinates concentrate
+the 4,093,353 distinct 40-bit survivors enough to beat
+the preceding bound at zero fixed timed cost? Keep the
+same grid, conditional terminal law and eight schedules.
+Give the policy all later outcomes. Count survivors of
+only the 42–84 bit divisors, skipping both ends of the
+remaining screen to favor the policy.
+
+**Measurement.** Two independent harmonic samples of
+2²⁰ proposals gave 34,638 and 34,192 proven prime draws.
+At 32,768 addresses per sample the minimum compatibility
+counts were 16,945 and 16,739 against a 16,100 threshold.
+Jacobi and reciprocity implementations agreed with 65,536
+direct controls. Dropping the twist changed 33,003 decisions.
+With random sampling the false-certification bound is below
+1.877 × 10⁻¹⁵ for marginal survival at most .55 outside
+10,000 addresses under the model.
+
+**Proof conditional on the coordinate model.** For any
+fixed rectangle on D distinct products, reveal one gate
+at a time. The conditional expected survivor count can
+rise by at most D/2¹⁸ per reveal. Diagonal variance
+telescopes to at most D/2. Two-row minors bound the
+ordered excess by .156007D. A one-sided martingale tail
+with exponent above 3,912 covers all 2⁵³⁵⁰ rectangles
+after a union bound, including adaptive choices. Joint
+error including the sign samples is below 2 × 10⁻¹⁵.
+The independent strip calculation and integer sweep give
+an exponent above 5,374 on 1,722 feasible key totals.
+All 1,296 paths in a five-product shared-gate control
+passed. The largest loss violates a two-sided jump cap.
+
+**Decision.** With the same inventory and gross odds
+each window serving m final tests now needs at least
+.692427 m/K of the keys. With purely proportional timed
+charges the maximum saving is below 91.899 conditional
+T4-years on a quote above 91,899. With the M4 trim fit
+the ceiling falls from .052% to **.0235%** or 1.000235×,
+at most 21.574 years. These limits cover extensions from
+the committed cutoffs through 85 bits. Retire this route
+at the 0.1% target. Field GRH, coordinate randomness,
+physical stock, actual terminal rates and sustained device
+prices remain assumptions. No prime labels or funded tests
+changed. The [working 42-bit campaign](gfn_family_intervals.md#recount-of-the-existing-schedule)
+including screening, retries, proof and independent replay
+still costs 93,490.705158 conditional T4-years at
+.500089126765061 delivery, or 94,417.313549 at .99 yield.
+Credited saving 0%, 1×.
+
+**Resources and next test.** One low-priority M4 thread.
+Final replay 4.00 CPU / 4.01 wall seconds, 120,832,000
+bytes peak RSS. Independent check .11 / .12 seconds.
+With the first sign pass, 8.18 CPU seconds. No GPU or
+cloud allocation. Shift effort to the much larger full-test
+bill. Before fitting another early predictor, bound the
+compute and recall it would require if the stopping depth
+could depend on each candidate's two-adic valuation, with
+free reuse on continuations and the actual shortfall costs.
+
+## 2026-12-24 · A perfect decision at the first temporal sign still needs at least 2,910 T4-years
+
+[Assumptions, proof and reproduction](gfn_family_four_prefixfloor24.md)
+· [Numerical replay](gfn_family_four_prefixfloor24.py)
+
+**Question.** Could a classifier at the first usable
+[temporal sign](gfn_family_four_sign_temporal.md) bring
+the fourth-power method within one T4-year? Grant exact
+prime status there, arbitrary subsequent stopping, perfect
+reuse and free screening to the deferred 84.5625-bit cut.
+Assume 5 ms per square and a fresh conditional prime
+probability at most 4.54 × 10⁻⁷ given all prior information.
+The shortest-height model before adverse correction gives
+4.533869 × 10⁻⁷ rounded up. A mutually exclusive single
+winner shows why marginals alone cannot justify this cap.
+
+**Result.** Reaching half gross odds needs at least
+1,526,756 fresh exposures. Apply the shared-gate tail to
+each cumulative valuation class of the 4,093,353 distinct
+40-bit products. With modeled risk below 2 × 10⁻¹⁵
+at most 524,928 can use the 4,194,300-step first state and
+at most 1,102,602 can use that or the next. Paying each
+additional layer only on rows that must reach it gives
+18,365,676,703,856 squarings or 2,909.86588 T4-years.
+One full winning proof and independent replay raise the
+ideal floor to 2,910.0076. A year fits 1,287 exposures
+with proof, at most .058413% chance. Half odds at that
+budget need a prior rate cap at least 1,185.97 times
+larger, or average rejected work at the old prior below
+17.672 seconds against 5.825 hours for the cheapest state.
+
+**Fixed-reserve sensitivity.** At 1,545,090 exposures
+the homogeneous optimistic law requires 98.81337% recall
+for half gross odds and 99.70379% for .500089126765061
+under the ten-job shortage debit, 13 incident checkpoints
+and 3,078,064 grants. Retaining the 405,946,879,917-window
+screen and all existing fees including 164 independent
+replays gives at least 8,471.3864 conditional T4-years
+even with perfect classification and cheap stock, at
+most 90.782% saving or 10.849× versus the deferred quote.
+This is an idealized limit. No actual jobs removed or
+prime found, 0% credited, 1×. Keep the separate working
+estimate of 93,490.705158 conditional T4-years.
+
+**Controls and resources.** The independent pilot agreed
+on all seven caps, the smallest quota and the gross bill.
+All 352 small subset comparisons passed. Summation by
+parts agreed on the recall threshold. One low-priority
+M4 thread used 5.57 CPU / 5.63 wall seconds, peak
+116,686,848 bytes, plus .63 CPU seconds for the first
+run and independent arithmetic. No new cloud, GPU or
+primality labels. Retire this literal first state for
+the one-year objective. Next test cheap signals available
+before powering that might also alter the conditional
+rates of other products. Keep related products together
+and match all public screening information.
+
+## 2026-12-24 · Repeated pooled queries need identifiable hits to reach half odds
+
+[One-pass proof](gfn_family_four_singleton24.md)
+· [Rational controls](gfn_family_four_singleton24.py)
+· [Repeated queries and price bounds](gfn_family_four_isolate24.md)
+· [Interval check](gfn_family_four_isolate24.py)
+· [Joint counterexample and varying sets](gfn_family_four_bucketalert24.md)
+· [Bucket checker](gfn_family_four_bucketalert24.py)
+
+**Hypothesis.** Knowing which groups contain hits at other
+products might improve the chance of selecting a prime.
+Allow the reported groups to include the target itself,
+at any number of positions beyond 84.5625 bits, for free.
+Each question reads one position. Permit interleaved
+revisits and binary verdict feedback. Keep the independent
+position model with dependent row hits, private terminal
+coins and only a prior probability ceiling of 4.54 × 10⁻⁷
+given the inventory. Charge all 4,093,353 public products
+for possible ambiguity and use the seven nested stock caps
+ending at 2,270,713 selectable products.
+
+**Conditional proof.** Split equal mass from each possible
+single-product hit. If another isolated hit gives the same
+reply, the convex excess of one posterior above a threshold
+is bounded using a factor 1/2 at twice the split mass.
+A Poisson upper bound then gives 39.253% at 1,287 ideal
+attempts and 6.420% at 17 complete attempts when no identity
+is unique. A product potential handles revisits and charges
+the threshold once per actual single hit whose identity
+becomes unique on the simulated all-miss path. Using the
+seven valuation prices reduces the ideal one-year ceiling
+with no such hits to **26.574%**. At least 1,851.20 expected
+identifications are necessary for half odds, or 2,852.19
+with complete tests. Under this model with no identifications
+the weighted floor is 6.10139 T4-years, even with a free
+inventory and decision at the first temporal sign. These
+budgets include finishing a proof and one independent replay.
+
+**Challenges.** Counting only until the true first success
+fails on three rows. A joint cross-position message also
+breaks the proof. On four rows and three uniform single
+strikes a one-guess selector always succeeds while every
+one-position slice has at least two identical replies.
+A checksum gives a related construction with varying
+compatible sets, subject to sufficient size and residual
+terminal success. Its raw kernel census found 32,714,699
+ordered equal-kernel pairs on 7,155,625 addresses. The
+corresponding character sum for sparse compatible sets
+remains open.
+
+**Checks.** One-pass enumeration covered 1,056 transcripts
+and 514 convex comparisons. The repeated test checked 468
+splits, 360 leaves and two negative controls. The joint
+replay checked 64 homogeneous records, 955 slices and 504
+shift averages. One low-priority M4 thread used .16 CPU /
+.17 wall, .12 / .13 and 1.43 / 1.44 seconds for the final
+runs, peak 267,157,504 bytes. Initial bucket controls
+and census took another 2.43 CPU seconds. No new device,
+cloud or prime outcomes. Next quantify the separation
+with a joint signal at the actual candidate scale.
+
+## 2026-12-24 · A joint parity signal clears 54% in an oracle model but its explicit screen is infeasible
+
+[Protocol, proof and pricing](gfn_family_four_parityhint24.md)
+· [Parity calculation](gfn_family_four_parityhint24.py)
+· [Independent fixed-point replay](gfn_family_four_parityhint24_check.py)
+· [Adaptive position bound](gfn_family_four_positions24.py)
+
+**Construction.** Grant 1,769,472 products at 84.5625 bits,
+charging the modeled stock shortfall. Use four blocks with
+power-of-two sizes and 256 chunks of equal harmonic mass.
+Return hit-count parities by product after toggling the bit
+at the XOR of all hit labels in each block and chunk. Each
+single-hit substitution has a partner giving exactly the
+same joint reply even with every other position fixed.
+This uses uniform exponents before fixing signs. A four-row
+example fails when a partner is incompatible.
+
+**Model only.** Charge overflow as failure and select at
+most eight products whose corrected bits are all zero.
+Assume per-position hit probability 1/(2t), pair bound
+256/(2t)² and independent positions through cumulative
+mass −log(2p), p = 4.45 × 10⁻⁷. Give each remaining row
+a private one-half terminal probability. Coupling to
+Poisson counts gives 2.30036 expected raw parity passes.
+The whole pool has .544980596 chance of any winner in
+that surrogate. Charge false exclusions, extra rows,
+overflow, coupling and stock. The primary lower bound is
+.54305395, and the independent joint-count calculation
+improves it to **.54306791**. Random eight are at most
+.00000356. The signal requires the deep hit information
+itself. Neither number measures prime yield.
+
+**Cost rejection.** Eight optimistic complete tests with
+terminal copies and one independent replay cost 187.554
+T4-days. The actual deferred screen already costs over
+1,537 T4-years in timed late work and setup. Even with
+that inventory free, Brun–Titchmarsh and partial summation
+force more than 10^19000 prime positions in the proposed
+signal. More generally, allow *any* joint function of all
+outcomes at adaptively chosen positions. At fixed signs
+even 10^286 distinct positions cannot reach half with
+17 full jobs, nor 10^94 with 1,287 ideal first-sign jobs.
+These are bounds on the information an explicit scan must
+cover. A formula computing an aggregate without scanning
+those positions would need separate evaluation.
+
+**Controls and disposition.** All 276 backgrounds and
+65,808 small sequences passed. Independent arithmetic
+verified 84 Walsh probabilities. The support sweep
+checked 1,680 transcripts and 10,080 choices. One M4
+thread used .30 CPU / .40 wall seconds, .08 / .11 and
+.23 / .23 respectively, plus .03 CPU for a pilot. Peak
+45,760,512 bytes. No new target labels, GPU or cloud.
+No funded jobs removed, 0% credited savings, 1×. Retain
+the [working campaign](gfn_family_intervals.md#recount-of-the-existing-schedule)
+with 3,603,715 public ranks, 442,688,211,600 windows,
+1,582,313 primaries, 3,152,037 grants, setup, incident
+recovery, proof and independent replay. It costs
+93,490.705158 conditional T4-years at .500089126765061
+delivery, or 94,417.313549 at .99 yield. The December 24
+EFF check applies. Retire explicit late-position scanning
+for the one-year objective. Next test whether an aggregate
+computed directly from the small input and exponent can
+predict any of the parity information left over after
+matching the exact known divisor screen, using disjoint
+reduced families and charging every preparation step.
+
+## 2026-12-24 · Sustained T4 screening saves 10.18% in 256 paired visits across 32 windows
+
+[Protocol and costs](gfn_family_four_deferred_warm.md)
+· [Driver](gfn_family_four_deferred_warm.py)
+· [Full scorer](gfn_family_four_deferred_warm_score.py)
+· [Independent checker](gfn_family_four_deferred_warm_check.py)
+· [Price replay](gfn_family_four_deferred_warm_price.py)
+· [Panel 8](gfn_family_four_deferred_warm.txt)
+· [Panel 9](gfn_family_four_deferred_warm_repeat.txt)
+
+**Result.** Keep one admitted query per lane until the
+common final iteration. Both three-bit screens reproduced
+every archived count and digest across 2,349 trial rows
+per T4. Passes 20–23 won all 256 mirrored timing pairs on
+32 distinct synthetic starts. Independent reconstruction
+gave 17.169853898 versus 19.115060407 seconds, down 10.17630%
+or 1.113292× throughput. Panel 8 saved 10.045% at 77–78 °C.
+Panel 9 saved 10.314% at 70–71 °C and fell short of the
+74 °C condition. Both halves and both orders passed on
+every scored sweep. No physical holdouts opened.
+
+**Conditional fourth-power cost.** Both 40-bit reconstructions
+gave 4,093,353 distinct products. At .500089126765061
+modeled delivery and nominal yield, the by-band estimates
+move from 92,058.168 to 91,903.985 and from 92,062.948
+to 91,902.479 T4-years. The 49-depth comparison favors
+84.5625 over 84.4375 bits, projecting 2,293 fewer full
+tests and 4,557 fewer retry allowances. This saves .1675%
+or .1743% including setup, proof and independent replay.
+Half transfer saves 75.300 or 78.084 years. At .99 yield
+the deferred estimates are 92,816.188 and 92,814.556.
+Retain the separate [working estimate](gfn_family_intervals.md#recount-of-the-existing-schedule)
+of 93,490.705158 conditional T4-years. Real hit costs, supply
+and the prime-rate assumptions still require validation.
+
+**Resources.** T4 trial times were 180.083 and 170.252
+seconds. Both assignments were released, zero billed units.
+The second release needed a later idle-meter check. One
+low-priority M4 thread used 21.91 CPU / 23.92 wall seconds
+on pricing. No prime labels or funded tests changed.
+The [EFF rules](https://www.eff.org/awards/coop/rules)
+still list $150,000 for the first qualifying prime of at
+least 100 million digits. Next test whether the full
+primality arithmetic can avoid intermediate transfers.
+
+## 2026-12-24 · Two-column arithmetic matches 23,068,672 middle words and models 18.05% fewer memory requests
+
+[Design and limits](gfn_family_local512_pair.md)
+· [Address replay](gfn_family_local512_pair.py)
+· [Compiler check](gfn_family_local512_pair_middle.py)
+· [Signed differential check](gfn_family_local512_pair_middle.cpp)
+
+**Pattern.** Consecutive physical row quartets share both
+outer masks. Store four rows by two columns per sector.
+A 512-thread block processes two rows at once in two passes.
+Reordering shallow root tables preserves reflection and drops
+modeled requests from 70 to 42 sectors per warp per row.
+A two-column exterior fits 45,056 bytes of field data and
+14,336 bytes of carry records. The proposed middle uses
+34,880 shared bytes. The compiler emitted 16 paired 64-bit
+loads and stores, four block barriers and 3,942 virtual
+instructions against 3,924 for two baseline calls.
+The host replay matched every signed word in eleven fields
+and detected all eleven wrong row choices.
+
+**Decision.** With full interval conversions, setup, halo
+and vector root loads the model drops 18.05093% in sector
+requests before caches. Splitting just the middle data
+into scalar operations loses 4.7471%. The 4 MiB cache
+model leaves only 28.03–43.26 microseconds for the exterior
+field and draw improvement at 320 GB/s. The earlier wider
+resident kernel lost time despite a favorable traffic count.
+Next check native register pressure, spills, exterior widths
+and the connected carry before any device timing. One M4
+thread used .26 CPU seconds for the final address replay
+and 5.18 CPU / 5.51 wall seconds for compilation and UBSan,
+peak 200,572,928 bytes. No GPU, candidate labels or credited
+elapsed saving for this study. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled discovery and proof.
