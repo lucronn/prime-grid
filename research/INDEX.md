@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>10 entries</summary>
+<summary>11 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -19,6 +19,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - The cheapest 1,548,532 inputs fit 16.25% fewer grid cells, but deeper screening needs extra supply
 - Equal-price swaps recover 1,569 grid positions and later screening limits lossless row cuts
 - 26 signal patterns encode a 40-block square with one grid barrier in the prototype
+- Two local waits fit the native worker with a small instruction margin
 
 </details>
 

@@ -109726,3 +109726,38 @@ no GPU, cloud or new outcomes. Pilots and replays extra.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery. Next check native resource limits and
 the cooperative reset in a connected worker.
+
+## 2026-12-24 · Two local waits fit the native worker with a small instruction margin
+
+[Protocol and results](gfn_family_peer_link.md)
+· [Connected host](gfn_family_peer_link.py)
+· [Native comparison](gfn_family_peer_native.py)
+
+The public 484 worker put the packed dispatch in the unused
+slot and kept the original B pipeline and middle. Each host
+recorder issued 2,098,476 launches over a mixed span with
+662 calls. The peer recorder rejected 19 damaged configurations.
+Two disassemblers and the ELF text agreed on all 29 functions
+per build. All four timed pipeline kernels used 60 registers
+with zero spill, stack, local or static shared allocation.
+The dispatch occupies 48,640 bytes and the progress area
+another 160 global bytes.
+
+With immediate arrivals the acquire loop saves 1,561,482
+warp instruction visits per internal launch, or 1.072772%
+of the full interval. Spacing and wait sites fall 1.918679%
+and 1.776456%. Polling with a relaxed load and fencing on
+success saves 1.051498%, 1.888629% and 1.702289%. It moves
+cache invalidation outside the loop. At five extra probes
+per polling warp the two visit counts tie. Against immediate
+grid arrivals, about 28.02 or 30.89 extra passes respectively
+erase the visit advantage before divergence costs.
+
+The two host stages used 10.78 CPU / 12.60 wall seconds.
+Two native compiler runs used 15.44 CPU / 15.93 wall seconds.
+The audit used 3.59 CPU / 3.65 wall seconds. One low-priority
+M4 thread or one-core compiler guest. Pilots, setup and repeats
+extra. No accelerator, new labels or cloud compute. Keep
+93,490.705158 conditional T4-years at .500089126765061 modeled
+delivery. Compare the peer path directly to B on hardware
+before assigning any elapsed saving.
