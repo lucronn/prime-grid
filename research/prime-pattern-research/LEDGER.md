@@ -109052,3 +109052,60 @@ Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery. Next measure a verified long segment
 including scale corrections and protected restart, since
 every candidate pays that cost.
+
+## 2026-12-23 · Vector arithmetic cuts M4 square time 29% at full size and verifies a million steps at reduced size
+
+[Vector proof and replay](gfn_family_four_sign_vector.md)
+· [Four-lane operations](gfn_family_four_sign_vector.h)
+· [Comparison](gfn_family_four_sign_vector.cpp)
+· [Driver](gfn_family_four_sign_vector.py)
+· [Live rows](gfn_family_four_sign_interval.cpp)
+· [Integer reference](gfn_family_four_sign_interval.py)
+· [Correction schedule](gfn_family_four_sign_schedule.md)
+· [Control](gfn_family_four_sign_schedule.py)
+· [Mixed range](gfn_family_four_sign_product_bound.md)
+· [Bound](gfn_family_four_sign_product_bound.py)
+· [Preweight](gfn_family_four_sign_preweight.md)
+· [Octets](gfn_family_four_sign_preweight.py)
+
+Center by rounding at bit 30 and rotate by signed
+rounded multiply-high at bit 31. Both directions
+preserve the 1.5q limit across all eleven fields.
+In the first comparison on six matched candidates
+at 2,097,152 words, 24 squares took 8.438317 versus
+5.919222 CPU seconds. With six products, entry,
+exit and protected restart the total fell from
+12.761178 to 9.287611 seconds. The signed family
+premium exceeded its modeled 1.17645% allowance.
+All 72 short raw checks and 810 snapshot faults per
+build passed. Across both orders 48 squares fell from
+17.044205 to 12.081791 CPU seconds. Complete visit
+cost dropped 26.51%. Family prices reversed order.
+General products use one extra transform
+field pass on low bits. Aligned draw tables give the
+original range bound by convexity.
+
+The product's resident scale cancels all explicit
+scale powers. Fold the seed and the base-three
+correction into the two accumulators and cached runs.
+A 64-word live simulation passed 1,048,576 primary
+steps, both checks, restart and the independent GMP
+endpoint. The two checks went from 4,593 squares and
+1,402 products to 3,850 and 1,382. Six paired timing
+visits saved 12.08% CPU, 11.58% across both runs. The earlier T4 prices imply
+.07136% potential saving on the combined interval.
+
+Moving quadratic lane scales into eight transform
+layers removes 9,098,240 modular and 9,175,040 wide
+products on paper. All 141,312 coefficients matched.
+Next measure table traffic and the full cost with
+these scales and the carry in the four-lane code.
+
+One low-priority M4 thread used 31.96 CPU / 32.76 wall seconds
+for vectors, 19.53 CPU / 19.93 wall seconds for streaming,
+1.47 CPU / 1.48 wall seconds for scheduling,
+0.19 CPU / 0.22 wall seconds for the bound and
+1.31 CPU / 1.33 wall seconds for preweighting.
+Development and replays extra. No accelerator or cloud.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof. No new primality labels.
