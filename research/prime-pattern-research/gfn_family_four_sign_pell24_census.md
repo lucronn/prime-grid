@@ -97,3 +97,121 @@ agreed on every column. An independent check used the original
 coordinates, a table of nine unit powers, and the original binary
 survivor masks. It reproduced both counts. The final census and
 the independent check used 0.13 and 0.16 CPU seconds on one M4 thread.
+
+## When the carry is part of the matching tail
+
+In [group 697 at shift −2](https://lucronn.github.io/prime-grid/pell/#697)
+both numbers have **100,184,779 digits**. Read the last twelve
+digits through the carry, followed by four of the common zeros.
+
+~~~text
+−   359130859375 0000 …
++   640869140625 0000 …
+               ↑
+~~~
+
+Both fives count toward the **10,485,794 matching digits**.
+Adding them sends a carry left through **10,485,792 pairs**
+that each add to nine. The negative sign has divisor 143,948,513,281.
+The positive sign passed all 628 checks. Its primality is open.
+
+Extending the census to every scale divisible by five gives
+62,332 groups, each with nine sign pairs. The two possible
+patterns account for all 560,988 pairs.
+
+| Digits at the carry (−, +) | Pairs | First extension repeats every |
+| --- | ---: | ---: |
+| 5 + 5 | 221,742 | 2 shifts |
+| 2 + 8 | 141,342 | 3 shifts |
+| 8 + 2 | 141,569 | 3 shifts |
+| 4 + 6 | 28,073 | 3 shifts |
+| 6 + 4 | 28,262 | 3 shifts |
+
+This gives **2,201,964,392,737** columns adding to nine and
+**2,201,965,175,467** matching final digits, summed across pairs.
+Both signs passed the screen in 254,086 pairs, one in 249,332
+and neither in 57,570. The decimal statistics describe this
+panel. Prime yield is unknown.
+
+### Computing the two lengths
+
+Let m = 2²² and η = 1 + √2. Shift the primitive direction by ηʲ,
+giving a + b√2, and multiply by the scale s. When a is even, take
+out √2 and put (u,v) = (b,a/2). Otherwise use (u,v) = (a,b).
+Then u is odd. Write νₚ for the exponent of p in an integer and put
+
+~~~text
+L = m ν₂(s) + [a even] m/2          M = m ν₅(s)
+X = (s(a + b√2))^m = x + y√2      K = x² − 2y²
+U = ν₂(y) = L + 22 + ν₂(v)         V = ν₅(y) = M + ν₅(uv)
+C = min(U + 2, V)                  T = min(U + 3, V).
+~~~
+
+The primitive norm is odd after stripping and coprime to five
+because 2 is a nonsquare modulo five. Hence ν₂(K) = 2L and
+ν₅(K) = 2M. Repeated squaring keeps the real part odd and adds
+one factor of two to the radical coefficient each time. Modulo
+five the first squaring gives exactly ν₅(uv) factors in the radical
+part and a real part coprime to five. Later squares preserve this.
+On the panel L and M are at least 2²¹, and both normalized
+coordinates are nonzero with magnitude below 40,000.
+
+The two integers satisfy
+
+~~~text
+P± = 1 + K² ± 4y(1 − K) + 8y²
+P+ − P− = 8y(1 − K)
+P+ + P− = 2 + 2K² + 16y².
+~~~
+
+Their difference has exactly T trailing zeros. Both equal 1
+modulo 10^C. At position C from the right, counting from zero,
+the digits come from ±4y/10^C modulo ten. They are nonzero
+and add to ten. They coincide exactly when T = C + 1.
+That forces both digits to be 5. The term 16y² has exactly 2C
+trailing zeros and 2K² has more. Consequently the incoming
+carry passes through positions C + 1 through 2C − 1, each pair
+adding to nine. The nonzero digit of the sum at 2C ends the run.
+
+### Why the spacing doubles or quintuples
+
+When L < M the gap is at least 2²¹. The matching length is
+L + 25 + ν₂(v). Multiplication by η toggles the parity of v
+at every shift. The radical coefficient of η raised to 2^k
+has exactly k factors of two, since its real part stays odd.
+From a shift with v divisible by 2^k, moving 2^k shifts toggles
+divisibility by 2^(k+1). This gives one residue class per level.
+The first three periods are 2, 4 and 8.
+
+In [group 104,786](https://lucronn.github.io/prime-grid/pell/#104786)
+at shift −4 the coefficient is 17 × 484 − 12 × 3 = 8,192 = 2¹³.
+That adds **13 digits**. In groups 697 and
+[41,392](https://lucronn.github.io/prime-grid/pell/#41392) at
+shift −2 the normalized coefficients are −512 and 512. Their
+larger common scale gives the longest 5 + 5 runs in the census.
+
+When L ≥ M, the bounds on the coordinates give T = M + ν₅(uv).
+The two cycles above give the initial period three. In η³ = 7 + 5√2
+the radical coefficient has one factor of five. Each fifth power
+increases that valuation by exactly one by binomial expansion.
+At level k, taking steps of 3 × 5^(k−1) therefore cycles through
+the five possible next residues of the divisible coordinate,
+after normalizing by the other coordinate. One step class
+survives to level k + 1. The periods start at 3, 15 and 75.
+The nine visible shifts test the first period and can show
+at most one extension of the second level.
+
+### Reproducing the expanded census
+
+Run the same script above. It checks the formulas against
+21 further squarings modulo 10^52 after removing common tens
+from the first square. Each removed ten supplies 2²¹ places.
+At most 37 more places are removed, leaving enough precision
+for all twelve digits through the carry. The browser uses
+the coordinates directly and four following zeros.
+
+The expanded calculation took 6.06 CPU seconds on one Apple M4
+thread. A separate trace and norm recurrence modulo 2^55 × 5^15
+using the original rows and binary masks reproduced the counts.
+Direct integer norms at m = 128 checked both boundaries and every
+intervening digit on 1,575 smaller examples.

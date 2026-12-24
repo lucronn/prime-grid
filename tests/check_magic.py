@@ -211,8 +211,32 @@ def check_mirror(page, url):
     expect(page.locator("#extra-digits span")).to_have_text(["+1", "0", "0", "+1", "0", "0", "+2", "0", "0"])
     page.click('a[href="#94887"]')
     expect(page.locator("#extra-digits span")).to_have_text(["0", "0", "+1", "0", "0", "+1", "0", "0", "+5"])
+    expect(page.locator("#carry-title")).to_contain_text("12,582,917 matching digits")
+    expect(page.locator("#carry-reading")).to_have_text("12,582,918 from the right · 4 + 6 = 10")
+    page.click('[data-id="697"]')
+    expect(page.locator("#extra-digits span")).to_have_text(["+1", "0", "+9", "0", "+1", "0", "+2", "0", "+1"])
+    expect(page.locator("#factor")).to_contain_text("143,948,513,281")
+    expect(page.locator("#carry-title")).to_have_text("Shift −2 · 10,485,794 matching digits")
+    expect(page.locator("#carry-run")).to_contain_text("10,485,792")
+    expect(page.locator("#carry-reading")).to_have_text("10,485,794 from the right · 5 + 5 = 10")
+    expect(page.locator("#carry-tape button span:first-child")).to_have_text(list("3591308593750000"))
+    expect(page.locator("#carry-tape button span:nth-child(2)")).to_have_text(list("6408691406250000"))
+    page.locator("#carry-tape button").nth(10).click()
+    expect(page.locator("#carry-reading")).to_have_text("10,485,795 from the right · 7 + 2 = 9")
+    page.locator("#board button").nth(11).click()
+    expect(page.locator("#factor")).to_have_text("Primality open")
+    page.locator("#extra-digits button").first.click()
+    expect(page.locator("#note")).to_contain_text("Shift −4, positive sign")
+    expect(page.locator("#carry-title")).to_have_text("Shift −4 · 10,485,786 matching digits")
+    page.click('a[href="#104786"]')
+    expect(page.locator("#extra-digits span")).to_have_text(["+13", "0", "+1", "0", "+2", "0", "+1", "0", "+3"])
+    expect(page.locator("#carry-title")).to_have_text("Shift −4 · 4,194,342 matching digits")
+    for width in (320, 390, 768, 1152):
+        page.set_viewport_size({"width": width, "height": 860})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
     page.click('[data-id="4751"]')
     expect(page.locator("#period")).to_be_hidden()
+    expect(page.locator("#carry-study")).to_be_hidden()
     assert not errors, errors
 
 

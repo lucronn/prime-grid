@@ -3,6 +3,7 @@
 from base64 import b64decode
 from collections import Counter
 import json
+from math import gcd
 from pathlib import Path
 from struct import iter_unpack
 
@@ -63,7 +64,97 @@ def census():
     print("Columns summing to nine", sum((3*2**22+e-1)*n for e, n in counts.items()))
 
 
+def valuation(n, prime):
+    assert n
+    exponent = 0
+    while n % prime == 0:
+        n //= prime
+        exponent += 1
+    return exponent
+
+
+def carry_window(x, y):
+    """Find the last 12 digits through the carry after removing decimal powers."""
+    a, b = x*x+2*y*y, 2*x*y
+    tens = 0
+    while a % 10 == b % 10 == 0:
+        a, b = a//10, b//10
+        tens += 1
+    modulus = 10**52
+    for _ in range(21):
+        a, b = (a*a+2*b*b) % modulus, 2*a*b % modulus
+    residue = 4*b % modulus
+    assert residue
+    extra = 0
+    while residue % 10 == 0:
+        extra += 1
+        residue //= 10
+    assert extra+12 <= 52
+    return tens*2**21+extra, -residue % 10**12, residue % 10**12
+
+
+def all_carries():
+    path = Path(__file__).with_name("gfn_family_four_sign_pell24_data.js")
+    data = json.loads(path.read_text().removeprefix("const sieveData = ").rstrip(";\n"))
+    words = b64decode(data["words"])
+    index = total = equal = 0
+    starts, outcomes = Counter(), Counter()
+    counts = {2: Counter(), 5: Counter()}
+    longest = {2: (0, []), 5: (0, [])}
+    for a, b, first, length in iter_unpack("<4H", b64decode(data["groups"])):
+        assert gcd(a, b) == 1
+        for step in range(length):
+            index += 1
+            s = first + step*(1+a%2)
+            if s % 5:
+                continue
+            mask = int.from_bytes(words[3*index-3:3*index], "little")
+            two = valuation(s, 2)*2**22 + (a % 2 == 0)*2**21
+            five = valuation(s, 5)*2**22
+            assert min(two, five) >= 2**21
+            limit = 2 if two < five else 5
+            x, y = 17*a-24*b, 17*b-12*a
+            extensions = []
+            for shift in range(-4, 5):
+                u, v = (x, y) if x % 2 else (y, x//2)
+                assert u % 2 and max(abs(u), abs(v)) < 40000
+                left = two+24+valuation(v, 2)
+                right = five+valuation(u*v, 5)
+                c, minus, plus = carry_window(s*x, s*y)
+                assert c == min(left, right) and minus+plus == 10**12
+                assert (minus % 10 == plus % 10) == (limit == 2) == (left < right)
+                assert min(left+1, right) == c+(limit == 2)
+                e = c-(two+24 if limit == 2 else five)
+                extensions.append(e)
+                counts[limit][e] += 1
+                starts[minus % 10, plus % 10] += 1
+                outcomes[((mask >> (2*(shift+4))) & 3).bit_count()] += 1
+                total += c-1
+                equal += c+(limit == 2)
+                if c > longest[limit][0]:
+                    longest[limit] = (c, [])
+                if c == longest[limit][0]:
+                    longest[limit][1].append((index, shift))
+                if index in (697, 41392, 104786, 94887, 23458) and shift in (-4, -2, 0, 4):
+                    print("Boundary", index, shift, c, f"{minus:012d}", f"{plus:012d}")
+                x, y = x+2*y, x+y
+            for level in range(1, max(extensions)+1):
+                period = 2**level if limit == 2 else 3*5**(level-1)
+                active = [i for i, e in enumerate(extensions) if e >= level]
+                assert active == list(range(active[0] % period, 9, period))
+            assert max(extensions) >= (3 if limit == 2 else 1)
+    assert index == 311037 and starts.total() == 560988
+    assert total == 2201964392737 and equal == 2201965175467
+    assert starts[5, 5] == 221742 and outcomes == {0: 57570, 1: 249332, 2: 254086}
+    for p in (2, 5):
+        print("Limiting prime, pairs, extensions, longest C and groups",
+              p, counts[p].total(), sorted(counts[p].items()), longest[p])
+    print("Carry pairs, open signs", sorted(starts.items()), sorted(outcomes.items()))
+    print("Mirrored columns, matching digits", total, equal)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
     census()
+    all_carries()

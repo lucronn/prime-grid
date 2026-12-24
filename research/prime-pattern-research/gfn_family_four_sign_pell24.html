@@ -142,7 +142,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
 #mirror-status { font-size: 14px; color: var(--muted) }
 #zoom { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px }
 #zoom span { font: 14px var(--mono); color: var(--muted) }
-#tape {
+.tape {
   display: grid;
   grid-template-columns: 1.3em repeat(16, minmax(0, 1fr));
   gap: clamp(1px,.38vw,5px);
@@ -150,7 +150,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   font: 600 clamp(16px, 3.5vw, 43px)/1 var(--mono);
   text-align: center;
 }
-#tape button, #tape .labels {
+.tape button, .tape .labels {
   display: grid;
   grid-template-rows: 1.66em 1.66em 1.25em;
   padding: 0;
@@ -158,18 +158,20 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   color: var(--ink);
   background: transparent;
 }
-#tape .labels { color: var(--muted); font-weight: 400 }
-#tape span { display: grid; place-items: center }
-#tape button span { background: #162a40 }
-#tape button span:nth-child(2) { border-top: 1px solid var(--paper) }
-#tape button span:last-child { background: transparent; color: var(--muted); font-size: .62em }
-#tape .match span { background: #143b3d; color: var(--open) }
-#tape .nine span { background: #392f24; color: var(--first) }
-#tape .nine span:last-child { color: var(--first) }
-#tape button[aria-pressed=true] { outline: 2px solid white; border-radius: 2px }
-#tape button:focus-visible { outline: 3px solid var(--open); outline-offset: 2px }
+.tape .labels { color: var(--muted); font-weight: 400 }
+.tape span { display: grid; place-items: center }
+.tape button span { background: #162a40 }
+.tape button span:nth-child(2) { border-top: 1px solid var(--paper) }
+.tape button span:last-child { background: transparent; color: var(--muted); font-size: .62em }
+.tape .match span { background: #143b3d; color: var(--open) }
+.tape .nine span { background: #392f24; color: var(--first) }
+.tape .nine span:last-child { color: var(--first) }
+.tape .carry span { background: var(--other); color: var(--paper) }
+.tape .carry span:last-child { color: var(--other) }
+.tape button[aria-pressed=true] { outline: 2px solid white; border-radius: 2px }
+.tape button:focus-visible { outline: 3px solid var(--open); outline-offset: 2px }
 #tape[hidden], #zoom[hidden] { display: none }
-#reading { font: 500 clamp(14px, 2vw, 19px) var(--mono); color: var(--ink); padding-block: 10px }
+#reading, #carry-reading { font: 500 clamp(14px, 2vw, 19px) var(--mono); color: var(--ink); padding-block: 10px }
 #story { color: var(--muted); max-width: 75ch }
 .verdict { margin-top: 20px; display: grid; gap: 6px; font-size: 15px }
 .verdict strong { display: inline-block; min-width: 3em; color: var(--value) }
@@ -184,10 +186,25 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   margin: 10px 0;
   font-size: clamp(13px, 2vw, 19px);
 }
-#extra-digits span { padding-block: 5px; border-bottom: 2px solid var(--line) }
+#extra-digits button {
+  font: inherit;
+  height: auto;
+  min-height: 32px;
+  padding-block: 4px;
+  border: none;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
 #extra-digits .extended { color: var(--first); border-color: var(--first); background: #392f24 }
-#period p { font-size: 14px; color: var(--muted); max-width: 80ch }
-#period a { display: inline-block; margin: 7px 12px 0 0 }
+#extra-digits button[aria-pressed=true] { border-color: white; color: white }
+#carry-study .examples { margin-block: 12px 0 }
+#carry-study .examples a { color: var(--open) }
+#carry-study .top { margin-top: 6px }
+#carry-study .caption { font-size: 15px }
+#explorer:has(#period:not([hidden])) #board button { height: clamp(40px, 4.5vw, 55px) }
+#explorer:has(#period:not([hidden])) .result { min-height: 0; margin-bottom: 14px }
 @media (max-width: 630px) {
   main { padding-top: 14px; width: 93% }
   header { font-size: 12px; margin-bottom: 16px }
@@ -206,8 +223,8 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   #mirror-jump { gap: 5px; justify-content: start }
   #mirror-jump label { width: 100% }
   #zoom span { font-size: 12px }
-  #tape { margin-top: 10px; grid-template-columns: 1em repeat(16, minmax(0, 1fr)) }
-  #tape button, #tape .labels { grid-template-rows: 2.25em 2.25em 1.5em }
+  .tape { margin-top: 10px; grid-template-columns: 1em repeat(16, minmax(0, 1fr)) }
+  .tape button, .tape .labels { grid-template-rows: 2.25em 2.25em 1.5em }
   #tape button span:last-child { font-size: .73em }
   .scale { font-size: 11px }
   .verdict, #story, #pair-info { font-size: 14px }
@@ -217,6 +234,12 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   .top { gap: 4px; padding-top: 14px }
   .result { margin-top: 14px; gap: 9px }
   .result p, #meta, .caption { font-size: 13px }
+}
+@media (max-width: 380px) {
+  #jump span { display: none }
+  #jump input { width: 80px }
+  #carry-title { font-size: 16px }
+  #carry-reading { font-size: 12px }
 }
 </style>
 </head>
@@ -241,7 +264,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     <div class="scale"><span>1</span><b>Equal digits</b><b>Sum of nine</b><span>100,002,636</span></div>
     <nav id="windows" aria-label="Decimal windows"></nav>
     <div id="zoom"><h2 id="window-title"></h2><span id="range"></span></div>
-    <div id="tape" role="group" aria-label="Negative sign, positive sign and column sum"></div>
+    <div id="tape" class="tape" role="group" aria-label="Negative sign, positive sign and column sum"></div>
     <p id="reading" aria-live="polite"></p>
     <p id="story"></p>
     <form id="mirror-jump">
@@ -252,7 +275,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <button type="submit">Go</button>
     </form>
     <p role="status" id="mirror-status"></p>
-    <div class="top"><h2>Same ends, different results</h2><a href="#23458">See every third shift in group 23,458</a></div>
+    <div class="top"><h2>Same ends, different results</h2><a href="#23458">See every third shift</a><a href="#697">Find the hidden 5 + 5</a></div>
     <div class="verdict">
       <p class="open"><strong>−</strong><span id="minus-check"></span></p>
       <p class="other"><strong>+</strong><span id="plus-check"></span></p>
@@ -296,12 +319,13 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   <h1 id="explorer-title">One divisor, ten hits</h1>
   <p class="intro" id="divisor-intro">A single prime, <strong>167,772,161</strong>, rules out ten numbers at once in 752 groups.
     Each column shifts the same starting number by a power of 1 + √2. The two rows give opposite signs.</p>
-  <p class="intro" id="period-intro" hidden>Read down each column. The two numbers share at least <strong>12,582,912 final digits</strong>. Every third column extends that match. This holds across 625 groups.</p>
+  <p class="intro" id="period-intro" hidden></p>
   <div class="controls">
     <nav class="options" aria-label="Examples">
       <button data-id="4751">Ten hits</button>
       <button data-id="298">All 18 open</button>
       <button data-id="264284">Two left</button>
+      <button data-id="697">5 + 5</button>
     </nav>
     <form id="jump">
       <button class="step" id="prev" type="button" aria-label="Previous group">←</button>
@@ -320,8 +344,6 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   <div id="board" class="board" role="group" aria-label="Signed candidates by shift"></div>
   <div id="period" hidden>
     <div class="board" id="extra-digits" role="group" aria-label="Extra matching digits by shift"></div>
-    <p>The bottom row counts extra matching digits. Divide the starting coordinates by 1,000, apply the shift and count the factors of five in their product.</p>
-    <p><a href="#23458">Group 23,458</a> <a href="#94887">Five extra digits</a> <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_census.md">Why every third shift?</a></p>
   </div>
   <div class="result">
     <div aria-live="polite">
@@ -330,6 +352,25 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     </div>
     <div id="meta"></div>
   </div>
+  <section id="carry-study" hidden>
+    <div class="top"><h2 id="carry-title"></h2><p class="caption" id="carry-run"></p></div>
+    <div id="carry-tape" class="tape" role="group" aria-label="Digits around the carry for the selected shift"></div>
+    <p id="carry-reading" aria-live="polite"></p>
+    <p id="carry-story" class="caption"></p>
+    <nav class="examples" aria-label="Carry examples">
+      <a href="#697">Longest 5 + 5</a>
+      <a href="#104786">13 extra digits</a>
+      <a href="#23458">Every third shift</a>
+      <a href="#94887">Five extra digits</a>
+      <a href="#mirror-carry">See the original mirror</a>
+    </nav>
+    <details>
+      <summary>Why do the matching digits follow two rhythms?</summary>
+      <p>Each trailing zero needs one factor of two and one of five. When twos run out first, both digits at the carry are 5. Every second shift adds at least one matching digit, every fourth adds two or more, and every eighth adds three or more.</p>
+      <p>When fives run out first, the carry comes from two different digits. Every third shift adds a matching digit. The next level repeats every 15 shifts.</p>
+      <p>We found 221,742 pairs with a 5 + 5 carry and 339,246 with different digits. Together they have 2,201,964,392,737 columns adding to nine. The browser calculates the digits shown here from the group coordinates. Divisor checks use separate arithmetic. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_census.md#when-the-carry-is-part-of-the-matching-tail">Proof and counts</a></p>
+    </details>
+  </section>
   <div class="top">
     <h2>Nearby groups</h2>
     <p class="caption">Select a strip to inspect it. Each column pairs − and +. The right edge counts open numbers.</p>
@@ -448,37 +489,96 @@ function drawBoard(board, factors, inspect) {
   return buttons;
 }
 let current = 0;
+function carryWindow(x, y) {
+  // Strip all common tens after one square. Each contributes 2^21 places.
+  let a = x*x+2n*y*y, b = 2n*x*y;
+  let places = 0;
+  while (a % 10n === 0n && b % 10n === 0n) {
+    a /= 10n;
+    b /= 10n;
+    places += 2**21;
+  }
+  const modulus = 10n**52n;
+  for (let i = 0; i < 21; i++) {
+    [a, b] = [(a*a+2n*b*b) % modulus, 2n*a*b % modulus];
+  }
+  // The two signs reduce to 1 ± 4Y around the carry. Read 12 places
+  // of the coefficient and the following four zeros in ordinary order.
+  let residue = (4n*b % modulus + modulus) % modulus;
+  let offset = 0;
+  if (!residue) throw Error("Unresolved carry");
+  while (residue % 10n === 0n) {
+    residue /= 10n;
+    offset++;
+  }
+  if (offset+12 > 52) throw Error("Insufficient carry precision");
+  const plus = residue % (10n**12n);
+  const minus = 10n**12n - plus;
+  const hidden = plus % 10n === 5n;
+  const block = n => n.toString().padStart(12, "0") + "0000";
+  return {minus: block(minus), plus: block(plus), hidden, places: places+offset,
+          matches: places+offset+Number(hidden)};
+}
+
 function showExtensions(x, y) {
-  const scaled = x % 1000 === 0 && y % 1000 === 0;
+  const scaled = x % 5 === 0 && y % 5 === 0;
   $("divisor-intro").hidden = scaled;
-  $("period-intro").hidden = $("period").hidden = !scaled;
-  $("explorer-title").textContent = scaled ? "Every third shift" : "One divisor, ten hits";
-  document.title = $("explorer-title").textContent + " · Prime Grid";
-  if (!scaled) return;
+  $("period-intro").hidden = $("period").hidden = $("carry-study").hidden = !scaled;
+  if (!scaled) {
+    $("explorer-title").textContent = "One divisor, ten hits";
+    return;
+  }
+  let a = BigInt(17*x - 24*y), b = BigInt(17*y - 12*x);
+  const columns = [];
+  for (let j = -4; j <= 4; j++) {
+    columns.push(carryWindow(a, b));
+    [a, b] = [a+2n*b, a+b];
+  }
+  const minimum = Math.min(...columns.map(c => c.matches));
+  const hidden = columns[0].hidden;
+  $("explorer-title").textContent = hidden ? "The hidden 5 + 5" : "Every third shift";
+  const length = document.createElement("strong");
+  length.textContent = fmt(minimum) + " final digits";
+  $("period-intro").replaceChildren("The two numbers in each column share at least ", length,
+    ". Every " + (hidden ? "second" : "third") + " shift extends the match. The bottom row shows how many digits it adds.");
   const line = $("extra-digits");
   line.replaceChildren(document.createElement("i"));
-  // Begin at shift −4, then multiply by 1 + √2 for each column.
-  let a = (17*x - 24*y)/1000, b = (17*y - 12*x)/1000;
-  for (let j = -4; j <= 4; j++) {
-    let product = a*b;
-    let extra = 0;
-    while (product !== 0 && product % 5 === 0) {
-      product /= 5;
-      extra++;
-    }
-    const cell = document.createElement("span");
-    cell.textContent = signed(extra);
+  columns.forEach((column, index) => {
+    const extra = column.matches-minimum;
+    const cell = document.createElement("button");
+    const label = document.createElement("span");
+    label.textContent = signed(extra);
+    cell.append(label);
     if (extra) cell.className = "extended";
-    cell.title = "Shift " + signed(j) + " shares " + fmt(12582912+extra) + " final digits";
+    cell.title = "Shift " + signed(index-4) + " shares " + fmt(column.matches) + " final digits";
+    cell.setAttribute("aria-label", cell.title);
     line.append(cell);
-    [a, b] = [a+2*b, a+b];
-  }
+  });
+  return columns;
+}
+
+function showCarry(columns, index) {
+  const entry = columns[index];
+  const {places, matches, hidden} = entry;
+  $("extra-digits").querySelectorAll("button").forEach((cell, i) => {
+    cell.setAttribute("aria-pressed", i === index);
+  });
+  $("carry-title").textContent = "Shift " + signed(index-4) + " · " + fmt(matches) + " matching digits";
+  $("carry-run").textContent = fmt(places-1) + " consecutive pairs add to nine";
+  $("carry-story").textContent = hidden ?
+    "The fives match and add to ten. They send a carry left through every gold column." :
+    "The two coral digits add to ten. They send a carry left through every gold column. The matching tail starts one place to the right.";
+  drawTape($("carry-tape"), entry, 11,
+    i => i < 11 ? "nine" : i === 11 ? "carry" : "match",
+    i => fmt(places+12-i) + " from the right",
+    (i, text) => { $("carry-reading").textContent = text; });
 }
 function select(id) {
   if (!Number.isInteger(id) || id < 1 || id > size) return;
   const {live, first, color, x, y, factors} = verifiedGroup(id);
   current = id;
-  showExtensions(x, y);
+  const columns = showExtensions(x, y);
+  document.title = $("explorer-title").textContent + " · Prime Grid";
   $("prev").disabled = id === 1;
   $("next").disabled = id === size;
   $("group").value = id;
@@ -486,7 +586,10 @@ function select(id) {
     button.setAttribute("aria-pressed", Number(button.dataset.id) === id);
   });
   const buttons = drawBoard($("board"), factors, inspect);
+  let selectedSign = 0;
   function inspect(idx) {
+    selectedSign = idx % 2;
+    if (columns) showCarry(columns, idx >> 1);
     const divisor = factors[idx][0];
     const matches = factors.map(list => divisor && list.includes(divisor));
     const total = matches.filter(Boolean).length;
@@ -504,7 +607,15 @@ function select(id) {
       divisor ? "Select a cell to see which others share its least divisor." : "All 628 divisor checks passed.");
   }
   const focus = first || (262143 ^ live);
-  inspect(focus ? 31 - Math.clz32(focus & -focus) : 0);
+  if (columns) {
+    $("extra-digits").querySelectorAll("button").forEach((cell, i) => {
+      cell.onclick = () => inspect(2*i+selectedSign);
+    });
+    const lengths = columns.map(c => c.matches);
+    inspect(2*lengths.indexOf(Math.max(...lengths)));
+  } else {
+    inspect(focus ? 31 - Math.clz32(focus & -focus) : 0);
+  }
   const digits = 8388608 * Math.log10(Math.abs(x*x - 2*y*y));
   const length = Math.abs(digits - Math.round(digits)) < .00001 ?
     "At least 100,000,000" : fmt(Math.floor(digits) + 1);
@@ -592,30 +703,37 @@ function showWindow(entry) {
   $("window-title").textContent = entry.title;
   $("range").textContent = "Digits " + fmt(entry.start) + "–" + fmt(entry.start+15);
   $("story").textContent = entry.story;
-  const tape = $("tape");
+  function style(index) {
+    const position = entry.start + index;
+    if (position >= mirrorStart && position < carry) return "nine";
+    return position <= prefix || position > carry ? "match" : "";
+  }
+  drawTape($("tape"), entry, entry.focus, style, i => "Digit " + fmt(entry.start+i), (i, text) => {
+    $("needle").style.left = (100*(entry.start+i)/digitCount) + "%";
+    $("reading").textContent = text;
+  });
+}
+
+function drawTape(tape, entry, focus, style, positionLabel, onRead) {
   const labels = document.createElement("div");
   labels.className = "labels";
   labels.innerHTML = "<span>−</span><span>+</span><span>Σ</span>";
   tape.replaceChildren(labels);
   function read(index) {
-    const position = entry.start + index;
     const a = Number(entry.minus[index]), b = Number(entry.plus[index]);
-    $("needle").style.left = (100*position/digitCount) + "%";
-    $("reading").textContent = "Digit " + fmt(position) + "  ·  " + a + " + " + b + " = " + (a+b);
+    onRead(index, positionLabel(index) + "  ·  " + a + " + " + b + " = " + (a+b));
     tape.querySelectorAll("button").forEach((button, j) => button.setAttribute("aria-pressed", j === index));
   }
   for (let i = 0; i < 16; i++) {
     const button = document.createElement("button");
     const a = Number(entry.minus[i]), b = Number(entry.plus[i]);
-    const position = entry.start+i;
-    if (position >= mirrorStart && position < carry) button.className = "nine";
-    if (position <= prefix || position > carry) button.className = "match";
+    button.className = style(i);
     for (const value of [a, b, a+b]) {
       const cell = document.createElement("span");
       cell.textContent = value;
       button.append(cell);
     }
-    button.setAttribute("aria-label", "Digit " + fmt(position) + ", " + a + " plus " + b + " equals " + (a+b));
+    button.setAttribute("aria-label", positionLabel(i) + ", " + a + " plus " + b + " equals " + (a+b));
     button.onclick = () => read(i);
     // Loading a slice can place a new column beneath a stationary pointer.
     button.onpointermove = event => {
@@ -625,7 +743,7 @@ function showWindow(entry) {
     button.onfocus = () => read(i);
     tape.append(button);
   }
-  read(entry.focus);
+  read(focus);
 }
 const tiles = new Map();
 const tileSize = 1 << 18;
