@@ -229,7 +229,7 @@ def verify_delivery(data, density, n, expected, tick, reference):
     grants, risks = check.audit.risks(n)
     assert primary.grants(n) == grants
     p = D("1.781072417990198")*data.bits*density/heights.H
-    fill = 1-D(10)/n
+    fill = 1-data.shortage/n
     mass = D(0)
     total = D(0)
     gaps = check.audit.recovery.MASS.gaps
@@ -241,7 +241,7 @@ def verify_delivery(data, density, n, expected, tick, reference):
         maximum = k*(heights.H-data.shortest)
         span = p*maximum/(heights.H*(1-p))
         chord = fill*(1-miss)+miss*(1-(-span).exp())*credit/maximum
-        padded = 1-(1-p*heights.H*k/data.tallest_sum(k))**k-10*p*heights.H/data.shortest
+        padded = 1-(1-p*heights.H*k/data.tallest_sum(k))**k-data.shortage*p*heights.H/data.shortest
         current = max(chord, padded)
         assert current >= mass
         total += (current-mass)*(1-risk)

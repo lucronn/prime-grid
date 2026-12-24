@@ -108366,3 +108366,55 @@ pricing. Pilots and repeats extra. No GPU. Next check
 whether the existing final barrier can absorb the vote.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery.
+
+## 2026-12-23 · Trimming the fourth-power grid and grouping powers in one timed search
+
+[Grid selection](gfn_family_four_prune.md)
+· [Deletion replay](gfn_family_four_prune.py)
+· [Host comparison](gfn_family_four_prune_host.md)
+· [Filtered graph](gfn_family_four_prune_host.py)
+· [Combined timing](gfn_family_four_prune_group.md)
+· [Three-way replay](gfn_family_four_prune_group.py)
+· [Kernel checks](gfn_family_four_wave.py)
+· [Grouped starts](gfn_family_four_roots.py)
+· [Matched cost](gfn_family_four_prune_price.md)
+· [Depth scan](gfn_family_four_prune_price.py)
+· [Delivery](gfn_family_join_height.py)
+· [Subset bounds](gfn_family_join_height_check.py)
+· [Funding](gfn_family_four_even_margin_check.py)
+
+The later grids need 215 to 3,236 seed primes against 82
+on the original. On that original grid delete the key losing
+the fewest distinct 40-bit survivors, alternating axes. Track
+the last address of a product by XOR. At 2,448 keys per side
+the 82 seeds retain 3,672,287 of 4,093,353 survivors, 189,510
+more than truncating both axes at the same width. Sorting the
+products independently and 2,432 toy decisions agreed.
+
+The serial M4 batch-inverse screen saved 3.899% CPU time.
+In a second implementation the 96-ladder full grid saved
+23.682% relative to 159 ladders. Grouping and trimming
+together saved 26.838%. Trimming saved 4.135% incrementally
+and won 61 of 64 CPU windows against grouping alone. Both
+reduced joins matched all 1,259,254 filtered census hits.
+
+Pooling both public proposal streams with their original
+denominator gives conditional mean floors 1,861,741 and
+1,666,089 at 85 bits. Recompute the packing, height,
+recovery and delivery costs on each grid. Under the
+transferred CPU ratios, the nominal matched plans go from
+1,548,506 tests at 84.375 bits to 1,540,626 at 84.8125.
+This would save 437.360513 conditional T4-years or .475%.
+Trimming accounts for 1,012 tests and 43.115503 years beyond
+grouping alone. At the least favorable elapsed width,
+trimming adds 2.031249 years. Device speed and terminal
+yield remain unverified.
+
+One low-priority M4 thread. CPU / elapsed seconds were
+2.97 / 3.14 for pruning, 15.11 / 15.86 and 13.80 / 14.95
+for the host and grouped replays, 26.89 / 27.16 for pricing.
+Repeats and initial prices extra. No GPU or new labels.
+Next compare deleting entire seed groups against deleting
+individual keys at the same supply requirement. Keep
+93,490.705158 conditional T4-years at .500089126765061
+modeled delivery.

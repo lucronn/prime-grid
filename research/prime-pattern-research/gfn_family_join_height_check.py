@@ -46,7 +46,7 @@ def upper(h):
     """Use floating point only to locate the two integers checked in Decimal."""
     if h == 0:
         return 36
-    assert 0 < h <= 17_584
+    assert 0 < h <= 17_584+17_518
     lo, hi = h, 2**20
     while hi-lo > 1:
         mid = (lo+hi)//2
@@ -61,11 +61,11 @@ def upper(h):
     return hi
 
 
-def short_floor(size, h):
+def short_floor(size, h, *, proposals=2**20):
     if not size:
         assert h == 0
         return 0
-    exposure = D(45*65_536*SIZE*upper(h)) / (2**20*65_535*size)
+    exposure = D(45*65_536*SIZE*upper(h)) / (proposals*65_535*size)
     estimate = size*(-exposure).exp()
     assert estimate < D(".5") or abs(estimate-round(estimate)) > D("1e-45")
     return int(estimate)

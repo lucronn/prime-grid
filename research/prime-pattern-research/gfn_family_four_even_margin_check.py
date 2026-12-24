@@ -76,7 +76,7 @@ def ranked_classes(counts, premium):
     return sorted(rows)
 
 
-def prefix_price(batches):
+def prefix_price(batches, *, cap=audit.CAP):
     sizes, costs, rates = [0], [D(0)], []
     for rate, size in batches:
         if not size:
@@ -84,10 +84,10 @@ def prefix_price(batches):
         rates.append(rate)
         sizes.append(sizes[-1]+size)
         costs.append(costs[-1]+rate*size)
-    assert sizes[-1] >= audit.CAP
+    assert sizes[-1] >= cap
 
     def funded(n):
-        assert 0 < n <= audit.CAP
+        assert 0 < n <= cap
         i = bisect_left(sizes, n)-1
         return ceil((costs[i]+rates[i]*(n-sizes[i]))/1000)
 

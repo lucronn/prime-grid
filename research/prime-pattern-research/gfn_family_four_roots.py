@@ -186,7 +186,7 @@ def grouped(source, size):
 """+source[stop:]
 
 
-def device_check(folder):
+def device_check(folder, *, shared=32388):
     code = wave.gate.DEVICE+'#include "gfn_family_four_wave.cuh"\nnamespace four_wave {\n'
     for n in wave.THREADS:
         code += (f"template __global__ void screen<{n}>(const W*,const Plan*,U,"
@@ -198,7 +198,7 @@ def device_check(folder):
         assert build["local"] == 0 and build["min_blocks"] == 2
         assert not any("local." in op for op in build["ops"])
         if "four_wave" in name:
-            assert build["shared"] == 32388 and build["barriers"] == 13
+            assert build["shared"] == shared and build["barriers"] == 13
             widths.append(build["max_threads"])
     assert sorted(widths) == list(wave.THREADS)
 

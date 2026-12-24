@@ -113,24 +113,26 @@ def positive_control(x):
     return pack("<Q",t)+partner.to_bytes(16,"little")+(partner+1).to_bytes(16,"little")
 
 
-def read_hits(stream, sample):
+def read_hits(stream, sample, side=graph.SIDE):
     hits, checks, errors = unpack("<3Q",stream.read(24))
     assert not errors and hits <= checks and hits <= 1 << 19
-    keys = stream.read(2*graph.SIDE*12) if sample else None
+    keys = stream.read(2*side*12) if sample else None
     triples = np.frombuffer(stream.read(16*hits), dtype=[("t","<u8"),("i","<u4"),("j","<u4")])
     assert len(triples)==hits
     if hits:
-        assert triples["i"].max()<graph.SIDE and triples["j"].max()<graph.SIDE
+        assert triples["i"].max()<side and triples["j"].max()<side
     return triples, checks, keys
 
 
-def check_census(stream, positions):
+def check_census(stream, positions, *, side=graph.SIDE, expected_bands=None):
+    if expected_bands is None:
+        expected_bands = ((36, 760_010, REFERENCE[36][1]), (40, 1_505_438, REFERENCE[40][1]))
     digest = sha256()
     count = seen = probes = 0
-    for bits, expected in ((36,760_010),(40,1_505_438)):
+    for bits, expected, hit_digest in expected_bands:
         while seen<len(positions) and positions[seen] < 1 << (bits-24):
             t = positions[seen]
-            triples, checks, _ = read_hits(stream,False)
+            triples, checks, _ = read_hits(stream, False, side)
             assert (triples["t"]==t).all()
             packed = np.empty((len(triples),3),dtype="<u4")
             packed[:,0], packed[:,1], packed[:,2] = t, triples["i"], triples["j"]
@@ -139,7 +141,7 @@ def check_census(stream, positions):
             count += len(triples)
             probes += checks
         primes = np.array(positions[:seen],dtype="<u8")*(1<<24)+1
-        assert (sha256(primes).hexdigest(),digest.hexdigest())==REFERENCE[bits][:2]
+        assert (sha256(primes).hexdigest(), digest.hexdigest()) == (REFERENCE[bits][0], hit_digest)
         assert count==expected
         print("Census bits, primes, hits, probes and ordered digest",bits,seen,count,probes,
               digest.hexdigest())
@@ -161,7 +163,10 @@ def matches(data, expected):
                for (a,b,c),target in zip(words.tolist(),expected,strict=True))
 
 
-def check_windows(stream, starts, x, y):
+def check_windows(stream, starts, x, y, *, shallow_hits=461):
+    side = len(x)
+    assert side == len(y)
+    probes_by_window = {}
     masked = tested = probes = count = 0
     digest = sha256()
     for start in starts:
@@ -170,19 +175,20 @@ def check_windows(stream, starts, x, y):
         assert sizes==(expected_mask,len(accepted))
         positions = stream.read(len(accepted)*8)
         assert positions==array("Q",accepted).tobytes()
-        triples, checks, keys = read_hits(stream,True)
+        triples, checks, keys = read_hits(stream, True, side)
+        probes_by_window[start] = checks
         t = accepted[0]
         expected = expected_keys(x,y,t)
         assert matches(keys,expected)
         if start==reference.SHALLOW:
             assert triples.tolist()==reference.shallow(x,y)
-            assert len(triples)==461
+            assert len(triples) == shallow_hits
             damaged = bytearray(keys)
             damaged[len(damaged)//2] ^= 1
             assert not matches(damaged,expected)
             altered = expected.copy()
             q = (t << 24)+1
-            altered[graph.SIDE:] = [v*pow(5,N,q)%q for v in altered[graph.SIDE:]]
+            altered[side:] = [v*pow(5,N,q)%q for v in altered[side:]]
             assert not matches(keys,altered)
         elif start>=1<<46:
             assert not len(triples)
@@ -198,7 +204,8 @@ def check_windows(stream, starts, x, y):
         probes += checks
         count += len(triples)
     print("Synthetic windows, masked, positions, keys, hits, probes, digest",
-          len(starts),masked,tested,len(starts)*2*graph.SIDE,count,probes,digest.hexdigest())
+          len(starts),masked,tested,len(starts)*2*side,count,probes,digest.hexdigest())
+    return probes_by_window
 
 
 def replay(binary, plan, x, y):
