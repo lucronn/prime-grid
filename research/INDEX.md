@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>133 entries</summary>
+<summary>134 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -142,6 +142,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Limits of complete quadratic sums for the single interval
 - Can two proof bits share one transform?
 - Quadratic frequency progressions and the single interval
+- A shifted fourth power gives a deterministic interval test
 
 </details>
 
