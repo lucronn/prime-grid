@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>213 entries</summary>
+<summary>214 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -222,6 +222,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Coupled Euler powers fit 125,683 sign pairs under a joint precision bound
 - Five million signed candidates and a 32-product inverse scale
 - Connected quadratic squares use 29 to 32 percent less M4 time with packed conversion
+- 13-cell scores tie random selection while field reuse halves M4 step time
 
 </details>
 

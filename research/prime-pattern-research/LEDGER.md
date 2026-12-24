@@ -108864,3 +108864,69 @@ No GPU or cloud work. Keep 93,490.705158 conditional
 T4-years at .500089126765061 modeled delivery. Next compare
 the rotated carry to the packed version at equal output
 checks, including the correction and transfer costs.
+
+## 2026-12-23 · 13-cell scores tie random selection while field reuse halves M4 step time
+
+[Grid test](gfn_family_four_sign_transfer.md)
+· [Scores](gfn_family_four_sign_transfer.py)
+· [Carry](gfn_family_four_sign_resident.md)
+· [Driver](gfn_family_four_sign_resident.py)
+· [Timing](gfn_family_four_sign_resident.cpp)
+· [Field code](gfn_family_four_sign_stream.h)
+· [Shared engine](gfn_family_four_sign_engine.h)
+· [Earlier control](gfn_family_four_sign_chain.cpp)
+· [Matched costs](gfn_family_four_sign_match.md)
+· [Selection](gfn_family_four_sign_match.py)
+· [Comparison](gfn_family_four_sign_match.cpp)
+· [Predecessor](gfn_family_four_sign_support.md)
+· [Census](gfn_family_four_sign_support.py)
+· [Precision](gfn_family_four_sign_limbs.md)
+· [Checks](gfn_family_four_sign_limbs.py)
+· [Product sharing](gfn_family_four_sign_bilinear.md)
+· [Prices](gfn_family_four_sign_bilinear.py)
+
+Learn from the 36-to-37-bit window and predict 38
+on disjoint directions and heights. Update 13-cell
+lines and flag newly lost neighbors. At 3,537,256
+picks the two halves gained −.00351% and +.00402%
+in screen survival. Fractional ties give 7.87 extra
+passes combined. Even hindsight within these cells
+allows at most .13154%. All 4,772,712 survivors
+have unresolved primality.
+
+Keep eleven field images and parity between squares.
+Solve for the carry on five fields and transfer it to
+six. At 2,097,152 words two connected steps on dense
+fractions fell from 1.804497 to .867530 CPU seconds
+and from 1.765864 to .859212 with entry and exit
+in rotated form. Both steps passed exact polynomial
+checks. The older scalar family can use this code too.
+First matched CPU / wall premiums were .3993% / .5031%
+against 1.17645% allowed under projected 85-to-86-bit
+yield. The reversed comparison missed this threshold
+at 32,768 words. Full-length family prices changed
+order. Pooling both orders and inputs, field reuse
+saved 49.118% of CPU and 48.762% of elapsed time.
+
+The height-supported part of P−1 is below P^.21505.
+Narrower projections save at most .15521% at the
+tested prices. Charging operand additions consumes
+the advantage of sharing emission products.
+
+For a 100-million-digit N, [Bach’s GRH bound](https://doi.org/10.1090/S0025-5718-1990-1023756-8)
+2(ln N)^2 puts the base cutoff near 1.06 × 10^17.
+For N=2^p−1
+the odd exponent (N−1)/2=2^(p−1)−1 still costs p−2
+squarings per generic base by binary powering.
+
+One low-priority M4 thread used CPU / wall seconds
+of 32.46 / 33.79 for ranking, 22.65 / 23.22 for
+the field comparison, 37.44 / 38.14 for matched
+families, 7.23 / 7.24 for support, .17 / .20 for
+precision and .98 / 1.00 for sharing. Pilots and
+replays extra. No accelerator or cloud work.
+Keep 93,490.705158 conditional T4-years at
+.500089126765061 modeled delivery. Next test
+sustained connected steps with changing bits,
+midpoint refresh and checkpoint recovery on
+matched scalar and signed candidates.
