@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>106 entries</summary>
+<summary>110 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -115,6 +115,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Finite binary rank and three more physical exclusions
 - All reflection-symmetric rules on separated unit shifts
 - Independent degree and multiplier audit
+- Nonlinear diffusion on twenty signs and a sharp eight-attempt limit
+- Selecting exactly one address per power orbit
+- A sharp price for interval sums with one common stride
+- Different strides cut the interval count, with 49 on the cheapest survivor
 
 </details>
 

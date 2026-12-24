@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,869 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,873 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 14:04:32 UTC |
+| Pattern research ledger | 2026-12-24 14:15:45 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Different strides cut the interval count, with 49 on the cheapest survivor | 2 | 2 | — |
+| 2026-12-24 | A sharp price for interval sums with one common stride | 1 | 1 | — |
+| 2026-12-24 | Selecting exactly one address per power orbit | 1 | 1 | — |
+| 2026-12-24 | Nonlinear diffusion on twenty signs and a sharp eight-attempt limit | 4 | 3 | 12.01 / 12.25 |
 | 2026-12-24 | Independent degree and multiplier audit | 2 | 1 | — |
 | 2026-12-24 | All reflection-symmetric rules on separated unit shifts | 1 | 1 | — |
 | 2026-12-24 | Finite binary rank and three more physical exclusions | 1 | 5 | — |
 | 2026-12-24 | How much of the three-unit parity can be skipped? | 1 | 1 | — |
 | 2026-12-24 | A learned 26-sign ranking and limits on choosing any three signs | 4 | 3 | 6.91 / 7.01 · 16.75 / 16.95 |
 | 2026-12-24 | What additional quintic symbols and base multipliers buy | 3 | 2 | — |
-| 2026-12-24 | An exact prime bit from three consecutive units | 0 | 1 | — |
-| 2026-12-24 | A 32-term character sum fails on transfer | 1 | 2 | — |
-| 2026-12-24 | Earlier circle counts fail to determine the next exact power | 2 | 1 | — |
-| 2026-12-24 | Full five-power character products read just a base residue | 1 | 1 | 1.07 / 1.23 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 106 | 161 | 292 |
+| [2026-12-24](INDEX.md#2026-12-24) | 110 | 165 | 298 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
