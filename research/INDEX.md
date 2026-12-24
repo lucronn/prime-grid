@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>143 entries</summary>
+<summary>146 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -152,6 +152,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Reusing weighted sums between outputs and binary shifts inside the transform
 - Filter Farey numerators before constructing the square arcs
 - Count occupied Farey progressions and prune a fixed two-bit prime screen
+- A limit on skipping denominator blocks by local tests
+- Taking the eighth prime's magic square to 100 million digits
+- Count a complete subsequence of the square screen by its lift
 
 </details>
 
