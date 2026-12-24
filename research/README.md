@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,904 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,906 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 16:17:32 UTC |
+| Pattern research ledger | 2026-12-24 16:28:47 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Count occupied Farey progressions and prune a fixed two-bit prime screen | 1 | 4 | — |
+| 2026-12-24 | Filter Farey numerators before constructing the square arcs | 1 | 4 | — |
 | 2026-12-24 | Reusing weighted sums between outputs and binary shifts inside the transform | 1 | 4 | — |
 | 2026-12-24 | Four fifths of the Farey visits survive constant runs | 0 | 1 | — |
 | 2026-12-24 | Exact square counts with shared Farey slopes and consecutive centers | 1 | 4 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Count whole square progressions in one secant block | 1 | 3 | — |
 | 2026-12-24 | One shared 52-bit offset for the square sum | 1 | 4 | — |
 | 2026-12-24 | A shifted fourth power gives a deterministic interval test | 1 | 6 | — |
-| 2026-12-24 | Quadratic frequency progressions and the single interval | 1 | 5 | — |
-| 2026-12-24 | Can two proof bits share one transform? | 0 | 2 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 141 | 192 | 370 |
+| [2026-12-24](INDEX.md#2026-12-24) | 143 | 194 | 378 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |

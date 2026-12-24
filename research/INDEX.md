@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>141 entries</summary>
+<summary>143 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -150,6 +150,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Exact square counts with shared Farey slopes and consecutive centers
 - Four fifths of the Farey visits survive constant runs
 - Reusing weighted sums between outputs and binary shifts inside the transform
+- Filter Farey numerators before constructing the square arcs
+- Count occupied Farey progressions and prune a fixed two-bit prime screen
 
 </details>
 
