@@ -109836,3 +109836,37 @@ Final replay 3.91 CPU / 3.96 wall seconds on one low-priority
 M4 thread. Public small-integer data only. Pilots and
 repeats extra. Keep 93,490.705158 conditional T4-years
 at .500089126765061 modeled delivery.
+
+## 2026-12-24 · On a T4 the local handoff loses five of six rounds to the current prime test
+
+[Paired measurements](gfn_family_peer_t4.md)
+· [Supervised worker](gfn_family_peer_t4.py)
+· [Two clock checks](gfn_family_peer_score.py)
+
+All ten timed SM75 texts and constants passed, followed by
+all 18 image and parity pairs on the known 484 composite.
+The direct acquire P and current B used the same middle,
+root bank, memory, inputs, endpoint checks and six scored
+orders. Both clocks favored B on five rounds out of six.
+At 9,504 steps per arm B used 33,942.949220 GPU ms and
+P used 34,006.418946. The older K used 34,307.493652.
+
+P's 1.072772% lower first-probe instruction count translated
+to 0.18698943% more pooled GPU time in this trial. Inclusive
+host time rose 0.18621877%. The average difference was
+6.682431 extra microseconds per affected internal launch.
+Actual poll counts remain unknown. The worst paired ratio
+would add 454.533030 to 480.462767 conditional T4-years
+at nominal yield. The first comparison fails the adoption
+rule. Keep B at 93,490.705158 conditional T4-years for
+.500089126765061 modeled delivery.
+
+One free supervised T4. Build 25.631 and trial 349.621
+seconds, receipt at 388.181 seconds. The endpoint cleared
+before the usage meter. After the initial release timeout
+the same assignment reconciled at 653.253 seconds, with
+124 checks, zero remaining assignments and zero billed CU.
+Preflight 6.81 CPU / 7.52 wall seconds. Offline receipt
+and price checks 7.50 CPU / 8.06 wall seconds, one
+low-priority M4 thread. Development, supervision and
+repeats extra. No new candidate labels.

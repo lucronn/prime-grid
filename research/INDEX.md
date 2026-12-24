@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>13 entries</summary>
+<summary>14 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -22,6 +22,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Two local waits fit the native worker with a small instruction margin
 - A cheaper last screen misses its cost target in all 40 grid comparisons
 - Six possible 13-prime row patterns and a test with the center hidden
+- On a T4 the local handoff loses five of six rounds to the current prime test
 
 </details>
 

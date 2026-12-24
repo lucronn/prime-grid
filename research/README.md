@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,776 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,777 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 07:13:50 UTC |
+| Pattern research ledger | 2026-12-24 07:14:48 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | On a T4 the local handoff loses five of six rounds to the current prime test | 1 | 2 | 6.81 / 7.52 · 7.50 / 8.06 |
 | 2026-12-24 | Six possible 13-prime row patterns and a test with the center hidden | 1 | 1 | 3.91 / 3.96 |
 | 2026-12-24 | A cheaper last screen misses its cost target in all 40 grid comparisons | 1 | 1 | 7.04 / 7.21 |
 | 2026-12-24 | Two local waits fit the native worker with a small instruction margin | 1 | 2 | 10.78 / 12.60 · 15.44 / 15.93 · 3.59 / 3.65 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | All 3,072 line patterns have both screen outcomes and consecutive carries save 3.95% on two checked prefixes | 2 | 14 | 9.59 / 10.06 · 7.83 / 8.72 · 7.87 / 8.31 · 72.32 / 74.69 · 77.37 / 79.66 |
 | 2026-12-24 | Sharing quadratic powers cut elapsed time by 61.85% on the selected 38-bit screen | 7 | 12 | — |
 | 2026-12-24 | The 13 by 13 grid saves zero tests at modeled 50% odds and faster carries cut two reduced M4 replays by 42.22% | 4 | 5 | 1.57 / 1.81 · 1.47 / 1.49 · 2.35 / 2.41 · 38.03 / 38.53 · 51.73 / 51.80 · 104.91 / 104.99 |
-| 2026-12-24 | Testing the whole prime grid and saving 19.59% CPU time on two checked M4 prefixes | 5 | 13 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 13 | 34 | 64 |
+| [2026-12-24](INDEX.md#2026-12-24) | 14 | 35 | 66 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
