@@ -105,7 +105,7 @@ def transform(header, radix):
     return _replace(header, call, call+"\n    if constexpr (!Inverse && Base==2) start >>= 3;")
 
 
-def bounds(q):
+def bounds(q, *, first=None):
     """Use the guaranteed quarter-width error on every possible unaligned radix."""
     h = q//2
     error = abs(center(R, q)) if q in FIXED else q//4
@@ -114,7 +114,9 @@ def bounds(q):
     def magnitude(x, e):
         return (LIMIT*q+x*e)//R
 
-    first = q+magnitude(q, h)
+    if first is None:
+        first = q+magnitude(q, h)
+    assert 0 < first < LIMIT
     levels = [first, magnitude(first, error)+magnitude(first, h)]
     for depth in range(2, 17):
         x = levels[-1]

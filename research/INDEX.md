@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>207 entries</summary>
+<summary>208 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -216,6 +216,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Exact seed limits and the cost of free screening on the fourth-power grid
 - Three exact carry matches and the cost of speeding up mixed steps
 - What 13 overlapping strips recover and where the partial square fails
+- Grid combinations fit shuffled outcomes and an exact root shift passes full-size replay
 
 </details>
 

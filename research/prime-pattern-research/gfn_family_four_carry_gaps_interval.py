@@ -31,10 +31,10 @@ def winner(radix):
     return gaps.rescale(radix, *scales)
 
 
-def build(data, order="late", position="first", *, plain_exit=False):
+def build(data, order="late", position="first", *, plain_exit=False, radix=RADIX):
     files = work.variant(data, "plus_both")
-    assert files[work.PLAN] == work.parameters(work.reference.plan(RADIX))
-    p = winner(RADIX)
+    assert files[work.PLAN] == work.parameters(work.reference.plan(radix))
+    p = winner(radix)
     original = files[work.CARRY]
     header = work.group_first(original, p, order, position) if order else original
     if plain_exit:

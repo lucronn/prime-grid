@@ -108564,3 +108564,49 @@ No GPU or new terminal labels. Keep 93,490.705158 conditional
 T4-years at .500089126765061 modeled delivery. Next price
 combining exact conversion and the first forward butterfly,
 including any new exchanges and increased live words.
+
+## 2026-12-23 · Grid combinations fit shuffled outcomes and an exact root shift passes full-size replay
+
+[Combined flags and exact bounds](gfn_family_four_flags.md)
+· [Grid replay](gfn_family_four_flags.py)
+· [Internal fourth root](gfn_family_four_rootshift.md)
+· [Generation](gfn_family_four_rootshift.py)
+· [Path costs](gfn_family_four_rootshift_price.py)
+· [Replay](gfn_family_four_rootshift_replay.py)
+· [Pitched interface](gfn_family_four_rootshift_replay.h)
+· [Stage bounds](gfn_discovery_rotated_wings.py)
+· [Interval control](gfn_family_four_carry_gaps_interval.py)
+
+Reconstruct 4,542,689 candidates and give an oracle all
+published next-screen outcomes. The best half-list lookup
+using 17 binary flags gains 1.45869%. Repeating the same
+optimization on shuffled outcomes gives a median 1.45580%.
+With predictions trained on opposite height blocks, the
+4, 13 and 17 flag combinations lose .01205%, .03688% and
+.02490% respectively. Retire these tables. The direct screen
+removed all 449,336 known composites in the band.
+
+An internal carry can absorb the fourth root of each field,
+removing 11,534,336 modular products per resident square.
+The loose bound fails on three fields. Actual coefficient
+bounds fit all eleven. All 180,224 edge comparisons passed.
+At 100,042,392 digits the two dense inputs had 48 and 36
+different forward representatives, all correct modulo q.
+All 46,137,344 subsequent inverse words matched exactly.
+The independent rational checks and ordinary restarts passed.
+
+Signed tile decoding and a wider epoch counter save .195601%
+aggregate and .233792% on the peak proxy. Adding the weighted
+carry gives 1.050587% and .146414% versus the old control.
+All four fixtures agree. One extra unit per 64-bit comparison
+erases the joint peak advantage. Prioritize comparing native
+spills, residency and issue spacing on the original, dispatch
+and joint paths. These are virtual counts. Keep 93,490.705158
+conditional T4-years at .500089126765061 modeled delivery.
+
+One low-priority M4 thread used 13.89 CPU / 14.21 wall seconds
+for rankings, 1.00 CPU / 1.00 wall seconds for bounds,
+49.41 CPU / 50.51 wall seconds for cost checks and
+21.18 CPU / 21.93 wall seconds for replay. Legacy defaults
+passed in 1.35 CPU / 1.49 wall seconds. Pilots and repeats
+extra. No GPU or new primality outcomes.
