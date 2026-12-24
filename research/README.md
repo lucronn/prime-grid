@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,809 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,812 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 12:04:08 UTC |
+| Pattern research ledger | 2026-12-24 12:08:55 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Seven words for the exact carry and six for the output on a zero strip | 1 | 2 | 3.11 / 3.66 |
+| 2026-12-24 | Padded paired squares cut request traffic but miss the instruction target | 1 | 6 | 20.68 / 21.44 · 28.49 / 30.00 |
+| 2026-12-24 | Shared divisors and the lower tail of a sign class | 1 | 4 | — |
 | 2026-12-24 | Reciprocal affine signs on the physical fourth-power grid | 1 | 5 | — |
 | 2026-12-24 | Changing affine moduli and a four-position bound for each joint sign | 1 | 1 | — |
 | 2026-12-24 | Whole-input quartic marks identify every grid product but fail to predict even hit counts | 1 | 6 | — |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Sustained T4 screening saves 10.18% in 256 paired visits across 32 windows | 1 | 4 | 21.91 / 23.92 |
 | 2026-12-24 | A joint parity signal clears 54% in an oracle model but its explicit screen is infeasible | 1 | 3 | — |
 | 2026-12-24 | Repeated pooled queries need identifiable hits to reach half odds | 3 | 3 | — |
-| 2026-12-24 | A perfect decision at the first temporal sign still needs at least 2,910 T4-years | 2 | 1 | 5.57 / 5.63 |
-| 2026-12-24 | Shared higher coordinates still exclude a 0.1% saving from selective screening | 1 | 2 | 4.00 / 4.01 |
-| 2026-12-24 | A selective extension through 85 bits saves at most 0.052% under the fitted cost model | 2 | 4 | 16.69 / 17.06 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 46 | 91 | 176 |
+| [2026-12-24](INDEX.md#2026-12-24) | 49 | 94 | 188 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |

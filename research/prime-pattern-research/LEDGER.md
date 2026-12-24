@@ -111298,3 +111298,78 @@ and 5.18 CPU / 5.51 wall seconds for compilation and UBSan,
 peak 200,572,928 bytes. No GPU, candidate labels or credited
 elapsed saving for this study. Keep 93,490.705158 conditional
 T4-years at .500089126765061 modeled discovery and proof.
+
+## 2026-12-24 · Padded paired squares cut request traffic but miss the instruction target
+
+The [connected replay](gfn_family_local512_exterior_check.py)
+and [host checks](gfn_family_local512_exterior_check.cpp)
+matched the public d = 484 composite on two successive dense
+squares and both sparse wrap decisions. Per boundary the
+[paired exterior](gfn_family_local512_exterior.cuh) passed
+46,137,344 inverse and emitted words, 2,097,152 parity values,
+20,480 predecessor records and 23,068,672 following forward
+words. The [conversions](gfn_family_local512_exterior.py)
+also passed both directions. The padded layout at
+273y + 17z + x allowed constant displacements and passed
+6,144 shared accesses per field including ownership checks.
+
+The [native compiler](gfn_family_local512_native.py)
+split the paired copies into bytes. Explicit 64-bit PTX
+recovered the requested widths and removed all middle spills.
+The [instruction audit](gfn_family_local512_sass.py)
+cross-checked both disassemblers and counted each native
+warp path twice. The original exterior spilled 399.875
+MiB per boundary, refreshed thread indices 45.65625 MiB
+and padding 93 MiB. Refresh and permuted roots gave
+13.575% fewer modeled requests but 11.994% more visits.
+Padding and ordinary roots cut visits .504% with spacing
+5.14–5.27% higher across 1,584 squares. Even granting free
+ends, conversions, setup, loop backs, local operations and
+27 predecessor exchange sites, the best padded spacing
+remains 1.472–1.663% above B with the schedule fixed.
+
+[Builds and comparison](gfn_family_local512_native.md)
+used one low-priority M4 thread and a disposable one-core
+Linux compiler. Final connected runs took 20.68 CPU /
+21.44 wall seconds and 28.49 CPU / 30.00 wall seconds.
+Peak host RSS 510,083,072 bytes. The full offline build
+took 19.60 CPU seconds, native audit 1.58 CPU seconds.
+No device timing or credited gain. Retire spill-only
+changes and target a shared arithmetic stage.
+
+## 2026-12-24 · Seven words for the exact carry and six for the output on a zero strip
+
+The dense ×3 test hid 6,630 changed predecessor words.
+Its small coefficients make the two parts of the outgoing
+carry cancel. Constructed [guarded square families](gfn_family_local512_carry.md)
+hold the entire old parity map and receiving strip fixed
+while independently prescribing the two incoming parts.
+In the stronger family every original digit and inverse
+word in columns 416 through 519 vanishes on all 512 rows.
+At the lowest parameter bounds even ×1 needs over 195
+bits for the exact joint state and over 177 for the output
+alone. Seven 32-bit words are necessary to reproduce the
+joint state. Six are necessary and sufficient for the
+ordinary outputs on this zero strip. This counts all
+messages about one edge with local observations fixed.
+Access to remote coefficients or promises about the
+specific trajectory change the problem.
+
+The [integer polynomial test](gfn_family_local512_carry.py)
+checked fourteen whole squares and four damaged supports.
+The [compiled extended carry](gfn_family_local512_carry.cpp)
+agreed on 1,924 five-position cases. Removing the carry
+changed 1,912 output pairs. The final run took 3.11 CPU /
+3.66 wall seconds on one low-priority M4 thread, peak
+116,768,768 bytes. No GPU, cloud use or new labels.
+Zero primary tests removed, 0% credited, 1×. Retain
+the [campaign estimate](gfn_family_intervals.md#recount-of-the-existing-schedule)
+of 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof, 94,417.313549 at .99 yield.
+It uses 3,603,715 public ranks, 442,688,211,600 windows,
+1,582,313 primary tests and 3,152,037 grants including setup,
+recovery, proof and separate replay. The December 24
+[EFF rules check](https://www.eff.org/awards/coop/rules)
+applies. The general six-word output problem stays open.
+A faster square would also need to reduce the remaining
+arithmetic or change how the work is scheduled.
