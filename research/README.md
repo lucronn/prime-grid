@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,890 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,893 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 15:06:57 UTC |
+| Pattern research ledger | 2026-12-24 15:18:15 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,9 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | One unsigned interval replaces both centered square sums | 1 | 3 | — |
+| 2026-12-24 | Two centered square sums and one shared 61-bit modulus | 0 | 2 | — |
+| 2026-12-24 | What a determinant of averaged quadratic shears can read | 1 | 2 | — |
 | 2026-12-24 | Ten exact modular squares with binary32 recovery cost more than eleven | 1 | 4 | — |
 | 2026-12-24 | Two quadratic permutations give an exact prime decision | 1 | 2 | — |
 | 2026-12-24 | Global formulas on a screened progression and abelian permutation signs | 0 | 1 | — |
@@ -33,9 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Matrix dimension after arbitrary changes preserving each orbit parity | 0 | 1 | — |
 | 2026-12-24 | Distinct heights and setup cap the return from full-window screening | 2 | 1 | — |
 | 2026-12-24 | Inverse-square starts pass the replay but miss the paired T4 target | 1 | 4 | — |
-| 2026-12-24 | Nonunit corrections after rotation still require exponentially many orbits | 2 | 1 | — |
-| 2026-12-24 | The shortest universal interval for this unit count | 1 | 1 | — |
-| 2026-12-24 | A single cyclic coefficient and the cost of one exact answer | 2 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 127 | 180 | 328 |
+| [2026-12-24](INDEX.md#2026-12-24) | 130 | 182 | 335 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
