@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>30 entries</summary>
+<summary>32 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -39,6 +39,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - The fifteen-term transform passes arithmetic and loses after screening
 - Packing screening heads reduces reads but extra bank work erases the gain
 - Four-mark formulas preserve the archive and lose on serial timing
+- Two existing buffers reach the field-line minimum and miss the time target
+- Bounding the value of avoiding shared divisor classes
 
 </details>
 

@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,793 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,795 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 10:59:48 UTC |
+| Pattern research ledger | 2026-12-24 11:13:36 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Bounding the value of avoiding shared divisor classes | 3 | 3 | 13.55 / 14.95 |
+| 2026-12-24 | Two existing buffers reach the field-line minimum and miss the time target | 5 | 3 | 27.99 / 30.21 |
 | 2026-12-24 | Four-mark formulas preserve the archive and lose on serial timing | 2 | 4 | — |
 | 2026-12-24 | Packing screening heads reduces reads but extra bank work erases the gain | 5 | 0 | 2.34 / 4.40 |
 | 2026-12-24 | The fifteen-term transform passes arithmetic and loses after screening | 5 | 2 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Full proof exponents reverse a prefix ranking and 65.38% of measured T4 time goes to columns and carry | 1 | 5 | 9.90 / 11.56 · 8.06 / 8.20 · 7.08 / 7.32 |
 | 2026-12-24 | Wider transforms and a shorter folded square tested on the 100-million-digit chain | 1 | 4 | 31.14 / 31.96 |
 | 2026-12-24 | Periodic spacing skips 3,417,324 preliminary checks in the archived grid | 1 | 5 | — |
-| 2026-12-24 | Fresh prime labels test the four grid directions and every single band | 1 | 4 | 88.62 / 89.59 · 79.15 / 80.16 |
-| 2026-12-24 | Reflected grid patterns, 859 overlapping groups and three prime count tests | 1 | 8 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 30 | 64 | 127 |
+| [2026-12-24](INDEX.md#2026-12-24) | 32 | 72 | 133 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
