@@ -38,9 +38,13 @@ def coefficients(q):
 
 def prefix(plan):
     """Two signed expansions of the same residue after 27 updates."""
+    bits = exponent_head(plan) if plan.d == 484 else head(plan)
+    return power_prefix(plan, int(bits[:28], 2), plan.d == 538)
+
+
+def power_prefix(plan, exponent, reduced_expected):
+    """Convert a power of 3 to both signed expansions, checking the reduction."""
     c, d = plan.radix, plan.d
-    bits = exponent_head(plan) if d == 484 else head(plan)
-    exponent = int(bits[:28], 2)
     powers = [mpz(c)]
     while 2**len(powers) < N:
         powers.append(powers[-1]**2)
@@ -49,7 +53,7 @@ def prefix(plan):
     del modulus
     whole, remainder = divmod(residue, d)
     del residue
-    assert bool(quotient) == (d == 538)
+    assert bool(quotient) == reduced_expected
     remainder = int(remainder)
     stream = digits(whole, powers, len(powers))
     del whole

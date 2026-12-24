@@ -108004,3 +108004,53 @@ One low-priority M4 thread, pilots and reruns extra. No
 new labels or GPU. Keep 93,490.705158 conditional T4-years
 at .500089126765061 modeled delivery pending a complete
 timing and reliability test.
+
+## 2026-12-23 · A shifted radix-four square fits six witness panels and fails on a coherent wave
+
+[Shifted square](gfn_discovery_lift_radix.md)
+· [C++ arithmetic](gfn_discovery_lift_radix.cpp)
+· [Combined replay](gfn_discovery_lift_radix.py)
+· [Prefix conversion](gfn_discovery_lift_quarters.py)
+· [Two shorter predictors](gfn_discovery_lift_recode.md)
+· [Integer checks](gfn_discovery_lift_recode.py)
+· [Tile schedule](gfn_discovery_lift_radix_cost.md)
+· [Address audit](gfn_discovery_lift_radix_cost.py)
+· [Split radix](gfn_discovery_lift_squeeze.md)
+· [Small controls](gfn_discovery_lift_squeeze.py)
+
+Shift each forward digit by one and the inverse digit
+by two. The shifts cancel in the square. The innermost
+degree-three square supplies the signed predecessor
+in 52 results instead of 66. Scaling three final roots
+brings the real arithmetic to 63.375 per word. Two
+wrapped integer corrections use 31 or 30 operations
+instead of 36. Both matched 11,648 words in 4.22 CPU /
+4.76 wall seconds. A separate split-radix count reaches
+62.166667 before conversion or exchange. Its 16,368
+short convolution checks used 0.19 CPU / 0.21 wall
+seconds and its uniform error estimate exceeds 7.
+
+All five variants passed 95,480 short word comparisons.
+The scaled shift matched exact arithmetic in 192 connected
+squares and both new corrections agreed in 35,840 signed
+word comparisons. At length 2,097,152 the six panels from
+three exact prefixes passed as standalone inputs. At 538
+the .073 wave forced at least 82,900 and 56,881 wrong
+decisions on the two fields even with the wider recoded
+uncertainty. At least 322 and 64 bad quartets respectively
+passed a local .75 residual check. Combined run 58.81 CPU /
+59.70 wall seconds.
+
+The paired XOR layout uses 32,768 shared bytes per block.
+The audit covered every slot, bank group and 5,456 terminal
+trials in 0.93 CPU / 0.96 wall seconds. With scalar feedback,
+both conversions, reused XORs and the 31-operation correction
+the model gives 105.765625 against 113.702224. Room is
+312.19 conditional T4-years or 0.334% before integration
+and extra incidents. Ten extra operations over the
+pre-address cost would make it a loss. Next check actual
+traffic, guards and recovery across connected steps.
+
+One low-priority M4 thread per replay. Pilots and repeats
+extra. No accelerator or new labels. Keep 93,490.705158
+conditional T4-years at .500089126765061 modeled delivery.
