@@ -146,6 +146,64 @@ def check_shifts(page, url):
     assert not errors, errors
 
 
+def check_mirror(page, url):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url+"#mirror")
+    expect(page.locator("#tape .nine")).to_have_count(16)
+    expect(page.locator("#minus-check")).to_contain_text("628 checks")
+    expect(page.locator("#plus-check")).to_contain_text("167,772,161 and 116,031,225,857")
+    for label, expected in [
+        ("First split", "24,956,786  ·  8 + 4 = 12"),
+        ("Mirror starts", "74,836,813  ·  9 + 0 = 9"),
+        ("9s and 0s", "74,958,104  ·  6 + 3 = 9"),
+        ("The carry", "87,419,724  ·  2 + 8 = 10"),
+        ("Last digits", "100,002,636  ·  1 + 1 = 2"),
+    ]:
+        page.get_by_role("button", name=label, exact=True).click()
+        expect(page.locator("#reading")).to_have_text("Digit "+expected)
+
+    for position, digits in [
+        (74836813, "0000000000000000"),
+        (74958104, "3936425824191010"),
+        (75098951, "6692326189606871"),  # Crosses a slice boundary.
+        (80000000, "2597068336894741"),
+        (87419723, "9092019392335052"),
+    ]:
+        page.fill("#position", str(position))
+        page.press("#position", "Enter")
+        expect(page.locator("#reading")).to_contain_text(f"Digit {position:,}")
+        expect(page.locator("#tape button span:nth-child(2)")).to_have_text(list(digits))
+        expect(page.locator("#tape button span:last-child")).to_have_text(["9"]*16)
+    expect(page.locator("#forward")).to_be_disabled()
+    page.click("#backward")
+    expect(page.locator("#reading")).to_contain_text("87,419,707")
+    page.goto(url+"#mirror-80000000")
+    expect(page.locator("#reading")).to_contain_text("7 + 2 = 9")
+    page.locator("#tape button").nth(1).click()
+    expect(page.locator("#reading")).to_contain_text("80,000,001")
+    for view in ("mirror", "stripes", "inverse"):
+        page.goto(url+"#"+view)
+        for width in (320, 390, 768, 1152):
+            page.set_viewport_size({"width": width, "height": 860})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (view, width)
+    expect(page.locator("#pair-boards .open")).to_have_count(18)
+    page.click('a[href="#stripes"]')
+    expect(page.locator("#pair-boards .open")).to_have_count(17)
+    expect(page.locator("#pair-boards .active")).to_have_count(2)
+    expect(page.locator("#pair-info")).to_contain_text("469,762,049")
+    page.click("#one-prime")
+    expect(page.locator("#pair-boards .open")).to_have_count(18)
+    expect(page.locator("#pair-boards .other")).to_have_count(0)
+    page.click("#all-primes")
+    expect(page.locator("#pair-boards .other")).to_have_count(1)
+    page.locator("#pair-boards .board").first.locator("button").first.click()
+    expect(page.locator("#pair-info")).to_contain_text("Shift −4, negative")
+    page.click('a[href="#102170"]')
+    expect(page.locator("#group")).to_have_value("102170")
+    assert not errors, errors
+
+
 if __name__ == "__main__":
     payload = VIEWER.with_name("prime_thirteen_magic_scan_data.js").read_bytes()
     assert sha256(payload).hexdigest() == "221bd2febeb0277e6e909b90ed293289d2f4784327c7a7ff2bfb6ec853a55229"
@@ -155,4 +213,5 @@ if __name__ == "__main__":
         browser = driver.chromium.launch()
         check(browser.new_page(), VIEWER.as_uri())
         check_shifts(browser.new_page(), VIEWER.with_name("gfn_family_four_sign_pell24.html").as_uri())
+        check_mirror(browser.new_page(), VIEWER.with_name("gfn_family_four_sign_pell24.html").as_uri())
         browser.close()

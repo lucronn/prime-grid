@@ -4,6 +4,10 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## A mirror inside two 100,002,636-digit numbers
+
+The two numbers share the first **24,956,785** digits and the last **12,582,912**. Immediately before the matching tail, the digits add to nine in **12,582,911 consecutive columns**. Jump to any one of them. The positive sign has two known prime divisors. The negative sign passed all 628 checks and remains unproven. [Explore the mirror](https://lucronn.github.io/prime-grid/pell/#mirror) · [Jump to digit 80,000,000](https://lucronn.github.io/prime-grid/pell/#mirror-80000000) · [Find the carry](https://lucronn.github.io/prime-grid/pell/#mirror-carry) · [Proof and reproduction](research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md)
+
 ## A magic square with 100 million digits per number
 
 Explore one million boards. A deeper sieve proved **627,643 of 41 million numbers composite**. Only one board lost five positions on the original line of 13. The longest run with all 41 positions clear lasted 21 consecutive shifts. [Browse every board](https://lucronn.github.io/prime-grid/magic/#scan) · [Five hits on the line](https://lucronn.github.io/prime-grid/magic/#scan-88941) · [Start of the streak](https://lucronn.github.io/prime-grid/magic/#scan-777608) · [Evidence and cost](research/prime-pattern-research/prime_thirteen_magic_scan.md)
@@ -13,6 +17,8 @@ The 35 marked grid positions and six additional magic-square positions have no p
 On 393,216 smaller examples, the first divisors of a number’s twelve neighbors helped predict which centers were prime. With 98,304 selections, the rule found **4,213 proved primes**. Checking the same small divisors on the center directly found **5,881**. [Compare the results](https://lucronn.github.io/prime-grid/magic/#prediction)
 
 ## One divisor, ten hits
+
+Compare two boards whose 36 numbers all share their first **18,332,081 digits**. Switch from one divisor to all 628 to see a single additional cell fall. The two boards in the second example stay perfect inverses. [One exception](https://lucronn.github.io/prime-grid/pell/#stripes) · [Perfect inverse](https://lucronn.github.io/prime-grid/pell/#inverse)
 
 The prime **167,772,161** divides ten numbers in each of 752 groups. Select a cell to see which other numbers share its smallest divisor. The browser checks every possible prime divisor below 2³⁸ for your group. Across all 311,037 groups, 1,818,107 numbers are confirmed composite and 3,780,559 still need primality tests. [Alternating columns](https://lucronn.github.io/prime-grid/pell/#4751) · [All 18 open](https://lucronn.github.io/prime-grid/pell/#298) · [Two left](https://lucronn.github.io/prime-grid/pell/#264284)
 

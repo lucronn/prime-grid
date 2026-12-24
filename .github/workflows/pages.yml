@@ -10,6 +10,7 @@ on:
       - 'research/prime-pattern-research/prime_thirteen_magic_scan_data.js'
       - 'research/prime-pattern-research/gfn_family_four_sign_pell24.html'
       - 'research/prime-pattern-research/gfn_family_four_sign_pell24_data.js'
+      - 'research/prime-pattern-research/gfn_family_four_sign_pell24_mirror.c'
   pull_request:
   workflow_dispatch:
 
@@ -42,6 +43,11 @@ jobs:
           sudo apt-get install -y libgmp-dev
           cc -std=c11 -O2 -Wall -Wextra digits/build.c -lgmp -o "$RUNNER_TEMP/prime-grid-tiles"
           "$RUNNER_TEMP/prime-grid-tiles" digits/tiles
+      - name: Check both decimal blocks and build the mirror
+        working-directory: research/prime-pattern-research
+        run: |
+          cc -std=c11 -O2 -Wall -Wextra gfn_family_four_sign_pell24_mirror.c -lgmp -o "$RUNNER_TEMP/pell-mirror"
+          "$RUNNER_TEMP/pell-mirror" mirror
       - name: Check the interactive grid and reproduce the sieve results
         run: python3 tests/check_dashboard.py
       - name: Verify the candidate digits and zoom controls
@@ -59,6 +65,7 @@ jobs:
           cp research/prime-pattern-research/prime_thirteen_magic_scan_data.js _site/magic/
           cp research/prime-pattern-research/gfn_family_four_sign_pell24.html _site/pell/index.html
           cp research/prime-pattern-research/gfn_family_four_sign_pell24_data.js _site/pell/
+          mv research/prime-pattern-research/mirror _site/pell/
           cp map/{index.html,style.css,counts.js,viewer.js} _site/map/
           cp patterns/{index.html,style.css,app.js} _site/patterns/
           cp digits/{index.html,viewer.js,style.css} _site/digits/

@@ -63,7 +63,7 @@ form { color: var(--muted) }
 .open { --value: var(--open) }
 .legend span { display: flex; align-items: center; gap: 7px; color: var(--muted) }
 .legend span::before { content: ""; width: 12px; height: 12px; background: var(--value); border-radius: 2px }
-#board {
+.board {
   display: grid;
   grid-template-columns: 25px repeat(9, 1fr);
   align-items: center;
@@ -72,7 +72,7 @@ form { color: var(--muted) }
   font: 16px var(--mono);
   color: var(--muted);
 }
-#board button {
+.board button {
   height: clamp(40px, 6.7vw, 76px);
   color: var(--value);
   background: color-mix(in srgb, var(--value) 12%, var(--paper));
@@ -81,8 +81,8 @@ form { color: var(--muted) }
   font-weight: 600;
   padding: 0;
 }
-#board button.shared { background: var(--value); color: var(--paper) }
-#board button:hover, #board button.active { outline: 2px solid white; outline-offset: 1px }
+.board button.shared { background: var(--value); color: var(--paper) }
+.board button:hover, .board button.active { outline: 2px solid white; outline-offset: 1px }
 .result { min-height: 76px; margin-top: 12px; gap: 4px 20px }
 .result p, #meta, .caption, details, footer { color: var(--muted); font-size: 14px }
 #factor { font-weight: 650; font-size: clamp(18px, 2.3vw, 24px); letter-spacing: -.015em; color: var(--value) }
@@ -112,6 +112,74 @@ details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 15px
 summary { cursor: pointer; color: var(--ink); font-size: 16px }
 details p { max-width: 80ch; margin-top: 9px }
 footer { margin-top: 20px }
+header nav { gap: 18px }
+header nav a { color: var(--muted); text-decoration: none; padding-block: 5px }
+header nav a[aria-current], header nav a:hover { color: var(--ink); text-decoration: underline var(--open) 2px }
+.examples { margin: 16px 0 26px; gap: 8px 18px; font-size: 15px }
+.examples a { color: var(--muted) }
+.examples a[aria-current] { color: var(--first) }
+.ruler { display: flex; position: relative; height: 15px; margin-top: 34px }
+.ruler i { background: var(--line); flex: var(--length) }
+.ruler .equal { background: var(--open) }
+.ruler .mirror { background: var(--first) }
+#needle {
+  position: absolute;
+  top: -7px;
+  height: 29px;
+  width: 3px;
+  background: white;
+  box-shadow: 0 0 0 2px var(--paper);
+  transform: translateX(-50%);
+}
+.scale { display: flex; justify-content: space-between; padding-top: 10px; font-size: 13px; color: var(--muted) }
+.scale b { font-weight: 500; color: var(--open) }
+.scale b + b { color: var(--first) }
+.scale b::before { content: ""; display: inline-block; width: .7em; height: .7em; background: currentColor; margin-right: 6px }
+#windows { font-size: 15px; margin: 25px 0 19px; gap: 8px }
+#windows button { flex: 1 0 auto }
+#mirror-jump { margin: 17px 0 6px; gap: 8px }
+#position { width: 125px }
+#mirror-status { font-size: 14px; color: var(--muted) }
+#zoom { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px }
+#zoom span { font: 14px var(--mono); color: var(--muted) }
+#tape {
+  display: grid;
+  grid-template-columns: 1.3em repeat(16, minmax(0, 1fr));
+  gap: clamp(1px,.38vw,5px);
+  margin: 17px 0 10px;
+  font: 600 clamp(16px, 3.5vw, 43px)/1 var(--mono);
+  text-align: center;
+}
+#tape button, #tape .labels {
+  display: grid;
+  grid-template-rows: 1.66em 1.66em 1.25em;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+}
+#tape .labels { color: var(--muted); font-weight: 400 }
+#tape span { display: grid; place-items: center }
+#tape button span { background: #162a40 }
+#tape button span:nth-child(2) { border-top: 1px solid var(--paper) }
+#tape button span:last-child { background: transparent; color: var(--muted); font-size: .62em }
+#tape .match span { background: #143b3d; color: var(--open) }
+#tape .nine span { background: #392f24; color: var(--first) }
+#tape .nine span:last-child { color: var(--first) }
+#tape button[aria-pressed=true] { outline: 2px solid white; border-radius: 2px }
+#tape button:focus-visible { outline: 3px solid var(--open); outline-offset: 2px }
+#tape[hidden], #zoom[hidden] { display: none }
+#reading { font: 500 clamp(14px, 2vw, 19px) var(--mono); color: var(--ink); padding-block: 10px }
+#story { color: var(--muted); max-width: 75ch }
+.verdict { margin-top: 20px; display: grid; gap: 6px; font-size: 15px }
+.verdict strong { display: inline-block; min-width: 3em; color: var(--value) }
+.pair-title { display: flex; gap: 8px; align-items: baseline; margin: 18px 0 7px }
+.pair-title span { color: var(--muted); font-size: 14px }
+#comparison .board button { height: clamp(40px, 5.4vw, 61px) }
+#comparison button.other { background: var(--other); color: var(--paper) }
+#pair-info { font-size: 17px; margin-top: 14px; color: var(--muted) }
+#pair-info strong { color: var(--ink) }
+#stripe-count { color: var(--muted); font-size: 15px }
 @media (max-width: 630px) {
   main { padding-top: 14px; width: 93% }
   header { font-size: 12px; margin-bottom: 16px }
@@ -122,8 +190,20 @@ footer { margin-top: 20px }
   .legend { font-size: 12px; gap: 5px 10px; padding-block: 14px 11px }
   .legend span { gap: 4px }
   .legend span::before { width: 9px; height: 9px }
-  #board { grid-template-columns: 14px repeat(9, 1fr); font-size: 13px }
-  #board button { border-radius: 4px }
+  .board { grid-template-columns: 14px repeat(9, 1fr); font-size: 13px }
+  .board button { border-radius: 4px }
+  header nav { gap: 13px; font-size: 14px }
+  #windows { font-size: 13px; gap: 5px; margin-block: 15px }
+  #windows button { flex-basis: 28%; padding-inline: 4px }
+  #mirror-jump { gap: 5px; justify-content: start }
+  #mirror-jump label { width: 100% }
+  #zoom span { font-size: 12px }
+  #tape { margin-top: 10px; grid-template-columns: 1em repeat(16, minmax(0, 1fr)) }
+  #tape button, #tape .labels { grid-template-rows: 2.25em 2.25em 1.5em }
+  #tape button span:last-child { font-size: .73em }
+  .scale { font-size: 11px }
+  .verdict, #story, #pair-info { font-size: 14px }
+  .examples { margin: 10px 0 14px; font-size: 14px }
   #nearby button { grid-template-columns: 52px repeat(9, minmax(0, 1fr)) 15px; font-size: 11px; min-height: 21px }
   #nearby b { height: 16px }
   .top { gap: 4px; padding-top: 14px }
@@ -134,7 +214,77 @@ footer { margin-top: 20px }
 </head>
 <body>
 <main>
-  <header><a href="https://lucronn.github.io/prime-grid/magic/#scan">← Million-board scan</a><span>Prime Grid · 100M-digit search</span></header>
+  <header>
+    <a href="https://lucronn.github.io/prime-grid/magic/#scan">← Million-board scan</a>
+    <nav aria-label="Pell studies">
+      <a href="#mirror" data-view="decimal">Digit mirror</a>
+      <a href="#stripes" data-view="comparison">Opposite stripes</a>
+      <a href="#4751" data-view="explorer">All groups</a>
+    </nav>
+  </header>
+  <section id="decimal" hidden>
+    <h1>A 12-million-digit mirror</h1>
+    <p class="intro">These two numbers begin and end alike. Near the end, their digits add to <strong>nine</strong> in 12,582,911 consecutive columns.</p>
+    <div class="ruler" aria-hidden="true">
+      <i class="equal" style="--length:24956785"></i><i style="--length:49880027"></i>
+      <i class="mirror" style="--length:12582911"></i><i style="--length:1"></i><i class="equal" style="--length:12582912"></i>
+      <span id="needle"></span>
+    </div>
+    <div class="scale"><span>1</span><b>Equal digits</b><b>Sum of nine</b><span>100,002,636</span></div>
+    <nav id="windows" aria-label="Decimal windows"></nav>
+    <div id="zoom"><h2 id="window-title"></h2><span id="range"></span></div>
+    <div id="tape" role="group" aria-label="Negative sign, positive sign and column sum"></div>
+    <p id="reading" aria-live="polite"></p>
+    <p id="story"></p>
+    <form id="mirror-jump">
+      <label for="position">Jump to a mirror digit</label>
+      <button class="step" id="backward" type="button" aria-label="Back 16 digits">←</button>
+      <input type="number" inputmode="numeric" id="position" min="74836813" max="87419723" value="80000000" required>
+      <button class="step" id="forward" type="button" aria-label="Forward 16 digits">→</button>
+      <button type="submit">Go</button>
+    </form>
+    <p role="status" id="mirror-status"></p>
+    <div class="top"><h2>Same ends, different results</h2><a href="#23458">Inspect group 23,458</a></div>
+    <div class="verdict">
+      <p class="open"><strong>−</strong><span id="minus-check"></span></p>
+      <p class="other"><strong>+</strong><span id="plus-check"></span></p>
+    </div>
+    <details>
+      <summary>How the mirror works</summary>
+      <p>Start at shift zero with 22,000 + 646,000√2. Raising this to the power 4,194,304 pulls out a factor of 10<sup>12,582,912</sup>. Call that factor B. Write the remaining power as X + Y√2.</p>
+      <p>Both numbers leave remainder 1 on division by B. In the next block of 12,582,912 digits the positive sign gives 4Y and the negative sign gives B − 4Y. Their sum is B. The rightmost digits add to ten, carrying one into every pair that adds to nine.</p>
+      <p>The build checks every sum using both integers. Jump to a digit to load its slice of 4Y. Each matching digit on the other row is nine minus that digit. This browser also checks both signs for divisors. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md">Proof and reproduction</a></p>
+    </details>
+  </section>
+  <section id="comparison" hidden>
+    <h1>Opposite stripes</h1>
+    <p class="intro" id="pair-description"></p>
+    <nav class="examples" aria-label="Stripe pairs">
+      <a href="#stripes">One exception</a>
+      <a href="#inverse">Perfect inverse</a>
+    </nav>
+    <div class="controls">
+      <div class="options" role="group" aria-label="Divisors to display">
+        <button id="one-prime">First divisor only</button>
+        <button id="all-primes">All 628 divisors</button>
+      </div>
+      <span id="stripe-count" role="status"></span>
+    </div>
+    <div id="pair-boards"></div>
+    <div class="legend">
+      <span class="first">167,772,161</span>
+      <span class="other">Other divisor</span>
+      <span class="open">Passed this screen</span>
+    </div>
+    <div class="top"><h2>Compare the same position</h2></div>
+    <div id="pair-info" aria-live="polite"></div>
+    <details>
+      <summary>Why does the pattern flip?</summary>
+      <p>Each step to the right multiplies the powered input by a value whose fourth power is −1 modulo 167,772,161. For these groups, the two inputs obtained by choosing either square root of 2 are reciprocals. Both signs then have the divisor together, and the starting value determines whether the even or odd columns light up.</p>
+      <p>Choose a group number to explore every cell. A circle means the number passed the selected checks. Switch to all 628 divisors to see which candidates remain open.</p>
+    </details>
+  </section>
+  <section id="explorer">
   <h1>One divisor, ten hits</h1>
   <p class="intro">A single prime, <strong>167,772,161</strong>, rules out ten numbers at once in 752 groups.
     Each column shifts the same starting number by a power of 1 + √2. The two rows give opposite signs.</p>
@@ -158,7 +308,7 @@ footer { margin-top: 20px }
     <span class="other">Other divisor</span>
     <span class="open">Primality open</span>
   </div>
-  <div id="board" role="group" aria-label="Signed candidates by shift"></div>
+  <div id="board" class="board" role="group" aria-label="Signed candidates by shift"></div>
   <div class="result">
     <div aria-live="polite">
       <div id="factor"></div>
@@ -178,6 +328,7 @@ footer { margin-top: 20px }
     <p>Each possible prime divisor is 1 modulo 33,554,432. The browser checks all 628 such primes below 2<sup>38</sup> for the selected group and compares the result with two independent screens. Select a cell to highlight every number in the group sharing its smallest divisor.</p>
   </details>
   <footer>Of 5,598,666 numbers screened, 1,818,107 are confirmed composite and 3,780,559 still need primality tests. All 18 passed in 913 groups.</footer>
+  </section>
 </main>
 <script src="gfn_family_four_sign_pell24_data.js"></script>
 <script>
@@ -242,30 +393,20 @@ function check(x, y) {
   }
   return factors;
 }
-let current = 0;
-function select(id) {
-  if (!Number.isInteger(id) || id < 1 || id > size) return;
+function verifiedGroup(id) {
   const {live, first, color} = row(id);
   const [x, y] = coordinates(id);
   const factors = check(x, y);
   for (let i = 0; i < 18; i++) {
     if (Boolean(live & bit(i)) !== !factors[i].length ||
         Boolean(first & bit(i)) !== (factors[i][0] === 167772161n)) {
-      $("board").replaceChildren("Divisor verification failed at group " + fmt(id));
-      $("meta").replaceChildren();
-      $("factor").replaceChildren();
-      $("note").replaceChildren();
+      document.querySelector("main").replaceChildren("Divisor verification failed at group " + fmt(id));
       throw Error("Divisor mismatch at " + id);
     }
   }
-  current = id;
-  $("prev").disabled = id === 1;
-  $("next").disabled = id === size;
-  $("group").value = id;
-  document.querySelectorAll("[data-id]").forEach(button => {
-    button.setAttribute("aria-pressed", Number(button.dataset.id) === id);
-  });
-  const board = $("board");
+  return {id, live, first, color, x, y, factors};
+}
+function drawBoard(board, factors, inspect) {
   board.replaceChildren();
   for (const label of ["j", ...Array.from({length: 9}, (_, i) => signed(i - 4))]) {
     const header = document.createElement("span");
@@ -273,6 +414,37 @@ function select(id) {
     board.append(header);
   }
   const buttons = [];
+  for (const side of [0, 1]) {
+    const label = document.createElement("span");
+    label.textContent = side ? "+" : "−";
+    board.append(label);
+    for (let i = side; i < 18; i += 2) {
+      const button = document.createElement("button");
+      const q = factors[i][0];
+      button.className = !q ? "open" : q === 167772161n ? "first" : "other";
+      button.textContent = q ? "×" : "○";
+      button.title = "Shift " + signed((i >> 1) - 4) + ", " + (side ? "positive" : "negative") +
+        (q ? " sign. Least divisor " + fmt(q) : " sign. Passed the selected checks");
+      button.setAttribute("aria-label", button.title);
+      button.onclick = () => inspect(i);
+      board.append(button);
+      buttons[i] = button;
+    }
+  }
+  return buttons;
+}
+let current = 0;
+function select(id) {
+  if (!Number.isInteger(id) || id < 1 || id > size) return;
+  const {live, first, color, x, y, factors} = verifiedGroup(id);
+  current = id;
+  $("prev").disabled = id === 1;
+  $("next").disabled = id === size;
+  $("group").value = id;
+  document.querySelectorAll("[data-id]").forEach(button => {
+    button.setAttribute("aria-pressed", Number(button.dataset.id) === id);
+  });
+  const buttons = drawBoard($("board"), factors, inspect);
   function inspect(idx) {
     const divisor = factors[idx][0];
     const matches = factors.map(list => divisor && list.includes(divisor));
@@ -286,25 +458,9 @@ function select(id) {
     $("factor").textContent = divisor ? fmt(divisor) + " divides " +
       (total === 1 ? "one number" : total + " numbers") + " in this group" : "Primality open";
     const label = "Shift " + signed((idx >> 1) - 4) + ", " + (idx % 2 ? "positive" : "negative") + " sign. ";
-    $("note").textContent = label + (divisor ?
-      "Select a cell to see which others share its least divisor." : "All 628 divisor checks passed.");
-  }
-  for (const side of [0, 1]) {
-    const label = document.createElement("span");
-    label.textContent = side ? "+" : "−";
-    board.append(label);
-    for (let i = side; i < 18; i += 2) {
-      const button = document.createElement("button");
-      const q = factors[i][0];
-      button.className = color(i);
-      button.textContent = q ? "×" : "○";
-      button.title = "Shift " + signed((i >> 1) - 4) + ", " + (side ? "positive" : "negative") +
-        (q ? " sign. Least divisor " + fmt(q) : " sign. Primality open");
-      button.setAttribute("aria-label", button.title);
-      button.onclick = () => inspect(i);
-      board.append(button);
-      buttons[i] = button;
-    }
+    const others = factors[idx].slice(1).map(fmt);
+    $("note").textContent = label + (others.length ? "Also divisible by " + others.join(", ") + "." :
+      divisor ? "Select a cell to see which others share its least divisor." : "All 628 divisor checks passed.");
   }
   const focus = first || (262143 ^ live);
   inspect(focus ? 31 - Math.clz32(focus & -focus) : 0);
@@ -348,9 +504,220 @@ $("jump").onsubmit = e => {
 $("prev").onclick = () => select(current - 1);
 $("next").onclick = () => select(current + 1);
 document.querySelectorAll("[data-id]").forEach(button => button.onclick = () => select(Number(button.dataset.id)));
+
+// Exact windows from gfn_family_four_sign_pell24_digits.py. Positions start at 1 on the left.
+const digitCount = 100002636;
+const prefix = 24956785;
+const tail = 12582912;
+const mirrorStart = digitCount - 2*tail + 1;
+const carry = digitCount - tail;
+const windows = [
+  {key: "mirror-split", label: "First split", title: "The first difference",
+    start: prefix-7, focus: 8, minus: "1245400884144803", plus: "1245400847050223",
+    story: "The first 24,956,785 digits match. At the next position, the negative sign gives 8 and the positive sign gives 4."},
+  {key: "mirror-start", label: "Mirror starts", title: "Where the mirror begins",
+    start: mirrorStart-8, focus: 8, minus: "7893939199999999", plus: "7893939200000000",
+    story: "The last pair before the mirror adds to three. Then a run of 121,291 nines above 121,291 zeros begins."},
+  {key: "mirror", label: "9s and 0s", title: "The run ends, the mirror continues",
+    start: mirrorStart+121291-5, focus: 5, minus: "9999960635741758", plus: "0000039364258241",
+    story: "The long run of nines and zeros gives way to changing digits. Pick any column to check its sum."},
+  {key: "mirror-carry", label: "The carry", title: "One pair adds to ten",
+    start: carry-9, focus: 9, minus: "6076649472000000", plus: "3923350528000000",
+    story: "The 2 and 8 produce a carry. Moving left, that one travels through all 12,582,911 pairs that add to nine. To the right, the two numbers match again."},
+  {key: "mirror-end", label: "Last digits", title: "An identical ending",
+    start: digitCount-15, focus: 15, minus: "0000000000000001", plus: "0000000000000001",
+    story: "Each number ends in 12,582,911 zeros followed by a single 1. The matching tail alone is longer than ten million digits."}
+];
+for (const entry of windows) {
+  const button = document.createElement("button");
+  button.textContent = entry.label;
+  button.onclick = () => {
+    history.replaceState(null, "", "#" + entry.key);
+    showWindow(entry);
+  };
+  $("windows").append(button);
+}
+function showWindow(entry) {
+  $("mirror-status").textContent = "";
+  $("mirror-status").hidden = true;
+  $("zoom").hidden = false;
+  $("tape").hidden = false;
+  $("reading").hidden = false;
+  $("story").hidden = false;
+  setJump(Math.max(mirrorStart, Math.min(carry-1, entry.start + entry.focus)));
+  Array.from($("windows").children).forEach((button, i) => {
+    button.setAttribute("aria-pressed", windows[i] === entry);
+  });
+  $("window-title").textContent = entry.title;
+  $("range").textContent = "Digits " + fmt(entry.start) + "–" + fmt(entry.start+15);
+  $("story").textContent = entry.story;
+  const tape = $("tape");
+  const labels = document.createElement("div");
+  labels.className = "labels";
+  labels.innerHTML = "<span>−</span><span>+</span><span>Σ</span>";
+  tape.replaceChildren(labels);
+  function read(index) {
+    const position = entry.start + index;
+    const a = Number(entry.minus[index]), b = Number(entry.plus[index]);
+    $("needle").style.left = (100*position/digitCount) + "%";
+    $("reading").textContent = "Digit " + fmt(position) + "  ·  " + a + " + " + b + " = " + (a+b);
+    tape.querySelectorAll("button").forEach((button, j) => button.setAttribute("aria-pressed", j === index));
+  }
+  for (let i = 0; i < 16; i++) {
+    const button = document.createElement("button");
+    const a = Number(entry.minus[i]), b = Number(entry.plus[i]);
+    const position = entry.start+i;
+    if (position >= mirrorStart && position < carry) button.className = "nine";
+    if (position <= prefix || position > carry) button.className = "match";
+    for (const value of [a, b, a+b]) {
+      const cell = document.createElement("span");
+      cell.textContent = value;
+      button.append(cell);
+    }
+    button.setAttribute("aria-label", "Digit " + fmt(position) + ", " + a + " plus " + b + " equals " + (a+b));
+    button.onclick = () => read(i);
+    button.onpointerenter = event => { if (event.pointerType === "mouse") read(i); };
+    button.onfocus = () => read(i);
+    tape.append(button);
+  }
+  read(entry.focus);
+}
+const tiles = new Map();
+const tileSize = 1 << 18;
+function registerMirror(index, digits) {
+  const expected = Math.min(tileSize+15, tail-1-index*tileSize);
+  if (digits.length === expected && /^[0-9]+$/.test(digits)) tiles.set(index, digits);
+}
+function setJump(position) {
+  $("position").value = position;
+  $("backward").disabled = position === mirrorStart;
+  $("forward").disabled = position === carry-1;
+}
+function jump(position) {
+  const target = Math.max(mirrorStart, Math.min(carry-1, Math.round(position)));
+  const key = "#mirror-" + target;
+  history.replaceState(null, "", key);
+  setJump(target);
+  const start = Math.min(target, carry-16);
+  const offset = start-mirrorStart;
+  const index = Math.floor(offset/tileSize);
+  function display() {
+    if (location.hash !== key) return;
+    if (!tiles.has(index)) {
+      $("mirror-status").textContent = "This slice failed to load. Choose Go to retry.";
+      return;
+    }
+    const plus = tiles.get(index).slice(offset % tileSize, offset % tileSize+16);
+    const minus = Array.from(plus, digit => 9-Number(digit)).join("");
+    showWindow({start, focus: target-start, minus, plus, title: "Inside the mirror",
+      story: "The mirror runs from digit " + fmt(mirrorStart) + " through " + fmt(carry-1) + ". Select a column to check its sum."});
+  }
+  if (tiles.has(index)) return display();
+  $("mirror-status").hidden = false;
+  $("mirror-status").textContent = "Loading digit " + fmt(target) + "…";
+  $("zoom").hidden = $("tape").hidden = $("reading").hidden = $("story").hidden = true;
+  const script = document.createElement("script");
+  script.src = "mirror/" + index + ".js";
+  script.onload = script.onerror = () => {
+    script.remove();
+    display();
+  };
+  document.head.append(script);
+}
+$("mirror-jump").onsubmit = event => {
+  event.preventDefault();
+  jump($("position").valueAsNumber);
+};
+$("backward").onclick = () => jump(($("position").valueAsNumber || mirrorStart)-16);
+$("forward").onclick = () => jump(($("position").valueAsNumber || mirrorStart)+16);
+function showMirror(entry, position) {
+  const {factors} = verifiedGroup(23458);
+  $("minus-check").textContent = factors[8].length ? "Divisible by " + factors[8].map(fmt).join(", ") :
+    "Passed all 628 checks. Primality is open.";
+  $("plus-check").textContent = "Divisible by " + factors[9].map(fmt).join(" and ") + ".";
+  if (entry) showWindow(entry);
+  else jump(position);
+}
+function compare(inverse) {
+  const groups = (inverse ? [4751, 640] : [102170, 103694]).map(verifiedGroup);
+  $("pair-description").textContent = inverse ?
+    "Every marked position in one group is clear in the other. The pattern survives all 628 divisor checks." :
+    "All 36 numbers share their first 18,332,081 digits. One divisor hits alternating columns. A second breaks the symmetry in just one cell.";
+  document.querySelectorAll("#comparison .examples a").forEach(a => {
+    if (a.hash === location.hash) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  let selected = 5;
+  function render(full) {
+    $("one-prime").setAttribute("aria-pressed", !full);
+    $("all-primes").setAttribute("aria-pressed", full);
+    const masks = groups.map(group => full ? group.factors :
+      group.factors.map(list => list.filter(q => q === 167772161n)));
+    const total = masks.flat().filter(list => list.length).length;
+    $("stripe-count").textContent = total + " ruled out · " + (36-total) + " pass";
+    $("pair-boards").replaceChildren();
+    const boards = groups.map(({id, x, y}, k) => {
+      const title = document.createElement("div");
+      title.className = "pair-title";
+      const link = document.createElement("a");
+      link.href = "#" + id;
+      link.textContent = "Group " + fmt(id);
+      const size = document.createElement("span");
+      size.textContent = fmt(Math.floor(8388608 * Math.log10(Math.abs(x*x - 2*y*y))) + 1) + " digits each";
+      title.append(link, size);
+      const board = document.createElement("div");
+      board.className = "board";
+      board.setAttribute("role", "group");
+      board.setAttribute("aria-label", link.textContent);
+      $("pair-boards").append(title, board);
+      const buttons = drawBoard(board, masks[k], inspect);
+      buttons.forEach(button => button.classList.toggle("shared", button.classList.contains("first")));
+      return buttons;
+    });
+    function inspect(i) {
+      selected = i;
+      const title = document.createElement("strong");
+      title.textContent = "Shift " + signed((i >> 1)-4) + ", " + (i % 2 ? "positive" : "negative") + " sign";
+      $("pair-info").replaceChildren(title);
+      boards.forEach((buttons, k) => {
+        buttons.forEach((button, j) => {
+          button.classList.toggle("active", i === j);
+          button.setAttribute("aria-pressed", i === j);
+        });
+        const line = document.createElement("p");
+        const hits = masks[k][i];
+        line.textContent = "In group " + fmt(groups[k].id) + ", this number " + (hits.length ?
+          "is divisible by " + hits.map(fmt).join(" and ") + "." :
+          full ? "passes all 628 checks." : "passes the first check.");
+        $("pair-info").append(line);
+      });
+    }
+    inspect(selected);
+  }
+  $("one-prime").onclick = () => render(false);
+  $("all-primes").onclick = () => render(true);
+  render(true);
+}
 function deepLink() {
-  const id = Number(location.hash.slice(1));
-  select(Number.isInteger(id) && id > 0 && id <= size ? id : 4751);
+  const key = location.hash.slice(1);
+  const entry = windows.find(w => w.key === key);
+  const position = /^mirror-\d+$/.test(key) ? Number(key.slice(7)) : 0;
+  const paired = key === "stripes" || key === "inverse";
+  const view = entry || position ? "decimal" : paired ? "comparison" : "explorer";
+  document.querySelectorAll("[data-view]").forEach(link => {
+    const active = link.dataset.view === view;
+    $(link.dataset.view).hidden = !active;
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  document.title = $(view).querySelector("h1").textContent + " · Prime Grid";
+  if (view === "decimal") showMirror(entry, position);
+  else if (paired) compare(key === "inverse");
+  else {
+    const id = Number(key);
+    select(Number.isInteger(id) && id > 0 && id <= size ? id : 4751);
+  }
+  window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", deepLink);
 deepLink();

@@ -1,0 +1,130 @@
+# Where the decimal digits split in the Pell groups
+
+## Protocol before the decimal comparison · December 24, 2026
+
+Use only the 311,037 public groups and their existing divisor results below
+2³⁸. Compare the two signs at shift zero. Choose a group whose scale is a
+multiple of 1,000, one sign has a certified divisor and the other is open.
+Prefer a hit by 167,772,161, then the lowest group number. Count all such
+groups and verify the chosen group independently. Also inspect the opposite
+stripes in groups 102,170 and 103,694 at their common height.
+
+The two signs have the same main term H^(2m) with m = 2²². A common
+scale of 1,000 forces at least 3m matching final digits. Test whether
+at least 24 million leading digits agree for the selected sign pair,
+and whether the two alternating groups agree through at least 18 million
+leading digits across all 36 numbers. To count a prefix require exact
+integer bounds on both extremes of the interval, including the possibility
+of a carry across the decimal boundary. Require the first differing
+digits and a matching suffix boundary checked by two methods. Recompute
+the example divisors in the quadratic ring and in split coordinates.
+Reject any mismatch. Keep decimal windows small and reproducible. This
+is a descriptive test on known screens, with zero credit for prime
+prediction or discovery speed. Use a single low-priority CPU thread,
+no reserved labels or GPU.
+
+## The first split and the last carry
+
+The panel has 625 groups with scale divisible by 1,000. At shift zero
+286 have just one sign left, including 84 where the first divisor hits.
+The first of those is [group 23,458](https://lucronn.github.io/prime-grid/pell/#23458).
+The two numbers each have 100,002,636 digits. The negative sign passed
+all 628 checks. The positive sign has both 167,772,161 and 116,031,225,857
+as prime divisors. The first and last digits give identical evidence about
+both candidates even though their outcomes here differ.
+
+| One-based decimal positions from the left | Length | What the rows show |
+| --- | ---: | --- |
+| 1–24,956,785 | 24,956,785 | Equal, then [8 versus 4](https://lucronn.github.io/prime-grid/pell/#mirror-split) |
+| 74,836,813–74,958,103 | 121,291 | [Nine above zero](https://lucronn.github.io/prime-grid/pell/#mirror-start) |
+| 74,958,104–87,419,723 | 12,461,620 | [Changing digits that still sum to nine](https://lucronn.github.io/prime-grid/pell/#mirror) |
+| 87,419,724 | 1 | [Two plus eight carries one](https://lucronn.github.io/prime-grid/pell/#mirror-carry) |
+| 87,419,725–100,002,636 | 12,582,912 | [Zeros followed by a single one](https://lucronn.github.io/prime-grid/pell/#mirror-end) |
+
+Let m = 2²², L = 3m, B = 10^L, H = 834,148,000,000 and K = H^m.
+The group starts at 22,000 + 646,000√2. Write
+(22 + 646√2)^m = X + Y√2. After raising the full starting number
+to the power m the radical coefficient is y = BY. For sign σ = ±1
+the integer in the viewer is
+
+$$
+P_\sigma=(K-2\sigma y)^2+(2y+\sigma)^2
+=K^2+1+4\sigma y(1-K)+8y^2.
+$$
+
+This follows by multiplying the two conjugate values of
+Z² + σ√2 Z + 1 at Z = B(X + Y√2). Their underlying Z values
+have product K. Since B² divides K, both candidates are 1 modulo B.
+Modulo B² the expression reduces to 1 + 4σBY. Direct integer
+powering gives 4Y with 12,461,621 digits and final digit 8.
+Since 0 < 4Y < B, the next L-digit blocks are exactly B − 4Y
+and 4Y. They add to B. The rightmost column adds to ten.
+Every other column adds to nine, propagating one carry. The initial
+121,291 pairs are nines and zeros because 4Y has that many fewer
+digits than the block width. Immediately to the left the common
+coefficient 8Y² ends in 2. The minus block borrows one there.
+Thus that pair gives 1 and 2, fixing the exact left boundary.
+
+## Leading digits across two groups
+
+The [opposite stripes](https://lucronn.github.io/prime-grid/pell/#stripes)
+use inputs 92,208 + 649,524√2 and 124,752 + 652,236√2.
+Multiplying either by (1 + √2)^j for j from −4 to 4 preserves
+the absolute norm H = 835,260,537,888. All 36 signed candidates have
+100,007,492 digits. Their common prefix stops at digit **18,332,081**.
+The extremes at shift +4 of group 103,694 have 6 and 7 next.
+The first divisor hits ten cells on one board and eight on the other.
+Of the remaining 18 cells, the positive sign at shift −2 on the
+second board has divisor 469,762,049. The other 17 pass the screen.
+
+The [perfect inverse](https://lucronn.github.io/prime-grid/pell/#inverse)
+uses groups 4,751 and 640, which have different heights. Each has a
+hit by 167,772,161 exactly where the other passes all checks.
+For this prime choose ρ = 41,086,686 with ρ² ≡ 2. A shift multiplies
+the two powered embeddings by w = (1 + ρ)^m and its inverse.
+In these examples their product H^m is 1 modulo the prime. The two
+embeddings are reciprocal, so both signs fall together exactly when
+the fourth power of the first embedding is −1. As w⁴ = −1, each
+step flips the hit status. This explains the alternating columns.
+
+## Checks and reproduction
+
+The prefix calculation takes the exact integer quotient of H^(2m)
+by a decimal power 10^c. It bounds the much smaller signed corrections
+individually with 384-bit Arb intervals at that same scale. Adding
+the two floors can miss a carry of one. Four guard places are discarded
+only after checking that either carry choice gives the same result.
+The minimum and maximum prefixes then fix the common prefix for the
+whole group. A second method uses trace doubling and exact sums of
+two squares to form the four extreme integers, checking the entire
+common prefixes and the following twelve digits.
+
+From this directory, use Python 3.12 with gmpy2 2.3.2 and
+python-flint 0.9.0 for the comparison. The C build uses GMP.
+
+~~~sh
+nice -n 19 python3 -B gfn_family_four_sign_pell24_digits.py --verify
+cc -O2 -Wall -Wextra -std=c11 gfn_family_four_sign_pell24_mirror.c -lgmp -o /tmp/pell-mirror
+nice -n 19 /tmp/pell-mirror mirror
+~~~
+
+The [generator](gfn_family_four_sign_pell24_mirror.c) independently
+forms both decimal blocks and checks all 12,582,911 sums and the
+carry. It stores only the positive row in 48 slices of up to
+262,144 digits plus 15 digits of overlap. The viewer recovers the
+negative digit as nine minus the positive digit inside this interval.
+The five preset windows need no extra download. The digit jump loads
+one slice. An independent expansion by quadratic squaring matched every
+stored digit and overlap. SHA-256 of the full zero-padded positive
+block, including the final 8 and without a newline, is
+
+~~~text
+d2ced7e03996934f17face41dd99ea1ef2b54d069c5121bb6f6cb6c2790ecb0b
+~~~
+
+The exact verification took 13.97 CPU seconds and 14.23 elapsed seconds
+on one low-priority M4 thread. Peak RSS was 572,211,200 bytes. Mirror
+generation took 2.11 CPU seconds and the independent slice comparison
+1.25. This example explains a decimal pattern in existing data.
+The negative sign still requires a primality test. The result earns
+zero discovery speedup.
