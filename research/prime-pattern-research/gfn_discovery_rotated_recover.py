@@ -131,12 +131,12 @@ def signed_limits(variable=VARIABLE):
     return bounds
 
 
-def verify(p, a, digits, raw, draws, rows, limits):
+def verify(p, a, digits, raw, draws, rows, limits, *, zero_last=False):
     c = convolve(digits)
     assert max(map(abs, c)) <= GUARD*p.s*T
     k = [sum(w*raw[j][i] for j, w in enumerate(p.parts)) for i in range(LENGTH)]
     assert all(x % 2 == 0 for x in k)
-    assert {r.beta for r in rows} == {0, 1} and rows[-1].h != 0
+    assert {r.beta for r in rows} == {0, 1} and (rows[-1].h == 0) == zero_last
     output = []
     for i, r in enumerate(rows):
         sign = 1 if i else -1
@@ -163,7 +163,7 @@ def verify(p, a, digits, raw, draws, rows, limits):
     return output
 
 
-def replay(binary, index, p, factors, rng, limits):
+def replay(binary, index, p, factors, rng, limits, *, zero_steps=()):
     radix = p.radix
     modulus = radix**LENGTH+1
     decode = radix*pow(p.s, -1, modulus) % modulus
@@ -181,7 +181,8 @@ def replay(binary, index, p, factors, rng, limits):
         raw = inverse_planes(p, image)
         selector = 4*index+a
         rows = generated(binary, selector, raw, bits, draws)
-        next_digits = verify(p, a, digits, raw, draws, rows, limits)
+        zero_last = step in zero_steps
+        next_digits = verify(p, a, digits, raw, draws, rows, limits, zero_last=zero_last)
         expected = a*expected**2 % modulus
         assert value(next_digits) == expected
         if step:
@@ -195,7 +196,7 @@ def replay(binary, index, p, factors, rng, limits):
                        zip(wrap[0].words, rows[0].words, p.fields, strict=True))
             for bad in (parity, wrap):
                 try:
-                    verify(p, a, digits, raw, draws, bad, limits)
+                    verify(p, a, digits, raw, draws, bad, limits, zero_last=zero_last)
                 except AssertionError:
                     rejected += 1
                 else:

@@ -108463,3 +108463,55 @@ Pilots and repeats extra. No GPU or new outcomes. Keep
 modeled delivery. Next test reductions in the repeated
 full-test arithmetic, charging all conversions, checks
 and recovery against the funded step mix.
+
+## 2026-12-23 · Three exact carry matches and the cost of speeding up mixed steps
+
+[Proof and results](gfn_family_four_carry_gaps.md)
+· [Pair search](gfn_family_four_carry_gaps.py)
+· [Short replay](gfn_family_four_carry_gaps_work.py)
+· [Full interval](gfn_family_four_carry_gaps_interval.py)
+· [Fixed-order pricing](gfn_family_four_mixed_limit.py)
+
+The [13-candidate spacing replay](gfn_family_four_gaps.md)
+reproduced all five masks in 6.14 CPU seconds. Short spans
+gave .0200% higher shallow survival with a block interval
+of −.0165% to +.0556%.
+
+On the actual eleven fields the carry weights are proportional
+to a column multiplier divided by the difference of field
+indices. Holding the radix common in the carry-height bound
+raises the permitted radius from 110.117833 to 153.251459.
+The equal recovery pairs increase from two to three with
+multipliers (11,10,16,33,25). A separate column enumeration
+agrees on all maxima. Three emission pairs also fit, but the
+direct implementation exceeded the live-word limit.
+
+Five of twelve recovery schedules passed the isolated price
+and live-word checks. The winner groups the matched rows last
+and the added pair first. The short trials checked 22,528
+output words and 192 deliberate faults. A carry of exactly
+zero on the last public step is now a pinned regression.
+Both exits passed two full 2,097,152-digit squares each on
+the already struck 100,042,392-decimal-digit composite.
+Both checkpoint runs rejected 295 injected faults each.
+
+All six grouped exits increased peak live words. Retaining
+the ordinary exit on the changed scales holds the two peaks
+at 208 and 29 and removes 311,382,432 wide visits over
+1,584 steps. Savings are .098264% at unit PTX prices and
+.174355% with wide products charged double. Device time
+and native register allocation are unmeasured.
+
+Eligible mixed steps on the pooled trimmed plan account for
+88.7871% of nominal costs. With 337 class prefixes frozen and
+raw retries paid separately, saving 1% of the total requires
+a 1.2031% net cut in these steps. A one-for-one transfer of
+the two virtual ratios would save 76.67 or 134.93 conditional
+T4-years at fixed quota. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled delivery.
+
+One low-priority M4 thread used 1.44, 1.05, 15.05, 37.78 and
+18.88 CPU seconds for the bounds, original fixture, short
+trials, interval and prices. Pilots and repeats extra. No GPU
+or new outcomes. Next test the precision required for partial
+real transforms on existing dense and coherent-wave controls.
