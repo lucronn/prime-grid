@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>146 entries</summary>
+<summary>147 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -155,6 +155,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A limit on skipping denominator blocks by local tests
 - Taking the eighth prime's magic square to 100 million digits
 - Count a complete subsequence of the square screen by its lift
+- Reusing an old plane and changing the six exit coordinates
 
 </details>
 
