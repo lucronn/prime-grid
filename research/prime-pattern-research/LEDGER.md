@@ -110253,3 +110253,47 @@ in the long primality tests.
 One low-priority M4 thread. Pilot, benchmark, window and
 price runs used 9.47, 57.34, 14.99 and 19.16 CPU seconds.
 Verification runs extra. No new GPU work or target labels.
+
+## 2026-12-24 · Wider transforms and a shorter folded square tested on the 100-million-digit chain
+
+[Passes, bounds and measurements](gfn_family_four_sign_passes.md)
+· [Wide layers](gfn_family_four_sign_passes.h)
+· [Terminal arithmetic](gfn_family_four_sign_ends.h)
+· [Field replay](gfn_family_four_sign_passes.cpp)
+· [Prefix driver](gfn_family_four_sign_passes.py)
+
+Keep the consecutive scalar carry and all eleven fields.
+Try three and four transform layers per pass in place of
+the usual two. The three schedules would remove 704–1,408
+MiB of explicit array accesses per full square. Across 16
+lengths and 11 fields 1,345,322,880 intermediate words
+matched binary layers. All 33 swapped terminals changed the
+answer. At 131,072 words the best wide pilot lost 8.59% CPU
+and 10.07% elapsed. The adjusted 16-way inverse included 84
+static spill and 91 reload annotations. Retire these builds.
+
+In each four-octet terminal move both surrounding layer
+pairs together. For nonzero projections keep odd dot
+quotients uncentered until adding the adjacent even word.
+The bound 1.764q fits a signed word. This removes 1,310,720
+four-lane centers per full square on five filtered fields.
+All three variants matched 92,208,384 field words, including
+a zero-projection test. UBSan caught signed overflow in
+generating wide random inputs to the field harness. Changed
+the subtraction to 64 bits. Corrected optimized and UBSan
+runs agreed on all 17 rows.
+
+Only 4,096-word grouping went to a full-width scale check.
+After warmup on two scalar controls, all 24 state and parity
+pairs agreed. Elapsed time rose 8.52% on 96 timed updates per
+arm and 5.27% including setup, warmup and the halfway restart.
+No host variant advanced to full checked intervals. The GPU
+already groups four layers in its middle. Separate its timing
+from the surrounding work on the verified common script.
+
+One low-priority M4 thread per run. Field checks 4.14 and
+7.62 CPU seconds. Pilots 6.07 and 5.63 CPU seconds. Full
+comparison 31.14 CPU / 31.96 wall seconds. Controls and
+replays extra. No GPU or new candidate labels. Keep
+93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and delivery.

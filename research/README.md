@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,786 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,787 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 08:41:03 UTC |
+| Pattern research ledger | 2026-12-24 08:47:53 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Wider transforms and a shorter folded square tested on the 100-million-digit chain | 1 | 4 | 31.14 / 31.96 |
 | 2026-12-24 | Periodic spacing skips 3,417,324 preliminary checks in the archived grid | 1 | 5 | — |
 | 2026-12-24 | Fresh prime labels test the four grid directions and every single band | 1 | 4 | 88.62 / 89.59 · 79.15 / 80.16 |
 | 2026-12-24 | Reflected grid patterns, 859 overlapping groups and three prime count tests | 1 | 8 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Timing fourth powers on a T4 and testing sensitivity to warm-up | 1 | 2 | 9.28 / 11.57 |
 | 2026-12-24 | Testing 13-cell lines at every address of a product | 2 | 1 | 6.24 / 6.76 |
 | 2026-12-24 | Testing row and column predictions across powers and timing 81,791 fewer Euler tests | 2 | 4 | 33.58 / 33.71 |
-| 2026-12-24 | On a T4 the local handoff loses five of six rounds to the current prime test | 1 | 2 | 6.81 / 7.52 · 7.50 / 8.06 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 23 | 46 | 102 |
+| [2026-12-24](INDEX.md#2026-12-24) | 24 | 47 | 106 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
