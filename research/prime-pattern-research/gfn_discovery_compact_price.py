@@ -70,10 +70,10 @@ def resident(folder, body, timing, counts, epochs):
     return charges, tuple(peak), regular
 
 
-def profile(folder, d):
+def profile(folder, d, generate=implementation):
     """Check the two disassemblies, ELF words, resources and both dispatch slots."""
     original = fixture(d)
-    _, header, params = implementation(original, folder.name)
+    _, header, params = generate(original, folder.name)
     arithmetic = parity.arithmetic([q for q, *_ in original.fields])
     for name, source in ((parity.kernel.CARRY, header), (parity.kernel.PLAN, params),
                          ("gfn_oriented.cuh", arithmetic)):
@@ -120,9 +120,9 @@ def actual(d):
     return bits[:-1].count("1"), 1+2*int(bits[-1])
 
 
-def scores(folder, d, word):
+def scores(folder, d, word, generate=implementation):
     result = {}
-    for mode, data in profile(folder, d).items():
+    for mode, data in profile(folder, d, generate).items():
         corners = [interval(data, n, last) for n, last in CORNERS]
         mixed = interval(data, *word)
         # At fixed exit the cost is affine in the number of interior triplings.

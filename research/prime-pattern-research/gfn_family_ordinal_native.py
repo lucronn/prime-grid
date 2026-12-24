@@ -61,19 +61,24 @@ def native(folder, scaled):
 
 def resident(folder, lines, time, rotated):
     """Reconstruct each converged path. The rotated array is in constant slot zero."""
-    assert lines[120].startswith("LDC ") and ("+0x5f00]" in lines[120]) != rotated
-    assert tuple(i for i,x in enumerate(lines) if x.startswith("LDC ")) == (12,120)
-    assert lines[114]=="BAR.SYNC 0x0" and lines[121].startswith("@!P0 BRA ")
-    end = target(lines[123])
-    assert lines[end]=="BSYNC B0" and target(lines[end+8]) == 51
-    column = target(lines[121])
+    first, selector = [i for i,x in enumerate(lines) if x.startswith("LDC ")]
+    assert first == 12 and selector in (119, 120)
+    assert ("+0x5f00]" in lines[selector]) != rotated
+    # CS2R can initialize two adjacent registers with one instruction at entry.
+    shift = selector-120
+    if shift == -1:
+        assert lines[46].startswith("CS2R ") and lines[46].endswith(", SRZ")
+    assert lines[114+shift]=="BAR.SYNC 0x0" and lines[121+shift].startswith("@!P0 BRA ")
+    end = target(lines[123+shift])
+    assert lines[end]=="BSYNC B0" and target(lines[end+8]) == 51+shift
+    column = target(lines[121+shift])
     a,b = [i for i in range(column,column+16) if " BRA " in lines[i]]
     assert "0x1, PT" in "\n".join(lines[column:a]) and "0x2, PT" in lines[b-1]
-    assert target(lines[b]) == end and lines[target(lines[128])]=="BSYNC B1"
-    assert lines[target(lines[133])]=="BSYNC B2"
-    branches = {"I":[121], "F":[121,a], "C":[128], "seed":[], "skip":[133],
-                "idleI":[121,b], "idleC":[123]}
-    routes = {k:visit(lines,115,end+1,jumps) for k,jumps in branches.items()}
+    assert target(lines[b]) == end and lines[target(lines[128+shift])]=="BSYNC B1"
+    assert lines[target(lines[133+shift])]=="BSYNC B2"
+    branches = {"I":[121+shift], "F":[121+shift,a], "C":[128+shift], "seed":[], "skip":[133+shift],
+                "idleI":[121+shift,b], "idleC":[123+shift]}
+    routes = {k:visit(lines,115+shift,end+1,jumps) for k,jumps in branches.items()}
     if not rotated:
         assert routes == paths(lines)[0]
     for key in ("I","F"):
@@ -97,18 +102,19 @@ def resident(folder, lines, time, rotated):
         add(path, weights[key])
     # Setup executes in 40 blocks. Two groups of 10 warps load each block's roots.
     add(range(7),1280)
-    add(range(42,51),1280)
+    add(range(42,51+shift),1280)
     add(range(7,18),80*10)
     add(range(18,22),active*10)
     add(range(33,42),active*2)
     add(range(22,25),active*9)
     add(range(25,33),active*8)
-    add(range(51,53),1280*142)
+    add(range(51+shift,53+shift),1280*142)
     add(range(end+1,end+4),1280*142)
     add(range(end+4,end+9),1280*141)
     # One grid synchronization poll per block. Actual spins depend on timing.
-    add([*range(53,62),*range(65,69),109,110,114], 141*1280)
-    add(range(69,103),141*40)
+    common = [*range(53,62), *range(65,69), 109, 110, 114]
+    add([i+shift for i in common], 141*1280)
+    add(range(69+shift,103+shift),141*40)
     totals = (sum(counts), sum(n*t[0] for n,t in zip(counts,time,strict=True)),
               sum(n for n,t in zip(counts,time,strict=True) if t[1]))
     other = workload(folder,lines,time,routes)

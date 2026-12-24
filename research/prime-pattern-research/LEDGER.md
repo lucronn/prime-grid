@@ -109595,3 +109595,52 @@ thread. No GPU, cloud runs or new candidate labels.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery. Next check which scalar carry operations
 remain in the aligned device path before pricing a port.
+
+## 2026-12-24 · The cheapest 1,548,532 inputs fit 16.25% fewer grid cells, but deeper screening needs extra supply
+
+[Coverage proof](gfn_family_four_forced.md)
+· [Inventory](gfn_family_four_forced.py)
+· [Carry study](gfn_family_sender.md)
+· [Generator and audit](gfn_family_sender.py)
+· [Exact tests](gfn_family_sender_check.py)
+· [Staging](gfn_discovery_compact_link.py)
+· [Prices](gfn_discovery_compact_price.py)
+· [Control flow](gfn_family_ordinal_native.py)
+· [Second count](gfn_family_column_base_audit.py)
+
+Of 4,093,353 published fourth-power survivors, 3,371,394
+have one address on the 2,675 square. Each forces a row
+and column. For the first 1,548,532 inputs, the smallest
+square aligned to 16 has side 2,448 by primary charge and
+2,320 by height. Sorting all raw products reproduced the
+multiplicities. Fresh multiplication verified the witnesses.
+
+The 1,548,532-job proposal needs that many survivors AFTER
+the 84.375-bit cut. A 2,672 square can cover at most the
+first 2,795,997 price-ordered inputs without a gap. Keeping
+the same priorities within that prefix requires 55.3839%
+retention. Assuming mean retention at most half and the
+conditional variance bound gives at most .000107841 chance
+of filling from that prefix. All original keys are forced by
+rank 2,866,472. Substitutions and further passes are separate.
+Counts used 6.25 CPU / 6.73 wall seconds and the extended
+replay used 6.92 CPU / 7.08 wall seconds.
+
+Encoding each of six signed predecessor words after parity
+tagging preserves the exact projection. Across ten carry
+implementations and two physical plans the sanitized host
+replay checked 8,640 signed projections, 35,200 emitted words
+and 80 faults. Moving work to the sender cost six visits
+per regular warp. Direct five- and six-input rows cut 1.623%
+of summed visits and .599% of encoded spacing against B.
+An extra wait mask on the loop back edge contributed 180,480
+visits per resident step. Total wait sites rose 1.916%.
+All nine challengers increased peak waits.
+
+The full host check used 3.93 CPU / 6.95 wall seconds.
+The 20 offline SM75 builds used 92.30 CPU / 95.63 wall seconds
+and the full audit 4.60 CPU / 5.20 wall seconds. One low-priority
+core, no GPU, Colab or new outcomes. Setup and repeats extra.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Next price substituting candidates in the
+same charge class before dropping whole rows or columns.

@@ -34,10 +34,16 @@ def span(original):
     return lower[1:]
 
 
-def panel(root, write=False, record=False, baseline=None):
+def panel(root, write=False, record=False, baseline=None, *,
+          arms=None, generate=None, record_arm="packed"):
     from gfn_discovery_compact_lift import ARMS, implementation, parity
     from gfn_discovery_compact_price import fixture
 
+    if arms is None:
+        arms = ARMS
+    if generate is None:
+        generate = implementation
+    assert not record or record_arm in arms
     base = link.linked(None,False)
     carry, plan = parity.kernel.CARRY, parity.kernel.PLAN
     fields = parity.rounded.ARITHMETIC
@@ -59,9 +65,9 @@ def panel(root, write=False, record=False, baseline=None):
         for key, content in base.items():
             if key not in allowed:
                 assert all(str(q) not in content for q,*_ in fixture(484).fields[:5])
-        for arm in ARMS:
+        for arm in arms:
             folder = root/str(d)/arm
-            trial, header, parameters = implementation(original,arm)
+            trial, header, parameters = generate(original,arm)
             assert [f[0] for f in trial.fields] == [f[0] for f in original.fields]
             data = base | {carry:header, plan:parameters, fields:ordinary[fields]}
             if arm == "base":
@@ -78,7 +84,7 @@ def panel(root, write=False, record=False, baseline=None):
                 assert content == text.encode(), (folder,name)
                 digest.update(name.encode()+b"\0"+sha256(content).digest())
             print(d, arm, "sources", digest.hexdigest(), flush=True)
-            if record and arm == "packed":
+            if record and arm == record_arm:
                 # The launcher sources are shared byte-for-byte by all six arms.
                 link.record(folder,bits)
 

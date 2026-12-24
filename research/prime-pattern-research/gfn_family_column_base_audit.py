@@ -50,19 +50,25 @@ def workload(folder, lines, times, routes):
 
     # First 35 lanes load single roots, the next 29 sit out, eight warps load twins.
     # Warp 1 visits both sides of the branch. Two blocks have a missing bank.
-    assert [target(lines[i]) for i in (6, 17, 21, 24, 32, 52)] == [42, 42, 33, 42, 42, 115]
-    assert [i for i, s in enumerate(lines[:115]) if s == "BAR.SYNC 0x0"] == [43, 65, 114]
-    fields = [(b[-1] >> shift) & 15 for b in blocks for shift in (0, 4)]
-    assert fields.count(15) == 2
-    setup = 1280*(7+9) + 80*10*(18-7) + 78*((4+9)+(4+9+3)+8*15)
-    assert setup == 40902
-    # Every epoch pays the initial test, then the loop branch or final exit.
     last = routes["F"][-1]
-    assert target(lines[last+8]) == 51 and lines[last+3] == "@P0 EXIT"
+    loop_start = target(lines[last+8])
+    assert loop_start in (50, 51)
+    shift = loop_start-51
+    assert [target(lines[i]) for i in (6, 17, 21, 24, 32)] == [42, 42, 33, 42, 42]
+    assert target(lines[loop_start+1]) == 115+shift
+    barriers = [i for i, s in enumerate(lines[:115+shift]) if s == "BAR.SYNC 0x0"]
+    assert barriers == [43, 65+shift, 114+shift]
+    fields = [(b[-1] >> bit) & 15 for b in blocks for bit in (0, 4)]
+    assert fields.count(15) == 2
+    setup = 1280*(7+loop_start-42) + 80*10*(18-7) + 78*((4+9)+(4+9+3)+8*15)
+    assert setup == 40902+1280*shift
+    # Every epoch pays the initial test, then the loop branch or final exit.
+    assert lines[last+3] == "@P0 EXIT"
     loop = 1280*(142*2 + 141*8 + 3)
-    assert [target(lines[i]) for i in (61, 68, 102, 107, 110)] == [65, 109, 109, 96, 114]
+    targets = [target(lines[i+shift])-shift for i in (61, 68, 102, 107, 110)]
+    assert targets == [65, 109, 109, 96, 114]
     common = [*range(53, 62), *range(65, 69), 109, 110, 114]
-    grid = tally(32*common + list(range(69, 103)), times)
+    grid = tally([i+shift for i in 32*common + list(range(69, 103))], times)
     roles = sum(len(routes[k])*n for k, n in weights.items())
     internal = roles + setup + loop + 141*40*grid[0]
     # Fixed middle and standalone roles from the signed S build, verified separately.
