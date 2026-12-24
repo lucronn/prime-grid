@@ -108,19 +108,25 @@ inline void filter(Octet& c, const Twiddle* factors, Lane q) {
 }
 
 template<bool folded>
-void terminal(const Plan& plan, Words& data, const Fold* fold) {
+void terminal(const Plan& plan, Words& data, const Fold* fold, U begin, U end) {
     assert(plan.q >= 1050000000u && plan.q < 1104000000u);
     assert(plan.q*(2u-plan.q) == 1u);
+    assert(begin <= end && end <= plan.m && begin%4 == 0 && end%4 == 0);
     const Lane q = vdupq_n_s32(plan.q);
     const Lane inverse = vdupq_n_s32(2-int(plan.q));
     const auto* wraps = folded ? fold->wrap.data() : plan.normal.data()+plan.m/2;
-    for (U t = 0; t < plan.m; t += 4) {
+    for (U t = begin; t < end; t += 4) {
         U* p = data.data()+width*t;
         const auto root = siblings(wraps[t/2], wraps[t/2+1]);
         auto c = square(inputs(p, q), root, q, inverse);
         if constexpr (folded) filter(c, fold->correction.data()+t, q);
         outputs(p, c);
     }
+}
+
+template<bool folded>
+void terminal(const Plan& plan, Words& data, const Fold* fold) {
+    terminal<folded>(plan, data, fold, 0, plan.m);
 }
 
 } // namespace sign_lanes

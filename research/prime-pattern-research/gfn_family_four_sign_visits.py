@@ -103,7 +103,7 @@ def integer_check(lines, job, n):
           digest.hexdigest())
 
 
-def measure(jobs, lines, n, order):
+def measure(jobs, lines, n, order, linear=False):
     label, tick = next(lines).split()
     assert label == "clock"
     units = int(tick), 10**9
@@ -113,6 +113,8 @@ def measure(jobs, lines, n, order):
         k, scalar = case[2], int(bool(z))
         for pos in range(3):
             mode = (k+scalar+(2-pos if order else pos)) % 3
+            if linear:
+                mode += 2
             tag, *items = next(lines).split()
             head = tuple(map(int, items[:7]))
             assert tag == "visit" and head == (n, k, scalar, order, mode, *ops)
@@ -126,7 +128,7 @@ def measure(jobs, lines, n, order):
                     print("Times k, scalar, mode, clock", k, scalar, mode, clock,
                           *(f"{sample[p]:.9f}" for p in PARTS))
         integer_check(lines, job, n)
-    assert not list(lines) and len(timings) == 36
+    assert not list(lines) and len(timings) == 6*len(jobs)
     return timings
 
 
@@ -154,23 +156,43 @@ def report(times, order):
     print("Timing criteria primary, second row", primary_ok, rows_ok)
 
 
-def run(directory, cases, check, order):
+def report_linear(times, order):
+    passed = True
+    for clock, name in enumerate(("CPU", "wall")):
+        for part in ("primary", "total"):
+            totals = [sum(times[k, 1, mode, clock][part] for k in range(3)) for mode in (2, 3, 4)]
+            for k in range(3):
+                for mode in (2, 3):
+                    passed &= times[k, 1, 4, clock][part] < times[k, 1, mode, clock][part]
+            if part == "total":
+                passed &= totals[2] <= .95*min(totals[:2])
+            print("Linear order, clock, part, original, cached, stream, reductions %", order, name, part,
+                  *(f"{v:.9f}" for v in totals), *(100*(1-totals[2]/v) for v in totals[:2]))
+    print("Linear timing criteria", passed)
+
+
+def run(directory, cases, check, order, linear=False):
     n = 64 if check else 4096
     cpu, wall = process_time(), perf_counter()
     batch = []
     for case in (reversed(cases) if order else cases):
         k = case[2]
+        if linear:
+            batch.append(prepare(case, CONTROLS[k], n, order))
+            continue
         for pos in range(2):
             scalar = (pos+k+order) % 2
             batch.append(prepare(case, CONTROLS[k] if scalar else 0, n, order))
     data = " ".join(map(str, FIELDS))+f"\n{len(batch)}\n"+"".join(text for text, _ in batch)
     print("Preparation CPU, wall", process_time()-cpu, perf_counter()-wall)
-    rows = invoke(SOURCE, Path(directory)/"visits", data, check)
+    rows = invoke(SOURCE, Path(directory)/"visits", data, check, ["--linear"] if linear else [])
     start = process_time()
-    times = measure([job for _, job in batch], iter(rows), n, order)
+    times = measure([job for _, job in batch], iter(rows), n, order, linear)
     print("Parse and check CPU", process_time()-start)
     if check:
         print("UBSan checked visits", len(times)//2)
+    elif linear:
+        report_linear(times, order)
     else:
         report(times, order)
 
@@ -180,8 +202,9 @@ if __name__ == "__main__":
         raise RuntimeError("Enable arithmetic checks")
     cli = ArgumentParser(description=__doc__)
     options = cli.add_mutually_exclusive_group()
-    options.add_argument("--check-only", action="store_true", help="Run six UBSan and GMP controls only")
+    options.add_argument("--check-only", action="store_true", help="Run only UBSan and GMP controls")
     options.add_argument("--reverse", action="store_true", help="Repeat optimized visits in reverse order")
+    cli.add_argument("--linear", action="store_true", help="Compare three optimized scalar implementations")
     args = cli.parse_args()
     verify_bounds()
     cases = list(targets())
@@ -189,6 +212,6 @@ if __name__ == "__main__":
     print("Part order", *PARTS)
     with TemporaryDirectory() as directory:
         if not args.reverse:
-            run(directory, cases, True, 0)
+            run(directory, cases, True, 0, args.linear)
         if not args.check_only:
-            run(directory, cases, False, int(args.reverse))
+            run(directory, cases, False, int(args.reverse), args.linear)

@@ -205,6 +205,22 @@ Quarters project(const Stream<scalar>& m, const Weights& weights, int col, const
 }
 
 template<bool scalar>
+inline Lane emission(const Coefficients& c, int s, const Digits& row, Lane level,
+                     Lane h, Lane rotated, Lane prev) {
+    Dot sum{};
+    if (s < 5) {
+        sum = linear(row, c.emit.weights.data());
+        term(sum, level, c.emit.level);
+    } else {
+        term(sum, row[s-5], c.emit.weights[s-5]);
+    }
+    term(sum, h, -c.real);
+    if constexpr (!scalar) term(sum, rotated, -c.radical);
+    term(sum, prev, c.one);
+    return c.reduce(sum);
+}
+
+template<bool scalar>
 void emit(Stream<scalar>& m, const Weights& weights, int col, const Columns& row,
           const Quarters& beta, const Quarters& level, const Quarters& h, const Quarters& prior) {
     const auto w = root_times(h);
@@ -215,24 +231,14 @@ void emit(Stream<scalar>& m, const Weights& weights, int col, const Columns& row
         store_bits(m.parity.data()+index, parity);
         for (int s = 0; s < 11; ++s) {
             const auto& c = weights.fields[s];
-            Dot sum{};
-            if (s < 5) {
-                sum = linear(row[r], c.emit.weights.data());
-                term(sum, level[r], c.emit.level);
-            } else {
-                term(sum, row[r][s-5], c.emit.weights[s-5]);
-            }
-            term(sum, h[r], -c.real);
-            if constexpr (!scalar) term(sum, w[r], -c.radical);
-            term(sum, prev, c.one);
-            store(m.images[s].data()+index, positive(c.reduce(sum), vdupq_n_s32(c.q)));
+            const Lane value = emission<scalar>(c, s, row[r], level[r], h[r], w[r], prev);
+            store(m.images[s].data()+index, positive(value, vdupq_n_s32(c.q)));
         }
     }
 }
 
-template<bool scalar>
-void carry(Stream<scalar>& m, bool triple, Trace* trace) {
-    const Weights weights(m, triple);
+template<bool scalar, class Output>
+void sweep(Stream<scalar>& m, const Weights& weights, Trace* trace, const Output& output) {
     Columns delay{}, row;
     Quarters prior{}, beta, level;
     uint32x4_t maximum = vdupq_n_u32(0);
@@ -262,11 +268,17 @@ void carry(Stream<scalar>& m, bool triple, Trace* trace) {
             for (Lane& x : delay[0]) x = vnegq_s32(x);
             prior = {vnegq_s32(h[3]), h[0], h[1], h[2]};
         } else {
-            emit(m, weights, col, row, beta, level, h, prior);
+            output(m, weights, col, row, beta, level, h, prior);
             prior = h;
         }
     }
     assert(vmaxvq_u32(maximum) < (1u << 27));
+}
+
+template<bool scalar>
+void carry(Stream<scalar>& m, bool triple, Trace* trace) {
+    const Weights weights(m, triple);
+    sweep(m, weights, trace, emit<scalar>);
 }
 
 } // namespace sign_carry

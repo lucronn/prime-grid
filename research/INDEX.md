@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>6 entries</summary>
+<summary>7 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -15,6 +15,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Testing the whole prime grid and saving 19.59% CPU time on two checked M4 prefixes
 - The 13 by 13 grid saves zero tests at modeled 50% odds and faster carries cut two reduced M4 replays by 42.22%
 - Sharing quadratic powers cut elapsed time by 61.85% on the selected 38-bit screen
+- All 3,072 line patterns have both screen outcomes and consecutive carries save 3.95% on two checked prefixes
 
 </details>
 

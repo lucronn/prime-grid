@@ -117,7 +117,7 @@ def mersenne_panels():
     exponent_panel(EXAMPLE)
 
 
-def fermat_scores(bases, n):
+def fermat_masks(bases, n):
     """Sieve the twelve positions with a bit mask for each possible base residue."""
     masks = np.full(bases.shape, (1 << len(ROWS)) - 1, dtype=np.uint16)
     for q in PRIMES:
@@ -128,7 +128,11 @@ def fermat_scores(bases, n):
         for i, z in enumerate(OFFSETS):
             allowed |= ((residues + 1 + z) % q != 0).astype(np.uint16) << i
         masks &= allowed[bases % q]
-    scores = np.bitwise_count(masks)
+    return masks
+
+
+def fermat_scores(bases, n):
+    scores = np.bitwise_count(fermat_masks(bases, n))
     assert scores.max() < len(ROWS)
     return scores
 

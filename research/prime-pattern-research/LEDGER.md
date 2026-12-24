@@ -109544,3 +109544,54 @@ conditional T4-years at .500089126765061 modeled delivery.
 Next look for sharing in the longer scalar test itself or
 a cheaper construction of both signed keys before any
 additional screen.
+
+## 2026-12-24 · All 3,072 line patterns have both screen outcomes and consecutive carries save 3.95% on two checked prefixes
+
+[Line results](prime_thirteen_mask_transfer.md)
+· [Target inventory](prime_thirteen_mask_inventory.py)
+· [Ranking](prime_thirteen_mask_transfer.py)
+· [Neighbor masks](prime_thirteen_center.py)
+· [Checked prefixes](gfn_family_four_sign_seam.md)
+· [Driver](gfn_family_four_sign_seam.py)
+· [Timing](gfn_family_four_sign_seam.cpp)
+· [Merged opening](gfn_family_four_sign_seam.h)
+· [Subtrees](gfn_family_four_sign_tiles.h)
+· [Scalar stream](gfn_family_four_sign_linear.h)
+· [Carry](gfn_family_four_sign_carry.h)
+· [Lanes](gfn_family_four_sign_lanes.h)
+· [Layers](gfn_family_four_sign_radix4.h)
+· [Full checks](gfn_family_four_sign_connected.cpp)
+· [Independent visits](gfn_family_four_sign_visits.cpp)
+· [Visit replay](gfn_family_four_sign_visits.py)
+
+Use the twelve positions at multiples of 30,030 and screen
+neighbors through 719. Modulo 17 blocks +2 or +4 on the
+fourth powers. Of 4,542,689 distinct 36-bit survivors,
+each possible mask has both a 40-bit survivor and a removal.
+Checked 6,144 representatives independently. Zero mask-only
+exclusions preserve all survivors. The trained ranking gave
+2,046,620 passes against 2,046,597.70 expected. On archived
+small outcomes, direct screening through 8,192 found 3,785
+proved primes in 34,462 slots. Adding the learned mask gave
+3,746, losing on all four regions. Retire the ranking.
+The small cases used 9.59 CPU / 10.06 wall seconds.
+The inventory took 7.83 CPU / 8.72 wall seconds and
+7.87 CPU / 8.31 wall seconds with additional witnesses.
+
+Merging the opening transform saved only .352% elapsed at
+full width. Consecutive scalar columns with signed interior
+images saved 12.960% on 216 primary steps across three
+prefixes. All 36 pairs won. Independent 4,096-word visits
+lost 4.54% against cached weights. At 2,097,152 words two
+174-step prefixes passed state, parity, restore and both
+check equations. The stream won 23/24 timed elapsed pairs.
+Charging common setup, warmup and checks to both reduced
+110.837815 to 106.459016 elapsed seconds. The two paired runs
+used 72.32 CPU / 74.69 wall seconds and 77.37 CPU / 79.66
+wall seconds.
+Pilots, controls and repeats extra. One low-priority M4
+thread. No GPU, cloud runs or new candidate labels.
+
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Next check which scalar carry operations
+remain in the aligned device path before pricing a port.

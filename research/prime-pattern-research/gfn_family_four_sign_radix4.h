@@ -64,11 +64,13 @@ struct Quartet {
     }
 };
 
+// A subtree restricts the group loop only. Strides and all root indices
+// still use the total number of groups in the full transform.
 template<bool last>
-inline void split_pair(const Plan& plan, Words& data, U groups, const Fold* fold) {
+inline void split_pair(const Plan& plan, Words& data, U groups, const Fold* fold, U begin, U end) {
     const Lane q = vdupq_n_s32(plan.q);
     const U stride = data.size()/(4*groups);
-    for (U j = 0; j < groups; ++j) {
+    for (U j = begin; j < end; ++j) {
         U* p = data.data()+4*stride*j;
         const U parent = groups+j, child = 2*parent;
         const Rotation root(plan.normal[parent]);
@@ -94,12 +96,18 @@ inline void split_pair(const Plan& plan, Words& data, U groups, const Fold* fold
     }
 }
 
+template<bool last>
+inline void split_pair(const Plan& plan, Words& data, U groups, const Fold* fold) {
+    split_pair<last>(plan, data, groups, fold, 0, groups);
+}
+
 // groups >= 4. The final pair at groups = 1 handles normalization separately.
 template<bool first>
-inline void join_pair(const Plan& plan, Words& data, U groups, bool weighted, const Fold* fold) {
+inline void join_pair(const Plan& plan, Words& data, U groups, bool weighted, const Fold* fold,
+                      U begin, U end) {
     const Lane q = vdupq_n_s32(plan.q);
     const U stride = data.size()/(4*groups);
-    for (U j = 0; j < groups; ++j) {
+    for (U j = begin; j < end; ++j) {
         U* p = data.data()+4*stride*j;
         const U parent = groups+j, child = 2*parent;
         const U mirror = 2*groups-1-j;
@@ -134,12 +142,17 @@ inline void join_pair(const Plan& plan, Words& data, U groups, bool weighted, co
     }
 }
 
+template<bool first>
+inline void join_pair(const Plan& plan, Words& data, U groups, bool weighted, const Fold* fold) {
+    join_pair<first>(plan, data, groups, weighted, fold, 0, groups);
+}
+
 // An odd number of binary layers leaves just the terminal-adjacent one.
 template<bool inverse, bool signed_terminal = false>
-inline void binary_edge(const Plan& plan, Words& data, bool weighted, const Fold* fold) {
+inline void binary_edge(const Plan& plan, Words& data, bool weighted, const Fold* fold, U begin, U end) {
     const Lane q = vdupq_n_s32(plan.q);
     const U groups = plan.m/2;
-    for (U j = 0; j < groups; ++j) {
+    for (U j = begin; j < end; ++j) {
         const U index = groups+j-4;
         U* p = data.data()+2*width*j;
         for (U i = 0; i < width; i += 4) {
@@ -172,7 +185,12 @@ inline void binary_edge(const Plan& plan, Words& data, bool weighted, const Fold
     }
 }
 
-template<bool signed_terminal = false>
+template<bool inverse, bool signed_terminal = false>
+inline void binary_edge(const Plan& plan, Words& data, bool weighted, const Fold* fold) {
+    binary_edge<inverse, signed_terminal>(plan, data, weighted, fold, 0, plan.m/2);
+}
+
+template<bool signed_terminal = false, bool signed_output = false>
 inline void finish_pair(const Plan& plan, Words& data) {
     const Lane q = vdupq_n_s32(plan.q);
     const U stride = data.size()/4;
@@ -185,15 +203,19 @@ inline void finish_pair(const Plan& plan, Words& data) {
     const Rotation norm(scale);
     const U product = scale.multiply(plan.normal[1].value, plan.q);
     const Rotation rotated(Twiddle::make(product, plan.q));
+    const auto decode = [q](Lane x) {
+        if constexpr (signed_output) return x;
+        return positive(x, q);
+    };
     // Both final inputs fit signed lanes by the single-center tree bound.
     for (U i = 0; i < stride; i += 4) {
         Quartet v(data.data()+i, stride);
         join<false>(v.a, v.b, q, left);
         join<false>(v.c, v.d, q, right);
-        store(data.data()+i, positive(norm.times(vaddq_s32(v.a, v.c), q), q));
-        store(data.data()+i+stride, positive(norm.times(vaddq_s32(v.b, v.d), q), q));
-        store(data.data()+i+2*stride, positive(rotated.times(vsubq_s32(v.c, v.a), q), q));
-        store(data.data()+i+3*stride, positive(rotated.times(vsubq_s32(v.d, v.b), q), q));
+        store(data.data()+i, decode(norm.times(vaddq_s32(v.a, v.c), q)));
+        store(data.data()+i+stride, decode(norm.times(vaddq_s32(v.b, v.d), q)));
+        store(data.data()+i+2*stride, decode(rotated.times(vsubq_s32(v.c, v.a), q)));
+        store(data.data()+i+3*stride, decode(rotated.times(vsubq_s32(v.d, v.b), q)));
     }
 }
 

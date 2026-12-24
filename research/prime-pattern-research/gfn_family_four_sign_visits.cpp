@@ -1,6 +1,7 @@
 // Independent primary, restart, and verifier runs for each arithmetic variant.
 #include "gfn_family_four_sign_interval.h"
-#include "gfn_family_four_sign_radix4.h"
+#include "gfn_family_four_sign_linear.h"
+#include <optional>
 #include <string>
 
 #ifdef NDEBUG
@@ -11,7 +12,7 @@ namespace {
 using namespace sign_interval;
 using namespace sign_radix4;
 
-enum Mode { Prior, Primary, SecondRow };
+enum Mode { Prior, Primary, SecondRow, CachedScalar, LinearScalar };
 
 struct Program {
     int first, width, count;
@@ -61,7 +62,13 @@ void visit(const Lift& lift, const Label& label, int n, int sign, const Program&
     const auto folds = tables(primary);
     std::array<Checker<scalar>, 2> engines{
         Checker<scalar>(lift, n, sign, label), Checker<scalar>(lift, n, sign, label)};
-    if (mode == SecondRow) engines[1].folds = tables(engines[1]);
+    if (mode >= SecondRow) engines[1].folds = tables(engines[1]);
+    std::optional<sign_linear::Chain> chain;
+    if constexpr (scalar) {
+        if (mode >= CachedScalar) chain.emplace(primary, folds);
+    } else {
+        assert(mode <= SecondRow);
+    }
     for (int i = 0; i < 2; ++i) fill_midpoints(engines[i].draws, 2026122301u+i);
     Vec digits(n);
     digits[n-1] = -3*primary.u*label.seed.real;
@@ -78,6 +85,12 @@ void visit(const Lift& lift, const Label& label, int n, int sign, const Program&
         result.refresh.measure([&] { fill_midpoints(primary.draws, 2026122310u+i); });
         const int stop = pos+(i ? p.width : p.first);
         result.primary.measure([&] {
+            if (chain) {
+                const auto bits = std::string_view(p.bits).substr(pos, stop-pos);
+                chain->run(bits, mode == CachedScalar ? 0 : 2);
+                pos = stop;
+                return;
+            }
             for (; pos < stop; ++pos) {
                 const bool triple = p.bits[pos] == '1';
                 if (mode == Prior) paired_square<scalar, true>(primary, folds, triple);
@@ -130,10 +143,11 @@ void print(const Vec& digits) {
 
 template<bool scalar>
 void compare(const Lift& lift, const Label& label, int n, int sign, int k, int pass,
-             const Program& program, bool next) {
+             const Program& program, bool next, bool linear = false) {
     Result reference;
     for (int j = 0; j < 3; ++j) {
-        const Mode mode = Mode((k+int(scalar)+(pass ? 2-j : j))%3);
+        const int offset = (k+int(scalar)+(pass ? 2-j : j))%3;
+        const Mode mode = Mode((linear ? SecondRow : Prior)+offset);
         Result item;
         item.total.measure([&] { visit<scalar>(lift, label, n, sign, program, mode, item); });
         std::cout << "visit " << n << ' ' << k << ' ' << int(scalar) << ' ' << pass << ' '
@@ -174,8 +188,9 @@ void compare(const Lift& lift, const Label& label, int n, int sign, int k, int p
 } // namespace
 
 int main(int argc, char** argv) {
-    const bool check = argc == 2;
-    assert(argc == 1 || (check && std::string(argv[1]) == "--check"));
+    const bool check = argc > 1 && std::string(argv[1]) == "--check";
+    const bool linear = argc > 1 && std::string(argv[argc-1]) == "--linear";
+    assert(argc == 1+int(check)+int(linear));
     Fields fields;
     for (U& q : fields) std::cin >> q;
     Lift lift(fields, false);
@@ -194,9 +209,9 @@ int main(int argc, char** argv) {
         if (z > 0) {
             Label control(1, 0, 0);
             control.radix.real = 4*z*z*z*z;
-            compare<true>(lift, control, n, 1, k, pass, p, next);
+            compare<true>(lift, control, n, 1, k, pass, p, next, linear);
         } else {
-            assert(z == 0);
+            assert(z == 0 && !linear);
             compare<false>(lift, Label(x, y, k), n, sign, k, pass, p, next);
         }
     }

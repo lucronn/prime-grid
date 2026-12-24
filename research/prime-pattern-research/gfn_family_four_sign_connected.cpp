@@ -1,6 +1,6 @@
 // Compare primary square implementations against a shared pair of check rows.
 #include "gfn_family_four_sign_interval.h"
-#include "gfn_family_four_sign_radix4.h"
+#include "gfn_family_four_sign_linear.h"
 #include <numeric>
 #include <optional>
 #include <string>
@@ -13,7 +13,7 @@ namespace {
 using namespace sign_interval;
 using namespace sign_radix4;
 
-enum Path { Base, Folded, Paired, Lanes, Carry };
+enum Path { Base, Folded, Paired, Lanes, Carry, CachedScalar, LinearScalar };
 constexpr int warm = 30;
 constexpr int visits = 12;
 
@@ -91,7 +91,8 @@ void schoolbook(const Lift& lift, const Label& label, int sign, Counts& counts) 
     }
 }
 
-void exchange(Engine& primary, State& state) {
+template<bool scalar>
+void exchange(Machine<scalar>& primary, State& state) {
     primary.images.swap(state.data);
     primary.parity.swap(state.parity);
 }
@@ -104,7 +105,8 @@ void same(const std::array<State, paths>& states) {
     }
 }
 
-void recover(Engine& primary, State& state, Time& timing, bool damage) {
+template<bool scalar>
+void recover(Machine<scalar>& primary, State& state, Time& timing, bool damage) {
     Protected checkpoint(primary);
     timing.measure([&] { checkpoint.capture(state.data); });
     if (damage) {
@@ -203,13 +205,13 @@ void carry_pairs(const Lift& lift, const Label& label, int sign) {
     std::cout << std::endl;
 }
 
-template<size_t paths>
+template<bool scalar = false, size_t paths>
 void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
            const std::array<Path, paths>& arms, bool span = false) {
     int first, width, interiors;
     std::string bits;
     std::cin >> first >> width >> interiors >> bits;
-    const bool fast_carry = arms.back() == Carry;
+    const bool fast_carry = arms.back() == Carry || scalar;
     const int block = fast_carry ? 12 : 6;
     const int chunks = span ? interiors+1 : visits;
     if (span) {
@@ -227,8 +229,9 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
     std::array<Time, paths> restarts;
     const auto before = std::clock();
     const auto started = Clock::now();
-    Engine primary(lift, n, sign, label);
-    Checkers verifiers{Engine(lift, n, sign, label), Engine(lift, n, sign, label)};
+    using Arithmetic = Machine<scalar>;
+    Arithmetic primary(lift, n, sign, label);
+    std::array<Arithmetic, 2> verifiers{Arithmetic(lift, n, sign, label), Arithmetic(lift, n, sign, label)};
     for (int i = 0; i < 2; ++i) fill_midpoints(verifiers[i].draws, 2026122301u+i);
     // D*3 with D = U J^(-1) (1+S)^k. The leading exponent bit is one.
     {
@@ -239,20 +242,32 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
         primary.enter(digits);
     }
     const State three = primary.save_state();
-    Verification verify(verifiers, rows, three, three, interiors+2);
+    RowVerification<Arithmetic> verify(verifiers, rows, three, three, interiors+2);
     init.cpu = std::clock()-before;
     init.wall = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-started).count();
     std::vector<Fold> folds;
-    plan.measure([&] { folds = tables(primary); });
+    std::optional<sign_linear::Chain> chain;
+    plan.measure([&] {
+        folds = tables(primary);
+        if constexpr (scalar) chain.emplace(primary, folds);
+    });
+    auto run = [&](Path path, int pos, int length) {
+        if constexpr (scalar) {
+            assert(path == Base || path == CachedScalar || path == LinearScalar);
+            chain->run(std::string_view(bits).substr(pos, length), path == LinearScalar ? 2 : 0);
+        } else {
+            advance(primary, folds, path, bits, pos, length);
+        }
+    };
     auto refresh = [&](int index) {
         draws.measure([&] { fill_midpoints(primary.draws, 2026122310u+index); });
     };
     refresh(0);
     if (!span) {
-        prefix.measure([&] { advance(primary, folds, Base, bits, 0, first); });
+        prefix.measure([&] { run(Base, 0, first); });
         checks.measure([&] { verify.push(primary.save_state()); });
         refresh(1);
-        prefix.measure([&] { advance(primary, folds, Base, bits, first, warm-first); });
+        prefix.measure([&] { run(Base, first, warm-first); });
     }
     const auto& plane = primary.images[0];
     const auto active = std::count_if(plane.begin(), plane.end(), [](U x) { return x != 0; });
@@ -273,7 +288,7 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
         std::array<Time, paths> cost;
         for (int path : order) {
             exchange(primary, states[path]);
-            cost[path].measure([&] { advance(primary, folds, arms[path], bits, pos, length); });
+            cost[path].measure([&] { run(arms[path], pos, length); });
             exchange(primary, states[path]);
         }
         same(states);
@@ -352,6 +367,7 @@ void controls(const Lift& lift, const Label& label, Counts& counts) {
 
 int main(int argc, char** argv) {
     bool short_only = false, lanes = false, triage = false, fast_carry = false, span = false;
+    bool scalar = false;
     for (int i = 1; i < argc; ++i) {
         const std::string option(argv[i]);
         if (option == "--check") short_only = true;
@@ -359,8 +375,10 @@ int main(int argc, char** argv) {
         else if (option == "--triage") triage = true;
         else if (option == "--carry") fast_carry = true;
         else if (option == "--span") span = true;
+        else if (option == "--linear") scalar = true;
         else std::abort();
     }
+    assert(!scalar || !(span || triage || lanes || fast_carry));
     assert(!triage || (lanes && !short_only && !fast_carry));
     assert(!span || (fast_carry && !lanes && !triage));
     Fields fields;
@@ -374,6 +392,15 @@ int main(int argc, char** argv) {
         int x, y, k, sign, n;
         std::cin >> x >> y >> k >> sign >> n;
         assert(std::cin);
+        if (scalar) {
+            Z z;
+            std::cin >> z;
+            assert(std::cin && z > 0 && (n == 64 || (n == int(target) && !short_only)));
+            Label control(1, 0, 0);
+            control.radix.real = 4*z*z*z*z;
+            visit<true>(lift, control, 1, n, reverse, std::array{CachedScalar, LinearScalar});
+            continue;
+        }
         Label label(x, y, k);
         if (span) {
             assert(n >= 64 && n <= 1024 && !(n & (n-1)) && (k == 1 || k == 2));
