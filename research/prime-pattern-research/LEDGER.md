@@ -110211,3 +110211,45 @@ wall seconds and 79.15 CPU / 80.16 wall seconds. Price
 and band runs 1.44 and 79.29 CPU seconds. No GPU costs.
 Keep 93,490.705158 conditional T4-years for modeled
 delivery .500089126765061.
+
+## 2026-12-24 · Periodic spacing skips 3,417,324 preliminary checks in the archived grid
+
+[Spacing and costs](gfn_family_four_stream.md)
+· [Sieve](gfn_family_four_stream.cpp)
+· [Benchmark](gfn_family_four_stream.py)
+· [Independent masks](gfn_family_four_stream_check.py)
+· [T4 window replay](gfn_family_four_stream_trial.py)
+· [Repricing](gfn_family_four_stream_price.py)
+
+For screening primes q = 1 + 2^24 t, each small odd
+prime r removes all t ≡ −2^(−24) mod r. Apply these
+progressions across 16 blocks at a time.
+The gate CPU pilot picked 22 bits. Adding 294,919 primes
+past the 13-bit cutoff predicts 40.85512% fewer Euler
+calls over a full period by the Chinese remainder theorem.
+
+On all 67,108,864 positions from the archived T4 panel,
+Euler checks fell from 8,354,985 to 4,937,661 (40.90162%).
+The new CPU replay kept every one of the 2,440,735 passing
+positions and matched all four device receipts per start.
+Independent byte masks agreed. All six arms returned 461
+shallow hits. The synthetic panels 33 and 34 kept 153,074
+passes with 3,366 probes and zero hits per sweep.
+
+Gate CPU fell 35.092% in aggregate and improved on all
+32 spans. Complete serial screen CPU fell 2.115%, elapsed
+1.490%. Panel 34 lost 2.914 ms elapsed after setup, missing
+the preset criterion. The gate used 3.42236% of host CPU.
+Transferring only its time change at this share would save
+1.20097% per timed window. At nominal warmed width prices
+this saves .01970% overall by screening deeper, from 84.3125
+to 84.375 bits. That conditional model saves 1,150 full tests.
+At fixed depth the job saving is zero. Even a free gate at
+this share saves only .05683% overall through 85 bits.
+
+Keep 93,490.705158 conditional T4-years for .500089126765061
+modeled discovery and delivery. Prioritize the arithmetic
+in the long primality tests.
+One low-priority M4 thread. Pilot, benchmark, window and
+price runs used 9.47, 57.34, 14.99 and 19.16 CPU seconds.
+Verification runs extra. No new GPU work or target labels.
