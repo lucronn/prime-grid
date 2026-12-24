@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>94 entries</summary>
+<summary>98 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -103,6 +103,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Conjugate Jacobi orientations reverse on transfer
 - Scalar parity rank persists after matching both ends of a power
 - The degree-4,194,304 prime-density constant and an archived transfer check
+- An extra 888,491 composite exclusions and the price of direct proof
+- How much prime probability can eight tests capture?
+- Full five-power character products read just a base residue
+- Earlier circle counts fail to determine the next exact power
 
 </details>
 
