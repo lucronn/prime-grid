@@ -108102,3 +108102,58 @@ strips and .84 / .87 for pricing. Pilots and repeats extra.
 One low-priority thread. No GPU or new candidate outcomes.
 Keep 93,490.705158 conditional T4-years for .500089126765061
 modeled delivery.
+
+## 2026-12-23 · Most of a 21.6 percent survival gap comes from 17 and 97
+
+[Same-base transfer](gfn_family_four_transfer.md)
+· [Joint panels](gfn_family_four_transfer.py)
+· [Second proof](gfn_family_four_transfer_check.py)
+· [Fresh intervals](gfn_family_four_transfer_reverse.py)
+· [Residue and selection audit](gfn_family_four_transfer_model.py)
+
+Take C = 4z⁴. When both C²+1 and C⁴+1 survived a
+14-bit screen, 170 of 4,854 proven first primes gave
+a second prime against 192.013 expected. Separate gcd
+screens and Pocklington proofs matched every label and
+the exact stratified expectation. Trying the reverse
+direction in 64 fresh intervals gave 873 against 852.975,
+lower tail .77545. Directly screening C⁴+1 to 16 bits
+saved 7,537 and 33,815 tests and kept every proved prime.
+
+Among 5,051,947 actual 32-bit prize survivors, 114,350
+had C²+1 prime. Of those 92,470 reached 40 bits against
+92,638.56 matched, relative survival .99818 with block
+interval .99575–1.00049. That group covers only 2.259%
+of the remaining supply. The 958,594 actual 32 to 40
+bit losses already count in the campaign.
+
+On the full 40-bit inventory both small screens passed
+12.0842% versus 9.9376% in the fresh intervals. Leaving
+out 17 and 97 reduced the ratio from 1.216005 to 1.016155.
+Multiples of those primes were common on the grid and
+always passed those two filters. Neither prime can divide
+the prize numbers. Every z is smaller than every remaining
+possible divisor. On the full 32-bit pool choosing multiples
+of 17 or 97 gave 1,232,287 survivors against 1,232,294.32
+expected. Choosing bases passing both small screens gave
+494,647 against 494,658.42. The multiple-of-17 split also
+recovered the 3,091,001 placements in row 10 of the 13-row
+study. Its target survival was 81.02531% versus 81.02526%
+overall.
+
+The lower dyadic powers have disjoint roots from the target.
+Under independent uniform local residues, the record with
+no lower-power hits bounds every conditional survival rate
+from below. Applying the bound to the rejected complement
+limits modeled survival gain to 2.629 ppm at the illustrative
+1,548,532 / 4,093,353 quota. All 1,052 small selection rules
+passed. Actual terminal odds remain unknown.
+
+The grid took 45.43 CPU / 46.14 wall seconds, the second
+proof 6.16 CPU / 6.25 wall seconds, fresh intervals 23.88 CPU /
+24.32 wall seconds and final residue audit 5.71 CPU / 5.86
+wall seconds on one low-priority M4 thread.
+Repeats extra. No GPU or reserved outcomes. Retire the ranking.
+Next compare shared direct-screen cost per certain removal at
+the proposed depth. Keep 93,490.705158 conditional T4-years
+for .500089126765061 modeled delivery.
