@@ -107561,3 +107561,44 @@ Retire the common exponent rotation test for speed. Keep
 Fermat campaign. The next test should look for a way to
 save work inside each step, such as eliminating a conversion
 between residue fields in the ternary carry.
+
+## 2026-12-23 · A faster ternary carry using five output fields
+
+[Derivation and scope](gfn_discovery_trit_coset.md)
+· [Connected replay](gfn_discovery_trit_coset.py)
+· [Price](gfn_discovery_trit_coset_price.py)
+· [Grid](gfn_discovery_trit_coset_pool.py)
+· [C++ loops](gfn_discovery_trit_coset_host.cpp)
+· [Host test](gfn_discovery_trit_coset_host.py)
+
+The 17-field ternary proof step now works with twelve input
+fields and five exit fields. Project the carry directly from
+the first twelve words. The trit multiplier fixes the missing
+integer modulo 1, 3 or 9. Rounding inside this class gives a
+worst-case error below .473239 under the existing cube guard,
+including raw representatives. Unrestricted rounding failed
+on 256 of 384 manufactured coefficients. Both schedules passed
+648 connected cubes, 9,396 coefficients and 216 block resets
+each. The secondary implementation confirmed the class lift.
+
+On one Apple M4 thread the new ternary carry took 27.37–27.50
+ns per coefficient versus 43.67–43.77 in the old ternary carry.
+All 132 paired rounds favored the new code, a median reduction
+of 37.1–37.4% across cases. Both builds agreed with 1,671,168
+output words after fixing the old reference's six exit scales.
+The host runs including compilation used 2.15 CPU / 2.17 wall
+seconds and 2.11 CPU / 2.14 wall seconds.
+
+In the binary comparison the operation proxy now favors the
+cube by 0.485–1.143% before added shifts, scales and resets.
+A worst-case census of the 5,801,814 original bases guarantees
+at least 1,606,193 free rotation scales in any 1,582,313 distinct
+jobs. After those extra charges and two binary steps per reset
+product the mixed-phase model has just 3.716 binary steps per
+8,192 trits left for unpriced work at its closest point.
+
+Retain 93,490.705158 conditional T4-years. The host speedup is
+specific to carry arithmetic. Next measure a native 17-field
+layout with actual register pressure, transforms, conversion
+and reset costs against binary. No paid compute, new candidate
+labels or full-size primality verdict.
