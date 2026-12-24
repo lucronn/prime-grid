@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>160 entries</summary>
+<summary>162 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -169,6 +169,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Paired T4 timing of unit output against K
 - Rotations of the intermediate powers of three
 - Two child profiles leave one balanced sign
+- Cancellation through the half-slope and one moving edge
+- A smaller residual and a faster asymptotic bound for aligned widths
 
 </details>
 
