@@ -110118,3 +110118,50 @@ One supervised free T4. Same assignment reconciled at
 billed and zero assignments. M4 pricing 26.23 and 28.75
 CPU seconds. Keep 93,490.705158 conditional T4-years
 pending actual-script sustained timings and yield support.
+
+## 2026-12-24 · Reflected grid patterns, 859 overlapping groups and three prime count tests
+
+[Findings and proof](prime_thirteen_four_bins.md)
+· [Grid census](prime_thirteen_four_bins.py)
+· [Second census](prime_thirteen_four_bins_check.py)
+· [Disjoint groups](prime_thirteen_four_alerts.py)
+· [Overlapping groups](prime_thirteen_four_pools.py)
+· [Independent decoder checks](prime_thirteen_four_pools_check.py)
+· [Count assumptions](prime_thirteen_four_pool_moments.py)
+· [Signals and cost](prime_thirteen_four_pool_inputs.py)
+· [Ranking by counts](prime_thirteen_four_pool_counts.py)
+
+Two censuses agree on 15 partitions of 4,093,353 public
+products by 24 reflected matches. At 18 tests even free
+perfect presence reports by total match count give .956%
+modeled success. Keeping all directions and distances
+gives 3,274,835 classes. With independent false alarms and
+perfect recall, refining disjoint classes can only help.
+Even singletons require about 5.35 ppm or fewer false
+alarms for half at 18 tests under the nominal prior.
+
+A cubic code over 67 symbols assigns 13 memberships per
+product. Checked 53,213,589 assignments two ways. With
+hypothetical independent 95% sensitivity and 5% false
+alarms for 859 groups, one pick gives a .5570 nominal
+lower bound. Shared erasures can reduce the ceiling to
+.4578. Simulating these reports from exact individual
+statuses on empty input needs at least 4,093,344.60 reads
+in expectation. Every group contained known primes at both
+smaller powers. Presence eliminated zero products.
+
+Learned excess counts on 514,950 power-2 inputs. The
+13-pool scores trailed uniform by 26 and four primes in
+the two main 90% lists. The original four directions in
+the top tenth gave 3,542 and 893 hits. A separate set tied
+uniform at 652. Combined 5,087 versus 4,941.28 matched in
+64,389 tests. Upper tail .0118, locally adjusted .0944.
+The largest fitted lift would move nominal gross odds in
+the top tenth from 8.40% to 8.77% if it transferred.
+
+One low-priority M4 thread. Final runs 8.15, 4.77, 6.68,
+.96, 22.91 and 37.11 CPU seconds. Public smaller proofs
+and synthetic marks only. Test future group measurements
+for response to one hidden winner and shared errors.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery.
