@@ -118,25 +118,50 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
 .examples { margin: 16px 0 26px; gap: 8px 18px; font-size: 15px }
 .examples a { color: var(--muted) }
 .examples a[aria-current] { color: var(--first) }
-.ruler { display: flex; position: relative; height: 15px; margin-top: 34px }
+#decimal .intro { max-width: 81ch }
+.runs { position: relative; height: 48px; margin-top: 17px }
+.runs a {
+  position: absolute;
+  left: var(--at);
+  transform: translateX(-50%);
+  padding: 7px 10px;
+  color: var(--first);
+  font: 600 15px var(--mono);
+  text-decoration: none;
+  border-radius: 5px;
+}
+.runs a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  height: 14px;
+  border-left: 1px solid var(--first);
+}
+.runs a:hover, .runs a[aria-current] { background: #392f24; text-decoration: underline; text-underline-offset: 3px }
+.ruler { display: flex; position: relative; height: 15px }
 .ruler i { background: var(--line); flex: var(--length) }
 .ruler .equal { background: var(--open) }
-.ruler .mirror { background: var(--first) }
-#needle {
+.ruler .mirror { background: var(--first); min-width: 1px }
+#scrub {
+  appearance: none;
   position: absolute;
-  top: -7px;
-  height: 29px;
-  width: 3px;
-  background: white;
-  box-shadow: 0 0 0 2px var(--paper);
-  transform: translateX(-50%);
+  inset: -11px 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  cursor: ew-resize;
+  background: transparent;
 }
+#scrub::-webkit-slider-thumb { appearance: none; width: 3px; height: 29px; background: white; box-shadow: 0 0 0 1px var(--paper) }
+#scrub::-moz-range-thumb { width: 3px; height: 29px; background: white; border: 1px solid var(--paper); border-radius: 0 }
 .scale { display: flex; justify-content: space-between; padding-top: 10px; font-size: 13px; color: var(--muted) }
 .scale b { font-weight: 500; color: var(--open) }
 .scale b + b { color: var(--first) }
 .scale b::before { content: ""; display: inline-block; width: .7em; height: .7em; background: currentColor; margin-right: 6px }
-#windows { font-size: 15px; margin: 25px 0 19px; gap: 8px }
-#windows button { flex: 1 0 auto }
+#windows { display: grid; grid-template-columns: repeat(8, 1fr); font-size: 15px; margin: 22px 0 19px; gap: 7px }
+#windows button { padding-inline: 4px }
 #mirror-jump { margin: 17px 0 6px; gap: 8px }
 #position { width: 125px }
 #mirror-status { font-size: 14px; color: var(--muted) }
@@ -260,6 +285,11 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
 #carry-study .caption { font-size: 15px }
 #explorer:has(#period:not([hidden])) #board button { height: clamp(40px, 4.5vw, 55px) }
 #explorer:has(#period:not([hidden])) .result { min-height: 0; margin-bottom: 14px }
+@media (max-width: 930px) {
+  #windows { grid-template-columns: repeat(4, 1fr) }
+  .runs a:nth-child(2) { transform: translateX(-88%) }
+  .runs a:nth-child(2)::after { left: 88% }
+}
 @media (max-width: 630px) {
   main { padding-top: 14px; width: 93% }
   header { font-size: 12px; margin-bottom: 16px }
@@ -281,8 +311,14 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   .board button { border-radius: 4px }
   header nav { width: 100%; justify-content: space-between; gap: 4px; font-size: clamp(12px, 3.6vw, 14px) }
   #twins h1 { text-wrap: balance }
-  #windows { font-size: 13px; gap: 5px; margin-block: 15px }
-  #windows button { flex-basis: 28%; padding-inline: 4px }
+  .runs { height: 44px; margin-top: 8px }
+  .runs a { padding-inline: 8px; font-size: 12px }
+  .runs a:first-child { transform: translateX(-100%) }
+  .runs a:first-child::after { left: 100% }
+  .runs a:last-child { transform: translateX(-37%) }
+  .runs a:last-child::after { left: 37% }
+  #windows { font-size: clamp(11px, 3.1vw, 14px); gap: 4px; margin-block: 15px }
+  #windows button { padding-inline: 1px }
   #mirror-jump { gap: 5px; justify-content: start }
   #mirror-jump label { width: 100% }
   #zoom span { font-size: 12px }
@@ -315,19 +351,26 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   <header>
     <a href="https://lucronn.github.io/prime-grid/magic/#scan">← Million-board scan</a>
     <nav aria-label="Pell studies">
-      <a href="#mirror" data-view="decimal">Digit mirror</a>
+      <a href="#mirror" data-view="decimal">Digit mirrors</a>
       <a href="#twins" data-view="twins">Matching tails</a>
       <a href="#stripes" data-view="comparison">Stripes</a>
       <a href="#4751" data-view="explorer">All groups</a>
     </nav>
   </header>
   <section id="decimal" hidden>
-    <h1>A 12-million-digit mirror</h1>
-    <p class="intro">These two numbers begin and end alike. Near the end, their digits add to <strong>nine</strong> in 12,582,911 consecutive columns.</p>
-    <div class="ruler" aria-hidden="true">
-      <i class="equal" style="--length:24956785"></i><i style="--length:49880027"></i>
+    <h1>Two mirrors in 100 million digits</h1>
+    <p class="intro">The digits in these two numbers add to nine for <strong>12,582,911</strong> columns in a row. Near the middle they do it for <strong>242,582</strong> columns. The next two longest runs last just <strong>seven</strong>.</p>
+    <nav class="runs" aria-label="The four longest runs of sums of nine">
+      <a href="#mirror-seven-a" style="--at:28.975%" aria-label="Seven columns starting at digit 28,975,975">7</a>
+      <a href="#mirror-short" style="--at:49.67%" aria-label="242,582 columns starting at digit 49,670,989">242,582</a>
+      <a href="#mirror-seven-b" style="--at:56.96%" aria-label="Seven columns starting at digit 56,961,356">7</a>
+      <a href="#mirror-start" style="--at:74.835%" aria-label="12,582,911 columns starting at digit 74,836,813">12,582,911</a>
+    </nav>
+    <div class="ruler">
+      <i class="equal" style="--length:24956785"></i><i style="--length:24714203"></i>
+      <i class="mirror" style="--length:242582"></i><i style="--length:24923242"></i>
       <i class="mirror" style="--length:12582911"></i><i style="--length:1"></i><i class="equal" style="--length:12582912"></i>
-      <span id="needle"></span>
+      <input id="scrub" type="range" min="1" max="100002636" aria-label="Explore any digit in both numbers">
     </div>
     <div class="scale"><span>1</span><b>Equal digits</b><b>Sum of nine</b><span>100,002,636</span></div>
     <nav id="windows" aria-label="Decimal windows"></nav>
@@ -336,9 +379,9 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     <p id="reading" aria-live="polite"></p>
     <p id="story"></p>
     <form id="mirror-jump">
-      <label for="position">Jump to a mirror digit</label>
+      <label for="position">Jump to any digit</label>
       <button class="step" id="backward" type="button" aria-label="Back 16 digits">←</button>
-      <input type="number" inputmode="numeric" id="position" min="74836813" max="87419723" value="80000000" required>
+      <input type="number" inputmode="numeric" id="position" min="1" max="100002636" value="80000000" required>
       <button class="step" id="forward" type="button" aria-label="Forward 16 digits">→</button>
       <button type="submit">Go</button>
     </form>
@@ -349,10 +392,11 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <p class="other"><strong>+</strong><span id="plus-check"></span></p>
     </div>
     <details>
-      <summary>How the mirror works</summary>
+      <summary>Why do both mirrors appear?</summary>
       <p>Start at shift zero with 22,000 + 646,000√2. Raising this to the power 4,194,304 pulls out a factor of 10<sup>12,582,912</sup>. Call that factor B. Write the remaining power as X + Y√2.</p>
       <p>Both numbers leave remainder 1 on division by B. In the next block of 12,582,912 digits the positive sign gives 4Y and the negative sign gives B − 4Y. Their sum is B. The rightmost digits add to ten, carrying one into every pair that adds to nine.</p>
-      <p>The build checks every sum using both integers. Jump to a digit to load its slice of 4Y. Each matching digit on the other row is nine minus that digit. This browser also checks both signs for divisors. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md">Proof and reproduction</a></p>
+      <p>In the sum of the two numbers, the terms with opposite signs cancel. The square of 4Y leaves a gap of 242,582 zeros. The 9 + 2 just to the right sends a carry through that gap. Every pair in it must add to nine to keep the carry going and leave a zero behind.</p>
+      <p>The build expands both numbers and checks all 100,002,636 columns. Select a run length above the ruler or drag the marker to load a slice. The browser also checks both numbers for divisors. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md">Proof and reproduction</a></p>
     </details>
   </section>
   <section id="twins" hidden>
@@ -772,32 +816,52 @@ $("prev").onclick = () => select(current - 1);
 $("next").onclick = () => select(current + 1);
 document.querySelectorAll("[data-id]").forEach(button => button.onclick = () => select(Number(button.dataset.id)));
 
-// Exact windows from gfn_family_four_sign_pell24_digits.py. Positions start at 1 on the left.
+// Presets work offline even before the full decimal tiles have been built.
+// Positions start at 1 on the left.
 const digitCount = 100002636;
 const prefix = 24956785;
 const tail = 12582912;
 const mirrorStart = digitCount - 2*tail + 1;
 const carry = digitCount - tail;
+const shortStart = 49670989;
+const shortCarry = 49913571;
 const windows = [
+  {key: "mirror-first", label: "First digits", title: "An identical beginning",
+    start: 1, focus: 0, minus: "2220019464922912", plus: "2220019464922912",
+    story: "Both numbers start with the same 24,956,785 digits. Choose First split to see where they part."},
   {key: "mirror-split", label: "First split", title: "The first difference",
     start: prefix-7, focus: 8, minus: "1245400884144803", plus: "1245400847050223",
     story: "The first 24,956,785 digits match. At the next position, the negative sign gives 8 and the positive sign gives 4."},
-  {key: "mirror-start", label: "Mirror starts", title: "Where the mirror begins",
+  {key: "mirror-short", label: "Short mirror", title: "The first of 242,582 nines",
+    start: shortStart-8, focus: 8, minus: "3794181727380355", plus: "0399149472619644",
+    story: "The 7 and 4 add to eleven. One place to the right, 2 and 7 begin a run of nines that ends at digit 49,913,570."},
+  {key: "mirror-eleven", label: "9 + 2 carry", title: "A carry crosses the short mirror",
+    start: shortCarry-8, focus: 8, minus: "1143909592721114", plus: "8856090422774334",
+    story: "The 9 and 2 add to eleven. Their carry travels left through 242,582 pairs adding to nine. That’s exactly twice the 121,291 pairs of 9s and 0s in the long mirror."},
+  {key: "mirror-start", label: "Long mirror", title: "The first of 12,582,911 nines",
     start: mirrorStart-8, focus: 8, minus: "7893939199999999", plus: "7893939200000000",
     story: "The last pair before the mirror adds to three. Then a run of 121,291 nines above 121,291 zeros begins."},
   {key: "mirror", label: "9s and 0s", title: "The run ends, the mirror continues",
     start: mirrorStart+121291-5, focus: 5, minus: "9999960635741758", plus: "0000039364258241",
     story: "The long run of nines and zeros gives way to changing digits. Pick any column to check its sum."},
-  {key: "mirror-carry", label: "The carry", title: "One pair adds to ten",
+  {key: "mirror-carry", label: "2 + 8 carry", title: "One pair adds to ten",
     start: carry-9, focus: 9, minus: "6076649472000000", plus: "3923350528000000",
     story: "The 2 and 8 produce a carry. Moving left, that one travels through all 12,582,911 pairs that add to nine. To the right, the two numbers match again."},
   {key: "mirror-end", label: "Last digits", title: "An identical ending",
     start: digitCount-15, focus: 15, minus: "0000000000000001", plus: "0000000000000001",
-    story: "Each number ends in 12,582,911 zeros followed by a single 1. The matching tail alone is longer than ten million digits."}
+    story: "Each number ends in 12,582,911 zeros followed by a single 1. The matching tail alone is longer than ten million digits."},
+  {key: "mirror-seven-a", title: "Seven in a row before the short mirror",
+    start: 28975971, focus: 4, minus: "6736866686156945", plus: "4040133313864205",
+    story: "From digit 28,975,975 through 28,975,981, all seven sums are nine. Select the other 7 on the ruler to compare."},
+  {key: "mirror-seven-b", title: "Seven in a row between the mirrors",
+    start: 56961352, focus: 4, minus: "6154841566091647", plus: "2456158433969985",
+    story: "From digit 56,961,356 through 56,961,362, all seven sums are nine. Only the two long mirrors beat these seven-column runs."}
 ];
 for (const entry of windows) {
+  if (!entry.label) continue;
   const button = document.createElement("button");
   button.textContent = entry.label;
+  button.dataset.key = entry.key;
   button.onclick = () => {
     history.replaceState(null, "", "#" + entry.key);
     showWindow(entry);
@@ -811,20 +875,24 @@ function showWindow(entry) {
   $("tape").hidden = false;
   $("reading").hidden = false;
   $("story").hidden = false;
-  setJump(Math.max(mirrorStart, Math.min(carry-1, entry.start + entry.focus)));
-  Array.from($("windows").children).forEach((button, i) => {
-    button.setAttribute("aria-pressed", windows[i] === entry);
+  document.querySelectorAll("#windows button").forEach(button => {
+    button.setAttribute("aria-pressed", button.dataset.key === entry.key);
+  });
+  document.querySelectorAll(".runs a").forEach(link => {
+    if (link.hash === "#" + entry.key) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   });
   $("window-title").textContent = entry.title;
   $("range").textContent = "Digits " + fmt(entry.start) + "–" + fmt(entry.start+15);
   $("story").textContent = entry.story;
   function style(index) {
     const position = entry.start + index;
-    if (position >= mirrorStart && position < carry) return "nine";
-    return position <= prefix || position > carry ? "match" : "";
+    if (position === shortCarry || position === carry) return "carry";
+    if (entry.minus[index] === entry.plus[index]) return "match";
+    return Number(entry.minus[index]) + Number(entry.plus[index]) === 9 ? "nine" : "";
   }
   drawTape($("tape"), entry, entry.focus, style, i => "Digit " + fmt(entry.start+i), (i, text) => {
-    $("needle").style.left = (100*(entry.start+i)/digitCount) + "%";
+    setJump(entry.start+i);
     $("reading").textContent = text;
   });
 }
@@ -876,23 +944,40 @@ function drawColumns(tape, names, columns, focus, onRead) {
   read(focus);
 }
 const tiles = new Map();
-const tileSize = 1 << 18;
-function registerMirror(index, digits) {
-  const expected = Math.min(tileSize+15, tail-1-index*tileSize);
-  if (digits.length === expected && /^[0-9]+$/.test(digits)) tiles.set(index, digits);
+const tileSize = 1 << 17;
+function registerPair(index, minus, plus = minus) {
+  const expected = Math.min(tileSize+15, digitCount-index*tileSize);
+  if (minus.length !== expected || plus.length !== expected ||
+      !/^\d+$/.test(minus) || !/^\d+$/.test(plus)) return;
+  tiles.set(index, {minus, plus});
+  if (tiles.size > 4) tiles.delete(tiles.keys().next().value);
 }
 function setJump(position) {
   $("position").value = position;
-  $("backward").disabled = position === mirrorStart;
-  $("forward").disabled = position === carry-1;
+  $("scrub").value = position;
+  $("backward").disabled = position === 1;
+  $("forward").disabled = position === digitCount;
+}
+function describePosition(position) {
+  if (position <= prefix) return windows[0];
+  if (position >= shortStart && position < shortCarry) {
+    return {title: "Inside the short mirror", story: "Every column from 49,670,989 through 49,913,570 adds to nine."};
+  }
+  if (position === shortCarry) return windows.find(entry => entry.key === "mirror-eleven");
+  if (position >= mirrorStart && position < carry) {
+    return {title: "Inside the long mirror", story: "Every column from 74,836,813 through 87,419,723 adds to nine."};
+  }
+  if (position === carry) return windows.find(entry => entry.key === "mirror-carry");
+  if (position > carry) return windows.find(entry => entry.key === "mirror-end");
+  return {title: "Between the matching ends", story: "Green pairs match. Gold pairs add to nine. Select a column to inspect its sum."};
 }
 function jump(position) {
-  const target = Math.max(mirrorStart, Math.min(carry-1, Math.round(position)));
+  const target = Math.max(1, Math.min(digitCount, Math.round(position)));
   const key = "#mirror-" + target;
   history.replaceState(null, "", key);
   setJump(target);
-  const start = Math.min(target, carry-16);
-  const offset = start-mirrorStart;
+  const start = Math.min(target, digitCount-15);
+  const offset = start-1;
   const index = Math.floor(offset/tileSize);
   function display() {
     if (location.hash !== key) return;
@@ -900,17 +985,18 @@ function jump(position) {
       $("mirror-status").textContent = "This slice failed to load. Choose Go to retry.";
       return;
     }
-    const plus = tiles.get(index).slice(offset % tileSize, offset % tileSize+16);
-    const minus = Array.from(plus, digit => 9-Number(digit)).join("");
-    showWindow({start, focus: target-start, minus, plus, title: "Inside the mirror",
-      story: "The mirror runs from digit " + fmt(mirrorStart) + " through " + fmt(carry-1) + ". Select a column to check its sum."});
+    const tile = tiles.get(index);
+    const local = offset % tileSize;
+    const {title, story} = describePosition(target);
+    showWindow({start, focus: target-start, title, story,
+      minus: tile.minus.slice(local, local+16), plus: tile.plus.slice(local, local+16)});
   }
   if (tiles.has(index)) return display();
   $("mirror-status").hidden = false;
   $("mirror-status").textContent = "Loading digit " + fmt(target) + "…";
   $("zoom").hidden = $("tape").hidden = $("reading").hidden = $("story").hidden = true;
   const script = document.createElement("script");
-  script.src = "mirror/" + index + ".js";
+  script.src = "mirror/pair-" + index + ".js";
   script.onload = script.onerror = () => {
     script.remove();
     display();
@@ -921,8 +1007,10 @@ $("mirror-jump").onsubmit = event => {
   event.preventDefault();
   jump($("position").valueAsNumber);
 };
-$("backward").onclick = () => jump(($("position").valueAsNumber || mirrorStart)-16);
-$("forward").onclick = () => jump(($("position").valueAsNumber || mirrorStart)+16);
+$("scrub").oninput = event => { $("position").value = event.target.value; };
+$("scrub").onchange = event => jump(event.target.valueAsNumber);
+$("backward").onclick = () => jump(($("position").valueAsNumber || 1)-16);
+$("forward").onclick = () => jump(($("position").valueAsNumber || 1)+16);
 function showMirror(entry, position) {
   const {factors} = verifiedGroup(23458);
   $("minus-check").textContent = factors[8].length ? "Divisible by " + factors[8].map(fmt).join(", ") :

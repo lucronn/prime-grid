@@ -36,6 +36,10 @@ both candidates even though their outcomes here differ.
 | One-based decimal positions from the left | Length | What the rows show |
 | --- | ---: | --- |
 | 1–24,956,785 | 24,956,785 | Equal, then [8 versus 4](https://lucronn.github.io/prime-grid/pell/#mirror-split) |
+| 28,975,975–28,975,981 | 7 | [Seven sums of nine](https://lucronn.github.io/prime-grid/pell/#mirror-seven-a) |
+| 49,670,989–49,913,570 | 242,582 | [Short mirror](https://lucronn.github.io/prime-grid/pell/#mirror-short) |
+| 49,913,571 | 1 | [Nine plus two carries one](https://lucronn.github.io/prime-grid/pell/#mirror-eleven) |
+| 56,961,356–56,961,362 | 7 | [Seven more sums of nine](https://lucronn.github.io/prime-grid/pell/#mirror-seven-b) |
 | 74,836,813–74,958,103 | 121,291 | [Nine above zero](https://lucronn.github.io/prime-grid/pell/#mirror-start) |
 | 74,958,104–87,419,723 | 12,461,620 | [Changing digits that still sum to nine](https://lucronn.github.io/prime-grid/pell/#mirror) |
 | 87,419,724 | 1 | [Two plus eight carries one](https://lucronn.github.io/prime-grid/pell/#mirror-carry) |
@@ -64,6 +68,32 @@ Every other column adds to nine, propagating one carry. The initial
 digits than the block width. Immediately to the left the common
 coefficient 8Y² ends in 2. The minus block borrows one there.
 Thus that pair gives 1 and 2, fixing the exact left boundary.
+
+## The short mirror
+
+Write $T=834148^m$ and $V=4Y$, so $K=B^2T$. Adding the two
+rows cancels the terms with opposite signs.
+
+$$P_-+P_+=2B^4T^2+B^2V^2+2.$$
+
+The first digits of $V$ are 39364258. It has 12,461,621 digits,
+so its square has exactly 24,923,242 digits. This leaves
+$2L-24{,}923{,}242=242{,}582$ zero places in the sum just below
+the $B^4$ boundary. That gap is twice the 121,291 leading zeros
+of the padded $V$ in the longer mirror.
+
+At position 49,913,571 the two rows give 9 and 2. The next pair
+to their right is 2 and 2, so no carry enters the 9 and 2.
+Their sum of eleven sends one into the rightmost zero of the gap.
+With a carry of one, two digits can leave a zero only by adding
+to nine. They send the same carry one position left. This repeats
+until position 49,670,989. The preceding digits, 7 and 4,
+end the run. [Inspect the carry](https://lucronn.github.io/prime-grid/pell/#mirror-eleven)
+
+The full scan found 16,533,189 sums of nine. Exactly four maximal
+runs reach seven columns, with lengths 7, 242,582, 7 and 12,582,911
+in reading order. These measurements describe this pair of integers.
+The divisor results for the two signs still differ.
 
 ## Leading digits across two groups
 
@@ -108,23 +138,27 @@ cc -O2 -Wall -Wextra -std=c11 gfn_family_four_sign_pell24_mirror.c -lgmp -o /tmp
 nice -n 19 /tmp/pell-mirror mirror
 ~~~
 
-The [generator](gfn_family_four_sign_pell24_mirror.c) independently
-forms both decimal blocks and checks all 12,582,911 sums and the
-carry. It stores only the positive row in 48 slices of up to
-262,144 digits plus 15 digits of overlap. The viewer recovers the
-negative digit as nine minus the positive digit inside this interval.
-The five preset windows need no extra download. The digit jump loads
-one slice. An independent expansion by quadratic squaring matched every
-stored digit and overlap. SHA-256 of the full zero-padded positive
-block, including the final 8 and without a newline, is
+The [generator](gfn_family_four_sign_pell24_mirror.c) forms both
+complete rows. Above the last two blocks, the integer is
+$(BT-\sigma V/2)^2+(V/2)^2$ with a borrow of one for the negative
+sign. The generator checks every column and all four maximal runs
+of length at least seven. The viewer loads one slice per jump, with
+up to 131,072 columns plus 15 places of overlap. Identical slices
+share one copy. The [browser tests](../../tests/check_magic.py)
+also stream both rows, verify every overlap and check each full
+residue modulo $10^{40}-87$ by independently squaring the original
+coordinates in the quadratic ring.
+
+SHA-256 of the full zero-padded positive mirror block, including the
+final 8 and without a newline, is
 
 ~~~text
 d2ced7e03996934f17face41dd99ea1ef2b54d069c5121bb6f6cb6c2790ecb0b
 ~~~
 
 The exact verification took 13.97 CPU seconds and 14.23 elapsed seconds
-on one low-priority M4 thread. Peak RSS was 572,211,200 bytes. Mirror
-generation took 2.11 CPU seconds and the independent slice comparison
-1.25. This example explains a decimal pattern in existing data.
+on one low-priority M4 thread. Peak RSS was 572,211,200 bytes. The
+full two-row build and scan took 18.73 user and 0.24 system seconds,
+19.35 elapsed, with 581,632,000 bytes peak RSS.
 The negative sign still requires a primality test. The result earns
 zero discovery speedup.

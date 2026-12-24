@@ -10,6 +10,53 @@ ROOT = Path(__file__).resolve().parents[1]
 VIEWER = ROOT / "research/prime-pattern-research/prime_thirteen_magic_lift.html"
 
 
+def check_mirror_tiles():
+    """Read each Pell tile once and compare both rows with independent norms."""
+    directory = VIEWER.with_name("mirror")
+    size = 100_002_636
+    tile = 1 << 17
+    modulus = 10**40 - 87
+    chunk = 512
+    multiplier = pow(10, chunk, modulus)
+    residues = [0, 0]
+    lengths = [0, 0]
+    overlaps = [b"", b""]
+    starts = range(0, size, tile)
+    assert sum(1 for _ in directory.glob("pair-*.js")) == len(starts)
+    for index, start in enumerate(starts):
+        body = (directory / f"pair-{index}.js").read_bytes()
+        header = f'registerPair({index},"'.encode()
+        assert body.startswith(header) and body.endswith(b'");\n'), index
+        rows = body[len(header):-4].split(b'","')
+        assert len(rows) in (1, 2), index
+        if len(rows) == 1:
+            rows.append(rows[0])
+        else:
+            assert rows[0] != rows[1], index
+        width = min(size - start, tile + 15)
+        core = min(size - start, tile)
+        for row, digits in enumerate(rows):
+            assert len(digits) == width and digits.isdigit(), (index, row)
+            assert digits.startswith(overlaps[row]), (index, row)
+            overlaps[row] = digits[core:]
+            lengths[row] += core
+            # Leave the lookahead for the next tile to avoid counting it twice.
+            for offset in range(0, core, chunk):
+                part = digits[offset:min(offset + chunk, core)]
+                factor = multiplier if len(part) == chunk else pow(10, len(part), modulus)
+                residues[row] = (residues[row] * factor + int(part)) % modulus
+    assert lengths == [size, size] and overlaps == [b"", b""]
+
+    # Square the original coordinates in Z[sqrt(2)] instead of using trace doubling.
+    x, y = 22_000, 646_000
+    for _ in range(22):
+        x, y = (x*x + 2*y*y) % modulus, 2*x*y % modulus
+    for sign, residue in zip((-1, 1), residues):
+        real = x*x + 2*y*y + 2*sign*y + 1
+        radical = 2*x*y + sign*x
+        assert residue == (real*real - 2*radical*radical) % modulus, sign
+
+
 def check_scan(page, url):
     page.goto(url+"#scan")
     expect(page.locator("#scan-shift")).to_have_text("Shift 11,208")
@@ -232,33 +279,59 @@ def check_mirror(page, url):
     expect(page.locator("#minus-check")).to_contain_text("628 checks")
     expect(page.locator("#plus-check")).to_contain_text("167,772,161 and 116,031,225,857")
     for label, expected in [
+        ("First digits", "1  ·  2 + 2 = 4"),
         ("First split", "24,956,786  ·  8 + 4 = 12"),
-        ("Mirror starts", "74,836,813  ·  9 + 0 = 9"),
+        ("Short mirror", "49,670,989  ·  2 + 7 = 9"),
+        ("9 + 2 carry", "49,913,571  ·  9 + 2 = 11"),
+        ("Long mirror", "74,836,813  ·  9 + 0 = 9"),
         ("9s and 0s", "74,958,104  ·  6 + 3 = 9"),
-        ("The carry", "87,419,724  ·  2 + 8 = 10"),
+        ("2 + 8 carry", "87,419,724  ·  2 + 8 = 10"),
         ("Last digits", "100,002,636  ·  1 + 1 = 2"),
     ]:
         page.get_by_role("button", name=label, exact=True).click()
         expect(page.locator("#reading")).to_have_text("Digit "+expected)
 
+    for index, start in enumerate((28_975_975, 49_670_989, 56_961_356, 74_836_813)):
+        page.locator(".runs a").nth(index).click()
+        expect(page.locator("#position")).to_have_value(str(start))
+        if index in (0, 2):
+            expect(page.locator("#tape .nine")).to_have_count(7)
+
+    page.press("#scrub", "Home")
+    expect(page.locator("#reading")).to_have_text("Digit 1  ·  2 + 2 = 4")
+    expect(page.locator("#backward")).to_be_disabled()
+    page.press("#scrub", "End")
+    expect(page.locator("#reading")).to_have_text("Digit 100,002,636  ·  1 + 1 = 2")
+    expect(page.locator("#forward")).to_be_disabled()
+
     # A new slice can appear under the mouse. Pin the requested digit until
     # the user actually moves the pointer, even after layout settles.
     page.locator("#tape button").nth(13).hover()
-    for position, digits in [
-        (74836813, "0000000000000000"),
-        (74958104, "3936425824191010"),
-        (75098951, "6692326189606871"),  # Crosses a slice boundary.
-        (80000000, "2597068336894741"),
-        (87419723, "9092019392335052"),
+    for position, minus, plus in [
+        (131067, "0246923129868563", "0246923129868563"),  # Crosses a tile boundary.
+        (24956785, "8841448037229525", "8470502236467848"),
+        (49670981, "3794181727380355", "0399149472619644"),
+        (49792280, "2908430975924250", "7091569024075749"),
+        (49913563, "1143909592721114", "8856090422774334"),
+        (50000000, "3848897093305984", "3785562698554901"),
+        (74836813, "9999999999999999", "0000000000000000"),
+        (74958104, "6063574175808989", "3936425824191010"),
+        (75098951, "3307673810393128", "6692326189606871"),
+        (80000000, "7402931663105258", "2597068336894741"),
+        (87419723, "7200000000000000", "2800000000000000"),
     ]:
         page.fill("#position", str(position))
         page.press("#position", "Enter")
         expect(page.locator("#reading")).to_contain_text(f"Digit {position:,}")
-        expect(page.locator("#tape button span:nth-child(2)")).to_have_text(list(digits))
-        expect(page.locator("#tape button span:last-child")).to_have_text(["9"]*16)
+        expect(page.locator("#tape button span:first-child")).to_have_text(list(minus))
+        expect(page.locator("#tape button span:nth-child(2)")).to_have_text(list(plus))
+        sums = [str(int(a)+int(b)) for a, b in zip(minus, plus)]
+        expect(page.locator("#tape button span:last-child")).to_have_text(sums)
         page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))")
         expect(page.locator("#reading")).to_contain_text(f"Digit {position:,}")
-    expect(page.locator("#forward")).to_be_disabled()
+    page.click("#forward")
+    expect(page.locator("#reading")).to_contain_text("87,419,739")
+    page.click("#backward")
     page.click("#backward")
     expect(page.locator("#reading")).to_contain_text("87,419,707")
     page.goto(url+"#mirror-80000000")
@@ -321,6 +394,7 @@ def check_mirror(page, url):
 
 
 if __name__ == "__main__":
+    check_mirror_tiles()
     payload = VIEWER.with_name("prime_thirteen_magic_scan_data.js").read_bytes()
     assert sha256(payload).hexdigest() == "221bd2febeb0277e6e909b90ed293289d2f4784327c7a7ff2bfb6ec853a55229"
     data = VIEWER.with_name("gfn_family_four_sign_pell24_data.js").read_bytes()
