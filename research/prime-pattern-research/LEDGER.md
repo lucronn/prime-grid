@@ -109761,3 +109761,42 @@ extra. No accelerator, new labels or cloud compute. Keep
 93,490.705158 conditional T4-years at .500089126765061 modeled
 delivery. Compare the peer path directly to B on hardware
 before assigning any elapsed saving.
+
+## 2026-12-24 · A cheaper last screen misses its cost target in all 40 grid comparisons
+
+[Exchange proof and prices](gfn_family_four_partial.md)
+· [Inventory and exposure replay](gfn_family_four_partial.py)
+
+Extend the full fourth-power grid at 84.375 bits on the
+2,448-square subset only. Keep uncovered rows eligible.
+Among the 421,066 uncovered shallow products, 290,053
+belong to the 199 cheapest classes. The two archived
+streams give 2,483 compatible hits there and a conditional
+lower bound of 119,400 on expected survivors.
+
+At matched gross odds on every inventory, a cheap uncovered
+position either misses the screening benefit or requires a
+costlier substitute. Charge the lesser loss. The first cut
+to 84.4375 bits at nominal yield costs 66.069834 conditional
+T4-years using the measured 3.8992% CPU discount on the
+extra timed windows. Even granting the higher rate to
+every covered product, the savings ceiling is 63.418973
+for equal rates and 63.909145 for inverse height.
+
+For the height comparison order by cost per log miss
+reduction. Price order alone left three scenarios unresolved.
+Sorting the penalty weights and allowing up to 53,248 or
+69,632 efficient outside positions closed all cases.
+Across ten depths, two yields and two rate laws the
+smallest gap is 1.637105 years. The timed reduction
+needed for a possible gain is at least 6.405032%. A
+discount proportional to keys leaves some cases open.
+
+There were 145,152 equal-rate and 30,338 unequal-rate
+finite checks. Final run 7.04 CPU / 7.21 wall seconds,
+one low-priority M4 thread. Pilots and repeats extra.
+Archived stocks and rank data only. No new outcomes or
+GPU measurements in the price study. The sensitivity
+uses the stipulated terminal rates and independent draws.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery.

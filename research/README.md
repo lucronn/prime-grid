@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,774 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,775 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 07:01:11 UTC |
+| Pattern research ledger | 2026-12-24 07:09:06 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | A cheaper last screen misses its cost target in all 40 grid comparisons | 1 | 1 | 7.04 / 7.21 |
 | 2026-12-24 | Two local waits fit the native worker with a small instruction margin | 1 | 2 | 10.78 / 12.60 · 15.44 / 15.93 · 3.59 / 3.65 |
 | 2026-12-24 | 26 signal patterns encode a 40-block square with one grid barrier in the prototype | 1 | 4 | 2.23 / 2.25 · 7.92 / 8.56 · 1.24 / 1.27 |
 | 2026-12-24 | Equal-price swaps recover 1,569 grid positions and later screening limits lossless row cuts | 2 | 2 | 6.94 / 6.96 · 9.73 / 10.03 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | The 13 by 13 grid saves zero tests at modeled 50% odds and faster carries cut two reduced M4 replays by 42.22% | 4 | 5 | 1.57 / 1.81 · 1.47 / 1.49 · 2.35 / 2.41 · 38.03 / 38.53 · 51.73 / 51.80 · 104.91 / 104.99 |
 | 2026-12-24 | Testing the whole prime grid and saving 19.59% CPU time on two checked M4 prefixes | 5 | 13 | — |
 | 2026-12-24 | A limit on early prime prediction and 2.32% less CPU time on two checked M4 prefixes | 3 | 9 | — |
-| 2026-12-24 | One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares | 2 | 7 | 6.47 / 6.51 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 11 | 32 | 62 |
+| [2026-12-24](INDEX.md#2026-12-24) | 12 | 33 | 63 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
