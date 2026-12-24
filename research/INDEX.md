@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>28 entries</summary>
+<summary>30 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -37,6 +37,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Deeper screening saves 6.51% on smaller inputs and a GPU trial misses its target
 - Three bitmap bits save 7.04% of screening time on two T4 runs and 13-cell rankings miss primes
 - The fifteen-term transform passes arithmetic and loses after screening
+- Packing screening heads reduces reads but extra bank work erases the gain
+- Four-mark formulas preserve the archive and lose on serial timing
 
 </details>
 
