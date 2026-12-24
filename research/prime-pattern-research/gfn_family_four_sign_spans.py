@@ -43,10 +43,9 @@ def prepare(case, n, prefix):
     return text, (case, n, generator, exponent, bits, first, ops)
 
 
-def decode(digits, case, generator):
+def scaled_value(digits, radix, k):
     """Evaluate consecutive pairs first, then repeatedly square the radix."""
-    x, y, k, _ = case
-    a, b = map(mpz, grid.eighth(x, y))
+    a, b = map(mpz, radix)
     values = [(mpz(x), 0) for x in power.shift(digits, 1)]
     while len(values) > 1:
         values = [(l+a*r+2*b*s, m+b*r+a*s)
@@ -54,7 +53,12 @@ def decode(digits, case, generator):
         a, b = a*a+2*b*b, 2*a*b
     (c, d), = values
     h, j = unit(k)
-    value = c*h+2*d*j, c*j+d*h
+    return c*h+2*d*j, c*j+d*h
+
+
+def decode(digits, case, generator):
+    x, y, k, _ = case
+    value = scaled_value(digits, grid.eighth(x, y), k)
     u, v, modulus = generator
     # gcd(u,v) = 1 identifies S with -u/v modulo the norm here.
     residue = (value[0]-value[1]*u*powmod(v, -1, modulus))*powmod(U, -1, modulus) % modulus

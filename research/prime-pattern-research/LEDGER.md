@@ -109491,3 +109491,56 @@ Pilots and repeats extra. Keep 93,490.705158 conditional
 T4-years at .500089126765061 modeled discovery and proof.
 Next compare both signed paths over ordinary check intervals
 at larger widths with independent state and memory traffic.
+
+## 2026-12-24 · Sharing quadratic powers cut elapsed time by 61.85% on the selected 38-bit screen
+
+[Checked visits](gfn_family_four_sign_visits.md)
+· [Engine](gfn_family_four_sign_visits.cpp)
+· [Replay](gfn_family_four_sign_visits.py)
+· [Rows](gfn_family_four_sign_interval.h)
+· [Decoder](gfn_family_four_sign_spans.py)
+· [Family costs](gfn_family_four_sign_margin.md)
+· [Bounds](gfn_family_four_sign_margin.py)
+· [Shared factors](gfn_family_four_sign_generators.md)
+· [Checks](gfn_family_four_sign_generators.py)
+· [Selection](gfn_family_four_sign_closure.md)
+· [Flow](gfn_family_four_sign_closure.cpp)
+· [Graph](gfn_family_four_sign_closure.py)
+· [Whole screen](gfn_family_four_sign_joint.md)
+· [Join](gfn_family_four_sign_joint.cpp)
+· [Timing](gfn_family_four_sign_joint.py)
+· [Survival](gfn_family_four_sign_cutwindow.md)
+· [Windows](gfn_family_four_sign_cutwindow.py)
+· [Integer starts](gfn_family_four_sign_heads.md)
+· [Prices](gfn_family_four_sign_heads.py)
+
+Reuse factors across 62,071 directions and 14,979 scales,
+including 585 shared norm primes. Two passes on 628 primes
+each gave identical strikes on 2,594,046 raw pairs and
+3,509,353 final signs matching the earlier census. Average
+per pass fell from 5.162 to 1.969 elapsed seconds including
+matches and updates. Selection and input preparation from
+the cached census took another 4.417 seconds. An early
+5.51 GB join was stopped and replaced by interval lookups.
+
+Selecting at 36 bits retained 94.9379% through 38 against
+94.9432% matched. The slight lift reversed in the second
+window. No demonstrated enrichment. At buffered demand
+the fixed graph costs 6,136,677 units with a 6,127,869
+lower bound. Precomputed starts passed three large prime
+controls. With conversions even the unbuffered nominal
+lower bound of 5,395,404 exceeds 5,386,998 affordable
+at scalar parity under the service assumptions.
+
+On six 4,096-word inputs, 12,640 checked updates each,
+two orders took 47.020 versus 28.807 elapsed seconds.
+Both families gained. The signed mix still cost 5.37%
+to 7.58% more. CPU / wall seconds for the two runs
+64.81 / 65.30 and 57.82 / 57.88. Native comparison
+20.81 / 21.43, windows 29.61 / 29.86, prices 10.89 / 11.69.
+Other checks and repeats extra. One low-priority M4 thread,
+no GPU or new outcomes beyond 38 bits. Keep 93,490.705158
+conditional T4-years at .500089126765061 modeled delivery.
+Next look for sharing in the longer scalar test itself or
+a cheaper construction of both signed keys before any
+additional screen.

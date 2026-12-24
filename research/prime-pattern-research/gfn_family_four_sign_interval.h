@@ -28,14 +28,15 @@ using Checkers = std::array<Engine, 2>;
 
 // Interior references in the programs are monotone. Keep only the
 // constant, seed, current sample, and a few live arithmetic temporaries.
-struct Cursor {
+template<class Arithmetic>
+struct RowCursor {
     const Row& row;
-    Engine& engine;
+    Arithmetic& engine;
     std::vector<State> temp;
     size_t index = 0;
     bool left_loaded = false;
 
-    Cursor(const Row& row, Engine& engine) : row(row), engine(engine), temp(row.slots) {}
+    RowCursor(const Row& row, Arithmetic& engine) : row(row), engine(engine), temp(row.slots) {}
 
     void consume(int position, int fixed, const State& three,
                  const State& seed, const State& sample) {
@@ -68,22 +69,24 @@ struct Cursor {
 
 // Compare two states at the same scale. Move the right argument by
 // J^-1 so that the old endpoint witness tests right-left directly.
-inline bool equal(const Engine& machine, const Vec& left, Vec right) {
+template<class Arithmetic>
+inline bool equal(const Arithmetic& machine, const Vec& left, Vec right) {
     right.front() = -right.front();
     std::rotate(right.begin(), right.begin()+1, right.end());
     return equivalent(machine.label, machine.sign, 1, left, right);
 }
 
-struct Verification {
-    std::array<Cursor, 2> cursors;
+template<class Arithmetic>
+struct RowVerification {
+    std::array<RowCursor<Arithmetic>, 2> cursors;
     const State& three;
     const State& seed;
     const int fixed;
     int position = 2;
 
-    Verification(Checkers& engines, const std::array<Row, 2>& rows,
-                 const State& three, const State& seed, int fixed) :
-        cursors{Cursor(rows[0], engines[0]), Cursor(rows[1], engines[1])},
+    RowVerification(std::array<Arithmetic, 2>& engines, const std::array<Row, 2>& rows,
+                    const State& three, const State& seed, int fixed) :
+        cursors{RowCursor<Arithmetic>(rows[0], engines[0]), RowCursor<Arithmetic>(rows[1], engines[1])},
         three(three), seed(seed), fixed(fixed) {}
 
     void push(const State& sample) {
@@ -106,5 +109,8 @@ struct Verification {
         return mask;
     }
 };
+
+using Cursor = RowCursor<Engine>;
+using Verification = RowVerification<Engine>;
 
 } // namespace sign_interval
