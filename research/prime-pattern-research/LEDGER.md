@@ -110165,3 +110165,49 @@ and synthetic marks only. Test future group measurements
 for response to one hidden winner and shared errors.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery.
+
+## 2026-12-24 · Fresh prime labels test the four grid directions and every single band
+
+[Study and proofs](prime_thirteen_four_fresh.md)
+· [Frozen ranking](prime_thirteen_four_fresh.py)
+· [Second screen and proof](prime_thirteen_four_fresh_check.py)
+· [Price and dependence](prime_thirteen_four_fresh_cost.py)
+· [Band sweep](prime_thirteen_four_fresh_bands.py)
+
+Tested the exploratory top tenth on fresh power-4 prime
+labels. From the 40-bit grid exclude indices divisible by
+eight and every 14-bit power-2 survivor. Two screens
+matched at 973,880 products and two proofs found exactly
+the same 43,744 primes. Seed 20261225017, floor one tenth
+in each of 984 matched strata. In 96,962 slots the four
+directions found 4,379 versus 4,354.41 expected, 4,352
+uniform and 4,253 with shuffled training. Lift 1.00565,
+95% block interval .98399–1.02773, upper tail .34685.
+Cached CPU per prime rose .22% in one pass.
+
+At a fixed 84.5-bit illustrative stock grant the old
+2.949% lift to the entire first tenth, preserving the
+total expected count. Under independence 1,280 fewer
+jobs save .07989% against the matched 93,309.6757
+T4-year price. Reaching 1% in this ordering requires
+35.0809% more yield in that tenth to ppm resolution.
+A new distribution keeps the individual probabilities
+and binomial total count while moving preferred marks
+among lists with one, two or three winners. Even a 10%
+lift can require all 1,548,370 original jobs under the
+same 13 recovery charges. Checked every list on two
+small stocks and both adjacent large scores.
+
+With free training and known prime locations, optimize
+over any single quantile band and randomized mixtures.
+81,917 endpoints cover 3,355,156,486 nonempty bands.
+At 79.9084% expected recall the maximum saving in
+expected tests on the new panel is .54423%. Retire
+this ranking and the band search at that scale. Test
+future rankings for deficits in the omitted tail.
+
+Low-priority M4, one thread. Proofs 88.62 CPU / 89.59
+wall seconds and 79.15 CPU / 80.16 wall seconds. Price
+and band runs 1.44 and 79.29 CPU seconds. No GPU costs.
+Keep 93,490.705158 conditional T4-years for modeled
+delivery .500089126765061.
