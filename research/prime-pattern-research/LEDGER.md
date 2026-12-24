@@ -109644,3 +109644,41 @@ core, no GPU, Colab or new outcomes. Setup and repeats extra.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery. Next price substituting candidates in the
 same charge class before dropping whole rows or columns.
+
+## 2026-12-24 · Equal-price swaps recover 1,569 grid positions and later screening limits lossless row cuts
+
+[Exact swaps](gfn_family_four_equal.md)
+· [Two enumerations](gfn_family_four_equal.py)
+· [Adaptive row bound](gfn_family_four_after.md)
+· [Sign and valuation checks](gfn_family_four_after.py)
+
+Using 4,093,353 distinct 40-bit survivors from the fourth-power
+grid, two independent optimizations and fresh multiplication
+agreed on all 17 square sizes. At side 2,672 the maximum number
+with the original cheapest primary price histogram increases
+from 2,795,997 to 2,797,566. To fill the 1,548,532-job width
+scenario from these positions requires 55.3528% retention.
+The smallest aligned side covering that many shallow inputs
+is still 2,448. The final replay took 6.94 CPU / 6.96 wall
+seconds.
+
+Give away all subsequent screening results through 84.375
+bits. In the conditional higher-coordinate model the chance
+of removing three or more rows and keeping the exact price
+histogram of the cheapest 1,548,532 later survivors is at most
+.000602921633 with separate sampling debit below 1.3e−14.
+This allows adaptive selection and keeps all columns available.
+It does not require a half-mean cap. Two sign samples gave
+62,159 zero hits in 131,072 trials. The first 199 price classes
+have at most 1,480,909 expected survivors at the pooled upper
+limit. Unit triangular minors certify within-row independence
+on 151,883 selected singleton positions, with at least 13
+per row. Buying higher-priced substitutes remains a different
+budget. These are supply bounds, with no terminal yield credit.
+
+The adaptive check took 9.73 CPU / 10.03 wall seconds. Pilots
+and repeats extra. One low-priority M4 thread, no accelerator,
+cloud or new labels. Keep 93,490.705158 conditional T4-years
+at .500089126765061 modeled delivery for the 1,582,313-job
+reference. Next check unnecessary waits in the staged primary
+arithmetic.
