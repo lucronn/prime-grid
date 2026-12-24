@@ -108251,3 +108251,57 @@ Pilots, reviews and repeats extra. No GPU or reserved outcomes.
 Next test whether the existing transform can absorb the quartet
 exchange before considering device work. Keep 93,490.705158
 conditional T4-years at .500089126765061 modeled delivery.
+
+## 2026-12-23 · Testing three corners of a 13-by-13 grid and a shorter forward transform
+
+[Grid test and bound](gfn_family_four_corners.md)
+· [Replay](gfn_family_four_corners.py)
+· [Signed forward](gfn_discovery_lift_column.md)
+· [Kernel](gfn_discovery_lift_column.cuh)
+· [Arithmetic and recovery](gfn_discovery_lift_column.py)
+· [Scheduling and cost](gfn_discovery_lift_priority.md)
+· [Schedule replay](gfn_discovery_lift_priority.py)
+· [Communication bound](gfn_discovery_lift_column_bound.md)
+· [Independent checks](gfn_discovery_lift_column_bound.py)
+
+On the fourth-power grid, three corners hit by the same
+screening prime force a fourth. Spanning trees recover
+195,495 of 760,010 raw hits from 32 to 36 bits and just
+3,046 of 745,428 from 36 to 40 bits. The original join
+already shares powers. Under the independent uniform
+generator model an implied hit needs a same-row neighbor,
+of conditional probability at most 2674 × 256 / t for
+q = 1 + 2²⁴t. This is below 5.94 × 10⁻¹³ above 84 bits.
+
+Across different primes the 13-by-13 neighborhoods gave
+44,175,360 center–square pairs at 4,542,689 centers. The
+three-corner ranking gave 2,046,470 next-cut survivors
+versus 2,046,597.70 matched, ratio .999938, block interval
+.999649–1.000231, p .655. Its complement gave 1.000062.
+Retire both rankings. The direct screen removed 449,336
+composites. Terminal primality remains unresolved.
+
+Preweighting the four q inputs and folding inside the next
+forward matched the full field in eight physical controls.
+The 538 B coherent wave had 126,035 errors in 991 groups.
+Restoring from the immutable q input and advancing its
+clean successor matched 46,137,344 field words. Keep the
+independent endpoint check for the weight-five miss.
+
+The forward added 337 virtual sites against 583 for
+ordinary input. Four exchanges and a split final pair
+leave 2.572 µs per eligible update in the optimistic model.
+A b weight load and partial reads reduce that to .869 µs
+before reduction and recovery. Spilling every b fails.
+The fixed real carry map needs at least 31 of 32 MiB of
+handoffs in the linear model. Moving real jobs into spare
+upper warps reduced the limiting margin in all 15 trials.
+
+One low-priority M4 thread. Final CPU / elapsed seconds
+were 10.26 / 10.36 for the grid, 6.05 / 6.20 for the
+forward, 1.41 / 1.45 for scheduling and under .10 each
+for the bound. Repeats extra. No GPU or reserved results.
+Next test whether the existing correction can produce
+b partials without a new exchange or spill. Keep
+93,490.705158 conditional T4-years at .500089126765061
+modeled delivery.
