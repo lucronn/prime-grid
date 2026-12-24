@@ -110454,3 +110454,401 @@ used 40.05 CPU / 40.90 wall seconds and the second
 reconciled idle in 27.097 and 28.638 seconds with
 zero metered CU. Next test sustained screening at
 operating temperature with the same mirrored orders.
+
+## 2026-12-24 · The fifteen-term transform passes arithmetic and loses after screening
+
+[Protocol and maps](gfn_discovery_odd_fifteen.md) · [Replay](gfn_discovery_odd_fifteen.py)
+· [Signed cost](gfn_discovery_odd_fifteen_cost.py) · [Word audit](gfn_discovery_odd_words.md)
+· [Carry](gfn_discovery_odd_fifteen_carry.md) · [Supply and proof](gfn_discovery_odd_fifteen_supply.md)
+· [Independent connected audit and repricing](gfn_discovery_odd_fifteen_review.md)
+
+**Arithmetic.** A length-three by length-five evaluation with
+24 fixed products in the two maps and two products per quadratic
+square passed 2,028 vectors in twelve fields, including all 30,420
+centered output words. The independent review found a scale
+difference at the carry interface. The actual maps contribute
+\(8^2\cdot4=256\) in addition to the ordinary inverse length.
+All 2,520 first CRT words matched using \(3840h2^{-160}\).
+The isolated carry fixture's scale changed every connected word.
+The signed predecessor covers the full grid at .998369670Q under
+a .9988Q guard. Grouped correction also repaired 3,060 adversarial
+word cases in the competing layouts.
+
+**Supply and price.** For \(N=(4(xy)^{15})^{2^{19}}+1\), 401
+progression primes through 32 bits left 5,108,711 of 7,840,000
+distinct products. All 2,800 diagonal decisions agreed. The
+estimated 1,757,827 deeper survivors depend on a retention law.
+The proposed order proof has up to 37,582 additional terminal
+operations per copy, 112,746 for three. With a free compatibility
+gate, the 16-fold progression expansion and 23,856 versus 15,364
+seed products still imply 13.24988 times the variable screen fee
+at equal depth. Against an improved carry the square saves .329%
+or costs 1.412% more by product count. Optimizing the depth gives
+97,175–98,780 conditional T4-years, 3.94–5.66% more than the
+current estimate. Retire this variant pending a cheaper full map
+or late join. No time credit, prime labels or target proof.
+
+**Resources.** One low-priority M4 thread. Final map and word
+replays took .19 and .38 CPU seconds, .20 and .72 wall.
+Independent review .26 CPU / .44 wall, carry 1.56 / 1.66,
+supply .61 / .67, other layouts .58 / .65. Peak RSS up to
+54,968,320 bytes including compilation. No cloud or GPU work.
+
+**Award check.** Both official pages returned HTTP 200 on
+December 24. EFF lists $150,000 for the first prime discovery
+of at least 100 million decimal digits. Priority among valid
+claims follows the earliest verifiable discovery, dated in UTC
+when primality was first proved. Identify a distinct integer,
+supply the deterministic reproducible test and complete
+certificate, disclose methods, code, hardware and time by
+hardware type, provide contact details and cooperate with
+independent verification. Submission requires the citation
+and abstract of an already published paper in a refereed
+journal whose review process EFF approves.
+[EFF awards](https://www.eff.org/awards/coop) · [Rules](https://www.eff.org/awards/coop/rules)
+
+## 2026-12-24 · Packing screening heads reduces reads but extra bank work erases the gain
+
+[Packed-head protocol and replay](gfn_family_four_inline.md)
+· [Independent occupancy bound](gfn_family_four_inline_bound.md)
+· [Rotating masks](gfn_family_four_mask_bound.md)
+· [Two-stage protocol and replay](gfn_family_four_cascade.md)
+· [Independent proof and prices](gfn_family_four_cascade_bound.md)
+
+**Packed head.** Store the exact rounded first tag in twenty
+spare head bits. The bitmap then covers only displaced rows.
+Test high groups alone at a 4,096-cell crossing, bypass all
+at a 65,536-cell crossing. The 64 archived first and 64
+disjoint last synthetic positions gave 342,400 queries.
+All three insertion orders preserved all four exact pairs.
+Both arms passed the 5% read gate in every half. The last
+positions saved 9.21–11.65% of issued warp reads but used
+9.04–9.58 times as many lane comparisons. The independent
+uniform model predicts 9.60% and 10.06% read savings.
+
+**Two-stage filter.** Exchange the new rank and secondary
+8+8+4 marks, then atomically OR back the displaced marks only.
+The union of live and pending masks is invariant under
+restoration. A second implementation checked 1,156 reachable
+states and predicted 39.794% fewer reads. On 342,400 more
+queries at distinct second and penultimate positions the
+replay saved 39.86% and 39.74% of reads, with 70.52% and
+69.89% fewer comparisons. All six rules preserved the only
+exact pair. Adding restores at one issue each leaves 15.42%
+and 15.10% savings. With separate atomic lanes charged to
+their busiest bank the same work rises 16.45% and 16.88%.
+Reject the net gain under that price.
+
+**Alternatives.** A 64-seed four-bit rotating mask reduced
+predicted link maxima 24.03%, at least 22.4% under a shared
+uniform table. Adding an adjacent mark on insertion gives
+23.07%. Charging seed loads on both sides erased that gain.
+The cheaper 32-seed register option missed the 10% gate
+with 9.58% in the final half even granting free shuffles.
+Next test table-free formulas with the same edge proof.
+
+**Costs.** One low-priority M4 thread. First-tag model
+2.34 CPU / 4.40 wall seconds, independent bound .22 / .26,
+rotating masks .87 / .98, cascade 2.42 / 2.76, independent
+cascade .05 / .07. Peak 120,520,704 bytes. No GPU or cloud
+work. These are synthetic multiplier-20 work counts on the
+fourth-power geometry. At fixed depth the 4,093,353 public
+40-bit survivors, proof and independent verification carry
+the same charges. No time credit. Retain 93,490.705158 T4-years
+at .500089126765061 modeled delivery and 94,417.313549 at
+.99 yield under the [existing assumptions](gfn_family_intervals.md#recount-of-the-existing-schedule).
+
+## 2026-12-24 · Four-mark formulas preserve the archive and lose on serial timing
+
+[Protocol, construction and costs](gfn_family_four_affine.md)
+· [Orbit enumeration](gfn_family_four_affine.py)
+· [Independent progression formula](gfn_family_four_mask_formula_bound.md)
+· [New tag replay](gfn_family_four_affine_replay.py)
+· [Generated join](gfn_family_four_affine_host.py)
+· [Mirrored serial comparison](gfn_family_four_affine_time.py)
+
+Four affine orbits on 32 bit positions produce 2,048 distinct
+four-mark signatures from one constant, `0x54834231`.
+Classify pairs by the valuation of the difference. Convex
+marginal costs give the optimal count vector (12,6,3,2,1)
+within the prescribed family. All 52,360 choices were checked
+with an additional triple objective. An independent construction
+uses three disjoint progressions indexed by x, y and their XOR.
+Both mark the adjacent rotation on insertion within 12 of the
+cell end, and admit both lists across class boundaries.
+
+On 342,400 disjoint-position synthetic probes from 64 shared
+windows both passed the read and bank gates in every half.
+On third-last positions the affine rule saved 14.75% of issued
+warp reads and 9.41% of modeled bank services versus A′.
+The progression rule saved 13.09% and 8.37%. The generated
+joins each reproduced 27,080,216 archived bytes including
+1,505,438 physical hits through 40 bits. The width-320
+sm_75 build adds 31 / 15 static sites against the timed
+three-bit implementation, with four / zero extra products.
+
+Across 1,024 further synthetic positions, two mirrored serial
+visits per arm, A′ took .120939 wall seconds. Affine took
+.128391 (+6.16%, 3/64 wins) and progression .123028 (+1.73%,
+9/64 wins). All agreed on 26 exact checks. Both miss the
+host gate. No GPU timing or campaign credit. At fixed depth
+the 4,093,353 public survivors, full primality tests, proofs
+and independent replay retain their old costs.
+
+One low-priority M4 thread. Enumeration .33 CPU / .34 wall
+seconds, progression .22 / .24, synthetic replay 2.26 / 2.65,
+initial namespace diagnostic 2.11 / 2.65, full affine build
+and replay 7.85 / 8.43, serial comparison and progression
+replay 6.30 / 7.09. Peak RSS 169,656,320 bytes. No GPU or
+cloud allocation. Retain the [93,490.705158 T4-year model](gfn_family_intervals.md#recount-of-the-existing-schedule)
+at .500089126765061 delivery with 1,582,313 primary jobs,
+3,152,037 retry grants and 442,688,211,600 screening windows.
+At .99 yield it costs 94,417.313549 T4-years. Focus next
+on the [repeated arithmetic](gfn_family_join_balance.md#implications-for-the-search).
+Bound the cost of retaining six predecessors per lane with
+both initial tiles and the changed parity accesses before
+committing to a larger experiment.
+
+## 2026-12-24 · Two existing buffers reach the field-line minimum and miss the time target
+
+[Protocol and results](gfn_family_chain_duplex.md) ·
+[Consecutive carry](gfn_family_chain.md) ·
+[Full preflight](gfn_family_chain_preflight.py) ·
+[Warp paths](gfn_family_chain_paths.py) ·
+[Request census](gfn_family_chain_traffic.py) ·
+[Single-image proof](gfn_family_chain_duplex_bound.md) ·
+[Two-image proof](gfn_family_chain_ports_bound.md) ·
+[Independent deadlines](gfn_family_join_consecutive_bound.md)
+
+Giving each lane 128 consecutive digits removes six-word
+thread exchanges. Pairing phase bit 0 with slot bit 4
+saves 11.1025% of field-line requests over the initial
+transposed layout. Writing inverse columns to a separate,
+already allocated work array and reversing the transfer in
+the forward columns saves another 12.5421% against pairing.
+The minimum is eight contacts per direction in one image
+and seven in two for the fixed logical issue groups. This
+ties the ordinary steady cost. With both conversions, seed
+reads and guarded parity, the best field layout still takes
+.3656% more total line requests and .3853% more sectors
+than the ordinary control across 1,584 squares.
+
+All five layouts passed both multipliers on the known
+100,042,392-digit composite plan with synthetic signed
+residues. Each case checked 23,068,672 field words,
+2,097,152 parity bits and 16,384 seed histories. All 40
+faults detected. A second schedule attained the minimum
+154 live half-planes versus 162 in the pinned chain and
+89 in the ordinary worker. The 32- and 64-digit variants
+require more recoveries and projections.
+
+The joint method reduces static pipeline sites from 2,585
+to 2,356 but raises issued virtual visits from 102,479,062
+to 103,340,374. Pricing by warmup shares gives .4879% more
+mixed time by visit count or .2825% more by scheduler peaks.
+Charging the control an extra 16 visits per ordinary warp
+leaves .1799% modeled savings, below the 4.14–5.36% targets.
+Retire this trial before allocation. Native timing, spills
+and a complete linked replay remain unmeasured.
+
+One low-priority M4 thread. Final preflight 27.99 CPU /
+30.21 wall seconds, peak 220,626,944 bytes. Including
+diagnostics and independent audits, about 75.5 CPU seconds.
+No GPU or cloud allocation. The timing fixture uses the
+d=484 control script, distinct from the real fourth-power
+proof. No new prime labels, exclusions or campaign credit.
+The [working family](gfn_family_intervals.md#recount-of-the-existing-schedule)
+retains 3,603,715 public 42-bit ranks, 1,582,313 primaries,
+3,152,037 retry grants, 442,688,211,600 screening windows,
+proof and independent replay at 93,490.705158 conditional
+T4-years for .500089126765061 delivery. At .99 yield the
+cost is 94,417.313549. Next bound whether shared late
+divisor classes can reward choosing a more diverse list.
+
+## 2026-12-24 · Bounding the value of avoiding shared divisor classes
+
+[Protocol and proof](gfn_family_four_tail_classes.md) ·
+[Exact mask enumeration](gfn_family_four_tail_classes.py) ·
+[Independent comparison laws](gfn_family_four_tail_classes_audit.md) ·
+[Second enumeration](gfn_family_four_tail_classes_audit.py)
+
+For P = (4z⁴)ᴺ + 1 and D = 4N, compatible rows with
+equal D-th powers modulo q = 2Dk + 1 have identical strikes
+when one of k compatible classes is chosen uniformly. The
+local joint probability can then be 1/k. The independent
+check found an example at D = 8, q = 2,753, with z = 29
+and 35. This exceeds the 169/k² bound from a different
+model. Use the real class coincidences at each q and assume
+independent draws across q and independent terminal coins.
+Hold the list and earlier information fixed.
+
+Replace one q at a time and charge a pair only when both
+rows pass every other gate. For distinct positive z below
+2⁴⁰ and D = 2²³, at most 3,973,864 primes above 84.4375
+bits can divide the difference of two D-th powers. The
+corresponding distinct k give a telescoping bound. With
+expected winners at most .75 on each fixed list the chance
+of a discovery can fall by less than 7.159 × 10⁻¹³ or
+rise by less than 1.802 × 10⁻¹⁹ against independent rows.
+At mean at most two, total variation of the entire binary
+outcome distribution is below 1.019 × 10⁻¹¹. The first
+sixteenth-bit cut certifying less than 10⁻⁹ at mean two
+is 77.9375. The analogous 40-bit bound is vacuous.
+
+All 510 reduced sublist checks and 512 independent
+comparisons passed. Reusing a draw broke even the single-row
+marginal. The conditional result gives no calibration for
+real prime frequencies. Retire overlap-only ranking beyond
+the late cut in this model. Next measure actual multiplicities
+in released shallow intervals, with feature cost charged.
+No additional target screens, labels or guaranteed exclusions.
+
+One low-priority M4 thread. Main .09 and .14 CPU seconds,
+independent .04 CPU, .42 seconds total wall, peak
+18,661,376 bytes. Zero GPU or cloud work. The fourth-power
+test uses the published 4,093,353 distinct 40-bit products.
+The separate [93,490.705158 T4-year estimate](gfn_family_intervals.md#recount-of-the-existing-schedule)
+at .500089126765061 discovery and proof retains all screening,
+setup, retry, proof and independent replay charges. No change
+in full tests, 0% savings and 1× credited speed.
+
+**Reproduction check.** The common-class experiment now uses
+the distinct filenames linked above. Its two commands reproduced
+the rational checks in another .14 CPU / .19 wall seconds.
+The [earlier screening note](gfn_family_four_overlap.md)
+and [packer](gfn_family_four_overlap.py) matched the original
+recorded edits byte for byte after restoring a filename collision.
+A fresh single-threaded packer run passed all three widths and
+21 damaged schedules, reproduced 1,505,438 confirmed hits and
+the archived 27,080,216 bytes with SHA-256
+~~~
+4d7b5817c5df457d6cbf3681a0f511fdc403543f7759052a356bb8afc5d7f5fd
+~~~
+That verification took 13.55 CPU / 14.95 wall seconds and
+169,951,232 bytes peak RSS. No accelerator work.
+
+## 2026-12-24 · Following confirmed grid matches saves 25.25% of CPU time early and costs 2.55% later
+
+[Protocol, proof and timings](gfn_family_four_forest.md) ·
+[Generator and counts](gfn_family_four_forest.py) ·
+[Host comparison](gfn_family_four_forest.cpp)
+
+On the 2,675 × 2,675 fourth-power grid a confirmed match
+at one progression prime connects equal row and column keys.
+An approximate probe whose endpoints already have a path
+therefore needs no further confirmation. A class of a rows
+and b columns saves exactly (a−1)(b−1) checks when both
+sides are present. Each side's pairs bound the sum of these
+savings together. False probes never connect components.
+
+Both arms reproduced all 1,505,438 archived cells through
+40 bits and the independent expansion from full keys.
+Over 289 primes above 32 through 36 bits the forest skipped
+195,495 of 760,016 checks, cutting CPU time by 25.254% and
+elapsed by 27.772%. Over the next 4,569 primes it skipped
+3,046 of 745,530 checks and cost 2.550% more CPU time and
+1.808% more elapsed. The fraction of repeated keys fell
+from 31.7618% to 2.9371%. Retire this route for deeper
+screens. The already computed inventory remains reusable.
+
+One low-priority M4 thread used 10.71 CPU / 11.09 wall seconds
+and peak 172,523,520 bytes with two earlier build diagnostics
+costing 4.44 CPU seconds. Zero GPU time. No new exclusions,
+prime outcomes or full tests saved. The next comparison
+groups the irregular list walks within each GPU warp, which
+can apply even when the lookup has no true matches.
+
+## 2026-12-24 · Shared divisor classes fail to identify a better half of the candidate list
+
+[Protocol, measurements and costs](gfn_family_four_crowd24.md)
+· [Forecasts](gfn_family_four_crowd24.py)
+· [Class counts](gfn_family_four_crowd24.cpp)
+· [Variance bounds](gfn_family_four_bucket_variance24.md)
+· [Exact checks](gfn_family_four_bucket_variance24.py)
+
+Use the earliest address of each distinct z on the
+2,675² grid with P = (4z⁴)ᴺ + 1 and N = 2²¹.
+At 16 fixed ranks among the 289 progression primes from
+32 to 36 bits measure crowding and excess peer survival.
+Freeze the scored halves and a random half before replaying
+the 4,569 primes from 36 to 40 bits. All three cuts were
+public. No fresh holdout or primality outcome.
+
+The 343 matched strata gave 2,271,257 places among 4,542,689
+products and a random expectation of 2,046,597.70 survivors.
+Less crowded classes kept 2,046,216, lift .999813, 95%
+height-block interval .999501–1.000159, p .88315. Higher
+peer survival kept 2,046,565, lift .999984, interval
+.999699–1.000293, p .54120. Recall was .499888 and
+.499973. Neither met the 1% target. Direct screening
+removed 449,336 definite composites and filled all places
+with survivors. The 4,093,353 survivors are unresolved.
+
+Compatible classes gave 42,765,607,180 pairs and 33,951
+actual strikes, 33,873 on distinct products. Under one
+independent uniform compatible draw per gate on the same
+5,051,947 initial rows, total strikes have variance
+33,478.94 versus 33,794.89 with independent rows. The
+distinct-stock variance bound is 836,755.78 rounded up.
+All 514 small projection and replacement cases passed.
+Balanced gates with identical counts gave variances zero
+and one under different intersections.
+
+One low-priority M4 thread. 11.64 CPU / 12.53 wall seconds
+for the ranking study, peak 650,575,872 bytes. Features
+and ordering took 1.729 CPU seconds and the exact following
+screen 2.897. Independent variance checks took .54 CPU.
+Retire both rankings. Next use the distribution of strikes
+counting repeats to bound distinct stock.
+
+## 2026-12-24 · An exact supply limit from sixteen sets of class counts
+
+[Extremal construction and reproduction](gfn_family_four_stocktail24.md)
+· [Generator](gfn_family_four_stocktail24.py)
+· [Independent verifier](gfn_family_four_stocktail24_check.py)
+· [Rotation and private allocation proof](gfn_family_four_ring24.md)
+· [Small checks](gfn_family_four_ring24.py)
+
+At failure probability 10⁻¹⁰, the same 16 histograms
+guarantee **5,016,943** surviving products under independent
+uniform compatible draws on the fixed 32-bit input. The
+guarantee covers arbitrary intersections. Total strikes
+including repeats reach 35,005 with probability
+9.78644605848 × 10⁻¹¹. The actual 16 gates left 5,018,074.
+
+A circular placement puts the best histogram-only guarantee
+within three rows of that floor. Reserving private intervals
+for large classes closes two rows. A deterministic interval
+placement with exactly the measured sizes closes the last.
+Charge each of 232,911 overlapping pairs every completion
+reaching 35,004 strikes. Even after those charges the
+probability of losing at least 35,004 distinct rows is
+at least 1.00006253467 × 10⁻¹⁰ for this placement. One
+extra guaranteed survivor would require more information.
+The placement is a counterexample among arbitrary assignments
+of the same counts. Actual powers impose more constraints.
+
+FLINT polynomial multiplication with binary endpoint searches
+and an independent 192-bit packed calculation with a sorted
+merge agreed on both tail counts and the full overlap charge.
+The small checks covered 1,519 circular vectors, 893 margins,
+75 banked tuples and 19 verifier thresholds. Earlier pilot
+index errors were discarded. The final M4 replay used 7.43
+CPU / 7.87 wall seconds, peak 592,543,744 bytes. All parent
+trials for both entries took 41.97 CPU / 43.80 summed wall
+seconds, plus .73 CPU for independent development. No GPU
+or cloud work.
+
+No tests removed, 0% credited savings, 1× speed. The
+[separate working campaign](gfn_family_intervals.md#recount-of-the-existing-schedule)
+uses 3,603,715 public 42-bit ranks, 442,688,211,600 windows,
+1,582,313 primary tests, 3,152,037 retry grants, setup,
+incidents, proof and independent replay. It still costs
+93,490.705158 conditional T4-years at .500089126765061
+delivery, or 94,417.313549 at .99 yield. Keep the EFF
+rules check of December 24. Further study of the released
+panel's stock cannot change its measured supply. Next
+quantify the maximum full-test saving of selectively
+obtaining extra divisor information only on a promising
+subset, charging the fixed and variable parts of the
+two-axis screen before considering a device run.

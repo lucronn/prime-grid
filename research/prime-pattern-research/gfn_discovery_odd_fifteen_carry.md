@@ -80,8 +80,10 @@ Write \(w_i=t^{15v_i-8i}\), periodic with period 15. Then
 
 is independent of position. The inverse image after the signed
 permutation has the form \(\rho_j w_i c_i\), with any known
-nonzero transform scale. The replay uses
-\(\rho_j=15h_0B^{-5}\). Absorb \(1/w_i\) into the usual
+nonzero transform scale. The isolated carry replay uses
+\(\rho_j=15h_0B^{-5}\). With the [implemented terminal](gfn_discovery_odd_fifteen_review.md#scale-and-first-crt-word)
+use \(\rho_j=3840h_0B^{-5}\) because its maps contribute
+an additional factor of \(8^2\cdot4\). Absorb \(1/w_i\) into the usual
 recovery constant \(B/(\rho_j w_i M_j)\) at setup. A signed
 Montgomery reduction gives \(x_j=c_i/M_j\bmod p_j\).
 Write \(c_i=\sum_j x_j M_j-hQ\). Append \(-h\) to x and Q
