@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>69 entries</summary>
+<summary>77 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -78,6 +78,14 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Two colors for the angular exception
 - A fixed-list error guarantee with two extra count readings
 - Incomplete square wheels leave exponentially many coordinates
+- A common lift pairs the two circles without reducing the search
+- A fortyfold cyclic period reduction still leaves long coordinate lists
+- A count reader on the measured 46-bit inventory would have 8.86 seconds
+- A directed code removes 11,186,211 low bits from a coefficient index
+- One product returns every row residue and charges correlated reviews
+- Shared offsets would need over 19.5 million residues per guard on average
+- Invertible affine maps seldom align the same source position
+- Allowing every input permutation still leaves negligible coefficient overlap
 
 </details>
 
