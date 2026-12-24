@@ -109280,3 +109280,55 @@ Development and replays extra. No cloud or accelerator.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled discovery and proof. Next check the device
 butterfly instruction cost inside its existing groups.
+
+## 2026-12-24 · One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
+
+[13-cell line and square](prime_thirteen_four_images.md)
+· [Power-map census](prime_thirteen_four_images.py)
+· [Butterfly results and proof](gfn_family_middle_balance.md)
+· [Generator](gfn_family_middle_balance.py)
+· [Signed arithmetic](gfn_family_middle_balance.cpp)
+· [Packed runs](gfn_family_middle_balance_runs.cpp)
+· [Linked comparison](gfn_family_middle_balance_link.py)
+· [Gate bound](gfn_family_middle_balance_bound.py)
+· [Offline source regeneration](gfn_family_dot_link.py)
+
+For P = (4z⁴)^(2²¹) + 1, test all 71,571 primes below 2⁴⁴
+which could divide a center. At spacing 30,030 none can
+divide any admissible neighbor on a moving 13-cell vertical
+line or centered square. Allow P anywhere in a 13 by 13
+square. After screening by 2 and 3, exactly one of
+16,031,904 pairs is possible over all z residues. At
+q = 9,856,144,637,953 the shift −60,048 needs the opposite
+quadratic sign from the center. Two computations agreed on
+every pair. Among 4,093,353 public rows just five show this
+neighbor flag, two after screening the neighbor through
+one million. All five centers have unresolved primality.
+
+Under independent residues with fixed signs, at the
+1,548,532-slot comparison fraction the relative gain in
+later screen survival from all these shifted-output
+flags is below 8.348 ppm even with free observations.
+The bound concerns one row. Initial census 6.47 CPU /
+6.51 wall seconds, full follow-up 9.22 / 9.25.
+
+Precondition the weighted leg of each corrected butterfly.
+Of 18 initial changes and 63 subset trials only mask 26
+qualified for linking. Two connected full-width host
+squares and the geometric replay matched 115,343,360
+signed words. At 1,584 steps the linked spacing reduction
+was .189593% against B, .029215% against C. The new arm
+lost to C on 214 of 400 modeled delay settings. Retire it
+as a standalone timing candidate. With the two quotients
+fixed, four affine gates at depth two require four products
+on all 60,928 checked positions in one field. Five gates
+allow three products.
+
+One low-priority M4 thread, 2.06 / 2.36 seconds for the
+gate check, 10.02 / 10.73 for host comparisons, 12.63 /
+12.99 for the dense replay and 1.84 / 1.86 for linked
+accounting. One-core compiler builds 35.50 / 36.02.
+Preparation and replays extra. No GPU or Colab expense.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof. Next test sharing across
+adjacent butterflies, beyond the one-pair bound.

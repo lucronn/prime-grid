@@ -40,7 +40,14 @@ WIDE = """PAIR_INLINE oriented::I accumulate(S a, S b, oriented::I seed) {
 
 
 def archive():
-    data = {p.name: p.read_text() for p in SOURCE.iterdir() if p.suffix in {".cu", ".cuh", ".inc", ".h"}}
+    extensions = (".cu", ".cuh", ".inc", ".h")
+    if SOURCE.exists():
+        data = {p.name: p.read_text() for p in SOURCE.iterdir() if p.suffix in extensions}
+    else:
+        # A fresh checkout can regenerate the exact reverse-order trial offline.
+        from gfn_family_column_middle_confirm import Trial
+
+        data = {name: body for name, body in Trial.payload().items() if name.endswith(extensions)}
     assert manifest(data) == ORIGINAL
     return data
 
