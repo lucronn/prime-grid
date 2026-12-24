@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>149 entries</summary>
+<summary>152 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -158,6 +158,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Reusing an old plane and changing the six exit coordinates
 - Count every denominator class and test the cost of combining them
 - A square of triangular sums and two more bits per affine class
+- Matched 100-million-digit grids at the next prime
+- Unit outputs via both final inverse weights
+- Sharing signed endpoints across the screened prime candidates
 
 </details>
 
