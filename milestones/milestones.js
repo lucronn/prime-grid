@@ -3,20 +3,43 @@
 const repository = "https://github.com/lucronn/prime-grid";
 const indexUrl = repository + "/blob/main/research/INDEX.md";
 const resultsUrl = repository + "/blob/main/PROGRESS.md";
+const magicReport = repository + "/blob/main/research/prime-pattern-research/prime_thirteen_magic_wheel.md";
 
 // Keep the reviewed comparisons independent of the live journal's activity counts.
 // The optional third field in a chart row highlights the series under test.
 const milestones = [
   {
-    id: "current-cost", date: "2026-12-23", kind: "Modeled",
-    label: "Current estimate", value: "93,491 yr",
+    id: "current-cost", date: "2026-12-24", kind: "Modeled",
+    label: "Current estimate", value: "91,888 yr",
+    headline: "A 50% chance of discovery and proof",
+    metric: "91,888", unit: "years on one NVIDIA T4",
+    chart: "Estimated work · T4-years",
+    rows: [["December 23", 93490.705158], ["December 24", 91887.629500, true]],
+    finding: "The model budgets 1,545,020 primary tests and 3,077,925 grants for retries. It includes proof and independent verification. The change is a projection. We have yet to measure a saving across a full search.",
+    limit: "The estimate depends on candidate supply, prime yield, correlations between candidates, sustained GPU speed and the generalized Riemann hypothesis for the number fields used in the calculation.",
+    source: magicReport + "#search-cost", related: "middle-transform", link: "Compare the two trials",
+  },
+  {
+    id: "magic-wheel", date: "2026-12-24", kind: "Validation",
+    label: "100M-digit square", value: "41/41",
+    headline: "A full column survives on every board",
+    metric: "41/41", unit: "candidates clear every prime through 115 million",
+    chart: "Distinct positions passing the sieve",
+    rows: [["Starting grid through 100M", 28], ["Shift 184,432 through 100M", 41], ["New construction through 115M", 41, true]],
+    finding: "The new formula gives every entry exactly 100 million digits. All 13 numbers in the middle column and all nine in the magic square pass. Three positions belong to both.",
+    limit: "Two independent calculations verified the construction. The 41 candidates could still have larger factors. Proving primality requires a separate test.",
+    source: magicReport, viewer: "https://lucronn.github.io/prime-grid/magic/#wheel", link: "Try the magic square",
+  },
+  {
+    id: "dec-23-cost", date: "2026-12-23", kind: "Modeled",
+    label: "December 23 estimate", value: "93,491 yr",
     headline: "A 50% chance of discovery and proof",
     metric: "93,491", unit: "years on one NVIDIA T4",
     chart: "Reductions in the estimate · T4-years",
     rows: [["Shared memory", 1378.99], ["Faster middle transform", 386.2], ["Faster screening", 258.53], ["More accelerated steps", 109.27], ["Deeper screening", 79.96], ["Distinct candidates", 25.27], ["Checkpoint reserve", 21.55, true]],
     finding: "The faster transform saved 1.13% of GPU time across two trials. Counting each candidate once and budgeting for the checkpoints it can use removed 46.83 T4-years of excess reserve.",
     limit: "The model includes 1,582,313 primary tests, retries, recovery and independent verification. It assumes enough candidates survive, the estimated prime rate holds and the GPU sustains its speed.",
-    evidence: "current-search-estimate", related: "middle-transform", link: "Compare the two trials",
+    evidence: "december-23-estimate", related: "middle-transform", link: "Compare the two trials",
   },
   ...heptagonStudies,
   {
@@ -144,7 +167,7 @@ const milestones = [
            ["Shared · 2,442 steps", 268.596304], ["Shared · 3,102 steps", 288.850271, true]],
     precision: 2,
     finding: "Saving progress less often cuts transfers but makes each check more expensive. Sharing the final calculation across four spans moves the best spacing from 2,442 to 3,102 steps. The model falls from 93,491 to 93,202 T4-years at the same 50% odds.",
-    limit: "A 0.352% slowdown in the affected GPU work would erase the saving. The current estimate stays at 93,491 T4-years pending GPU timing and recovery tests.",
+    limit: "A 0.352% slowdown in the affected GPU work would erase the saving. The December 23 estimate stayed at 93,491 T4-years pending GPU timing and recovery tests.",
     evidence: "shared-checks", related: "recovery-check", link: "See the recovery tests",
   },
   {
@@ -1606,9 +1629,9 @@ function render() {
   drawChart(item);
   byId("source").href = item.catalog
     ? repository + "/blob/main/milestones/heptagons/README.md#" + item.id
-    : resultsUrl + "#" + item.evidence;
+    : item.source || resultsUrl + "#" + item.evidence;
   byId("source").textContent = "Results and method ↗";
-  byId("related").href = item.study ? "../patterns/index.html#" + item.study : "#" + item.related;
+  byId("related").href = item.study ? "../patterns/index.html#" + item.study : item.viewer || "#" + item.related;
   byId("trace-grid").hidden = item.study !== "lines";
   byId("squares").hidden = item.study !== "lines";
   byId("related").textContent = item.link + " →";

@@ -459,7 +459,9 @@ main:has(#layouts:not([hidden])) #trace-thirteen{display:none}
   padding:1px 5px 6px 2px;scrollbar-width:thin;scrollbar-color:#415b79 transparent;
   font-size:12px;color:var(--dim);line-height:1.45}
 #patterns-panel h2{font-size:17px;margin:0;color:var(--white);letter-spacing:-.03em}
-#patterns-panel .studies,#thirteen-square{color:var(--teal);text-underline-offset:3px}
+#patterns-panel .studies,#thirteen-square,#magic-link{color:var(--teal);text-underline-offset:3px}
+#magic-link{margin-left:10px;color:var(--gold)}
+#thirteen-square[hidden]+#magic-link{display:none}
 #pattern-heading .map-studies{grid-column:1/-1;display:flex;gap:5px 12px;flex-wrap:wrap;margin-top:4px}
 #patterns-panel button{font-size:12px;height:30px;padding:0 9px;gap:6px}
 #patterns-panel button:focus-visible{outline-offset:-2px}
@@ -932,7 +934,8 @@ header #route{gap:7px}
       <div class="pattern-line"><strong id="layout-title"></strong><button id="layout-fit">Fit run</button></div>
       <div id="layout-rule"></div>
       <div id="layout-members"></div>
-      <a id="thirteen-square" href="https://lucronn.github.io/prime-grid/milestones/#thirteen-primes" target="_blank" rel="noopener" hidden>See all 35 primes in the 13 × 13 square ↗</a>
+      <a id="thirteen-square" href="https://lucronn.github.io/prime-grid/milestones/#thirteen-primes" target="_blank" rel="noopener" hidden>35-prime square ↗</a>
+      <a id="magic-link" href="https://lucronn.github.io/prime-grid/magic/#wheel" target="_blank" rel="noopener">100M-digit square ↗</a>
       <div id="layout-check"></div>
       <details id="layout-method">
         <summary>How the prime rate is checked</summary>
@@ -962,6 +965,7 @@ header #route{gap:7px}
     <div class="map-studies">
       <a class="studies map-link" href="map/index.html">Whole-grid patterns →</a>
       <a class="studies" href="https://lucronn.github.io/prime-grid/milestones/#heptagon-ten" target="_blank" rel="noopener">Heptagon records ↗</a>
+      <a class="studies" href="https://lucronn.github.io/prime-grid/magic/#wheel" target="_blank" rel="noopener">100M-digit magic square ↗</a>
     </div>
   </div>
   <div id="pattern-astrabox" hidden>

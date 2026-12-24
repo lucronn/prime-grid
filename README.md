@@ -4,6 +4,12 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## A magic square with 100 million digits per number
+
+The 35 marked grid positions and six additional magic-square positions have no prime divisor through **115,000,000**. Assign the next 41 primes to any subset of the positions while preserving each number’s first and last 15,000 digits. Passing the sieve leaves primality open. [Keep only the 13](https://lucronn.github.io/prime-grid/magic/#only13) · [Try the switches](https://lucronn.github.io/prime-grid/magic/#wheel) · [Shift 184,432](https://lucronn.github.io/prime-grid/magic/#100m) · [Watch the twins split](https://lucronn.github.io/prime-grid/magic/#collapse) · [Reproduce the calculation](research/prime-pattern-research/prime_thirteen_magic_wheel.md)
+
+On 393,216 smaller examples, the first divisors of a number’s twelve neighbors helped predict which centers were prime. With 98,304 selections, the rule found **4,213 proved primes**. Checking the same small divisors on the center directly found **5,881**. [Compare the results](https://lucronn.github.io/prime-grid/magic/#prediction)
+
 ## Full research project
 
 [Download the complete project · primetime-patterns.zip](https://github.com/lucronn/prime-grid/releases/download/primetime-patterns-2026-12-23/primetime-patterns.zip) (758 MB). The December 23, 2026 release contains 14,058 files, including both research projects, the offline viewers, the 13-prime study, maps, journals and experiment data. Extract the entire archive so the relative links and shared source files work.
@@ -29,7 +35,9 @@ The timeline follows the initial Mersenne shortlist, tests of prediction models 
 
 Switch between the **13-prime line** and the **40-prime record**. The counts below each square show the five columns containing primes. Their positions mirror each other. The first square wins among all 596 with a full prime center column across all spacings. The second wins across all 536,281,258 distinct squares at width 30,030. [View both squares](https://lucronn.github.io/prime-grid/milestones/#thirteen-primes)
 
-The December 23 model projects **93,491 T4-years** for a 50% chance of finding and proving a 100-million-digit prime. Sharing a final check across four spans could save **288.85 T4-years**. All 171 interrupted CPU tests recovered. The projected saving still needs a GPU trial. [Current estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost) · [Shared checks](https://lucronn.github.io/prime-grid/milestones/#shared-check) · [Recovery tests](https://lucronn.github.io/prime-grid/milestones/#recovery-check) · [GPU trials](https://lucronn.github.io/prime-grid/milestones/#middle-transform) · [Timings and assumptions](PROGRESS.md#current-search-estimate) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
+The December 24 search model projects **91,888 T4-years** for a 50% chance of finding and proving a 100-million-digit prime. This assumes sufficient supply, the modeled prime yield and dependence between candidates, sustained GPU throughput and the generalized Riemann hypothesis for the fields used. A full search has yet to demonstrate the projected saving. [Current estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost) · [Costs and assumptions](research/prime-pattern-research/prime_thirteen_magic_wheel.md#search-cost) · [Latest activity](research/README.md) · [Research index](research/INDEX.md)
+
+Against the December 23 estimate of **93,491 T4-years**, sharing a final check across four spans could save **288.85 T4-years**. All 171 interrupted CPU tests recovered. The projected saving still needs a GPU trial. [December 23 estimate](https://lucronn.github.io/prime-grid/milestones/#dec-23-cost) · [Shared checks](https://lucronn.github.io/prime-grid/milestones/#shared-check) · [Recovery tests](https://lucronn.github.io/prime-grid/milestones/#recovery-check) · [GPU trials](https://lucronn.github.io/prime-grid/milestones/#middle-transform) · [Timings and assumptions](PROGRESS.md#current-search-estimate)
 
 Change all 13 primes while keeping the sum, sum of squares and sum of cubes. Compare 13 straight columns with 66 mixed paths on a board of 169 distinct primes. Open any total to see where the digits differ. [Try the four sums](https://lucronn.github.io/prime-grid/milestones/#prime-paths) · [Construction and counts](PROGRESS.md#four-sums-of-thirteen-primes)
 

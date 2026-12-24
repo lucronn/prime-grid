@@ -13,6 +13,8 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 VIEWER = ROOT / "Explore Prime Grid.html"
 LAUNCHER = ROOT / "Prime Grid with Astra.command"
+MAGIC_VIEWER = "https://lucronn.github.io/prime-grid/magic/#wheel"
+MAGIC_REPORT = "https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_magic_wheel.md"
 THIRTEEN = [15_113_803 + row * 30_030 for row in range(-6, 7)]
 
 
@@ -216,6 +218,8 @@ def check_thirteen(page):
         expect(page.locator("#thirteen-square")).to_have_attribute(
             "href", "https://lucronn.github.io/prime-grid/milestones/#thirteen-primes")
         expect(page.locator("#thirteen-square")).to_be_visible()
+        expect(page.locator("#magic-link")).to_have_attribute("href", MAGIC_VIEWER)
+        expect(page.locator("#magic-link")).to_be_visible()
     page.set_viewport_size({"width": 681, "height": 812})
     page.goto(VIEWER.as_uri())
     page.click("#grid")
@@ -227,6 +231,7 @@ def check_thirteen(page):
     expect(page.locator("#layout-members button")).to_have_text([f"{n:,}" for n in THIRTEEN])
     page.set_viewport_size({"width": 375, "height": 812})
     expect(page.locator("#thirteen-square")).to_be_in_viewport(ratio=1)
+    expect(page.locator("#magic-link")).to_be_in_viewport(ratio=1)
     page.set_viewport_size({"width": 1440, "height": 850})
 
 
@@ -669,6 +674,17 @@ def check_milestones(page):
     page.goto((ROOT / "milestones" / "index.html").as_uri())
     expect(page.locator("#timeline-title")).to_have_text(f"{page.locator('#events a').count()} milestones")
     expect(page.locator("#kind")).to_have_text("Modeled")
+    expect(page.locator("#metric")).to_have_text("91,888")
+    expect(page.locator("#chart b")).to_have_text(["93,490.7052", "91,887.6295"])
+    expect(page.locator("#source")).to_have_attribute("href", MAGIC_REPORT + "#search-cost")
+    expect(page.locator(f'.intro a[href="{MAGIC_VIEWER}"]')).to_be_visible()
+    page.click('#events a[href="#magic-wheel"]')
+    expect(page.locator("#kind")).to_have_text("Validation")
+    expect(page.locator("#metric")).to_have_text("41/41")
+    expect(page.locator("#chart b")).to_have_text(["28", "41", "41"])
+    expect(page.locator("#related")).to_have_attribute("href", MAGIC_VIEWER)
+    expect(page.locator("#source")).to_have_attribute("href", MAGIC_REPORT)
+    page.click('#events a[href="#dec-23-cost"]')
     expect(page.locator("#metric")).to_have_text("93,491")
     expect(page.locator("#chart b")).to_have_text(
         ["1,378.99", "386.2", "258.53", "109.27", "79.96", "25.27", "21.55"])
@@ -1025,6 +1041,7 @@ def main():
         page.wait_for_selector("#layout-selected")
         result = page.evaluate("layoutResults")
         expect(page.locator("#thirteen-square")).to_be_hidden()
+        expect(page.locator("#magic-link")).to_be_hidden()
         check_runs(result)
         check_rates(result)
         page.click("#layout-shared")

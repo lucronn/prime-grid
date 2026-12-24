@@ -8,7 +8,15 @@ The search aims to find and prove a prime with at least 100 million decimal digi
 
 ### Current search estimate
 
-**December 23, 2026.** The generalized Fermat search now projects **93,491 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
+**December 24, 2026.** The fourth-power search projects **91,888 T4-years** for a 50.00893% chance of discovery and proof. It budgets 1,545,020 primary tests and 3,077,925 retry grants. The projection assumes sufficient supply, prime yield, correlations, field GRH and sustained throughput. A separate T4 trial on known composites averaged 0.33% less GPU time but won only four of eight pairs. We credited zero savings from that trial. [Costs and assumptions](research/prime-pattern-research/prime_thirteen_magic_wheel.md#search-cost) · [View the estimate](https://lucronn.github.io/prime-grid/milestones/#current-cost)
+
+### A 100-million-digit magic square
+
+The construction preserves 41 positions through 115 million on every board. Each of the next 41 prime divisors can mark a different position. Try keeping only the middle column, then flip the square. Every corresponding number keeps its first and last 15,000 digits. Its prime status still needs a proof. [Keep the 13](https://lucronn.github.io/prime-grid/magic/#only13) · [Prediction results](https://lucronn.github.io/prime-grid/magic/#prediction) · [Proof of the construction](research/prime-pattern-research/prime_thirteen_magic_wheel.md)
+
+### December 23 estimate
+
+**December 23, 2026.** The generalized Fermat search projected **93,491 T4-years** for a **50.00891%** chance of discovery and proof. The estimate includes screening, retries, recovery, proof and independent verification. It depends on how many candidates survive deeper screening, their prime rate and sustained GPU performance. [View the comparison](https://lucronn.github.io/prime-grid/milestones/#dec-23-cost)
 
 Two T4 trials compared a screen using six products with the previous cached calculation across 32 synthetic windows of 4,194,304 positions each. The new screen won all 64 paired timings. Total screening time fell from 4.8873 to 3.9612 seconds, **18.95%**. Both methods found all 6,482 known hits in the control.
 
@@ -29,14 +37,14 @@ The deeper screen trades extra checks for **8,756 fewer full tests**. The two sc
 
 **December 23, 2026.** Each span covers 1,048,576 steps. Four spans can share the most expensive part of their final check while keeping an individual check at each boundary. Saving progress less often then becomes cheaper. We compared 6,592 spacings for each group size from three to twelve. [Compare the proposals](https://lucronn.github.io/prime-grid/milestones/#shared-check)
 
-| Final check | Steps between saves | Projected T4-years saved against the current estimate |
+| Final check | Steps between saves | Projected T4-years saved against December 23 |
 | --- | ---: | ---: |
 | Separate | 2,442 | 109.35 |
 | Shared across four spans | 1,584 | 109.79 |
 | Shared across four spans | 2,442 | 268.60 |
 | Shared across four spans | 3,102 | 288.85 |
 
-Each row compares a complete proposal with the same baseline. At 3,102 steps the model projects **93,201.855 T4-years** for a 50.00891% chance of discovery and proof, including 1,582,593 primary tests and 3,189,459 retry grants. A slowdown of 0.352% in the affected arithmetic would consume the entire projected saving of **0.309%**. The current estimate stays at **93,490.705 T4-years** pending GPU timing, memory and recovery tests. [Current estimate](#current-search-estimate) · [December 23 research index](research/INDEX.md#2026-12-23)
+Each row compares a complete proposal with the same baseline. At 3,102 steps the model projects **93,201.855 T4-years** for a 50.00891% chance of discovery and proof, including 1,582,593 primary tests and 3,189,459 retry grants. A slowdown of 0.352% in the affected arithmetic would consume the entire projected saving of **0.309%**. The December 23 estimate stayed at **93,490.705 T4-years** pending GPU timing, memory and recovery tests. [Current estimate](#current-search-estimate) · [December 23 research index](research/INDEX.md#2026-12-23)
 
 ### Interrupted checks
 
