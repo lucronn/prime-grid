@@ -107602,3 +107602,53 @@ specific to carry arithmetic. Next measure a native 17-field
 layout with actual register pressure, transforms, conversion
 and reset costs against binary. No paid compute, new candidate
 labels or full-size primality verdict.
+
+## 2026-12-23 · Native T4 carry costs and a cubic transform budget
+
+[Native carry and instruction budget](gfn_discovery_trit_native.md)
+· [Dispatch](gfn_discovery_trit_dispatch.md)
+· [Cubic orientations](gfn_discovery_trit_orientation.md)
+· [Signed reverse scan](gfn_discovery_trit_reverse.md)
+· [Block resets](gfn_discovery_trit_reset.md)
+· [CUDA](gfn_discovery_trit_native.cuh)
+· [Compiler audit](gfn_discovery_trit_native.py)
+· [Pricing](gfn_discovery_trit_budget.py)
+· [Schedule check](gfn_discovery_trit_dispatch.py)
+· [Transform check](gfn_discovery_trit_orientation.py)
+· [Terminal check](gfn_discovery_trit_reverse.py)
+· [Reset check](gfn_discovery_trit_reset.py)
+
+The 17-field carry fits in isolated sm_75 builds. Sixty
+functions used at most 62 registers per thread with zero
+spills. The host replay checked 6,684,672 residue words and
+rejected all 48 damaged wraps. Both NVIDIA disassemblers
+agreed with the cubins. A separate trace matched all four
+metrics on the 16 direct kernels.
+
+The weighted direct carry used 15.09–15.71% fewer visits per
+exponent bit than the lowest binary count on each fixture,
+but 28.18% more wide/high sites than the binary minimum.
+The 218-epoch schedule passed all 2,097,152 predecessor
+checks and eleven deliberate faults. The previous square
+orientation failed all 22 controls. A division-by-three
+recurrence passed 63,008 coefficient checks and propagates
+input scales from 21 of 128 positions at depth four with
+changed roots. Signed reverse cubing passed 27,800 terminal
+cases. Caching a scaled correction passed 464 native resets
+and lowers the assumed reserve to 51,444 binary steps for
+16,384-trit blocks.
+
+In a sensitivity charging wide/high sites twice, the
+width-eight additions leave only 21.55–23.04 units per
+middle warp for the weighted direct version. Uniform direct
+leaves 82.85–84.35 units including input scaling. These
+budgets assume the linked binary transform paths and charge
+one grid poll. Next compile the actual cubic middle and
+forward roots together and check register use, memory and
+full-step costs. Retain 93,490.705158 conditional T4-years.
+
+The checked M4 host loop used 3.03 CPU / 3.09 wall seconds.
+The one-vCPU compiler used 9.29 CPU / 9.39 wall seconds.
+The separate arithmetic, scheduling and pricing checks
+are recorded in their notes. No new candidate labels,
+GPU allocation or paid compute.
