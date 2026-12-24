@@ -120,6 +120,42 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
 .examples a[aria-current] { color: var(--first) }
 #decimal .intro { max-width: 81ch }
 #decimal .intro .teal { color: var(--open) }
+#reduction .intro { max-width: 84ch }
+#reduction .options { margin-bottom: 12px }
+#reduction .legend { padding-block: 6px 12px }
+#reduction .legend .unknown { --value: #516881 }
+#gap-map {
+  display: grid;
+  --columns: 32;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 3px;
+}
+#gap-map button {
+  font: 600 clamp(13px, 1.5vw, 17px) var(--mono);
+  padding: 0;
+  height: clamp(25px, 2.8vw, 34px);
+  min-height: 0;
+  color: var(--muted);
+  background: #24384e;
+  border: 0;
+  border-radius: 3px;
+}
+#gap-map .forced { color: #341d1a; background: var(--other) }
+#gap-map .same { color: #0a342d; background: var(--open) }
+#gap-map button:is(:hover, :focus-visible, [aria-pressed=true]) {
+  outline: 2px solid white;
+  outline-offset: 1px;
+  z-index: 1;
+}
+#gap-map button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--paper) }
+#gap-summary { color: var(--muted); font-size: 14px }
+#gap-reading { margin: 12px 0; color: var(--ink) }
+#gap-rule { color: var(--muted); max-width: 85ch }
+@media (max-width: 790px) {
+  #gap-map { --columns: 16; gap: 2px }
+  #gap-map button { height: 25px }
+  #reduction .options button { font-size: 13px; padding-inline: 7px }
+}
 .runs { position: relative; height: 48px; margin-top: 17px }
 .runs a {
   position: absolute;
@@ -354,6 +390,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     <a href="https://lucronn.github.io/prime-grid/magic/#scan">← Million-board scan</a>
     <nav aria-label="Pell studies">
       <a href="#mirror" data-view="decimal">Digit mirrors</a>
+      <a href="#reduction" data-view="reduction">First reduction</a>
       <a href="#twins" data-view="twins">Matching tails</a>
       <a href="#stripes" data-view="comparison">Stripes</a>
       <a href="#4751" data-view="explorer">All groups</a>
@@ -389,7 +426,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <button type="submit">Go</button>
     </form>
     <p role="status" id="mirror-status"></p>
-    <div class="top"><h2>Same ends, different results</h2><a href="#23458">See every third shift</a><a href="#697">Find the hidden 5 + 5</a></div>
+    <div class="top"><h2>Same ends, different results</h2><a href="#reduction">When does the match break?</a><a href="#23458">See every third shift</a><a href="#697">Find the hidden 5 + 5</a></div>
     <div class="verdict">
       <p class="open"><strong>−</strong><span id="minus-check"></span></p>
       <p class="other"><strong>+</strong><span id="plus-check"></span></p>
@@ -402,6 +439,40 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <p>The subtraction borrows one from the block to its left. That block ends in 2, so only its last digit changes, from 2 to 1. All 12,582,911 earlier digits in the block match. Across both full numbers, 53,825,551 digit pairs match and 16,533,189 add to nine.</p>
       <p>In the sum of the two numbers, the terms with opposite signs cancel. The square of 4Y leaves a gap of 242,582 zeros. The 9 + 2 just to the right sends a carry through that gap. Every pair in it must add to nine to keep the carry going and leave a zero behind.</p>
       <p>The build expands both numbers and checks all 100,002,636 columns. Select a run length above the ruler or drag the marker to load a slice. The browser also checks both numbers for divisors. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md">Proof and reproduction</a></p>
+    </details>
+  </section>
+  <section id="reduction" hidden>
+    <h1>When the matching digits split</h1>
+    <p class="intro">Both <span id="gap-size"></span>-digit numbers end with <strong>12,582,912 identical digits</strong>. At the first division in a base-three primality test, their remainders must differ in <strong id="gap-min"></strong> of those places, including the last one.</p>
+    <div class="controls">
+      <div class="options" role="group" aria-label="Candidate pair">
+        <button data-pair="0">Group 96,010</button>
+        <button data-pair="1">Group 188,806</button>
+      </div>
+      <div class="options" role="group" aria-label="Difference to inspect">
+        <button data-gap="before">Before</button>
+        <button data-gap="lower">After · ends in 3</button>
+        <button data-gap="upper">After · ends in 4</button>
+      </div>
+    </div>
+    <div class="controls">
+      <h2>Last 256 digits of the difference</h2>
+      <span id="gap-summary"></span>
+    </div>
+    <div class="legend">
+      <span class="open">Known match</span>
+      <span class="other">Must differ</span>
+      <span class="unknown">Depends on the borrow</span>
+    </div>
+    <div id="gap-map" role="group" aria-label="Difference digits, units at bottom right. Use arrow keys to inspect."></div>
+    <p id="gap-reading" aria-live="polite"></p>
+    <p id="gap-rule">Subtract two equal digits. You get 0, or 9 if the column to the right borrowed one. So every digit from 1 through 8 marks a place where the remainders have to differ.</p>
+    <details>
+      <summary>Why are there two possible differences?</summary>
+      <p>At shift <span id="gap-shift"></span> in <a id="gap-group"></a>, both tests first need to divide the same power, 3<sup id="gap-exponent"></sup>, by their respective candidates. Both candidates end in zeros followed by a single 1.</p>
+      <p>Subtracting the two remainders and keeping their last 12,582,912 places gives the difference between the two whole-number quotients in the opposite order. We can bound the distance between the unrounded quotients tightly enough to leave only two consecutive possibilities after rounding down. They end in 3 and 4.</p>
+      <p id="gap-cost"></p>
+      <p>Switch between the two possible differences to see which digits change. The individual remainders and the primality of both candidates remain open. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_wrap.py">Reproduce the calculation</a></p>
     </details>
   </section>
   <section id="twins" hidden>
@@ -1263,13 +1334,113 @@ function compare(inverse) {
   $("all-primes").onclick = () => render(true);
   render(true);
 }
+// The last 256 digits of the lower quotient difference in each example.
+// gfn_family_four_sign_pell24_wrap.py checks the data against interval arithmetic.
+const reductionCases = [
+  {
+    "group": 96010,
+    "shift": 0,
+    "digits": 100192927,
+    "exponent": 264583558,
+    "fixed": 846426,
+    "minimum": 865465,
+    "gap": "2641357116278323639633159262686674224006423999318744023842458873413296134306195881319203098498408430408116675594963965688722600673699101918192546457412561449569558966650145055850215970410382702290645690662598316442129740952851740270077501374687423931869003"
+  },
+  {
+    "group": 188806,
+    "shift": 2,
+    "digits": 100118833,
+    "exponent": 255073028,
+    "fixed": 20180,
+    "minimum": 20644,
+    "gap": "4657072708598484452951147775451696024566554043590952314557995665014404909098260031121012224901987078352147230967842345401727192982780271347200483780065873120356202963213517698926678478471793682978903705875626806972746650975721239316542527682069242862559493"
+  }
+];
+function showReduction() {
+  let currentPair = reductionCases[0];
+  let mode = "lower";
+  let position = 255;
+  const map = $("gap-map");
+  const cells = Array.from({length: 256}, (_, i) => {
+    const cell = document.createElement("button");
+    cell.onclick = () => inspect(i);
+    return cell;
+  });
+  map.replaceChildren(...cells);
+  function inspect(i) {
+    cells[position].setAttribute("aria-pressed", "false");
+    cells[position].tabIndex = -1;
+    position = i;
+    const cell = cells[i];
+    cell.setAttribute("aria-pressed", "true");
+    cell.tabIndex = 0;
+    $("gap-reading").textContent = cell.getAttribute("aria-label");
+  }
+  map.onkeydown = event => {
+    const columns = Number(getComputedStyle(map).getPropertyValue("--columns"));
+    const steps = {ArrowLeft: -1, ArrowRight: 1, ArrowDown: columns, ArrowUp: -columns,
+      Home: -position, End: cells.length-1-position};
+    if (!Object.hasOwn(steps, event.key)) return;
+    event.preventDefault();
+    inspect(Math.max(0, Math.min(255, position+steps[event.key])));
+    cells[position].focus();
+  };
+  function render() {
+    const {group, shift, digits, exponent, fixed, minimum, gap} = currentPair;
+    $("gap-size").textContent = fmt(digits);
+    $("gap-min").textContent = "at least " + fmt(minimum);
+    $("gap-shift").textContent = signed(shift);
+    $("gap-group").textContent = "group " + fmt(group);
+    $("gap-group").href = "#" + group;
+    $("gap-exponent").textContent = fmt(exponent);
+    $("gap-cost").textContent = "Across the full tail, " + fmt(fixed) +
+      " positions must differ by the digit rule alone. Even the best possible sequence of borrows forces at least " +
+      fmt(minimum-fixed) + " more differences.";
+    document.querySelectorAll("[data-pair]").forEach(button => {
+      button.setAttribute("aria-pressed", currentPair === reductionCases[button.dataset.pair]);
+    });
+    document.querySelectorAll("[data-gap]").forEach(button => {
+      button.setAttribute("aria-pressed", mode === button.dataset.gap);
+    });
+    let difference = gap;
+    if (mode === "before") difference = "0".repeat(cells.length);
+    if (mode === "upper") difference = gap.slice(0, -1) + "4";
+    $("gap-summary").textContent = mode === "before" ? "All 256 positions match" :
+      difference.replace(/[09]/g, "").length + " positions must differ by the digit rule";
+    cells.forEach((cell, i) => {
+      const digit = difference[i];
+      const forced = digit !== "0" && digit !== "9";
+      let description = forced ? "The remainder digits must differ." :
+        "Equal digits are possible " + (digit === "9" ? "with a borrow." : "without a borrow.");
+      if (mode === "before") description = "The original digits both equal " + (i === 255 ? "1." : "0.");
+      cell.className = mode === "before" ? "same" : forced ? "forced" : "";
+      cell.textContent = digit;
+      cell.tabIndex = -1;
+      cell.setAttribute("aria-label", "Place " + (256-i) + " from the right · Difference " + digit + " · " + description);
+    });
+    inspect(position);
+  }
+  document.querySelectorAll("[data-pair]").forEach(button => button.onclick = () => {
+    currentPair = reductionCases[button.dataset.pair];
+    render();
+  });
+  document.querySelectorAll("[data-gap]").forEach(button => button.onclick = () => {
+    mode = button.dataset.gap;
+    render();
+  });
+  render();
+}
 function deepLink() {
   const key = location.hash.slice(1);
   const entry = windows.find(w => w.key === key);
   const position = /^mirror-\d+$/.test(key) ? Number(key.slice(7)) : 0;
   const paired = key === "stripes" || key === "inverse";
   const twins = key === "twins" || key === "opposites";
-  const view = entry || position ? "decimal" : paired ? "comparison" : twins ? "twins" : "explorer";
+  let view = "explorer";
+  if (entry || position) view = "decimal";
+  else if (key === "reduction") view = "reduction";
+  else if (paired) view = "comparison";
+  else if (twins) view = "twins";
   document.querySelectorAll("[data-view]").forEach(link => {
     const active = link.dataset.view === view;
     $(link.dataset.view).hidden = !active;
@@ -1277,6 +1448,7 @@ function deepLink() {
     else link.removeAttribute("aria-current");
   });
   if (view === "decimal") showMirror(entry, position);
+  else if (view === "reduction") showReduction();
   else if (view === "twins") showTwins(key === "opposites");
   else if (paired) compare(key === "inverse");
   else {

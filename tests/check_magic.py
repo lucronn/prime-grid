@@ -355,7 +355,23 @@ def check_mirror(page, url):
     expect(page.locator("#reading")).to_contain_text("7 + 2 = 9")
     page.locator("#tape button").nth(1).click()
     expect(page.locator("#reading")).to_contain_text("80,000,001")
-    for view in ("mirror", "stripes", "inverse"):
+    page.click('#decimal a[href="#reduction"]')
+    for pair, minimum, ending in ((0, "865,465", "423931869003"), (1, "20,644", "242862559493")):
+        page.click(f'[data-pair="{pair}"]')
+        expect(page.locator("#gap-min")).to_have_text(f"at least {minimum}")
+        page.click('[data-gap="before"]')
+        expect(page.locator("#gap-map .same")).to_have_count(256)
+        page.click('[data-gap="lower"]')
+        gap = page.locator("#gap-map").text_content()
+        assert gap.endswith(ending)
+        expect(page.locator("#gap-map .forced")).to_have_count(201)
+        page.click('[data-gap="upper"]')
+        expect(page.locator("#gap-map")).to_have_text(gap[:-1]+"4")
+        page.locator("#gap-map button").last.press("Home")
+        expect(page.locator("#gap-reading")).to_contain_text("Place 256 from the right")
+        page.keyboard.press("End")
+        expect(page.locator("#gap-reading")).to_contain_text("Difference 4")
+    for view in ("mirror", "reduction", "stripes", "inverse"):
         page.goto(url+"#"+view)
         for width in (320, 390, 768, 1152):
             page.set_viewport_size({"width": width, "height": 860})
