@@ -6,6 +6,8 @@ Can we identify promising prime candidates cheaply enough to save more computati
 
 ## A magic square with 100 million digits per number
 
+Explore one million boards. A deeper sieve proved **627,643 of 41 million numbers composite**. Only one board lost five positions on the original line of 13. The longest run with all 41 positions clear lasted 21 consecutive shifts. [Browse every board](https://lucronn.github.io/prime-grid/magic/#scan) · [Five hits on the line](https://lucronn.github.io/prime-grid/magic/#scan-88941) · [Start of the streak](https://lucronn.github.io/prime-grid/magic/#scan-777608) · [Evidence and cost](research/prime-pattern-research/prime_thirteen_magic_scan.md)
+
 The 35 marked grid positions and six additional magic-square positions have no prime divisor through **115,000,000**. Assign the next 41 primes to any subset of the positions while preserving each number’s first and last 15,000 digits. Passing the sieve leaves primality open. [Keep only the 13](https://lucronn.github.io/prime-grid/magic/#only13) · [Try the switches](https://lucronn.github.io/prime-grid/magic/#wheel) · [Shift 184,432](https://lucronn.github.io/prime-grid/magic/#100m) · [Watch the twins split](https://lucronn.github.io/prime-grid/magic/#collapse) · [Reproduce the calculation](research/prime-pattern-research/prime_thirteen_magic_wheel.md)
 
 On 393,216 smaller examples, the first divisors of a number’s twelve neighbors helped predict which centers were prime. With 98,304 selections, the rule found **4,213 proved primes**. Checking the same small divisors on the center directly found **5,881**. [Compare the results](https://lucronn.github.io/prime-grid/magic/#prediction)

@@ -72,6 +72,37 @@ header p { max-width: 940px; font-size: 17px }
 #depth input { accent-color: var(--mint); width: min(230px, 64vw); margin: 0 }
 #depth output { font: 14px var(--mono); color: var(--gold); min-width: 10ch }
 #depth label { color: var(--muted); font-size: 14px }
+#scan-panel {
+  display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 3fr); gap: 24px; align-items: center;
+  margin-top: 18px; padding-block: 14px; border-block: 1px solid var(--line);
+}
+#scan-summary p { font-size: 15px; margin-top: 5px }
+#scan-jump, #scan-step { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted) }
+#scan-jump input, #scan-jump button, #scan-summary button {
+  padding: 6px 11px; font-size: 14px; color: var(--ink); border: 1px solid var(--line);
+}
+#scan-jump input { width: 112px; border-radius: 7px; background: #142437; font: 15px/1.4 var(--mono) }
+#scan-step { margin-top: 9px }
+#scan-step button:hover, #scan-retry:hover { border-color: var(--mint) }
+#scan-summary #scan-status { font-size: 14px; color: var(--gold) }
+#scan-retry { margin-top: 5px }
+.scan-labels { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted) }
+#scan-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; margin-top: 6px }
+#scan-bars button {
+  container-type: inline-size; display: grid; grid-template-rows: 20px 52px 24px; align-items: end; justify-items: center;
+  font-size: 14px; padding: 3px 0; border-color: transparent; color: var(--muted);
+}
+#scan-bars button:hover:not(:disabled) { border-color: var(--ink) }
+#scan-bars button[aria-pressed="true"] { border-color: var(--gold); background: #302b28; color: var(--gold) }
+#scan-bars button:disabled { opacity: .5; cursor: default }
+#scan-bars i { width: 72%; background: var(--coral); border-radius: 3px 3px 0 0 }
+#scan-bars button:first-child i { background: var(--mint) }
+#scan-bars b { font: 600 16px var(--mono) }
+#scan-bars .short-count { display: none }
+@container (max-width: 61px) {
+  #scan-bars .full-count { display: none }
+  #scan-bars .short-count { display: block; font-size: clamp(10px, 35cqi, 13px) }
+}
 select:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
 .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px }
 button {
@@ -169,10 +200,21 @@ footer { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 10px }
   .views button { padding: 8px 9px; font-size: 13px }
   #depth { width: 100% }
   #depth input { order: 3; width: 100% }
+  #scan-panel { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 10px }
+  #scan-summary { order: 1 }
+  #scan-summary h2 { font-size: 18px }
+  #scan-summary p { font-size: 14px; margin-top: 2px }
+  .scan-labels { font-size: 12px }
+  #scan-bars { gap: 2px }
+  #scan-bars button { font-size: 12px }
   .prediction-grid { grid-template-columns: 1fr; gap: 16px }
   .result-row { grid-template-columns: 116px 1fr 47px; gap: 7px; font-size: 13px }
   .project, .project div { gap: 6px 14px }
   .lengths button, #wheel-actions button { font-size: 13px; padding: 7px 8px }
+}
+@media (max-width: 630px) {
+  .views nav { width: 100%; display: grid; grid-template-columns: 1.22fr 1fr 1.05fr }
+  .views nav button { padding-inline: 2px; font-size: clamp(12px, 3.5vw, 13px) }
 }
 </style>
 </head>
@@ -192,6 +234,7 @@ footer { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 10px }
     <div class="views">
       <nav aria-label="Compare sieve examples">
         <button id="wheel">115M switches</button>
+        <button id="scan">1M boards</button>
         <button id="deep">100M sieve</button>
         <button id="explore">2M switches</button>
         <button id="twin-a">Twin A</button>
@@ -220,8 +263,32 @@ footer { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 10px }
       </div>
       <label class="mode" hidden><input type="checkbox" id="beyond">Include the next prime, 100,000,007</label>
       <a href="#collapse" id="collapse-link">See all 41 fall together</a>
+      <form id="scan-jump" hidden>
+        <label for="scan-input">Jump to shift</label>
+        <input id="scan-input" type="number" inputmode="numeric" min="1" max="1000000" required>
+        <button id="scan-go">Go</button>
+      </form>
+      <a href="prime_thirteen_magic_scan.md" id="scan-link" hidden>How the scan works</a>
     </div>
   </header>
+  <section id="scan-panel" aria-label="Results for one million boards" hidden>
+    <div id="scan-summary">
+      <div aria-live="polite">
+        <h2 id="scan-shift"></h2>
+        <p id="scan-frequency"></p>
+      </div>
+      <div id="scan-step" role="group" aria-label="Boards with this many confirmed composites">
+        <button id="scan-prev">← Previous</button>
+        <button id="scan-next">Next →</button>
+      </div>
+      <p id="scan-status" role="status" hidden></p>
+      <button id="scan-retry" hidden>Retry</button>
+    </div>
+    <div>
+      <div class="scan-labels"><span>Choose composites per board</span><span>Boards · log scale</span></div>
+      <div id="scan-bars" role="group" aria-label="Select a board by number of confirmed composites"></div>
+    </div>
+  </section>
   <div class="work" id="work">
     <section id="grid-panel" aria-label="13 by 13 sieve results">
       <div class="panel-head"><h2>13 × 13 grid</h2><span id="grid-count"></span></div>
@@ -242,6 +309,10 @@ footer { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 10px }
         <button id="reset">Reset</button>
       </div>
       <p id="compare" hidden></p>
+      <p id="scan-examples" hidden>
+        <a href="#scan-88941">Five hits on the line</a> ·
+        <a href="#scan-777608">21 clear boards in a row</a>
+      </p>
       </div>
       <div class="inspector">
         <div class="label" id="which"></div>
@@ -396,7 +467,7 @@ const nextPrime = byId("next");
 const intro = byId("intro");
 const originalIntro = intro.textContent;
 const q = 2000003n;
-const modes = ["wheel", "explore", "twin-a", "twin-b", "deep"];
+const modes = ["wheel", "scan", "explore", "twin-a", "twin-b", "deep"];
 const translations = {"twin-a": 8471891n, "twin-b": 22783424n};
 const sample = byId("sample");
 const cutoff = byId("cutoff");
@@ -479,6 +550,153 @@ function wheelScreen() {
   }
   return {j, factors};
 }
+// Each bin contains the board count, earliest shift and [least divisor, seed] pairs.
+const scanData = {"bound":153380000,"eliminated":627643,"groups":[[531048,4,[]],[339278,6,[[151084487,15233929]]],[104650,1,[[116054443,15023717],[118101773,15113359]]],[21454,44,[[122270209,15263953],[131310989,15084217],[139143427,15264397]]],[3184,769,[[122553157,14963653],[129654571,15023713],[129963653,15083773],[153078181,15293989]]],[351,818,[[118816603,15143833],[125243933,15173869],[134387921,15233929],[146532131,15173867],[151818907,15263957]]],[33,2294,[[115616671,14933617],[140465639,15203891],[141858527,15263959],[143316617,15143827],[144200893,15173863],[149632213,14993683]]],[2,11208,[[117100033,15143837],[122264333,15143831],[125896493,15143827],[128901853,14993683],[129602843,15263957],[131129123,15264397],[147810959,15113807]]]]};
+const scanBoards = scanData.groups.map(group => {
+  if (!group?.[0]) return null;
+  const [count, shift, hits] = group;
+  return {count, shift, factors: new Map(hits.map(([p, n]) => [BigInt(n), p]))};
+});
+let currentScan = scanBoards.findLast(Boolean);
+let scanRequest = 0;
+let scanFile;
+const largestBin = Math.max(...scanBoards.map(board => board?.count || 0));
+const scanButtons = scanBoards.map((board, i) => {
+  const count = board?.count || 0;
+  const button = document.createElement("button");
+  const label = pretty(count) + (count === 1 ? " board" : " boards") +
+    " with " + i + (i === 1 ? " composite" : " composites");
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.disabled = !count;
+  const short = count >= 1000 ? Math.round(count / 1000) + "k" : count;
+  button.innerHTML = '<span class="full-count">' + pretty(count) + '</span>' +
+    '<span class="short-count">' + short + '</span><i></i><b>' + i + '</b>';
+  // One decade below a single board so even a singleton has a visible bar.
+  const height = count ? (1 + Math.log10(count)) / (1 + Math.log10(largestBin)) : 0;
+  button.querySelector("i").style.height = 100 * height + "%";
+  button.onclick = () => visitScan(board.shift);
+  byId("scan-bars").append(button);
+  return button;
+});
+// Each five-byte record holds a shift delta and a little-endian packed
+// (divisor offset, seed index). The events for each board are contiguous.
+function indexScan(encoded) {
+  const raw = atob(encoded);
+  if (raw.length !== 5 * scanData.eliminated) throw new Error("Incomplete board data");
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  const records = new DataView(bytes.buffer);
+  const sites = [...controls.keys()].sort((a, b) => Number(a - b));
+  const limit = 1000000;
+  const ends = new Uint32Array(limit + 1);
+  let k = 0;
+  let previous = -1;
+  for (let pos = 0; pos < bytes.length; pos += 5) {
+    if (bytes[pos]) previous = -1;
+    k += bytes[pos];
+    const packed = records.getUint32(pos + 1, true);
+    const site = packed & 63;
+    const divisor = 115000000 + (packed >>> 6);
+    if (!k || k > limit || site <= previous || site >= sites.length ||
+        divisor % 2 === 0 || divisor > scanData.bound) throw new Error("Invalid board entry");
+    previous = site;
+    ends[k]++;
+  }
+  const counts = new Uint32Array(scanBoards.length);
+  for (let shift = 1; shift <= limit; shift++) {
+    const bin = ends[shift];
+    if (!scanBoards[bin] || (!counts[bin] && shift !== scanBoards[bin].shift)) throw new Error("Unexpected board");
+    counts[bin]++;
+    ends[shift] += ends[shift - 1];
+  }
+  if (counts.some((n, i) => n !== (scanBoards[i]?.count || 0))) throw new Error("Board counts differ");
+
+  const size = shift => ends[shift] - ends[shift - 1];
+  return (shift, step) => {
+    const bin = size(shift);
+    if (step) {
+      do {
+        shift = (shift - 1 + step + limit) % limit + 1;
+      } while (size(shift) !== bin);
+    }
+    let rank = 1;
+    for (let j = 1; j < shift; j++) if (size(j) === bin) rank++;
+    const hits = [];
+    for (let j = ends[shift - 1]; j < ends[shift]; j++) {
+      const packed = records.getUint32(5 * j + 1, true);
+      hits.push([sites[packed & 63], 115000000 + (packed >>> 6)]);
+    }
+    hits.sort((a, b) => a[1] - b[1]);
+    return {shift, rank, factors: new Map(hits)};
+  };
+}
+function loadScan() {
+  if (scanFile) return scanFile;
+  const script = document.createElement("script");
+  script.src = "prime_thirteen_magic_scan_data.js";
+  scanFile = new Promise((resolve, reject) => {
+    script.onload = () => resolve(window.magicScanBase64);
+    script.onerror = reject;
+    document.head.append(script);
+  }).then(indexScan).catch(error => {
+    scanFile = null;
+    throw error;
+  }).finally(() => {
+    delete window.magicScanBase64;
+    script.remove();
+  });
+  return scanFile;
+}
+function showScan(board) {
+  scanRequest++;
+  currentScan = board;
+  const {shift, factors, rank = 1} = board;
+  const i = factors.size;
+  const count = scanBoards[i].count;
+  byId("scan-input").value = shift;
+  byId("scan-status").hidden = true;
+  byId("scan-retry").hidden = true;
+  byId("scan-step").hidden = count === 1;
+  scanButtons.forEach((button, index) => button.setAttribute("aria-pressed", index === i));
+  byId("scan-shift").textContent = "Shift " + pretty(shift);
+  const position = rank === 1 ? "First" : "Board " + pretty(rank);
+  byId("scan-frequency").textContent = (count === 1 ? "The only board" : position + " of " + pretty(count) + " boards") +
+    " with " + i + (i === 1 ? " confirmed composite." : " confirmed composites.");
+  const first = factors.keys().next().value ?? seeds[4];
+  render(seeds.indexOf(first), grid.findIndex(item => item.n === first));
+}
+async function visitScan(shift, step = 0) {
+  if (!Number.isInteger(shift) || shift < 1 || shift > 1000000) return;
+  const request = ++scanRequest;
+  let board = !step && scanBoards.find(item => item?.shift === shift);
+  if (!board) {
+    const status = byId("scan-status");
+    const retry = byId("scan-retry");
+    retry.hidden = true;
+    status.hidden = false;
+    status.textContent = "Loading the full scan…";
+    try {
+      const lookup = await loadScan();
+      if (request !== scanRequest || mode !== "scan") return;
+      board = lookup(shift, step);
+    } catch {
+      if (request !== scanRequest || mode !== "scan") return;
+      status.textContent = "The full scan couldn’t load. You can still open each bar’s first board.";
+      retry.hidden = false;
+      retry.onclick = () => visitScan(shift, step);
+      return;
+    }
+  }
+  showScan(board);
+  history.replaceState(null, "", "#scan-" + board.shift);
+}
+byId("scan-prev").onclick = () => visitScan(currentScan.shift, -1);
+byId("scan-next").onclick = () => visitScan(currentScan.shift, 1);
+byId("scan-jump").onsubmit = event => {
+  event.preventDefault();
+  visitScan(byId("scan-input").valueAsNumber);
+};
 // All strikes in (2M, 100M], independently replayed in prime_thirteen_magic_deep.py.
 const strikes = {
   "linked": [
@@ -590,6 +808,7 @@ function render(index, gridIndex = -1) {
   const seed = selected ? selected.n : seeds[index];
   const twin = mode in translations;
   const wheel = mode === "wheel" ? wheelScreen() : null;
+  const scan = mode === "scan" ? currentScan : null;
   const examining = mode !== "explore";
   const showGrid = examining || linked.checked;
   const switches = examining ? [] : [...chosen];
@@ -606,6 +825,7 @@ function render(index, gridIndex = -1) {
   const remainders = primes.map((p, j) => (weights[j] * t) % p);
   function strike(n, square) {
     if (wheel) return wheel.factors.get(n);
+    if (scan) return scan.factors.get(n);
     if (deep) {
       if (deep.extra && deep.residue === 0n) return deepPrime;
       return deep.factors.get(n)?.[0];
@@ -615,8 +835,10 @@ function render(index, gridIndex = -1) {
     const hit = primes.findIndex((p, j) => (n + remainders[j]) % p === 0n);
     return primes[hit];
   }
-  const suffix = n => wheel
-    ? (wheelData.slope * n + wheelData.constant) % decimal24
+  // The wheel constant is for k = 1. Its delta has the last nine zeros removed.
+  const displacement = scan ? BigInt(scan.shift - 1) * 10n**9n * wheelData.delta : 0n;
+  const suffix = n => wheel || scan
+    ? (wheelData.slope * n + wheelData.constant + displacement) % decimal24
     : (suffixSlope * n + suffixConstant + t * suffixStep) % decimal24;
   modes.forEach(id => byId(id).setAttribute("aria-pressed", id === mode));
   linked.parentElement.hidden = examining;
@@ -628,15 +850,19 @@ function render(index, gridIndex = -1) {
   }
   byId("switches").hidden = examining;
   byId("wheel-actions").hidden = !wheel;
-  byId("collapse-link").hidden = !!deep;
+  byId("collapse-link").hidden = !!deep || !!scan;
+  byId("scan-link").hidden = !scan;
+  byId("scan-jump").hidden = !scan;
+  byId("scan-panel").hidden = !scan;
+  byId("scan-examples").hidden = !scan;
   byId("wheel-formula").hidden = !wheel;
-  byId("original-formula").hidden = !!wheel;
+  byId("original-formula").hidden = !!wheel || !!scan;
   byId("window").hidden = !wheel || !controls.has(seed);
   byId("work").classList.toggle("wheel", !!wheel);
   byId("compare").hidden = !examining;
   byId("grid-panel").hidden = !showGrid;
   byId("work").classList.toggle("solo", !showGrid);
-  byId("key").textContent = wheel ? "Assigned factor" : deep ? "Factor found" : twin ? "Hit at 2,000,003" : "Switched";
+  byId("key").textContent = wheel ? "Assigned factor" : deep || scan ? "Factor found" : twin ? "Hit at 2,000,003" : "Switched";
   let passed = 0;
   let onLine = 0;
   if (showGrid) {
@@ -682,6 +908,23 @@ function render(index, gridIndex = -1) {
     : onLine === 13 ? originalIntro
     : "The switched entries in the middle column now have a factor. All eight magic sums still agree.";
   byId("scope").textContent = "Passing means no prime divisor through 2,000,000. Use the 100M sieve to check the starting grid further.";
+  if (scan) {
+    intro.textContent = "Across one million boards, the deeper sieve ruled out " +
+      pretty(scanData.eliminated) + " of 41,000,000 candidates.";
+    byId("scope").textContent = (41 - scan.factors.size) + " of 41 distinct candidates passed through " +
+      pretty(scanData.bound) + ". Their primality remains open.";
+    let detail = "Select a coral cell to see its smallest divisor.";
+    if (scan.shift === 88941) {
+      detail = "This is the only board where five numbers in the middle column have confirmed factors. Select a coral cell to see one.";
+    } else if (scan.shift >= 777608 && scan.shift <= 777628) {
+      detail = "Board " + (scan.shift - 777607) + " of the longest run. All 41 positions passed on 21 consecutive boards.";
+    } else if (!scan.factors.size) {
+      detail = "All 35 marked grid positions and six more in the square passed the deeper sieve.";
+    } else if (scan.factors.size === 7) {
+      detail = "Only two boards lost seven positions. Choose Next to compare them, or select a coral cell to see its smallest divisor.";
+    }
+    byId("compare").textContent = detail;
+  }
   if (twin) {
     intro.textContent = "The twins have identical spacing and matching first and last 24 digits in every cell. Both have 41 distinct survivors through 2,000,000. Compare them one prime further.";
     byId("scope").textContent = !nextPrime.checked
@@ -734,11 +977,11 @@ function render(index, gridIndex = -1) {
     }
     return;
   }
-  if (deep) {
+  if (deep || scan) {
     const factor = selected?.factor || strike(seed, index);
-    const more = deep.factors.get(seed)?.slice(1) || [];
+    const more = deep?.factors.get(seed)?.slice(1) || [];
     byId("outcome").classList.toggle("hit", !!factor);
-    byId("outcome").textContent = factor ? "Least divisor " + pretty(factor) : "Passed through " + pretty(deep.bound);
+    byId("outcome").textContent = factor ? "Least divisor " + pretty(factor) : "Passed through " + pretty(deep?.bound ?? scanData.bound);
     byId("why").textContent = more.length
       ? "Also divisible by " + more.map(pretty).join(" and ") + "."
       : "First 24 digits · " + seed + "0000000000000000";
@@ -769,7 +1012,8 @@ function render(index, gridIndex = -1) {
 }
 function chooseMode(id) {
   mode = id;
-  if (id === "explore" && !linked.checked) render(4);
+  if (id === "scan") showScan(scanBoards.findLast(Boolean));
+  else if (id === "explore" && !linked.checked) render(4);
   else render(...selection);
 }
 modes.forEach(id => {
@@ -803,7 +1047,11 @@ byId("reset").onclick = () => { chosen.clear(); render(4); };
 byId("break").onclick = () => { chosen.clear(); chosen.add(4); render(4); };
 function openExample() {
   const hash = location.hash.slice(1);
-  if (hash === "only13") {
+  const shift = /^scan-([1-9]\d{0,6})$/.exec(hash);
+  if (shift && Number(shift[1]) <= 1000000) {
+    chooseMode("scan");
+    visitScan(Number(shift[1]));
+  } else if (hash === "only13") {
     isolateLine();
   } else if (hash === "collapse") {
     sample.value = "deep-b";

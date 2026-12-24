@@ -20,6 +20,18 @@ const milestones = [
     source: magicReport + "#search-cost", related: "middle-transform", link: "Compare the two trials",
   },
   {
+    id: "million-boards", date: "2026-12-24", kind: "Validation",
+    label: "One million boards", value: "627,643",
+    headline: "Only one board lost five numbers from the line of 13",
+    metric: "627,643", unit: "proved composites among 41 million candidates",
+    chart: "Boards with every listed position clear through 153,380,000",
+    rows: [["Line of 13", 818062], ["Line and square", 745603], ["All 41 positions", 531048, true]],
+    finding: "Two programs found the same divisors. Shift 88,941 lost five positions on the original line. Starting at shift 777,608, all 41 numbers passed on 21 consecutive boards.",
+    limit: "Each number has 100 million digits. The survivors could have larger factors. This screen reduces the sample needed for the same chance of finding a prime in this pool by 1.53%.",
+    source: repository + "/blob/main/research/prime-pattern-research/prime_thirteen_magic_scan.md",
+    viewer: "https://lucronn.github.io/prime-grid/magic/#scan-88941", link: "Inspect the five factors",
+  },
+  {
     id: "magic-wheel", date: "2026-12-24", kind: "Validation",
     label: "100M-digit square", value: "41/41",
     headline: "A full column survives on every board",

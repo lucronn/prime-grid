@@ -7,6 +7,7 @@ on:
       - '**'
       - '!research/**'
       - 'research/prime-pattern-research/prime_thirteen_magic_lift.html'
+      - 'research/prime-pattern-research/prime_thirteen_magic_scan_data.js'
   pull_request:
   workflow_dispatch:
 
@@ -53,6 +54,7 @@ jobs:
           mkdir -p _site/milestones _site/digits _site/patterns _site/map _site/magic
           cp 'Explore Prime Grid.html' _site/index.html
           cp research/prime-pattern-research/prime_thirteen_magic_lift.html _site/magic/index.html
+          cp research/prime-pattern-research/prime_thirteen_magic_scan_data.js _site/magic/
           cp map/{index.html,style.css,counts.js,viewer.js} _site/map/
           cp patterns/{index.html,style.css,app.js} _site/patterns/
           cp digits/{index.html,viewer.js,style.css} _site/digits/

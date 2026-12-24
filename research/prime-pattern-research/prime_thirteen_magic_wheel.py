@@ -27,7 +27,7 @@ PRECISION = 110_000
 SEEDS = sorted(set(GRID + CELLS))
 
 
-def construction():
+def wheel_parts():
     """Obtain the least multiplier by MPFR brackets and an exact congruence."""
     assert divisor(BASE) is None
     small = g.primorial(SMALL)
@@ -52,7 +52,11 @@ def construction():
     assert first <= v < first+modulus and v*coefficient % modulus == 1
     encoded = v.to_bytes((v.bit_length()+7)//8, "big")
     print("v bit length and big-endian SHA256", v.bit_length(), sha256(encoded).hexdigest())
-    return v
+    return v, tail
+
+
+def construction():
+    return wheel_parts()[0]
 
 
 def prime_blocks():
