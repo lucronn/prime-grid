@@ -109998,3 +109998,51 @@ archived trial byte for byte. M4 preflight 9.28 CPU /
 21.23 / 21.88. Supervision and development extra. Keep
 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery.
+
+## 2026-12-24 · Shared starts lose all 32 T4 visits and the grid has little power to measure a 1% yield gap
+
+[Measurements and proof](gfn_family_four_trio.md)
+· [Worker](gfn_family_four_trio.py)
+· [Coordinator](gfn_family_four_trio.cuh)
+· [Scorer](gfn_family_four_trio_score.py)
+· [Prices](gfn_family_four_trio_price.py)
+· [Yield bounds](gfn_family_four_trio_yield.py)
+· [T4 trial](gfn_family_four_trio.txt)
+
+Benchmarked the incumbent and two fourth-power screens on
+67,108,864 distinct positions per arm. The 159 and 96 starts
+agreed on 2,440,735 gate passes and 52,747 exact probes.
+All 42 controls passed. Sharing starts saved 23.92% in
+the prior serial replay and cost 3.2996% on T4. It lost
+every timed visit, including both orders at all 16 windows.
+The 159 screen itself cost 24.065% more time than the
+incumbent screen. Temperatures were 45–52 °C.
+
+At the matched 93,289.870675 conditional T4-year control,
+applying width-specific ratios and pooled pilot arithmetic
+would trim 29,166 primary tests at nominal fourth-power yield.
+The projected bill is 92,201.117159 years, a 1.167065%
+reduction. A 1% yield shortfall reduces savings to .186333%.
+With adverse mixed timing and the shortfall the plan costs
+715.172338 years extra. Grouping adds 41 to 55 years in
+these pilot scenarios. Keep the separate 159 for comparisons.
+
+Verified 392 adjacent price and relative yield thresholds.
+The pooled width-specific estimate needs 98.8123% of nominal
+yield to break even and 99.8284% to save 1%. The adverse
+uniform estimate needs 99.8351% and 100.8617%.
+
+Even with every binary label on the 4,093,353 products,
+a 5% test of .99 yield versus nominal has power below
+5.167% in the stated rate model. Proved by binomial
+thinning and a full-vector gate replacement bound.
+At least 83,106,607,558 independent labels would be needed
+for 80% power under the cap. This limits estimation of a
+common rate from labels. The discovery target is separate.
+
+One supervised free T4, 28.993 seconds through release,
+zero billed CU and zero remaining assignments. M4 prices
+25.36 CPU seconds and yield analysis 28.87. Only public
+and synthetic inputs. Keep the working estimate of
+93,490.705158 conditional T4-years at .500089126765061
+modeled delivery until sustained rates and yield have support.
