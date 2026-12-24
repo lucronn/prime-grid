@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>36 entries</summary>
+<summary>39 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -45,6 +45,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Shared divisor classes fail to identify a better half of the candidate list
 - An exact supply limit from sixteen sets of class counts
 - Deferring one lookup per lane cuts synthetic T4 screening time by 10.13% in two trials
+- A selective extension through 85 bits saves at most 0.052% under the fitted cost model
+- Shared higher coordinates still exclude a 0.1% saving from selective screening
+- A perfect decision at the first temporal sign still needs at least 2,910 T4-years
 
 </details>
 
