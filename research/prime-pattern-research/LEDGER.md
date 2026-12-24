@@ -108661,3 +108661,54 @@ compiler recorded 32.63 CPU / 33.38 wall seconds for its
 children. Setup, pilots and repeats extra.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery. No GPU or new primality outcomes.
+
+## 2026-12-23 · Shared powers speed up the first screen on a two-curve grid
+
+[Two-curve certificate and grid](gfn_family_four_dual_norm.md)
+· [Proof checks, inventory and timing](gfn_family_four_dual_norm.py)
+· [Five-layer schedules](gfn_family_four_phase_end.md)
+· [Exact optimizer and replay](gfn_family_four_phase_end.py)
+
+For the real quadratic norm use both representations by
+x² + d y² at d = 1 and 2. Full rational torsion of order
+F on both curves forces equal traces at a small divisor
+when F⁸ > 256P. Equality would make that divisor a square.
+For primitive inputs s(a + b√2), the maximal common level
+away from a prime P is s^m times 2^(m/2) for even a and
+s^m otherwise. Every one of 733 primes in 7,206 small
+cases supplied both sets of points. All 5,668 damaged
+certificates and 2,870 dependent proposals failed.
+
+With the existing eleven fields and independent digit
+bounds the spectral ceiling admits 1,001,974 signed entries
+and the integral basis bound 733,650. Two enumerations and
+an independent interval count agree. Among 500,987 pairs
+there are 20,400 scalars and 21,702 primitive directions.
+Reuse these powers at each small progression prime. Through
+32 bits the optimized direct and grouped screens took
+.306437 and .075353 median CPU seconds. All six pairs
+favored grouping, median time ratio 4.067×. Both agreed
+with the separate quadratic pass on every candidate.
+
+At 36 bits 712,997 and 522,062 entries survive. Neither
+the extra two-power nor the sign reached 1% relative
+enrichment in either new window. The 85 to 86 bit gross
+odds sensitivity needs 1,522,712. Even as a supplement
+at equal prices with all later screening free, this would
+save at most .54445% of jobs under the spectral limit.
+Next compare shared powers after existing grouping on a
+campaign list. Keep 93,490.705158 conditional T4-years
+at .500089126765061 modeled delivery.
+
+Rescaling five transform layers gives 40 product sites
+from 48, or 39 with free arm swaps. Both directions passed
+1,148,928 direct word comparisons each. With optimistic
+corrections the 39-site schedule saves .40914% aggregate
+and .08046% peak encoded spacing. Retire this rescaling
+alone. These are static sensitivities.
+
+One low-priority M4 thread used 14.36 CPU / 14.39 wall seconds
+for the certificate, counts and screens, 2.85 CPU / 2.88 wall
+seconds for independent counting and screening, and 2.11 CPU /
+2.12 wall seconds for schedules. Pilots and repeats extra.
+No GPU or target-size primality tests.
