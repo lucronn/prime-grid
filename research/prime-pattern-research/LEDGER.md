@@ -109955,3 +109955,46 @@ used 6.24 CPU / 6.76 wall seconds to freeze and 23.18 /
 extra. No new target outcomes or GPU time for this
 test. Retain 93,490.705158 conditional T4-years at
 .500089126765061 modeled delivery.
+
+## 2026-12-24 · Timing fourth powers on a T4 and testing sensitivity to warm-up
+
+[Device study and price bounds](gfn_family_join_pilot.md)
+· [Cost replay](gfn_family_join_pilot.py)
+· [All timed intervals](gfn_family_join_pilot.txt)
+· [Paired worker](gfn_family_join_timing.py)
+
+The T4 ran two known prize-sized composites through
+4,733 steps with repeated intervals and a common bit
+script. All 18 endpoints matched independent arithmetic
+and both arms caught 24 deliberate faults. The pilot's K
+matches all seven current mixed kernel texts. The plain
+control differs from the charged historical plain path.
+
+Mixed GPU time over 3,168 scored steps per arm rose from
+9,471.465332 to 9,532.265137 ms, up .641926%. B went
+.415% faster when first and 1.692% slower when second.
+A common monotone slowdown can fit every ratio between
+those endpoints. Scored temperatures were 51 to 69 °C.
+Mixed B drifted 2.819% and plain K 6.143%. Both timing
+gates failed. No device replication or adoption.
+
+Repriced all 49 depths at two yields against the matched
+terminal model of 93,289.870675 conditional T4-years.
+Bound each rate overrun on any distinct primary subset.
+Keep all other work at the static premium and charge the
+98.298656 ms setup overrun. A 1% saving needs a mixed
+premium at most .892038% at nominal yield. Pooled timing
+would save 1,142.637545 years. The adverse order would
+save 262.394301, or cost an extra 660.970400 at .99
+relative yield. Heating with existing independent
+verification work before timing merits a separate test.
+
+One free T4. Build 29.222 seconds, trial 554.029,
+report received at 596.235 and same assignment fully
+reconciled at 925.329 seconds. Zero metered CU and zero
+remaining assignments. Public timing log matches the
+archived trial byte for byte. M4 preflight 9.28 CPU /
+11.57 wall seconds, verification 1.38 / 1.59, pricing
+21.23 / 21.88. Supervision and development extra. Keep
+93,490.705158 conditional T4-years at .500089126765061
+modeled delivery.
