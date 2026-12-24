@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,852 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,857 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 13:23:14 UTC |
+| Pattern research ledger | 2026-12-24 13:35:23 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | The degree-4,194,304 prime-density constant and an archived transfer check | 2 | 3 | 6.71 / 7.28 |
+| 2026-12-24 | Scalar parity rank persists after matching both ends of a power | 0 | 1 | — |
+| 2026-12-24 | Conjugate Jacobi orientations reverse on transfer | 1 | 1 | 2.23 / 2.32 |
+| 2026-12-24 | Screening and sampling the ten million five-adic candidates | 1 | 3 | 8.51 / 10.52 · 92 / 1.03 |
+| 2026-12-24 | One inverse floor across the released grid and a paired T4 benchmark | 1 | 7 | 39.32 / 42.15 |
 | 2026-12-24 | Sharp random-prefix odds from whole-list counts | 2 | 1 | — |
 | 2026-12-24 | Protect one middle power and triple only the final decision | 1 | 1 | 1.00 / 1.11 |
 | 2026-12-24 | The table allowance changes the winning proof comparison | 1 | 1 | 84 / 1.29 |
 | 2026-12-24 | A single low-width recurrence can store arbitrary answers | 1 | 1 | — |
 | 2026-12-24 | Scalar rank on the progression and the matching-power exception | 2 | 1 | — |
-| 2026-12-24 | Complete cyclic folds erase the scalar in characteristic two | 1 | 1 | — |
-| 2026-12-24 | Four odd order components on the measured grid | 1 | 1 | — |
-| 2026-12-24 | Short prime witnesses and larger sliding windows | 1 | 1 | 3.06 / 3.68 |
-| 2026-12-24 | One fifth-power witness removes a second long attempt | 1 | 1 | — |
-| 2026-12-24 | EFF award status and evidence for a valid discovery | 0 | 0 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 89 | 142 | 254 |
+| [2026-12-24](INDEX.md#2026-12-24) | 94 | 146 | 269 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |

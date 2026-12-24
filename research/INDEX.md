@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>89 entries</summary>
+<summary>94 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -98,6 +98,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - The table allowance changes the winning proof comparison
 - Protect one middle power and triple only the final decision
 - Sharp random-prefix odds from whole-list counts
+- One inverse floor across the released grid and a paired T4 benchmark
+- Screening and sampling the ten million five-adic candidates
+- Conjugate Jacobi orientations reverse on transfer
+- Scalar parity rank persists after matching both ends of a power
+- The degree-4,194,304 prime-density constant and an archived transfer check
 
 </details>
 
