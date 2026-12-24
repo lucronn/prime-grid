@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>210 entries</summary>
+<summary>211 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -219,6 +219,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Grid combinations fit shuffled outcomes and an exact root shift passes full-size replay
 - Pairwise grid rules miss and the inverse bottleneck spans eleven fields
 - Shared powers speed up the first screen on a two-curve grid
+- Coupled Euler powers fit 125,683 sign pairs under a joint precision bound
 
 </details>
 

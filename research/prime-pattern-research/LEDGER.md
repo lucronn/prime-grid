@@ -108712,3 +108712,51 @@ for the certificate, counts and screens, 2.85 CPU / 2.88 wall
 seconds for independent counting and screening, and 2.11 CPU /
 2.12 wall seconds for schedules. Pilots and repeats extra.
 No GPU or target-size primality tests.
+
+## 2026-12-23 · Coupled Euler powers fit 125,683 sign pairs under a joint precision bound
+
+[Paired powers and proof](gfn_family_four_paired_power.md)
+· [Arithmetic, guards and price](gfn_family_four_paired_power.py)
+· [Screen rank bound](gfn_family_four_seed_rank.md)
+· [Exact certificates](gfn_family_four_seed_rank.py)
+
+At one height H, the two signs can share 82,798,645 leading
+bits of instructions with one possible tripling at the split.
+Distinct heights share at most 40 literal leading bits.
+On four reduced lengths a single GMP power modulo the
+product lost all 24 comparisons to two individual powers.
+At 10,146 exponent bits its median CPU cost was 1.508×
+that of both separate powers together.
+
+Use −3 so the mixed multiplier is integral in the original
+two-plane ring. All 12,406 reduced projections matched.
+A midpoint checkpoint limits that representation to at most
+24,216 of 184,305 integral pairs through 36 bits. With
+W = J^j − J^(3j), switch from S² = 2 to T = S/W and T² = 1.
+All 8,876 projections matched on short tests at target
+radix size. Grouping three shifted coefficient matchings,
+tilting ambiguous draws and comparing their moment to a
+Gaussian bilinear form gives a sufficient width 7,695 at
+1.989869e−11 risk per attempt under the stated assumptions.
+An independent enumeration confirms 125,683 sufficient pairs.
+
+Each generic square still has two independent scalar outputs
+per split position. The coupled radix operator is a signed
+permutation of two separate ones. Supplementing the older
+list with the sufficient pairs alone, granting all later
+survival, requires a pair price below 1.90095 ordinary jobs
+to save 1% at equal modeled gross odds. Next compare movement
+and carry costs in matched sign kernels. No timing credit.
+
+On every selection of 3,640,000 products from the 40-bit
+fourth-power grid, a weighted component argument certifies
+a sharp minimum of 75 independent formal monomial powers.
+On the trimmed grid the minimum is 82. Neither fits two
+32-lane batches. Keep 93,490.705158 conditional T4-years at
+.500089126765061 modeled delivery.
+
+One low-priority M4 thread used 7.17 CPU / 7.23 wall seconds
+for the paired replay, 3.21 CPU / 3.26 wall seconds for the
+independent count, 6.73 CPU / 6.76 wall seconds for rank
+and 7.97 CPU / 7.99 wall seconds for its independent grid
+check. Pilots and repeats extra. No GPU or cloud work.
