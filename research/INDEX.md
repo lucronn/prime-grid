@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>55 entries</summary>
+<summary>56 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -64,6 +64,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Pooling roots across arbitrarily long sign sequences
 - Reciprocal unit signs and the limiting law at moving auxiliary primes
 - Two moving unit indices lose both reduced comparisons and limit candidate supply
+- Seven words for exact signed digits and six for the same prime-test value
 
 </details>
 

@@ -111373,3 +111373,56 @@ recovery, proof and separate replay. The December 24
 applies. The general six-word output problem stays open.
 A faster square would also need to reduce the remaining
 arithmetic or change how the work is scheduled.
+
+## 2026-12-24 · Seven words for exact signed digits and six for the same prime-test value
+
+[Proof, bounds and comparison](gfn_family_carry_probe.md)
+· [Nonzero probes](gfn_family_carry_probe.py)
+· [Compiled replay](gfn_family_carry_probe.cpp)
+· [Independent integer check](gfn_family_carry_probe_check.py)
+· [Six-word transfer](gfn_family_carry_six.py)
+· [Short weights](gfn_family_carry_six_short.py)
+
+**Exact digits.** On the d = 484 guarded square interface,
+hold all input parities fixed and vary only one receiving
+coefficient in a 104-column strip. Distinct incoming states
+can have identical H = ab + h. A rounding probe separates
+each such pair. Two exact matrix checks and the integer
+sweep over 451,874 displacements give more than 196 bits
+of response information for ×1 and 197 for ×3. Seven
+words are necessary for the existing signed outputs with
+one-way communication and centered inverse words. This
+covers fixed local observations of guarded squares. Other
+data paths and promises about the trajectory can change
+the result. All 1,056 compiled records matched, including
+526 pairs separated by these probes and two zero controls.
+
+**Revised rule.** Four fixed primes with product P suffice
+for a six-word transfer of H when the projection can
+change. Send two words approximating 2ab/P, then four
+residues of H. Reconstruct H exactly at emission. Across
+all fifteen choices the new projection error stays below
+.000012806. The value modulo the candidate is preserved.
+The first replay merged all 526 pairs, verified 192
+connected short squares and 5,376 damaged packets. Shorter
+coefficients need a 97-bit signed temporary in 180 test
+cases. All 126,720 emitted field words agreed with the
+independent integer formula.
+
+**Cost.** The payload falls 14.286% from 28 to 24 bytes.
+Even the optimistic paired finish costs 152 versus 118
+or 250 versus 189 in the two product models. Retire these
+implementations. The four final runs took 6.96 CPU /
+8.59 wall seconds on a low-priority M4 thread, peak
+114,507,776 bytes. No GPU, cloud or new target labels.
+Zero funded tests removed, 0% credited, 1×. Retain the
+[working estimate](gfn_family_intervals.md#recount-of-the-existing-schedule)
+of 93,490.705158 conditional T4-years for .500089126765061
+modeled discovery and proof, 94,417.313549 at .99 yield.
+The model includes setup, screening, incident recovery,
+1,582,313 primary tests, proof and independent replay.
+The December 24 [EFF rules](https://www.eff.org/awards/coop/rules)
+require a distinct qualifying prime, deterministic proof,
+peer review and open publication. Next compare signed
+range and reduction costs of exact paired finite-field
+transforms with the ordinary eight-coefficient terminal.

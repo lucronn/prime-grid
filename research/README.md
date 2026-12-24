@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,818 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,819 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 12:25:21 UTC |
+| Pattern research ledger | 2026-12-24 12:30:06 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Seven words for exact signed digits and six for the same prime-test value | 1 | 5 | 6.96 / 8.59 |
 | 2026-12-24 | Two moving unit indices lose both reduced comparisons and limit candidate supply | 2 | 2 | — |
 | 2026-12-24 | Reciprocal unit signs and the limiting law at moving auxiliary primes | 2 | 1 | — |
 | 2026-12-24 | Pooling roots across arbitrarily long sign sequences | 2 | 2 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Seven words for the exact carry and six for the output on a zero strip | 1 | 2 | 3.11 / 3.66 |
 | 2026-12-24 | Padded paired squares cut request traffic but miss the instruction target | 1 | 6 | 20.68 / 21.44 · 28.49 / 30.00 |
 | 2026-12-24 | Shared divisors and the lower tail of a sign class | 1 | 4 | — |
-| 2026-12-24 | Reciprocal affine signs on the physical fourth-power grid | 1 | 5 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 55 | 100 | 201 |
+| [2026-12-24](INDEX.md#2026-12-24) | 56 | 101 | 206 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
