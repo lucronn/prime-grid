@@ -66,14 +66,15 @@ def inputs():
     return "".join(" ".join(map(str, row))+"\n" for row in (FIELDS, *LABELS))
 
 
-def invoke(source, binary, data, check):
+def invoke(source, binary, data, check, args=()):
     """Build and run one of the two CPU arithmetic replays."""
     prefix = Path(os.getenv("GMP_PREFIX", "/opt/homebrew/opt/gmp"))
     build = [os.getenv("CXX", "clang++"), "-std=c++17", "-Wall", "-Wextra",
              "-isystem", f"{prefix}/include", f"-L{prefix}/lib"]
     flags = ["-O1", "-fsanitize=undefined", "-fno-sanitize-recover=all"] if check else ["-O3"]
     subprocess.run([*build, *flags, source, "-lgmpxx", "-lgmp", "-o", binary], check=True)
-    result = subprocess.run([binary, "--check"] if check else [binary], input=data,
+    command = [binary, "--check"] if check else [binary]
+    result = subprocess.run([*command, *args], input=data,
                             stdout=subprocess.PIPE, text=True, check=True)
     return result.stdout.splitlines()
 

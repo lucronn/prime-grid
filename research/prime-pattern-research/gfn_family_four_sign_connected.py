@@ -1,7 +1,7 @@
-"""Replay true Euler prefixes on three connected signed-square paths."""
+"""Replay true Euler prefixes on connected signed-square paths."""
 
 import argparse
-from itertools import permutations
+from itertools import combinations, permutations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -72,18 +72,19 @@ def confirm(case, exponent, digits):
     assert not power.agrees(value, generator, expected+1)
 
 
-def summarize(samples, sequence, clocks, ticks):
+def summarize(samples, sequence, clocks, ticks, arms):
     for column, name, unit_cost in ((0, "CPU", ticks), (1, "wall", 10**9)):
-        grouped = [[row[2*i+column] for i in range(3)] for row in samples]
+        grouped = [[row[2*i+column] for i in range(len(arms))] for row in samples]
         totals = [sum(group)/unit_cost for group in zip(*grouped, strict=True)]
         setup, plan, prefix, draws, checks, decode, verdict, *restore = (
             t/unit_cost for t in clocks[column::2])
         common = setup+prefix+draws+checks+decode+verdict
-        visits = [common+cost+restore[i]+(plan if i else 0) for i, cost in enumerate(totals)]
+        visits = [common+cost+restore[i]+(plan if arms[i] != "base" else 0)
+                  for i, cost in enumerate(totals)]
         print(name, "setup plan prefix draws check steps decode verdict restarts",
               *(f"{t:.6f}" for t in [setup, plan, prefix, draws, checks, decode, verdict, *restore]))
         print(name, "72 squares then charged visits", *(f"{t:.6f}" for t in totals+visits))
-        for a, b in ((0, 1), (0, 2), (1, 2)):
+        for a, b in combinations(range(len(arms)), 2):
             wins = sum(row[b] < row[a] for row in grouped)
             savings = []
             for first in (a, b):
@@ -94,21 +95,38 @@ def summarize(samples, sequence, clocks, ticks):
             gain = 100*(1-totals[b]/totals[a])
             complete = 100*(1-visits[b]/visits[a])
             passed = wins >= 9 and min(savings) > 0 and complete > 0
-            print(name, ARMS[a], ARMS[b], "wins, gain %, each order, charged %, pass", wins,
+            print(name, arms[a], arms[b], "wins, gain %, each order, charged %, pass", wins,
                   *(round(t, 5) for t in (gain, *savings, complete)), passed)
 
 
-def run(cases, binary, check, physical, reverse):
+def dense_report(output, weight, ticks):
+    for n in (32768, TARGET):
+        tag, size, k, *times = next(output).split()
+        assert tag == "dense" and (int(size), int(k)) == (n, weight)
+        assert len(times) == 6 and min(map(int, times)) > 0
+        for column, name, units in ((0, "CPU", ticks), (1, "wall", 10**9)):
+            setup, pair, lanes = [int(t)/units for t in times[column::2]]
+            gain = 100*(1-lanes/pair)
+            print("Dense", n, weight, name, "setup pair lanes savings %", setup, pair, lanes,
+                  round(gain, 5), "pass" if gain >= 2 else "fail")
+
+
+def run(cases, binary, check, physical, reverse, lanes=False, triage=False):
+    arms = ("pair", "lanes") if lanes else ARMS
+    paths = len(arms)
+    flags = ["--lanes"] if lanes else []
+    if triage:
+        flags.append("--triage")
     jobs = [(case, 64) for case in cases]
     if physical:
         jobs.append((cases[2 if reverse else 1], TARGET))
     experiments = [prepare(case, n) for case, n in jobs]
     data = " ".join(map(str, FIELDS))+f"\n{int(reverse)} {len(jobs)}\n"
     data += "".join(payload for payload, _, _ in experiments)
-    output = iter(invoke(Path(__file__).with_suffix(".cpp"), binary, data, check))
+    output = iter(invoke(Path(__file__).with_suffix(".cpp"), binary, data, check, flags))
     tag, ticks = next(output).split()
     assert tag == "clock"
-    orders = list(permutations(range(3)))
+    orders = list(permutations(range(paths)))
     for (case, n), (_, exponent, ops) in zip(jobs, experiments, strict=True):
         tag, size, weight, active = next(output).split()
         assert tag == "start" and (int(size), int(weight)) == (n, case[2])
@@ -117,10 +135,11 @@ def run(cases, binary, check, physical, reverse):
         for i in range(12):
             row = next(output)
             tag, trial, *values = row.split()
-            order = orders[min(i, 11-i)][::-1 if reverse else 1]
-            assert tag == "block" and int(trial) == i and tuple(map(int, values[:3])) == order
-            measurements = list(map(int, values[3:]))
-            assert len(measurements) == 6 and min(measurements) > 0
+            index = i%2 if lanes else min(i, 11-i)
+            order = orders[index][::-1 if reverse else 1]
+            assert tag == "block" and int(trial) == i and tuple(map(int, values[:paths])) == order
+            measurements = list(map(int, values[paths:]))
+            assert len(measurements) == 2*paths and min(measurements) > 0
             samples.append(measurements)
             sequence.append(order)
             if n == TARGET:
@@ -131,10 +150,12 @@ def run(cases, binary, check, physical, reverse):
             confirm(case, exponent, list(map(int, digits)))
         tag, squares, products, *times = next(output).split()
         assert tag == "checked" and (int(squares), int(products)) == ops
-        assert len(times) == 20 and min(map(int, times)) >= 0
+        assert len(times) == 2*(7+paths) and min(map(int, times)) >= 0
         print("Verified words, weight, active at 30, row operations", n, case[2], active, ops)
         if n == TARGET:
-            summarize(samples, sequence, list(map(int, times)), int(ticks))
+            summarize(samples, sequence, list(map(int, times)), int(ticks), arms)
+        if triage and case[2]:
+            dense_report(output, case[2], int(ticks))
     assert list(output) == ["controls 960 300 108"]
     print("UBSan" if check else "Optimized", "960 fields, 300 zero projections, 108 direct squares")
 
@@ -145,14 +166,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-only", action="store_true", help="Use reduced rings for both builds")
     parser.add_argument("--reverse", action="store_true", help="Test weight two and reverse every order")
+    parser.add_argument("--lanes", action="store_true", help="Compare Pair and four signed octets")
+    parser.add_argument("--triage", action="store_true", help="Run both dense sizes instead of full prefixes")
     args = parser.parse_args()
+    if args.triage and (args.reverse or args.check_only):
+        parser.error("triage already includes both weights and the reduced checks")
+    lanes = args.lanes or args.triage
     check_tables()
     cases = list(targets())
     assert [case[2] for case in cases] == [0, 1, 2]
     with TemporaryDirectory() as directory:
         binary = Path(directory)/"connected"
-        run(cases, binary, True, False, args.reverse)
-        run(cases, binary, False, not args.check_only, args.reverse)
+        run(cases, binary, True, False, args.reverse, lanes)
+        physical = not (args.check_only or args.triage)
+        run(cases, binary, False, physical, args.reverse, lanes, args.triage)
 
 
 if __name__ == "__main__":

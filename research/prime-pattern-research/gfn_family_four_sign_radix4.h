@@ -1,6 +1,6 @@
 #pragma once
 
-#include "gfn_family_four_sign_fused.h"
+#include "gfn_family_four_sign_lanes.h"
 
 namespace sign_radix4 {
 using namespace sign_fused;
@@ -135,7 +135,7 @@ inline void join_pair(const Plan& plan, Words& data, U groups, bool weighted, co
 }
 
 // An odd number of binary layers leaves just the terminal-adjacent one.
-template<bool inverse>
+template<bool inverse, bool signed_terminal = false>
 inline void binary_edge(const Plan& plan, Words& data, bool weighted, const Fold* fold) {
     const Lane q = vdupq_n_s32(plan.q);
     const U groups = plan.m/2;
@@ -146,13 +146,13 @@ inline void binary_edge(const Plan& plan, Words& data, bool weighted, const Fold
             Lane a = load(p+i), b = load(p+width+i);
             if constexpr (inverse) {
                 if (fold && groups < fold->stop) {
-                    join<true>(a, b, q, fold->join[index].at(i));
+                    join<!signed_terminal>(a, b, q, fold->join[index].at(i));
                     if (groups == 4) a = fold->finish[j].at(i).times(a, q);
                 } else if (!fold && weighted) {
-                    join<true>(a, b, q, Rotation(plan.scaled[index]));
+                    join<!signed_terminal>(a, b, q, Rotation(plan.scaled[index]));
                     if (groups == 4) a = Rotation(plan.factor[j]).times(a, q);
                 } else {
-                    join<true>(a, b, q, Rotation(plan.normal[2*groups-1-j]));
+                    join<!signed_terminal>(a, b, q, Rotation(plan.normal[2*groups-1-j]));
                 }
             } else {
                 if (fold && groups < fold->stop) {
@@ -161,8 +161,10 @@ inline void binary_edge(const Plan& plan, Words& data, bool weighted, const Fold
                 } else {
                     split(a, b, q, Rotation(plan.normal[groups+j]));
                 }
-                a = positive(center(a, q), q);
-                b = positive(center(b, q), q);
+                if constexpr (!signed_terminal) {
+                    a = positive(center(a, q), q);
+                    b = positive(center(b, q), q);
+                }
             }
             store(p+i, a);
             store(p+width+i, b);
@@ -170,12 +172,18 @@ inline void binary_edge(const Plan& plan, Words& data, bool weighted, const Fold
     }
 }
 
+template<bool signed_terminal = false>
 inline void finish_pair(const Plan& plan, Words& data) {
     const Lane q = vdupq_n_s32(plan.q);
     const U stride = data.size()/4;
     const Rotation left(plan.normal[3]), right(plan.normal[2]);
-    const Rotation norm(plan.normalization);
-    const U product = plan.normalization.multiply(plan.normal[1].value, plan.q);
+    Twiddle scale = plan.normalization;
+    if constexpr (signed_terminal) {
+        // One multiply by R in the existing normalization cancels every dot's 1/R.
+        scale = Twiddle::make((uint64_t(scale.value) << 32) % plan.q, plan.q);
+    }
+    const Rotation norm(scale);
+    const U product = scale.multiply(plan.normal[1].value, plan.q);
     const Rotation rotated(Twiddle::make(product, plan.q));
     // Both final inputs fit signed lanes by the single-center tree bound.
     for (U i = 0; i < stride; i += 4) {
@@ -189,6 +197,7 @@ inline void finish_pair(const Plan& plan, Words& data) {
     }
 }
 
+template<bool signed_terminal = false>
 inline void paired_field(const Plan& plan, const Field& field, Words& data,
                          bool weighted, const Fold* fold) {
     U groups = 1;
@@ -197,27 +206,41 @@ inline void paired_field(const Plan& plan, const Field& field, Words& data,
         groups *= 4;
     }
     const bool paired = 4*groups == plan.m;
-    if (paired) split_pair<true>(plan, data, groups, fold);
-    else binary_edge<false>(plan, data, weighted, fold);
+    if (paired) split_pair<!signed_terminal>(plan, data, groups, fold);
+    else binary_edge<false, signed_terminal>(plan, data, weighted, fold);
 
-    if (fold) direct_wrap<true>(plan, field, data, fold);
-    else direct_wrap<false>(plan, field, data, nullptr);
+    if constexpr (signed_terminal) {
+        if (fold) sign_lanes::terminal<true>(plan, data, fold);
+        else sign_lanes::terminal<false>(plan, data, nullptr);
+    } else {
+        if (fold) direct_wrap<true>(plan, field, data, fold);
+        else direct_wrap<false>(plan, field, data, nullptr);
+    }
 
-    if (paired) join_pair<true>(plan, data, groups, weighted, fold);
-    else binary_edge<true>(plan, data, weighted, fold);
+    if (paired) join_pair<!signed_terminal>(plan, data, groups, weighted, fold);
+    else binary_edge<true, signed_terminal>(plan, data, weighted, fold);
     for (groups /= 4; groups > 1; groups /= 4)
         join_pair<false>(plan, data, groups, weighted, fold);
-    finish_pair(plan, data);
+    finish_pair<signed_terminal>(plan, data);
 }
 
 template<bool scalar>
+std::vector<Fold> tables(const Machine<scalar>& machine) {
+    std::vector<Fold> folds;
+    folds.reserve(5);
+    for (int h = 0; h < 5; ++h)
+        folds.emplace_back(machine.plan[h], machine.filters[h], !scalar && machine.label.k != 0);
+    return folds;
+}
+
+template<bool scalar, bool signed_terminal = false>
 void paired_square(Machine<scalar>& machine, const std::vector<Fold>& folds,
                    bool triple, Trace* trace = nullptr) {
     machine.prepare_square();
     const bool weighted = !scalar && machine.label.k != 0;
     for (int slot = 0; slot < 11; ++slot) {
         const auto* fold = slot < 5 ? &folds[slot] : nullptr;
-        paired_field(machine.plan[slot], machine.mod[slot], machine.images[slot], weighted, fold);
+        paired_field<signed_terminal>(machine.plan[slot], machine.mod[slot], machine.images[slot], weighted, fold);
     }
     machine.carry(triple, trace);
 }

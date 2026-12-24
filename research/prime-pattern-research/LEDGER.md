@@ -109332,3 +109332,59 @@ Preparation and replays extra. No GPU or Colab expense.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled discovery and proof. Next test sharing across
 adjacent butterflies, beyond the one-pair bound.
+
+## 2026-12-24 · A limit on early prime prediction and 2.32% less CPU time on two checked M4 prefixes
+
+[Four successive powers](gfn_family_four_sign_temporal.md)
+· [Fit and bound](gfn_family_four_sign_temporal.py)
+· [Four octets](gfn_family_four_sign_lanes.md)
+· [NEON arithmetic](gfn_family_four_sign_lanes.h)
+· [Transform](gfn_family_four_sign_radix4.h)
+· [Connected test](gfn_family_four_sign_connected.cpp)
+· [Driver](gfn_family_four_sign_connected.py)
+· [Host runner](gfn_family_four_sign_host.py)
+· [Long test](gfn_family_four_sign_interval.cpp)
+· [Interval driver](gfn_family_four_sign_interval.py)
+· [Parallel gate proof](gfn_family_middle_parallel.md)
+· [Root replay](gfn_family_middle_parallel.py)
+
+Fit 144 Jacobi sign products on 587,518 public reduced
+rows. With 90% quotas, the disjoint n = 2 panel gave
+31,355 hits against 31,350.52 expected, and n = 4 gave
+7,862 against 7,835.64. Even with free continuation the
+prefix raised work per prime .594% and .292%. Screening
+through 16 bits gave 34,846 and 8,711 hits respectively,
+missing two per panel after quotas. Under the same free
+screen assumption, even perfect selection with every
+rejected row charged only through the first state costs
+at least .485% and .540% more per hit than the screen.
+This bound uses those quotas and outcomes. The original
+run took 60.28 CPU / 60.70 elapsed seconds. A repeat on
+the separately generated inventory matched both selection
+hashes and confirmed the bound in 60.15 / 60.65.
+
+At depth two, m independent corrected butterflies require
+at least 4m gates, 3m products and 8m summed gates plus
+products under the stated affine contract. With common
+wiring across fields, 3m products are necessary at any
+depth. Checked 60,928 positions in 2.22 / 2.42 seconds.
+
+Changing representatives instead allowed four simultaneous
+signed octets with a common inverse scale. Every dense
+field result matched. On two full-width 103-bit prefixes
+the new square beat Pair in 24/24 CPU and 23/24 elapsed
+blocks. Pooled CPU fell 6.897% for 144 measured squares,
+2.319% including warmup, setup, both checks and restart.
+Elapsed savings were 6.832% and 2.290%. Dense trial 6.08 /
+6.89 seconds, connected runs 70.56 / 71.38 and 68.85 /
+69.48. At 64 words the new path matched an independent
+GMP power after 1,048,576 updates with recovery and both
+checks in 18.28 / 18.80 seconds including builds.
+
+One low-priority M4 thread, preparation and replays extra.
+No GPU or cloud runs. The T4 path already uses signed
+terminal reductions. Keep 93,490.705158 conditional T4-years
+at .500089126765061 modeled discovery and proof. Next test
+whether a cheaper carry can preserve the square saving
+across a longer full-width stream. Both candidates remain
+unresolved.

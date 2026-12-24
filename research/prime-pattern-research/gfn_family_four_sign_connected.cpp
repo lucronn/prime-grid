@@ -1,6 +1,8 @@
-// Compare three primary square implementations against a shared pair of check rows.
+// Compare primary square implementations against a shared pair of check rows.
 #include "gfn_family_four_sign_interval.h"
 #include "gfn_family_four_sign_radix4.h"
+#include <numeric>
+#include <optional>
 #include <string>
 
 #ifdef NDEBUG
@@ -11,25 +13,17 @@ namespace {
 using namespace sign_interval;
 using namespace sign_radix4;
 
-enum Path { Base, Folded, Paired, paths };
+enum Path { Base, Folded, Paired, Lanes };
 constexpr int block = 6;
 constexpr int warm = 30;
 constexpr int visits = 12;
 constexpr int total = warm+visits*block;
 
-template<bool scalar>
-std::vector<Fold> tables(const Machine<scalar>& machine) {
-    std::vector<Fold> folds;
-    folds.reserve(5);
-    for (int h = 0; h < 5; ++h)
-        folds.emplace_back(machine.plan[h], machine.filters[h], !scalar && machine.label.k != 0);
-    return folds;
-}
-
 struct Counts {
     int fields = 0, zeros = 0, squares = 0;
 };
 
+template<bool lanes>
 void field_checks(const Lift& lift, const Label& label, int sign, Counts& counts) {
     std::mt19937 rng(2026122300u+label.k);
     for (int n = 64; n <= 32768; n *= 2) {
@@ -53,7 +47,7 @@ void field_checks(const Lift& lift, const Label& label, int sign, Counts& counts
                 terminal(plan, expected);
                 if (h < 5) filter.apply(expected, field);
                 apply(label.k ? deferred : plain, plan, expected);
-                paired_field(plan, field, actual, label.k != 0, h < 5 ? &fold : nullptr);
+                paired_field<lanes>(plan, field, actual, label.k != 0, h < 5 ? &fold : nullptr);
                 assert(actual == expected);
                 if (kind) {
                     assert(filter.delta[0].value + filter.delta[1].value == 1);
@@ -65,7 +59,7 @@ void field_checks(const Lift& lift, const Label& label, int sign, Counts& counts
     }
 }
 
-template<bool scalar>
+template<bool scalar, bool lanes>
 void schoolbook(const Lift& lift, const Label& label, int sign, Counts& counts) {
     for (int n : {64, 128, 256}) {
         Machine<scalar> machine(lift, n, sign, label);
@@ -75,7 +69,7 @@ void schoolbook(const Lift& lift, const Label& label, int sign, Counts& counts) 
         for (bool triple : {false, true, true, false}) {
             Trace trace(n);
             const Vec expected = direct_square(label, sign, state);
-            paired_square(machine, folds, triple, &trace);
+            paired_square<scalar, lanes>(machine, folds, triple, &trace);
             machine.leave(state);
             check_step(machine, expected, trace, triple ? 3 : 1, state);
             ++counts.squares;
@@ -88,8 +82,9 @@ void exchange(Engine& primary, State& state) {
     primary.parity.swap(state.parity);
 }
 
+template<size_t paths>
 void same(const std::array<State, paths>& states) {
-    for (int i = 1; i < paths; ++i) {
+    for (size_t i = 1; i < paths; ++i) {
         assert(states[i].data == states[0].data);
         assert(states[i].parity == states[0].parity);
     }
@@ -124,6 +119,7 @@ void advance(Engine& machine, const std::vector<Fold>& folds, int path,
             case Base: machine.square(triple); break;
             case Folded: square<true, true, true>(machine, folds, triple, nullptr); break;
             case Paired: paired_square(machine, folds, triple); break;
+            case Lanes: paired_square<false, true>(machine, folds, triple); break;
             default: std::abort();
         }
     }
@@ -133,7 +129,42 @@ void report(const Time& timing) {
     std::cout << ' ' << timing.cpu << ' ' << timing.wall;
 }
 
-void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse) {
+// Alternate the lead field by field. Only the first five require a fold.
+void dense(const Lift& lift, const Label& label, int sign, int n) {
+    Time setup, pair, lanes;
+    std::mt19937 rng(2026122400u+label.k);
+    for (int h = 0; h < 11; ++h) {
+        const U q = lift.fields[h];
+        const Field field(q);
+        std::optional<Plan> plan;
+        std::optional<Fold> fold;
+        setup.measure([&] {
+            plan.emplace(q, n, sign, label.k);
+            if (h < 5) fold.emplace(*plan, Filter(*plan, label.radix, sign), true);
+        });
+        const auto* table = fold ? &*fold : nullptr;
+        Words a(n);
+        for (auto& x : a) x = rng()%q;
+        Words b = a;
+        auto old_path = [&] { paired_field(*plan, field, a, true, table); };
+        auto new_path = [&] { paired_field<true>(*plan, field, b, true, table); };
+        if ((h + label.k) % 2) {
+            pair.measure(old_path);
+            lanes.measure(new_path);
+        } else {
+            lanes.measure(new_path);
+            pair.measure(old_path);
+        }
+        assert(a == b);
+    }
+    std::cout << "dense " << n << ' ' << label.k;
+    for (const auto& cost : {setup, pair, lanes}) report(cost);
+    std::cout << std::endl;
+}
+
+template<size_t paths>
+void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
+           const std::array<Path, paths>& arms) {
     int first, width, interiors;
     std::string bits;
     std::cin >> first >> width >> interiors >> bits;
@@ -174,31 +205,31 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse) 
     const auto active = std::count_if(plane.begin(), plane.end(), [](U x) { return x != 0; });
     std::cout << "start " << n << ' ' << label.k << ' ' << active << std::endl;
     std::array<State, paths> states;
-    states[Folded] = primary.save_state();
-    states[Paired] = primary.save_state();
-    exchange(primary, states[Base]);
+    for (size_t i = 1; i < paths; ++i) states[i] = primary.save_state();
+    exchange(primary, states[0]);
     // Keep each arm's own state through the whole interval.
     for (int trial = 0; trial < visits; ++trial) {
-        std::array<int, paths> order{Base, Folded, Paired};
-        const int index = std::min(trial, visits-1-trial);
+        std::array<int, paths> order;
+        std::iota(order.begin(), order.end(), 0);
+        const int index = paths == 2 ? trial%2 : std::min(trial, visits-1-trial);
         for (int j = 0; j < index; ++j) std::next_permutation(order.begin(), order.end());
         if (reverse) std::reverse(order.begin(), order.end());
         const int pos = warm+block*trial;
         std::array<Time, paths> cost;
         for (int path : order) {
             exchange(primary, states[path]);
-            cost[path].measure([&] { advance(primary, folds, path, bits, pos, block); });
+            cost[path].measure([&] { advance(primary, folds, arms[path], bits, pos, block); });
             exchange(primary, states[path]);
         }
         same(states);
         const int done = pos+block;
         if (done == first+width) {
             for (int path : order)
-                recover(primary, states[path], restarts[path], path == Paired);
+                recover(primary, states[path], restarts[path], path == int(paths)-1);
             same(states);
         }
         if (done == first+width || done == first+2*width) {
-            checks.measure([&] { verify.push(states[Base]); });
+            checks.measure([&] { verify.push(states[0]); });
             refresh((done-first)/width+1);
         }
         std::cout << "block " << trial;
@@ -207,7 +238,7 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse) 
         std::cout << std::endl;
     }
     assert(primary.squares == warm + paths*visits*block);
-    exchange(primary, states[Paired]);
+    exchange(primary, states.back());
     states = {};
     Vec endpoint(n);
     decode.measure([&] { primary.leave(endpoint); });
@@ -227,11 +258,28 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse) 
     for (const auto& time : restarts) report(time);
     std::cout << std::endl;
 }
+template<bool lanes>
+void controls(const Lift& lift, const Label& label, Counts& counts) {
+    for (int orientation : {1, -1}) {
+        field_checks<lanes>(lift, label, orientation, counts);
+        schoolbook<false, lanes>(lift, label, orientation, counts);
+    }
+    Label scalar(1, 0, 0);
+    scalar.radix.real = label.radix.real;
+    schoolbook<true, lanes>(lift, scalar, 1, counts);
+}
 } // namespace
 
 int main(int argc, char** argv) {
-    const bool short_only = argc == 2;
-    assert(argc == 1 || (short_only && std::string(argv[1]) == "--check"));
+    bool short_only = false, lanes = false, triage = false;
+    for (int i = 1; i < argc; ++i) {
+        const std::string option(argv[i]);
+        if (option == "--check") short_only = true;
+        else if (option == "--lanes") lanes = true;
+        else if (option == "--triage") triage = true;
+        else std::abort();
+    }
+    assert(!triage || (lanes && !short_only));
     Fields fields;
     for (U& q : fields) std::cin >> q;
     Lift lift(fields, false);
@@ -245,15 +293,15 @@ int main(int argc, char** argv) {
         assert(std::cin && (n == 64 || (n == int(target) && !short_only)));
         Label label(x, y, k);
         if (n == 64) {
-            for (int orientation : {1, -1}) {
-                field_checks(lift, label, orientation, counts);
-                schoolbook<false>(lift, label, orientation, counts);
-            }
-            Label scalar(1, 0, 0);
-            scalar.radix.real = label.radix.real;
-            schoolbook<true>(lift, scalar, 1, counts);
+            if (lanes) controls<true>(lift, label, counts);
+            else controls<false>(lift, label, counts);
         }
-        visit(lift, label, sign, n, reverse);
+        if (lanes) visit(lift, label, sign, n, reverse, std::array{Paired, Lanes});
+        else visit(lift, label, sign, n, reverse, std::array{Base, Folded, Paired});
+        if (triage && k) {
+            dense(lift, label, sign, 32768);
+            dense(lift, label, sign, target);
+        }
     }
     std::cout << "controls " << counts.fields << ' ' << counts.zeros << ' ' << counts.squares << '\n';
 }

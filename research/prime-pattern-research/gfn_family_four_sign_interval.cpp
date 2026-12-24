@@ -1,5 +1,6 @@
 // Run one interval of resident prime-test arithmetic and both independent checks.
 #include "gfn_family_four_sign_interval.h"
+#include "gfn_family_four_sign_radix4.h"
 #include <string>
 
 #ifdef NDEBUG
@@ -16,7 +17,7 @@ unsigned replay(Checkers& engines, const std::array<Row, 2>& rows,
     return check.verdict(endpoint);
 }
 
-void run(int index, const Lift& lift) {
+void run(int index, const Lift& lift, bool lanes) {
     int x, y, weight, sign, first, width, count;
     std::string bits;
     std::cin >> x >> y >> weight >> sign >> first >> width >> count >> bits;
@@ -29,6 +30,8 @@ void run(int index, const Lift& lift) {
     const int n = 64;
     Label label(x, y, weight);
     Engine primary(lift, n, sign, label);
+    std::vector<sign_radix4::Fold> folds;
+    if (lanes) folds = sign_radix4::tables(primary);
     Checkers checking{Engine(lift, n, sign, label), Engine(lift, n, sign, label)};
     fill_midpoints(primary.draws, 202612230u+index);
     for (auto& engine : checking) engine.draws = primary.draws;
@@ -53,8 +56,11 @@ void run(int index, const Lift& lift) {
         int position = 0;
         for (int chunk = 0; chunk <= count; ++chunk) {
             const int length = chunk ? width : first;
-            for (int i = 0; i < length; ++i)
-                primary.square(bits[position++] == '1');
+            for (int i = 0; i < length; ++i) {
+                const bool triple = bits[position++] == '1';
+                if (lanes) sign_radix4::paired_square<false, true>(primary, folds, triple);
+                else primary.square(triple);
+            }
             if (chunk == count/2) {
                 save_time.measure([&] {
                     saved.capture(primary.images);
@@ -109,12 +115,18 @@ void run(int index, const Lift& lift) {
 }
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    bool lanes = false;
+    for (int i = 1; i < argc; ++i) {
+        const std::string arg(argv[i]);
+        if (arg == "--lanes") lanes = true;
+        else assert(arg == "--check");
+    }
     Fields fields;
     for (U& field : fields) std::cin >> field;
     Lift lift(fields, false);
     int cases;
     std::cin >> cases;
     std::cout << "clock " << CLOCKS_PER_SEC << std::endl;
-    for (int i = 0; i < cases; ++i) run(i, lift);
+    for (int i = 0; i < cases; ++i) run(i, lift, lanes);
 }
