@@ -108930,3 +108930,67 @@ Keep 93,490.705158 conditional T4-years at
 sustained connected steps with changing bits,
 midpoint refresh and checkpoint recovery on
 matched scalar and signed candidates.
+
+## 2026-12-23 · Twelve connected squares with a seven-plane restart take about half the M4 time
+
+[Restart study](gfn_family_four_sign_restart.md)
+· [Checkpoints and identity](gfn_family_four_sign_restart.h)
+· [Walk](gfn_family_four_sign_restart.cpp)
+· [Independent powers](gfn_family_four_sign_restart.py)
+· [Packed control](gfn_family_four_sign_engine.h)
+· [Sparse roots](gfn_family_four_sign_rootgate.md)
+· [Check](gfn_family_four_sign_rootgate.py)
+· [Randomness](gfn_family_four_sign_refresh.md)
+· [Bound](gfn_family_four_sign_refresh.py)
+· [Two changes](gfn_family_four_sign_integrity.md)
+· [Replay](gfn_family_four_sign_integrity.py)
+
+Keep six field planes and a seventh for checking.
+For bounded inputs a 34-bit reciprocal lift recovers
+all eleven images and parity. The first variable field
+detects any single damaged payload word. This takes
+56 MiB versus 90 MiB for all live images and parity.
+Both measured paths use 56 MiB in-memory checkpoints.
+One leading inverse term recovers a witness for
+JZ−UP=(Δ−J)w at any chain length. Verify the complete
+equation after rounding. A common transform error can
+evade this endpoint comparison.
+
+Per build, 768 short steps, 12 independent integer
+endpoints and 2,730 damaged snapshot trials passed.
+The timed test covers 32 steps at 32,768 words and
+12 at 2,097,152 with new tables each step and a
+forced restart halfway. Three scalar controls and
+three signed candidates used 57.527008 packed versus
+26.764452 field CPU seconds in the first full-length
+comparison. The signed field price was .66341% above
+scalar, weighted by the projected 86-bit quotas.
+Reversal reproduced the gain. Combined CPU dropped
+from 114.909681 to 53.499266 seconds (53.442%) over
+144 target steps per path. At the worst target family
+premium just .26837% of baseline cost remains under
+the modeled yield advantage.
+
+Two changes can defeat the seven-plane code. An
+exact magnitude check with eight planes detects both.
+Two check sums over all six data planes need only
+48 MiB plus eight bytes under trusted block handling.
+Even free primary publication releases at most .14532%.
+
+A sparse rotation test can skip 24 final Euler
+squarings. Among 384 reduced candidates all 41
+primes passed. All 4,096 synthetic rotations were
+recovered. Even free detection saves under .0000073%.
+A degree-200 moment bound needs only 1,600-wise
+independence. A 4,200-byte seed suffices for sampling
+both fixed sign schedules, with expansion cost open.
+
+One low-priority M4 thread took CPU / wall seconds
+of 108.15 / 108.83 for the initial restart study,
+.97 / 1.06 for roots and .08 / .13 for randomness.
+Confirmation took 107.93 / 108.68 and the two-change
+check 1.37 / 1.45. Other replays extra. No GPU or cloud. Keep 93,490.705158
+conditional T4-years at .500089126765061 modeled
+delivery. Next evaluate the arithmetic cost of a
+verified long segment with the checkpoint and range
+protection required for the full search.

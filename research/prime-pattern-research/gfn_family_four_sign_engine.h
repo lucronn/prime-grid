@@ -169,6 +169,11 @@ inline Vec direct_square(const Label& label, int sign, const Vec& digits) {
     return weighted;
 }
 
+inline void fill_midpoints(std::vector<uint16_t>& draws, uint32_t seed) {
+    std::mt19937 generator(seed);
+    for (auto& value : draws) value = generator() & 65535;
+}
+
 class Kernel {
     const Lift& lift;
     const int n, j, sign;
@@ -205,13 +210,17 @@ public:
         conversion(lift), draws(n), parity(n) {
         for (size_t h = 0; h < fields.size(); ++h) {
             Word q = lift.fields[h];
-            plans.emplace_back(q, n, sign, label.k);
+            // Plain transforms ignore the precomputed unit multipliers.
+            plans.emplace_back(q, n, sign, std::max(1, label.k));
             regular_scale[h] = plans.back().normalization;
             packed_scale[h] = Twiddle::make(regular_scale[h].multiply(conversion.scales[h], q), q);
         }
         for (auto& f : fields) f.resize(n);
-        std::mt19937 gen(202612240u+n);
-        for (auto& x : draws) x = gen() & 65535;
+        refresh(202612240u+n);
+    }
+
+    void refresh(uint32_t seed) {
+        fill_midpoints(draws, seed);
     }
 
     void use_packed(bool enabled) {
@@ -221,6 +230,7 @@ public:
     }
 
     void step(Vec& digits, Method arm, bool multiply, const Vec* direct = nullptr) {
+        assert(arm == plain || weighted.k != 0);
         const int k = arm == plain ? 0 : weighted.k;
         for (int i = 0; i < n; i += 2)
             parity[i] = odd(digits[i/2]) ^ odd(digits[i/2+n/2]);
