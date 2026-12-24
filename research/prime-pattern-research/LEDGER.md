@@ -108054,3 +108054,51 @@ traffic, guards and recovery across connected steps.
 One low-priority M4 thread per replay. Pilots and repeats
 extra. No accelerator or new labels. Keep 93,490.705158
 conditional T4-years at .500089126765061 modeled delivery.
+
+## 2026-12-23 · Full-size carry recovery catches both coherent waves and misses an injected pattern
+
+[Connected recovery](gfn_discovery_lift_alarm.md)
+· [Driver](gfn_discovery_lift_alarm.py)
+· [Integer transform](gfn_discovery_lift_alarm.cpp)
+· [Signed prefix](gfn_discovery_lift_quarters.py)
+· [Traffic](gfn_discovery_lift_traffic.md)
+· [Sector count](gfn_discovery_lift_traffic.py)
+· [Repeated strips](gfn_discovery_lift_strips.md)
+· [Root checks](gfn_discovery_lift_strips.py)
+· [Recovery price](gfn_discovery_lift_alarm_price.md)
+· [Tariff](gfn_discovery_lift_alarm_price.py)
+
+Eight small updates passed independent integer checks.
+At 2,097,152 words the 538 wave caused 171,492 and
+126,047 incorrect decisions. Both folded alarms fired.
+Restoring the complete field from the original inputs
+and draws before output matched the complete q reference.
+All 184,549,376 emitted field words matched on eight
+physical updates including two successors of the recovered
+wave and two connected 484 prefix updates. The comparison
+shares the other ten fields. At 3/4, local guards missed
+5,364 and 4,391 bad quartets. The whole step triggered on
+both waves and two of six clean examples.
+
+For B at width 2,048 the ninth-power root extends a
+guaranteed unit-error interval in each quarter from
+4,096 to 5,120 positions. A constructed weight-five
+alias repeated in every group still passed that fold
+and all five scalar alarms. The 5,120 wrong decisions
+changed 192,409 output words and the represented integer.
+The original root and both width-64 folds caught it.
+Keep the independent endpoint guard.
+
+Packing roots and endpoints reduced warp requests from
+95 to 68.375 MiB. The pooled steady model gives 11.596
+microseconds of margin including the wide fold and a
+full replay ceiling of .33560%. At least 23.15% of
+counted bytes must avoid DRAM at 320 GB/s. Check real
+device traffic and recovery rates before taking credit.
+
+Final M4 replays in CPU / wall seconds used 26.30 / 26.94
+for the chain, 1.42 / 1.52 for sectors, 2.53 / 2.56 for
+strips and .84 / .87 for pricing. Pilots and repeats extra.
+One low-priority thread. No GPU or new candidate outcomes.
+Keep 93,490.705158 conditional T4-years for .500089126765061
+modeled delivery.

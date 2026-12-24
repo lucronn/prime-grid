@@ -42,9 +42,11 @@ def prefix(plan):
     return power_prefix(plan, int(bits[:28], 2), plan.d == 538)
 
 
-def power_prefix(plan, exponent, reduced_expected):
+def power_prefix(plan, exponent, reduced_expected, signed_words=None):
     """Convert a power of 3 to both signed expansions, checking the reduction."""
     c, d = plan.radix, plan.d
+    if signed_words is not None:
+        assert len(signed_words) == 20*N and c < 1 << 159
     powers = [mpz(c)]
     while 2**len(powers) < N:
         powers.append(powers[-1]**2)
@@ -78,9 +80,13 @@ def power_prefix(plan, exponent, reduced_expected):
             x0, y0 = x, y
         assert abs(x) <= c and abs(y) <= c
         redrawn[i], centered[i] = x/c, y/c
+        if signed_words is not None:
+            signed_words[20*i:20*i+20] = int(x).to_bytes(20, "little", signed=True)
         outgoing, balanced = h, b
     assert i+1 == N and abs(x0-outgoing) <= c and abs(y0-balanced) <= c
     redrawn[0] = (x0-outgoing)/c
+    if signed_words is not None:
+        signed_words[:20] = int(x0-outgoing).to_bytes(20, "little", signed=True)
     centered[0] = (y0-balanced)/c
     assert (d*reduced+(remainder+int(quotient % check))*(place+1)) % check == pow(3, exponent, check)
     print("Prefix d, exponent, remainder, reduced", d, exponent, remainder, reduced)

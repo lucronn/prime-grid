@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>197 entries</summary>
+<summary>198 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -206,6 +206,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Sharing a carry reduces sparse checking costs but a full scalar check exceeds the saving
 - One randomized endpoint check covers 312 million scheduled steps on a small modulus
 - A shifted radix-four square fits six witness panels and fails on a coherent wave
+- Full-size carry recovery catches both coherent waves and misses an injected pattern
 
 </details>
 
