@@ -179,12 +179,49 @@ def check_twins(page, url):
     expect(page.locator("#twin-shift")).to_have_text("Shift −2")
     expect(page.locator("#twin-boards .active")).to_have_count(2)
     expect(results.first).to_contain_text("143,948,513,281")
-    page.locator("#twins summary").click()
+    page.locator("#twins-proof summary").click()
     for width in (320, 390, 768, 900, 1152):
         page.set_viewport_size({"width": width, "height": 860})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
     page.locator("#twin-boards a").first.click()
     expect(page.locator("#group")).to_have_value("697")
+
+
+def check_opposites(page, url):
+    page.goto(url+"#opposites")
+    expect(page.locator("#twins h1")).to_have_text("8,388,609 matching digits")
+    expect(page.locator("#twin-tape")).to_be_hidden()
+    boards = page.locator("#twin-boards .board")
+    expect(boards.first.locator(".open")).to_have_count(6)
+    expect(boards.last.locator(".open")).to_have_count(12)
+    cycle = page.locator("#digit-cycle button")
+    results = page.locator("#twin-boards p")
+    expect(results.first).to_contain_text("167,772,161")
+    expect(results.last).to_contain_text("628 checks")
+    a = [80, 8, 92, 20, 88, 72, 60, 68, 52]
+    b = [40, 68, 72, 80, 48, 52, 20, 28, 32]
+    for sign in (1, -1):
+        page.click("#twin-plus" if sign == 1 else "#twin-minus")
+        rows = cycle.evaluate_all("cells => cells.map(c => Array.from(c.children, e => e.textContent).slice(1))")
+        for j, (x, y, offset) in enumerate(rows):
+            assert x == f"{sign*a[j]%100:02d}" and y == f"{sign*b[j]%100:02d}"
+            assert offset == "+" + str(sign*[6, 6, 8][j%3] % 10)
+            cycle.nth(j).click()
+            expect(cycle.nth(j)).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#twin-boards .active.open")).to_have_count(1)
+            assert sum("628 checks" in line for line in results.all_text_contents()) == 1
+    boards.first.locator("button").nth(12).click()
+    expect(cycle.nth(3)).to_have_attribute("aria-pressed", "true")
+    expect(results.first).to_contain_text("145,626,234,881")
+    page.click("#opposites-proof summary")
+    for width in (320, 390, 768, 900, 1152):
+        page.set_viewport_size({"width": width, "height": 860})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    page.click('#twins a[href="#twins"]')
+    expect(page.locator("#digit-cycle")).to_be_hidden()
+    expect(page.locator("#twin-tape")).to_be_visible()
+    page.click('#twins a[href="#opposites"]')
+    expect(cycle).to_have_count(9)
 
 
 def check_mirror(page, url):
@@ -279,6 +316,7 @@ def check_mirror(page, url):
     expect(page.locator("#period")).to_be_hidden()
     expect(page.locator("#carry-study")).to_be_hidden()
     check_twins(page, url)
+    check_opposites(page, url)
     assert not errors, errors
 
 

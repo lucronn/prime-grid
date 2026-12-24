@@ -6,6 +6,8 @@ Can we identify promising prime candidates cheaply enough to save more computati
 
 ## A mirror inside two 100,002,636-digit numbers
 
+In **all 18 pairs** on two more boards, the numbers share 8,388,609 final digits. One member of each pair has a divisor and the other passes all 628 checks. At the first difference, the digit offsets repeat **6, 6, 8**. Switch signs to get **4, 4, 2**. [All 18 reversed](https://lucronn.github.io/prime-grid/pell/#opposites) · [Proof and counts](research/prime-pattern-research/gfn_family_four_sign_pell24_opposites.md)
+
 In two other groups, every one of 18 corresponding pairs shares exactly **10,485,798 final digits**. In seven pairs only one number passes the 628 divisor checks. Move one shift to the right to see the same 23-digit increment on both rows. All 24,638 groups with a 5 + 5 carry share that increment. [Compare matching tails](https://lucronn.github.io/prime-grid/pell/#twins) · [Proof and counts](research/prime-pattern-research/gfn_family_four_sign_pell24_census.md#one-step-across-24638-groups)
 
 The two numbers share the first **24,956,785** digits and the last **12,582,912**. Immediately before the matching tail, the digits add to nine in **12,582,911 consecutive columns**. Jump to any one of them. The positive sign has two known prime divisors. The negative sign passed all 628 checks and remains unproven. [Explore the mirror](https://lucronn.github.io/prime-grid/pell/#mirror) · [Jump to digit 80,000,000](https://lucronn.github.io/prime-grid/pell/#mirror-80000000) · [Find the carry](https://lucronn.github.io/prime-grid/pell/#mirror-carry) · [Proof and reproduction](research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md)

@@ -12,6 +12,7 @@ on:
       - 'research/prime-pattern-research/gfn_family_four_sign_pell24_data.js'
       - 'research/prime-pattern-research/gfn_family_four_sign_pell24_mirror.c'
       - 'research/prime-pattern-research/gfn_family_four_sign_pell24_census.py'
+      - 'research/prime-pattern-research/gfn_family_four_sign_pell24_opposites.py'
   pull_request:
   workflow_dispatch:
 
@@ -50,6 +51,7 @@ jobs:
           cc -std=c11 -O2 -Wall -Wextra gfn_family_four_sign_pell24_mirror.c -lgmp -o "$RUNNER_TEMP/pell-mirror"
           "$RUNNER_TEMP/pell-mirror" mirror
           python3 gfn_family_four_sign_pell24_census.py
+          python3 gfn_family_four_sign_pell24_opposites.py
       - name: Check the interactive grid and reproduce the sieve results
         run: python3 tests/check_dashboard.py
       - name: Verify the candidate digits and zoom controls

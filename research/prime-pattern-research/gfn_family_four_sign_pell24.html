@@ -178,6 +178,31 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
 .pair-title { display: flex; gap: 8px; align-items: baseline; margin: 18px 0 7px }
 .pair-title span { color: var(--muted); font-size: 14px }
 #twins .intro { max-width: 78ch }
+#twins .examples { margin: 0 0 12px }
+#digit-cycle {
+  display: grid;
+  grid-template-columns: 1.25em repeat(9, minmax(0,1fr));
+  gap: clamp(2px,.48vw,7px);
+  font: 600 clamp(17px, 3.2vw, 35px)/1 var(--mono);
+  margin: 16px 0 10px;
+}
+#digit-cycle[hidden], #twin-tape[hidden] { display: none }
+#digit-cycle > * {
+  display: grid;
+  grid-template-rows: 1.2em 1.4em 1.4em 1.15em;
+  place-items: center;
+  padding: 4px 0;
+  border-radius: 4px;
+}
+#digit-cycle > div { color: var(--muted) }
+#digit-cycle button { background: #162a40; border-color: transparent }
+#digit-cycle button:nth-child(4), #digit-cycle button:nth-child(7) { margin-right: .32em }
+#digit-cycle button:hover { border-color: var(--open) }
+#digit-cycle button[aria-pressed=true] { background: #203955; border-color: white }
+#digit-cycle span:first-child { color: var(--muted); font-size: max(.54em,12px) }
+#digit-cycle b { font-weight: inherit; color: var(--other) }
+#digit-cycle i { font-style: normal; color: var(--open) }
+#digit-cycle span:last-child { color: var(--first); font-size: .72em }
 #twins .controls { gap: 8px 20px }
 #twins .options { gap: 8px }
 #twins .step { min-width: 46px }
@@ -331,8 +356,13 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     </details>
   </section>
   <section id="twins" hidden>
+    <nav class="examples" aria-label="Matching tails">
+      <a href="#twins">Seven differences</a>
+      <a href="#opposites">All 18 reversed</a>
+    </nav>
     <h1>10,485,798 matching digits</h1>
-    <p class="intro">Each number in A is 78,211 digits longer than its partner in B. All 18 pairs match up to the coral column. In <strong>seven pairs</strong>, only one number passes all 628 divisor checks.</p>
+    <p class="intro" id="twins-intro">Each number in A is 78,211 digits longer than its partner in B. All 18 pairs match up to the coral column. In <strong>seven pairs</strong>, only one number passes all 628 divisor checks.</p>
+    <p class="intro" id="opposites-intro" hidden>In <strong>all 18 pairs</strong>, one number has a divisor and its partner passes all 628 checks.</p>
     <div class="controls">
       <div class="options">
         <button class="step" id="twin-prev" aria-label="Previous shift">←</button>
@@ -345,15 +375,22 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       </div>
     </div>
     <div class="tape" id="twin-tape" role="group" aria-label="The last difference between groups A and B"></div>
+    <div id="digit-cycle" role="group" aria-label="Digits at the split for all nine shifts" hidden></div>
     <p id="twin-reading" aria-live="polite"></p>
     <p id="twin-step"></p>
     <div id="twin-boards" aria-live="polite"></div>
-    <details>
+    <details id="twins-proof">
       <summary>How far does the pattern go?</summary>
       <p>Each strip shows positions 10,485,807 through 10,485,785 counting from the right. The coral digits are always five apart. The green digits begin the matching tail. Select a position on either board to compare its two numbers.</p>
       <p>Select Positive and watch the last three digits of each strip as you move right. They drop by 125 each time, wrapping from 000 to 875. After eight steps they return to the start. The full 23-digit cycle takes 8,388,608 steps.</p>
       <p>Align each group at its shortest carry. All 24,638 groups with a 5 + 5 carry follow the same rule across the eight steps shown. Widen the window one place to the left and the step splits in two. For the positive sign the extra digit is 2 in 22,290 groups and 7 in 2,348 groups.</p>
       <p>Circles mean all 628 checks passed and primality remains open. A gold cross means 167,772,161 divides the number. A coral cross marks another divisor. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_census.md#one-step-across-24638-groups">Proof and independent checks</a></p>
+    </details>
+    <details id="opposites-proof" hidden>
+      <summary>Why does the digit pattern repeat?</summary>
+      <p>All 36 numbers end in 8,388,607 zeros followed by a one. The green digit just before those zeros also matches in each pair. The coral digit is the first difference when you read from the right.</p>
+      <p>For the positive sign, add 6, 6, 8 in turn to the coral digit in A to get the one in B. Keep the last digit of the sum. Switching signs reverses the offsets to 4, 4, 2. Each shift multiplies the difference between two pairs of coordinates by a fixed value. After three shifts the difference returns to its starting residues modulo 25. Those residues determine the offset.</p>
+      <p>The digit rule holds for every integer shift. The divisor results cover these nine shifts. A gold cross marks a multiple of 167,772,161. A coral cross marks another divisor. The circles remain open. Among 62,332 groups, 6,407 pairs of groups gave opposite answers in every position. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_opposites.md">Proof and counts</a></p>
     </details>
   </section>
   <section id="comparison" hidden>
@@ -429,6 +466,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     <nav class="examples" aria-label="Carry examples">
       <a href="#697">Longest 5 + 5</a>
       <a href="#twins">Compare matching tails</a>
+      <a href="#opposites">All 18 reversed</a>
       <a href="#104786">13 extra digits</a>
       <a href="#23458">Every third shift</a>
       <a href="#94887">Five extra digits</a>
@@ -576,6 +614,7 @@ function carryWindow(x, y) {
   // of the coefficient and the following four zeros in ordinary order.
   let residue = (4n*b % modulus + modulus) % modulus;
   const fixed = residue / 10n**24n % 10n**23n;
+  const low = Number(residue % 100n);
   let offset = 0;
   if (!residue) throw Error("Unresolved carry");
   while (residue % 10n === 0n) {
@@ -587,7 +626,7 @@ function carryWindow(x, y) {
   const minus = 10n**12n - plus;
   const hidden = plus % 10n === 5n;
   const block = n => n.toString().padStart(12, "0") + "0000";
-  return {minus: block(minus), plus: block(plus), hidden, fixed, places: places+offset,
+  return {minus: block(minus), plus: block(plus), hidden, fixed, low, scale: places, places: places+offset,
           matches: places+offset+Number(hidden)};
 }
 
@@ -909,9 +948,7 @@ function groupTitle({id, x, y}, name) {
   return title;
 }
 
-function showTwins() {
-  const groups = [697, 41392].map(verifiedGroup);
-  const windows = groups.map(group => shiftWindows(group.x, group.y));
+function matchingTails(windows) {
   const modulus = 10n**23n;
   const step = 30960071086883544921875n;
   // Check all transitions on both boards. Display each window from its
@@ -923,28 +960,7 @@ function showTwins() {
       }
     });
   }
-  const names = ["A", "B"];
-  $("twin-boards").replaceChildren();
-  const boards = groups.map((group, k) => {
-    const panel = document.createElement("div");
-    const board = document.createElement("div");
-    board.className = "board";
-    board.setAttribute("role", "group");
-    board.setAttribute("aria-label", names[k] + ", group " + fmt(group.id));
-    const result = document.createElement("p");
-    panel.append(groupTitle(group, names[k]), board, result);
-    $("twin-boards").append(panel);
-    return {buttons: drawBoard(board, group.factors, inspect), result};
-  });
-  let selected = 3;
-  function inspect(i) {
-    selected = i;
-    const j = i >> 1, positive = Boolean(i % 2);
-    $("twin-shift").textContent = "Shift " + signed(j-4);
-    $("twin-prev").disabled = j === 0;
-    $("twin-next").disabled = j === 8;
-    $("twin-minus").setAttribute("aria-pressed", !positive);
-    $("twin-plus").setAttribute("aria-pressed", positive);
+  return (j, positive) => {
     const amount = document.createElement("strong");
     amount.textContent = fmt(step);
     $("twin-step").replaceChildren("Each shift to the right " + (positive ? "adds " : "subtracts "),
@@ -968,9 +984,106 @@ function showTwins() {
         reading: position + " · " + description
       };
     });
-    drawColumns($("twin-tape"), names, columns, 8, (k, text) => {
+    drawColumns($("twin-tape"), ["A", "B"], columns, 8, (k, text) => {
       $("twin-reading").textContent = text;
     });
+  };
+}
+
+function digitCycle(windows, inspect) {
+  // Divide out 100^(2^22) and read the next two digits. The square
+  // and norm terms vanish at this precision for both groups.
+  const rows = windows.map(row => row.map(({scale, low}) => {
+    if (scale !== 8388608) throw Error("Unexpected scale in the opposite boards");
+    return low;
+  }));
+  const cycle = $("digit-cycle");
+  const labels = document.createElement("div");
+  for (const name of ["j", "A", "B", "Δ"]) {
+    const label = document.createElement("span");
+    label.textContent = name;
+    labels.append(label);
+  }
+  cycle.replaceChildren(labels);
+  const columns = rows[0].map((a, j) => {
+    const b = rows[1][j];
+    if ((b-a+100) % 100 !== [60,60,80][j%3]) throw Error("Digit cycle mismatch");
+    const button = document.createElement("button");
+    const shift = document.createElement("span");
+    shift.textContent = signed(j-4);
+    button.append(shift);
+    const pairs = [a,b].map(value => {
+      const digits = document.createElement("span");
+      const different = document.createElement("b"), same = document.createElement("i");
+      digits.append(different, same);
+      button.append(digits);
+      return {value, different, same};
+    });
+    const delta = document.createElement("span");
+    button.append(delta);
+    cycle.append(button);
+    return {button, pairs, delta};
+  });
+  return (selected, positive) => {
+    columns.forEach(({button, pairs, delta}, j) => {
+      const [a, b] = pairs.map(({value, different, same}) => {
+        const digits = String(positive ? value : (100-value)%100).padStart(2, "0");
+        different.textContent = digits[0];
+        same.textContent = digits[1];
+        return digits;
+      });
+      const offset = (Number(b[0])-Number(a[0])+10) % 10;
+      delta.textContent = "+" + offset;
+      button.setAttribute("aria-label", "Shift " + signed(j-4) + ", A " + a + ", B " + b + ", add " + offset);
+      button.setAttribute("aria-pressed", j === selected);
+      button.onclick = () => inspect(2*j + Number(positive));
+      if (j === selected) {
+        const sum = Number(a[0])+offset;
+        $("twin-reading").textContent = a[0] + " + " + offset + " = " + sum +
+          (sum >= 10 ? " → " + b[0] : "") + "  ·  Both match at " + a[1];
+      }
+    });
+    $("twin-step").textContent = "Add the gold offset to A’s coral digit. Keep the last digit to get B’s. The match starts in green.";
+  };
+}
+
+function showTwins(opposites) {
+  const groups = (opposites ? [20843, 120560] : [697, 41392]).map(verifiedGroup);
+  if (opposites && (groups[0].live ^ groups[1].live) !== 262143) {
+    throw Error("The two screens disagree with the published example");
+  }
+  const windows = groups.map(group => shiftWindows(group.x, group.y));
+  const render = opposites ? digitCycle(windows, inspect) : matchingTails(windows);
+  $("twins").querySelector("h1").textContent = fmt(opposites ? 8388609 : 10485798) + " matching digits";
+  for (const link of $("twins").querySelectorAll(".examples a")) {
+    if (link.hash === location.hash) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  $("twins-intro").hidden = $("twins-proof").hidden = $("twin-tape").hidden = opposites;
+  $("opposites-intro").hidden = $("opposites-proof").hidden = $("digit-cycle").hidden = !opposites;
+  const names = ["A", "B"];
+  $("twin-boards").replaceChildren();
+  const boards = groups.map((group, k) => {
+    const panel = document.createElement("div");
+    const board = document.createElement("div");
+    board.className = "board";
+    board.setAttribute("role", "group");
+    board.setAttribute("aria-label", names[k] + ", group " + fmt(group.id));
+    const result = document.createElement("p");
+    panel.append(groupTitle(group, names[k]), board, result);
+    $("twin-boards").append(panel);
+    return {buttons: drawBoard(board, group.factors, inspect), result};
+  });
+  let selected = opposites ? 9 : 3;
+  function inspect(i) {
+    selected = i;
+    const j = i >> 1, positive = Boolean(i % 2);
+    $("twin-shift").textContent = "Shift " + signed(j-4);
+    $("twin-prev").disabled = j === 0;
+    $("twin-next").disabled = j === 8;
+    $("twin-minus").setAttribute("aria-pressed", !positive);
+    $("twin-plus").setAttribute("aria-pressed", positive);
+    render(j, positive);
     boards.forEach(({buttons, result}, k) => {
       buttons.forEach((button, idx) => {
         button.classList.toggle("active", i === idx);
@@ -1047,21 +1160,22 @@ function deepLink() {
   const entry = windows.find(w => w.key === key);
   const position = /^mirror-\d+$/.test(key) ? Number(key.slice(7)) : 0;
   const paired = key === "stripes" || key === "inverse";
-  const view = entry || position ? "decimal" : paired ? "comparison" : key === "twins" ? "twins" : "explorer";
+  const twins = key === "twins" || key === "opposites";
+  const view = entry || position ? "decimal" : paired ? "comparison" : twins ? "twins" : "explorer";
   document.querySelectorAll("[data-view]").forEach(link => {
     const active = link.dataset.view === view;
     $(link.dataset.view).hidden = !active;
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  document.title = $(view).querySelector("h1").textContent + " · Prime Grid";
   if (view === "decimal") showMirror(entry, position);
-  else if (view === "twins") showTwins();
+  else if (view === "twins") showTwins(key === "opposites");
   else if (paired) compare(key === "inverse");
   else {
     const id = Number(key);
     select(Number.isInteger(id) && id > 0 && id <= size ? id : 4751);
   }
+  document.title = $(view).querySelector("h1").textContent + " · Prime Grid";
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", deepLink);
