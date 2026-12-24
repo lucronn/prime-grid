@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,880 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,886 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 14:36:05 UTC |
+| Pattern research ledger | 2026-12-24 14:51:57 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Matrix dimension after arbitrary changes preserving each orbit parity | 0 | 1 | — |
+| 2026-12-24 | Distinct heights and setup cap the return from full-window screening | 2 | 1 | — |
+| 2026-12-24 | Inverse-square starts pass the replay but miss the paired T4 target | 1 | 4 | — |
+| 2026-12-24 | Nonunit corrections after rotation still require exponentially many orbits | 2 | 1 | — |
+| 2026-12-24 | The shortest universal interval for this unit count | 1 | 1 | — |
+| 2026-12-24 | A single cyclic coefficient and the cost of one exact answer | 2 | 1 | — |
 | 2026-12-24 | One unweighted prefix modulo three rejects at least one third up to grid error | 2 | 1 | — |
 | 2026-12-24 | Replacing the high power with ordinary weighted gcd prefixes | 1 | 1 | — |
 | 2026-12-24 | A full-period quadratic moment and three-draw nomination | 2 | 2 | — |
 | 2026-12-24 | A signed order witness and the exact shared middle exponent | 4 | 1 | — |
-| 2026-12-24 | Testing scalar formulas for the random quarter | 3 | 2 | — |
-| 2026-12-24 | Research note | 1 | 2 | 2.03 / 2.15 |
-| 2026-12-24 | Shared interval screening removes 837,564 more target candidates | 4 | 3 | 31.81 / 32.84 |
-| 2026-12-24 | Different strides cut the interval count, with 49 on the cheapest survivor | 2 | 2 | — |
-| 2026-12-24 | A sharp price for interval sums with one common stride | 1 | 1 | — |
-| 2026-12-24 | Selecting exactly one address per power orbit | 1 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 117 | 173 | 310 |
+| [2026-12-24](INDEX.md#2026-12-24) | 123 | 177 | 319 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
