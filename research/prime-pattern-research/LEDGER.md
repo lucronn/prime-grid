@@ -111474,3 +111474,68 @@ retries and independent replay. No qualifying discovery.
 The December 24 [EFF rules](https://www.eff.org/awards/coop/rules)
 check applies. Next bound what can be reused between
 successive squares after pricing the intervening carry.
+
+## 2026-12-24 · First discovery on 48,249 panels, exact cache costs and a cheaper inverse sum
+
+[First-discovery experiment](prime_thirteen_four_first.md)
+· [Panel and exhaustive counts](prime_thirteen_four_first.py)
+· [Cache proof](gfn_family_cache_volume.md)
+· [Volume](gfn_family_cache_volume.py)
+· [Lattice](gfn_family_cache_cut.py)
+· [Message replay](gfn_family_cache_codec.py)
+· [Different fields](gfn_family_cache_subset.py)
+· [Inverse sum and root](gfn_family_gaussian_exit.md)
+· [Arithmetic](gfn_family_gaussian_exit.py)
+
+**Prediction.** Replay the four-direction reflected ranks
+on the 973,880 released smaller-power rows with 43,744
+proved primes. Use two opposite 16-test prefixes per
+20-row panel. Of 7,765 panels where the choice mattered
+the predictor won 3,862, or 49.736% with nominal Wilson
+limits 48.624% and 50.848%. The conditional permutation
+tail is .68318. The selector found a prime on 25,109
+panels against 25,129.5 for a fair coin. Two integer counts
+over all panels within each stratum agree that picking
+the best 16 by rank also loses .16812% in success rate.
+At 50% empirical first-discovery odds with stopping,
+the selector costs 11.157984 tests against 11.137691,
+.18221% extra even before ranking. Retire this use of the
+score. The earlier labels make this exploratory.
+
+**Cache.** For either physical plan, a fixed choice of
+k old fields with parity, 1 to 5, and any 6−k new fields,
+the worst-case extra fixed message exactly equals the
+cost of the hidden input quotient on each guarded box.
+All 4,092 input cases passed. With the five variable
+fields even a fixed linear projection retaining 40%
+of one next field costs 18,704,212 or 19,024,236 bits
+on the full signed box. The independent lattice count
+also forces over 88.1644 MiB of traffic for eleven
+private field owners on almost all uniform inputs.
+The staged GPU uses shared memory. These bounds concern
+the full input domain and allow nonlinear decoders.
+
+**Arithmetic.** A single bank with balanced signs lets
+all eleven lower inverse sums use a floor. The whole
+strip passes the signed projection and forward bounds.
+A second method also removes five fourth-root products
+by recentering two Gaussian cofactor banks. Both passed
+24 connected short squares and 12,320 field words each.
+The corrected upper-arm emulator checks 100 half ties.
+The one-bank static sensitivity is .247636% to .495271%
+of staged B interval visits. The second bank adds at
+most .112562% under the stated instruction assumptions.
+Retire that extension. Next check the single bank in
+linked native code including setup and boundary scales.
+
+**Resources and price.** Final local runs on one low-priority
+M4 thread used 80.49 CPU / 80.99 wall seconds for the panel,
+4.81 CPU / 5.02 wall seconds for the cache and 1.71 CPU /
+1.74 wall seconds for the inverse. Peak 750,895,104 bytes.
+No GPU, cloud or new outcome data. Zero credited savings,
+1×. Keep [93,490.705158 conditional T4-years](gfn_family_intervals.md#recount-of-the-existing-schedule)
+for .500089126765061 modeled discovery and proof with
+screening, setup, retries and independent replay.
+No qualifying prime found. The December 24 [EFF rules](https://www.eff.org/awards/coop/rules)
+require deterministic reproducible proof, verifiable
+priority and refereed publication.
