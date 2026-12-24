@@ -8,6 +8,8 @@ Can we identify promising prime candidates cheaply enough to save more computati
 
 The two numbers share the first **24,956,785** digits and the last **12,582,912**. Immediately before the matching tail, the digits add to nine in **12,582,911 consecutive columns**. Jump to any one of them. The positive sign has two known prime divisors. The negative sign passed all 628 checks and remains unproven. [Explore the mirror](https://lucronn.github.io/prime-grid/pell/#mirror) · [Jump to digit 80,000,000](https://lucronn.github.io/prime-grid/pell/#mirror-80000000) · [Find the carry](https://lucronn.github.io/prime-grid/pell/#mirror-carry) · [Proof and reproduction](research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md)
 
+Across 625 groups, **every third shift** extends the matching tail. The blue-green circles and crosses show the sieve outcomes, while the numbers underneath give the extra digits. [See the three-column pattern](https://lucronn.github.io/prime-grid/pell/#23458) · [Five extra digits](https://lucronn.github.io/prime-grid/pell/#94887) · [Derivation and counts](research/prime-pattern-research/gfn_family_four_sign_pell24_census.md)
+
 ## A magic square with 100 million digits per number
 
 Explore one million boards. A deeper sieve proved **627,643 of 41 million numbers composite**. Only one board lost five positions on the original line of 13. The longest run with all 41 positions clear lasted 21 consecutive shifts. [Browse every board](https://lucronn.github.io/prime-grid/magic/#scan) · [Five hits on the line](https://lucronn.github.io/prime-grid/magic/#scan-88941) · [Start of the streak](https://lucronn.github.io/prime-grid/magic/#scan-777608) · [Evidence and cost](research/prime-pattern-research/prime_thirteen_magic_scan.md)

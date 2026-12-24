@@ -201,6 +201,13 @@ def check_mirror(page, url):
     expect(page.locator("#pair-info")).to_contain_text("Shift −4, negative")
     page.click('a[href="#102170"]')
     expect(page.locator("#group")).to_have_value("102170")
+    expect(page.locator("#period")).to_be_hidden()
+    page.goto(url+"#23458")
+    expect(page.locator("#extra-digits span")).to_have_text(["+1", "0", "0", "+1", "0", "0", "+2", "0", "0"])
+    page.click('a[href="#94887"]')
+    expect(page.locator("#extra-digits span")).to_have_text(["0", "0", "+1", "0", "0", "+1", "0", "0", "+5"])
+    page.click('[data-id="4751"]')
+    expect(page.locator("#period")).to_be_hidden()
     assert not errors, errors
 
 

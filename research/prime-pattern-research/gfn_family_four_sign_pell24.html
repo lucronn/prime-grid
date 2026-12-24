@@ -180,6 +180,14 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
 #pair-info { font-size: 17px; margin-top: 14px; color: var(--muted) }
 #pair-info strong { color: var(--ink) }
 #stripe-count { color: var(--muted); font-size: 15px }
+#extra-digits {
+  margin: 10px 0;
+  font-size: clamp(13px, 2vw, 19px);
+}
+#extra-digits span { padding-block: 5px; border-bottom: 2px solid var(--line) }
+#extra-digits .extended { color: var(--first); border-color: var(--first); background: #392f24 }
+#period p { font-size: 14px; color: var(--muted); max-width: 80ch }
+#period a { display: inline-block; margin: 7px 12px 0 0 }
 @media (max-width: 630px) {
   main { padding-top: 14px; width: 93% }
   header { font-size: 12px; margin-bottom: 16px }
@@ -244,7 +252,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <button type="submit">Go</button>
     </form>
     <p role="status" id="mirror-status"></p>
-    <div class="top"><h2>Same ends, different results</h2><a href="#23458">Inspect group 23,458</a></div>
+    <div class="top"><h2>Same ends, different results</h2><a href="#23458">See every third shift in group 23,458</a></div>
     <div class="verdict">
       <p class="open"><strong>−</strong><span id="minus-check"></span></p>
       <p class="other"><strong>+</strong><span id="plus-check"></span></p>
@@ -285,9 +293,10 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     </details>
   </section>
   <section id="explorer">
-  <h1>One divisor, ten hits</h1>
-  <p class="intro">A single prime, <strong>167,772,161</strong>, rules out ten numbers at once in 752 groups.
+  <h1 id="explorer-title">One divisor, ten hits</h1>
+  <p class="intro" id="divisor-intro">A single prime, <strong>167,772,161</strong>, rules out ten numbers at once in 752 groups.
     Each column shifts the same starting number by a power of 1 + √2. The two rows give opposite signs.</p>
+  <p class="intro" id="period-intro" hidden>Read down each column. The two numbers share at least <strong>12,582,912 final digits</strong>. Every third column extends that match. This holds across 625 groups.</p>
   <div class="controls">
     <nav class="options" aria-label="Examples">
       <button data-id="4751">Ten hits</button>
@@ -309,6 +318,11 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     <span class="open">Primality open</span>
   </div>
   <div id="board" class="board" role="group" aria-label="Signed candidates by shift"></div>
+  <div id="period" hidden>
+    <div class="board" id="extra-digits" role="group" aria-label="Extra matching digits by shift"></div>
+    <p>The bottom row counts extra matching digits. Divide the starting coordinates by 1,000, apply the shift and count the factors of five in their product.</p>
+    <p><a href="#23458">Group 23,458</a> <a href="#94887">Five extra digits</a> <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_census.md">Why every third shift?</a></p>
+  </div>
   <div class="result">
     <div aria-live="polite">
       <div id="factor"></div>
@@ -434,10 +448,37 @@ function drawBoard(board, factors, inspect) {
   return buttons;
 }
 let current = 0;
+function showExtensions(x, y) {
+  const scaled = x % 1000 === 0 && y % 1000 === 0;
+  $("divisor-intro").hidden = scaled;
+  $("period-intro").hidden = $("period").hidden = !scaled;
+  $("explorer-title").textContent = scaled ? "Every third shift" : "One divisor, ten hits";
+  document.title = $("explorer-title").textContent + " · Prime Grid";
+  if (!scaled) return;
+  const line = $("extra-digits");
+  line.replaceChildren(document.createElement("i"));
+  // Begin at shift −4, then multiply by 1 + √2 for each column.
+  let a = (17*x - 24*y)/1000, b = (17*y - 12*x)/1000;
+  for (let j = -4; j <= 4; j++) {
+    let product = a*b;
+    let extra = 0;
+    while (product !== 0 && product % 5 === 0) {
+      product /= 5;
+      extra++;
+    }
+    const cell = document.createElement("span");
+    cell.textContent = signed(extra);
+    if (extra) cell.className = "extended";
+    cell.title = "Shift " + signed(j) + " shares " + fmt(12582912+extra) + " final digits";
+    line.append(cell);
+    [a, b] = [a+2*b, a+b];
+  }
+}
 function select(id) {
   if (!Number.isInteger(id) || id < 1 || id > size) return;
   const {live, first, color, x, y, factors} = verifiedGroup(id);
   current = id;
+  showExtensions(x, y);
   $("prev").disabled = id === 1;
   $("next").disabled = id === size;
   $("group").value = id;
