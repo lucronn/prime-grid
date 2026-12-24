@@ -111426,3 +111426,51 @@ require a distinct qualifying prime, deterministic proof,
 peer review and open publication. Next compare signed
 range and reduction costs of exact paired finite-field
 transforms with the ordinary eight-coefficient terminal.
+
+## 2026-12-24 · Exact packed squares and a 0.017% arithmetic ceiling on the released grid
+
+[Proof and costs](gfn_family_packed_quartic.md)
+· [Exact transforms](gfn_family_packed_quartic.py)
+· [Two integer checks](gfn_family_packed_quartic_check.py)
+· [Released grid](gfn_family_packed_quartic_grid.py)
+
+**Exact arithmetic.** Pack the upper half as the imaginary
+coordinate and use four lanes of length 2^18. Thirty-seven
+of the 64 existing fields support this via a split algebra.
+Two proposed inert primes have norm minus one at full order.
+Two rotation orders each matched 41,328 short-ring words.
+All 23 damaged controls fired. Across 40 physical fields
+200 root probes and 240 quartic squares agreed with direct
+products. Six compatible planes on the d = 484 control
+fed 4,608 packed words through 12 connected 64-position
+squares with the original carry, parity and both multipliers.
+
+**Bound.** In independent signed intervals, charge one unit
+for a fold or half a unit for a fused reset. Two integer
+calculations agree. At the proposed primes the paired
+rotations need at least 12.208547 units per word against
+9.437504 available. The six compatible planes add at least
+2.416829% to the control's modeled arithmetic including
+the direct carry. Moving the rotations to either side of
+the odd butterfly still needs at least 10.564214 units at
+the proposed primes.
+
+**Remaining case.** Four smaller split fields escape that
+last bound. Among 3,603,715 distinct released 42-bit
+survivors, 262,854 use one and 2,696 use two. Even if all
+268,246 occurrences reach the 1,582,313 primary tests,
+at most 0.009608% of primary square arithmetic can be saved
+under this tariff, or 0.016948% with extra fold allowance.
+Retire these schedules. The bound is specific to this
+representation and cost model.
+
+**Resources.** One low-priority M4 thread, 12.29 CPU /
+12.92 wall seconds for the final local runs, peak
+164,167,680 bytes. No GPU, cloud or later labels. Zero
+credited savings, 1×. Keep the [working estimate](gfn_family_intervals.md#recount-of-the-existing-schedule)
+of 93,490.705158 conditional T4-years for .500089126765061
+modeled discovery and proof, including screening, setup,
+retries and independent replay. No qualifying discovery.
+The December 24 [EFF rules](https://www.eff.org/awards/coop/rules)
+check applies. Next bound what can be reused between
+successive squares after pricing the intervening carry.

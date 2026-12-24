@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>59 entries</summary>
+<summary>63 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -68,6 +68,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - How much variation must ten signs supply for half odds?
 - Two exact Gaussian parity tests at powers of five
 - A 127-bit circle fingerprint and an annual fifth-power proof budget
+- Local density of multivariate families and a finite polynomial sieve
+- Exact rank after removing the known base-five zeros
+- Sparse square columns and the apparent gain at odd circle counts
+- Exact packed squares and a 0.017% arithmetic ceiling on the released grid
 
 </details>
 
