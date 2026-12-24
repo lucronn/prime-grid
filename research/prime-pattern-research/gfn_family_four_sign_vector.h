@@ -33,6 +33,8 @@ struct Rotation {
         value(vdupq_n_s32(t.value)),
         quotient(vdupq_n_s32((t.quotient+1u) >> 1)) {}
 
+    Rotation(Lane v, Lane h) : value(v), quotient(h) {}
+
     Lane times(Lane x, Lane q) const {
         Lane estimate = vqrdmulhq_s32(x, quotient);
         return vmlsq_s32(vmulq_s32(x, value), estimate, q);
@@ -96,8 +98,10 @@ inline void interpolate(const Plan& plan, Words& data, bool weighted, Twiddle no
 // Eight q-by-q terms fit in a single unsigned word. The high half
 // wraps by t at J^8=t. Avoid a hardware integer divide on each sum.
 template<bool square>
-void octets(const Plan& plan, const Field& field, Words& data, const Words* other) {
+void octets(const Plan& plan, const Field& field, Words& data, const Words* other,
+            const Twiddle* wraps = nullptr) {
     const U q = plan.q;
+    if (!wraps) wraps = plan.normal.data()+plan.m/2;
     for (U t = 0; t < plan.m; ++t) {
         U* p = data.data()+t*width;
         uint64_t sums[2*width] = {};
@@ -113,7 +117,7 @@ void octets(const Plan& plan, const Field& field, Words& data, const Words* othe
                 for (U j = 0; j < width; ++j)
                     sums[i+j] += uint64_t(p[i])*r[j];
         }
-        const Twiddle root = plan.normal[plan.m/2+t/2];
+        const Twiddle root = wraps[t/2];
         for (U i = 0; i < width; ++i) {
             const U lo = field.positive(sums[i]);
             const U hi = root.multiply(field.positive(sums[i+width]), q);
@@ -191,14 +195,18 @@ struct Machine : Stream<scalar> {
         }
     }
 
+    void prepare_square() {
+        ++squares;
+        for (int i = 0; i < n/2; ++i) {
+            diagonal[2*i] = 0;
+            diagonal[2*i+1] = parity[i] ^ parity[i+n/2];
+        }
+    }
+
     template<bool fast, bool square>
     void operation(bool triple, const State* other, Trace* trace) {
         if constexpr (square) {
-            ++squares;
-            for (int i = 0; i < n/2; ++i) {
-                diagonal[2*i] = 0;
-                diagonal[2*i+1] = parity[i] ^ parity[i+n/2];
-            }
+            prepare_square();
         } else {
             ++products;
             product_bits<fast>(*other);

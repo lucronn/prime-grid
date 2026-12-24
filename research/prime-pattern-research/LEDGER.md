@@ -109109,3 +109109,65 @@ for vectors, 19.53 CPU / 19.93 wall seconds for streaming,
 Development and replays extra. No accelerator or cloud.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled discovery and proof. No new primality labels.
+
+## 2026-12-23 · Testing prime yield around 13 by 13 squares and the cost of exact M4 arithmetic
+
+[Neighborhood test](prime_thirteen_four_offline.md)
+· [Ranking and controls](prime_thirteen_four_offline.py)
+· [Six schedules](gfn_family_four_sign_fused.md)
+· [Engine](gfn_family_four_sign_fused.h)
+· [Vector hooks](gfn_family_four_sign_vector.h)
+· [C++](gfn_family_four_sign_fused.cpp)
+· [Driver](gfn_family_four_sign_fused.py)
+· [Resident pairs](gfn_family_four_sign_pairs.cpp)
+· [Timing](gfn_family_four_sign_pairs.py)
+· [Range](gfn_family_four_sign_single_center.md)
+· [Tree check](gfn_family_four_sign_single_center.py)
+· [Eight dots](gfn_family_four_sign_octet_reduce.md)
+· [Replay](gfn_family_four_sign_octet_reduce.py)
+· [T4 comparison](gfn_family_four_sign_device_delta.md)
+· [Device identities](gfn_family_four_sign_device_delta.py)
+
+Rank by 32 to 36 bit survival in the 120 surrounding
+cells outside the four central lines of a 13 by 13
+window. After the direct 14-bit screen, taking half
+within height and power-of-two strata found 45,596
+proved primes against 45,748.78 expected for n = 2,
+and 4,338 against 4,314.45 for n = 4. Both spatial
+intervals include one. On the shallower panels direct
+screening found 53,231 and 5,044 against 45,592 and
+4,329 for neighborhoods at identical quotas. Retire
+this ranking. These are overlapping reduced panels.
+
+Fold the filter into eight transform levels, wrap the
+upper four inputs and center only the inverse sum.
+Checked 352 trees, 9,152 octet squares and 14,080
+products. The combined implementation used 15.625 MiB
+of extra tables. The short checks include 486 schoolbook
+steps, 90 zero projections and 810 damaged constants
+per build. Extending the quotient estimate to two passes
+allowed the exact fraction identity on the third step.
+All 42 endpoint groups matched. Full-length square CPU
+fell 8.464% then rose .925% in reverse order, failing
+confirmation. In a separate comparison with resident
+tables and identical state restores the combined path
+won 45 of 48 pairs on both clocks. CPU fell from
+13.049999 to 12.298675 seconds, a 5.757% saving.
+
+The priced scalar B terminal has zero projected radix
+in its five variable fields. Halving a signed correction
+table saved 2.5 MiB of logical reads for two more
+dependent product levels. All 153,600 equations passed.
+No credit against B. Next measure longer connected
+runs with both checks and the actual device schedule
+before any campaign repricing.
+
+One low-priority M4 thread used 37.28 CPU / 37.74 wall seconds
+for neighborhoods, 45.53 CPU / 46.13 wall seconds for squares,
+38.51 CPU / 39.28 wall seconds for resident pairs,
+0.16 CPU / 0.19 wall seconds for tree bounds,
+1.12 CPU / 1.21 wall seconds for octets and
+1.19 CPU / 1.21 wall seconds for device identities.
+Development and replays extra. No cloud or accelerator.
+Retain 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof. No new target labels.

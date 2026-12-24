@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,761 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,762 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 04:31:22 UTC |
+| Pattern research ledger | 2026-12-24 04:40:42 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Testing prime yield around 13 by 13 squares and the cost of exact M4 arithmetic | 5 | 10 | 37.28 / 37.74 · 45.53 / 46.13 · 38.51 / 39.28 · 0.16 / 0.19 · 1.12 / 1.21 · 1.19 / 1.21 |
 | 2026-12-23 | Vector arithmetic cuts M4 square time 29% at full size and verifies a million steps at reduced size | 4 | 8 | 31.96 / 32.76 · 19.53 / 19.93 · 1.47 / 1.48 · 0.19 / 0.22 · 1.31 / 1.33 |
 | 2026-12-23 | Thirteen-cell density reverses and reusing a point saves 40 to 45% in small proof checks | 6 | 7 | 8.19 / 8.41 · 9.47 / 9.51 · 8.61 / 8.80 · 5.47 / 5.51 · 1.11 / 1.14 · 0.76 / 0.78 · 2.94 / 2.98 |
 | 2026-12-23 | Twelve connected squares with a seven-plane restart take about half the M4 time | 4 | 7 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Coupled Euler powers fit 125,683 sign pairs under a joint precision bound | 2 | 2 | 7.17 / 7.23 · 3.21 / 3.26 · 6.73 / 6.76 · 7.97 / 7.99 |
 | 2026-12-23 | Shared powers speed up the first screen on a two-curve grid | 2 | 2 | 14.36 / 14.39 · 2.85 / 2.88 · 2.11 / 2.12 |
 | 2026-12-23 | Pairwise grid rules miss and the inverse bottleneck spans eleven fields | 2 | 5 | 13.26 / 13.37 · 1.67 / 1.72 · 36.47 / 37.40 · 20.61 / 21.38 · 3.17 / 3.19 · 32.63 / 33.38 |
-| 2026-12-23 | Grid combinations fit shuffled outcomes and an exact root shift passes full-size replay | 2 | 7 | 13.89 / 14.21 · 1.00 / 1.00 · 49.41 / 50.51 · 21.18 / 21.93 · 1.35 / 1.49 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 217 | 275 | 655 |
+| [2026-12-23](INDEX.md#2026-12-23) | 218 | 280 | 664 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
