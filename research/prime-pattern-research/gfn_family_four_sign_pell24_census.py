@@ -74,7 +74,7 @@ def valuation(n, prime):
 
 
 def carry_window(x, y):
-    """Find the last 12 digits through the carry after removing decimal powers."""
+    """Read both the carry and the fixed 24-place window above offset 24."""
     a, b = x*x+2*y*y, 2*x*y
     tens = 0
     while a % 10 == b % 10 == 0:
@@ -85,12 +85,41 @@ def carry_window(x, y):
         a, b = (a*a+2*b*b) % modulus, 2*a*b % modulus
     residue = 4*b % modulus
     assert residue
+    fixed = residue // 10**24 % 10**24
     extra = 0
     while residue % 10 == 0:
         extra += 1
         residue //= 10
     assert extra+12 <= 52
-    return tens*2**21+extra, -residue % 10**12, residue % 10**12
+    return tens*2**21+extra, -residue % 10**12, residue % 10**12, fixed
+
+
+def check_steps(steps, twins):
+    """Compare decimal squaring with the unit power reduced modulo 2**46."""
+    # Write (1 + sqrt(2))**(2**22) = a + b*sqrt(2).
+    a, b = 1, 1
+    for _ in range(22):
+        a, b = (a*a+2*b*b) % 2**46, (2*a*b) % 2**46
+    assert valuation(a-1, 2) == 44 and valuation(b, 2) == 22
+    assert sum(steps.values()) == 197104
+    for parity, groups in ((0, 22290), (1, 2348)):
+        # Reconstruct the step, zero modulo 5**24, from its binary residue.
+        gap = (1+parity)*2**21
+        binary = (b >> 22)*pow(5, gap-24, 2**24)
+        step = (binary*pow(5**24, -1, 2**24) % 2**24)*5**24
+        assert steps[parity, step] == groups*8
+        assert step % 10**23 == 30_960_071_086_883_544_921_875
+        assert gcd(step, 10**23) == 5**23
+    assert len(steps) == 2
+    print("Initial parity and 24-digit increments", sorted(steps.items()))
+
+    first, second = twins[697], twins[41392]
+    assert len(first) == len(second) == 9
+    for x, y in zip(first, second, strict=True):
+        assert (y-x) % 10**23 == 26_757_812_500_000_000_000_000
+        assert valuation(y-x, 10) == 14
+        assert x % 10**23 and y % 10**23
+    print("Shared tail at all 18 positions", 5*2**21+24+14)
 
 
 def all_carries():
@@ -101,6 +130,8 @@ def all_carries():
     starts, outcomes = Counter(), Counter()
     counts = {2: Counter(), 5: Counter()}
     longest = {2: (0, []), 5: (0, [])}
+    steps = Counter()
+    twins = {}
     for a, b, first, length in iter_unpack("<4H", b64decode(data["groups"])):
         assert gcd(a, b) == 1
         for step in range(length):
@@ -115,12 +146,15 @@ def all_carries():
             limit = 2 if two < five else 5
             x, y = 17*a-24*b, 17*b-12*a
             extensions = []
+            windows = []
             for shift in range(-4, 5):
                 u, v = (x, y) if x % 2 else (y, x//2)
                 assert u % 2 and max(abs(u), abs(v)) < 40000
                 left = two+24+valuation(v, 2)
                 right = five+valuation(u*v, 5)
-                c, minus, plus = carry_window(s*x, s*y)
+                c, minus, plus, fixed = carry_window(s*x, s*y)
+                if limit == 2:
+                    windows.append(fixed)
                 assert c == min(left, right) and minus+plus == 10**12
                 assert (minus % 10 == plus % 10) == (limit == 2) == (left < right)
                 assert min(left+1, right) == c+(limit == 2)
@@ -138,6 +172,13 @@ def all_carries():
                 if index in (697, 41392, 104786, 94887, 23458) and shift in (-4, -2, 0, 4):
                     print("Boundary", index, shift, c, f"{minus:012d}", f"{plus:012d}")
                 x, y = x+2*y, x+y
+            if windows:
+                assert len(windows) == 9
+                steps.update((a % 2, (end-start) % 10**24)
+                             for start, end in zip(windows, windows[1:]))
+                if index in (697, 41392):
+                    assert two == 5*2**21 and five == 8*2**21
+                    twins[index] = windows
             for level in range(1, max(extensions)+1):
                 period = 2**level if limit == 2 else 3*5**(level-1)
                 active = [i for i, e in enumerate(extensions) if e >= level]
@@ -146,6 +187,11 @@ def all_carries():
     assert index == 311037 and starts.total() == 560988
     assert total == 2201964392737 and equal == 2201965175467
     assert starts[5, 5] == 221742 and outcomes == {0: 57570, 1: 249332, 2: 254086}
+    check_steps(steps, twins)
+    mask_a, mask_b = [int.from_bytes(words[3*i-3:3*i], "little") & (2**18-1)
+                      for i in (697, 41392)]
+    assert (mask_a ^ mask_b).bit_count() == 7
+    assert (mask_a >> 2) & 3 == 1 and (mask_b >> 2) & 3 == 2
     for p in (2, 5):
         print("Limiting prime, pairs, extensions, longest C and groups",
               p, counts[p].total(), sorted(counts[p].items()), longest[p])

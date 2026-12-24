@@ -146,6 +146,47 @@ def check_shifts(page, url):
     assert not errors, errors
 
 
+def check_twins(page, url):
+    page.goto(url+"#twins")
+    expect(page.locator("#twin-shift")).to_have_text("Shift −3")
+    results = page.locator("#twin-boards p")
+    expect(results.first).to_contain_text("2,013,265,921")
+    expect(results.last).to_contain_text("628 checks")
+    expect(page.locator("#twin-reading")).to_have_text("10,485,799 from the right · Gap of 5")
+    page.locator("#twin-tape button").last.click()
+    expect(page.locator("#twin-reading")).to_have_text("10,485,785 from the right · Both 5")
+    page.click("#twin-minus")
+    expect(results.first).to_contain_text("628 checks")
+    expect(results.last).to_contain_text("469,762,049")
+    page.click("#twin-prev")
+    expect(page.locator("#twin-prev")).to_be_disabled()
+    split = 0
+    for shift in range(9):
+        for positive in (False, True):
+            page.click("#twin-plus" if positive else "#twin-minus")
+            rows = page.locator("#twin-tape button").evaluate_all(
+                "cells => [0,1].map(i => cells.map(cell => cell.children[i].textContent).join(''))")
+            for row, start in zip(rows, (63720726966857910156250, 90478539466857910156250), strict=True):
+                value = start + shift*30960071086883544921875
+                assert row == f"{(value if positive else -value) % 10**23:023d}"
+            assert rows[0][9:] == rows[1][9:] and abs(int(rows[0][8])-int(rows[1][8])) == 5
+            split += sum("628 checks" in line for line in results.all_text_contents()) == 1
+        if shift < 8:
+            page.click("#twin-next")
+    assert split == 7
+    expect(page.locator("#twin-next")).to_be_disabled()
+    page.locator("#twin-boards .board").last.locator("button").nth(2).click()
+    expect(page.locator("#twin-shift")).to_have_text("Shift −2")
+    expect(page.locator("#twin-boards .active")).to_have_count(2)
+    expect(results.first).to_contain_text("143,948,513,281")
+    page.locator("#twins summary").click()
+    for width in (320, 390, 768, 900, 1152):
+        page.set_viewport_size({"width": width, "height": 860})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    page.locator("#twin-boards a").first.click()
+    expect(page.locator("#group")).to_have_value("697")
+
+
 def check_mirror(page, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -237,6 +278,7 @@ def check_mirror(page, url):
     page.click('[data-id="4751"]')
     expect(page.locator("#period")).to_be_hidden()
     expect(page.locator("#carry-study")).to_be_hidden()
+    check_twins(page, url)
     assert not errors, errors
 
 

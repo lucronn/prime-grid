@@ -215,3 +215,113 @@ thread. A separate trace and norm recurrence modulo 2^55 × 5^15
 using the original rows and binary masks reproduced the counts.
 Direct integer norms at m = 128 checked both boundaries and every
 intervening digit on 1,575 smaller examples.
+
+## One step across 24,638 groups
+
+In each group with a 5 + 5 carry, count D = L + 24 places from the
+right. Read the next 23 places as one integer W, keeping leading zeros.
+Every shift to the right adds **30,960,071,086,883,544,921,875**
+to W for the positive sign and subtracts that amount for the negative
+sign. Drop overflow at the left edge. The rule holds for all 197,104
+adjacent shifts in these groups. [Compare two groups](https://lucronn.github.io/prime-grid/pell/#twins)
+
+For example, the last three digits of the positive windows in groups
+697 and 41,392 follow this cycle.
+
+~~~
+250 → 125 → 000 → 875 → 750 → 625 → 500 → 375 → 250
+~~~
+
+The step is odd and divisible by 5²³. At width k ≤ 23, its additive
+order modulo 10ᵏ is exactly 2ᵏ. This proves a cycle of **8,388,608**
+steps for the 23-place recurrence. Each displayed board has nine
+shifts. The period concerns the arithmetic, independently of the size
+and screening criteria for the candidates.
+
+### The first digit that splits
+
+Widen the window by one place to the left. The positive increments
+fall into exactly two classes. Here a is the real coordinate of the
+primitive direction before applying the scale.
+
+| a | Groups | Adjacent transitions | Increment modulo 10²⁴ |
+| --- | ---: | ---: | ---: |
+| Even | 22,290 | 178,320 | 230960071086883544921875 |
+| Odd | 2,348 | 18,784 | 730960071086883544921875 |
+
+To prove this, write the powered input as
+
+~~~
+2^L 5^M (X + Y√2),   X + Y√2 = (u + v√2)^m,   m = 2^22.
+~~~
+
+As above, remove √2 when a is even, and absorb the part of the
+scale coprime to ten into u and v. Thus u is odd. For the 5 + 5
+groups M − L ≥ 2²¹. In the expression for P±, terms involving K
+or the square of the radical coefficient vanish modulo 10^(D+24).
+The constant 1 is below the window. As 2²² divides Y, the positive
+window of width 24 is
+
+~~~
+floor(P+ / 10^D) ≡ 5^(M−D) (Y / 2^22)   (mod 10^24).
+~~~
+
+The negative window is its additive inverse. The real part after
+two squarings is u⁴ + 4v²(3u² + v²), equal to 1 modulo 16. At
+squaring k the radical coefficient is divisible by 2ᵏ, so each
+subsequent squaring gains at least one bit of agreement with 1 in
+the real coordinate. Hence X ≡ 1 modulo 2²⁴.
+
+Let A + B√2 = (1 + √2)^m. Repeated squaring gives exactly 22
+factors of two in B. From (A − 1)(A + 1) = 2B² and A ≡ 1 modulo
+four, A − 1 has 44 factors of two. One shift changes Y to AY + BX.
+Consequently
+
+~~~
+ΔW ≡ 5^(M−L−24) (B / 2^22)   (mod 2^24),
+ΔW ≡ 0                        (mod 5^24).
+~~~
+
+Every squaring of 5 gains one further factor of two in the power
+minus one. Thus 5^(2^21) is 1 + 2²³ modulo 2²⁴. The integer
+(M − L)/2²¹ is odd exactly when a is even. This gives the two
+binary residues. Combining each with zero modulo 5²⁴ gives the
+table. Reducing by one decimal place merges them.
+
+### Two groups with the same boundary in all 18 positions
+
+Both groups have L = 10,485,760, M = 16,777,216 and even a.
+At shift −4, direct squaring of their public coordinates gives
+these positive windows.
+
+~~~
+    697   63720726966857910156250
+ 41,392   90478539466857910156250
+~~~
+
+Their difference modulo 10²³ is 26,757,812,500,000,000,000,000.
+The common step preserves this offset. It has exactly 14 final
+zeros and the digit immediately before them is 5. All D digits
+below the window agree as both numbers are 1 modulo 10^D. The
+exact match therefore has **10,485,798 digits**, and the next
+two digits differ by five. Negating the offset preserves both
+facts for the negative sign.
+
+Seven of the 18 paired positions differ in whether the public
+screen found a divisor. At shift −3, 2,013,265,921 divides the
+positive number in group 697. In group 41,392 the positive number
+passes all 628 checks. For the negative numbers these roles reverse,
+with 469,762,049 dividing the one in group 41,392. Passing the
+screen leaves primality open.
+
+### Independent checks
+
+The [census script](gfn_family_four_sign_pell24_census.py) reads
+the two windows in each transition directly from decimal squaring
+modulo 10⁵². It checks the histogram against an independent
+calculation of the unit power modulo 2⁴⁶ and reconstruction by
+the Chinese remainder theorem. A separate binary recurrence on
+all shifted inputs reproduced both classes. The browser evaluates
+each of the 18 displayed windows from the two groups’ coordinates
+and checks the step before displaying the boards. Each board has
+two signs per window.
