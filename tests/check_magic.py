@@ -308,6 +308,53 @@ def check_echo(page):
     expect(page.locator("#echo-forward")).to_be_disabled()
 
 
+def check_savings(page, url):
+    page.goto(url+"#savings")
+    grid = page.locator("#scale-map")
+    expect(grid.locator("button")).to_have_count(289)
+    expect(grid.locator('[data-cuts="5"]')).to_have_count(6)
+    expect(page.locator("#scale-result strong")).to_have_text("25 multiplications")
+    expect(page.locator("#scale-rows tbody tr").first).to_contain_text("a + d − f")
+    selected = grid.locator('[aria-pressed="true"]')
+    selected.press("ArrowRight")
+    expect(selected).to_have_text("4")
+    expect(page.locator("#scale-fields select").first).to_have_value("6")
+    grid.locator("button").first.click()
+    expect(page.locator("#scale-result strong")).to_have_text("27 multiplications")
+    page.click("#scale-ones")
+    expect(page.locator("#scale-result strong")).to_have_text("29 multiplications")
+    page.locator("#scale-fields select").nth(2).select_option("9")
+    expect(page.locator("#scale-fields select").nth(2)).to_have_value("9")
+    page.click('#savings a[href="#savings-cf"]')
+    expect(grid.locator('[data-cuts="5"]')).to_have_count(1)
+    seen = set()
+    for i in range(10):
+        expect(page.locator("#scale-index")).to_have_text(f"Best {i+1} of 10")
+        expect(page.locator("#scale-rows .skip")).to_have_count(5)
+        expect(selected).to_have_attribute("aria-label", "C 9, F 11, 5 saved")
+        seen.add(tuple(page.locator("#scale-fields select").evaluate_all("els => els.map(el => Number(el.value))")))
+        page.click("#scale-next")
+    assert len(seen) == 10
+    page.click("#scale-prev")
+    expect(page.locator("#scale-index")).to_have_text("Best 10 of 10")
+    page.select_option("#scale-axes", "3,4")
+    expect(selected).to_have_attribute("aria-label", "D 10, E 14, 5 saved")
+    page.click('#savings nav a[href="#savings-19"]')
+    expect(grid.locator("button")).to_have_count(361)
+    expect(grid.locator('[data-cuts="6"]')).to_have_count(1)
+    expect(selected).to_have_attribute("aria-label", "A 19, B 16, 6 saved")
+    expect(page.locator("#scale-rows .skip")).to_have_count(6)
+    expect(page.locator("#scale-rows tbody tr").first).to_contain_text("b + d + e")
+    expect(page.locator("#scale-rows tbody tr").nth(1)).to_contain_text("a − c − f")
+    selected.press("ArrowLeft")
+    expect(page.locator("#scale-result strong")).to_have_text("26 multiplications")
+    page.click("#scale-reset")
+    expect(page.locator("#scale-result strong")).to_have_text("24 multiplications")
+    for width in (320, 390, 768, 960, 1280):
+        page.set_viewport_size({"width": width, "height": 860})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+
+
 def check_mirror(page, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -409,6 +456,7 @@ def check_mirror(page, url):
         page.keyboard.press("End")
         expect(page.locator("#gap-reading")).to_contain_text("Difference 4")
     check_echo(page)
+    check_savings(page, url)
     for view in ("mirror", "reduction", "echo", "echo-188806-run", "stripes", "inverse"):
         page.goto(url+"#"+view)
         for width in (320, 390, 768, 1152):

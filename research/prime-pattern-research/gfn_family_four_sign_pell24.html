@@ -466,6 +466,116 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   #carry-title { font-size: 16px }
   #carry-reading { font-size: 12px }
 }
+#savings .intro { max-width: 86ch }
+#savings .examples { margin: 0 0 18px }
+#savings.expanded .original-only, #savings:not(.expanded) .expanded-only { display: none }
+.saving-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(392px, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+}
+#savings select {
+  color: var(--ink);
+  background: #132339;
+  border: 1px solid #425874;
+  border-radius: 6px;
+  min-height: 36px;
+  font: inherit;
+  cursor: pointer;
+}
+#savings select:focus-visible { outline: 2px solid white; outline-offset: 2px }
+#savings .controls { font-size: 14px }
+#scale-axes { padding: 4px 6px }
+.cut-key { display: flex; align-items: center; gap: 3px; color: var(--muted) }
+.cut-key span { margin-right: 4px }
+.cut-key b {
+  font: 13px/24px var(--mono);
+  width: 22px;
+  text-align: center;
+  border-radius: 3px;
+}
+#savings [data-cuts="0"] { background: #162639; color: #9cb5cd }
+#savings [data-cuts="1"] { background: #264363; color: #d3e5fa }
+#savings [data-cuts="2"] { background: #375a8b; color: #fff }
+#savings [data-cuts="3"] { background: #296d84; color: #dcf6ff }
+#savings [data-cuts="4"] { background: var(--open); color: #083632 }
+#savings [data-cuts="5"], #savings [data-cuts="6"] { background: var(--first); color: #312111; font-weight: 800 }
+#savings.expanded [data-cuts="4"] { background: #7dc4ec; color: #102b48 }
+#savings.expanded [data-cuts="5"] { background: var(--open); color: #083632 }
+#savings.expanded #scale-map { grid-template-columns: repeat(20, minmax(0, 1fr)) }
+#scale-map {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: clamp(1px, .21vw, 3px);
+  margin: 10px 0 12px;
+  font: clamp(10px, 1.18vw, 14px) var(--mono);
+  text-align: center;
+}
+#scale-map span { color: var(--muted); align-self: center }
+#scale-map span.current { color: var(--first); font-weight: bold }
+#scale-map button {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8%;
+}
+#scale-map button.cross { box-shadow: inset 0 0 0 1px #ffffff8c }
+#scale-map button:is(:hover, :focus-visible, [aria-pressed=true]) {
+  outline: 2px solid white;
+  outline-offset: 1px;
+  position: relative;
+  z-index: 1;
+}
+#scale-map button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--paper) }
+#scale-map-note { color: var(--muted); font-size: 14px }
+#scale-map-note strong { color: var(--first) }
+#scale-fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(3px, .65vw, 9px);
+  margin: 14px 0 20px;
+}
+#scale-fields label { text-align: center; font: 14px var(--mono); color: var(--muted) }
+#scale-fields select { width: 100%; display: block; margin-top: 5px; text-align: center }
+#scale-fields label.axis { color: var(--first) }
+#scale-fields .axis select { border-color: var(--first) }
+#scale-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px }
+#scale-result strong { color: var(--open); font-size: 24px; letter-spacing: -.025em }
+#scale-result span, #scale-index { color: var(--muted); font-size: 14px }
+#scale-index { min-width: 80px; text-align: center }
+#scale-rows { width: 100%; border-collapse: collapse; margin-block: 10px; font: 15px var(--mono) }
+#scale-rows :is(th, td) { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--line) }
+#scale-rows th { color: var(--muted); font: 14px Inter, sans-serif }
+#scale-rows :is(th, td):last-child { text-align: right }
+#scale-rows td:nth-child(3) { color: var(--open) }
+#scale-rows td:last-child { white-space: nowrap }
+#scale-rows i {
+  display: inline-block;
+  width: clamp(6px, .94vw, 11px);
+  height: 12px;
+  background: var(--muted);
+  border-radius: 2px;
+  margin-right: 3px;
+}
+#scale-rows i.skip { background: transparent; border: 1px dashed var(--open) }
+#savings .caption { max-width: 64ch }
+#savings details { overflow-wrap: anywhere }
+@media (max-width: 835px) {
+  .saving-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 580px; margin: auto }
+  #scale-map { font-size: clamp(10px, 2.9vw, 15px) }
+}
+@media (max-width: 450px) {
+  #savings .controls { font-size: 13px; gap: 6px }
+  #scale-rows { font-size: 13px }
+  #scale-rows th { font-size: 12px }
+  #scale-index { min-width: 70px }
+  .cut-key b { width: 17px; line-height: 20px }
+  .cut-key span { margin: 0 }
+  #scale-axes { padding-inline: 1px }
+  #scale-map button:is(:hover, :focus-visible, [aria-pressed=true]) { outline-offset: 0 }
+  #scale-map button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--paper) }
+}
 </style>
 </head>
 <body>
@@ -476,6 +586,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <a href="#mirror" data-view="decimal">Digit mirrors</a>
       <a href="#reduction" data-view="reduction">First reduction</a>
       <a href="#echo" data-view="echo">One bit later</a>
+      <a href="#savings-19" data-view="savings">Savings map</a>
       <a href="#twins" data-view="twins">Matching tails</a>
       <a href="#stripes" data-view="comparison">Stripes</a>
       <a href="#4751" data-view="explorer">All groups</a>
@@ -608,6 +719,61 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <p>Divide 3<sup id="echo-exponent"></sup> by each candidate and keep the remainder. Both exponents have a 1 next, so square each remainder, multiply by three and take its remainder again. This gives the result for 3<sup id="echo-next"></sup>.</p>
       <p>Two independent, evenly distributed decimal digits match about 10% of the time. Both examples reach close to that rate in the second step. Their primality is still unknown.</p>
       <p><a id="echo-bound" href="#reduction">See the original prediction</a> · <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_echo.md">Exact arithmetic and reproduction</a></p>
+    </details>
+  </section>
+  <section id="savings" hidden>
+    <h1></h1>
+    <p class="intro original-only">One carry calculation in our 100-million-digit primality test starts with 30 multiplications. Of the <strong>24,137,569 settings</strong> we tried for grouping inputs, just ten brought that down to 25. All ten have <strong>C = 9 and F = 11</strong>.</p>
+    <p class="intro expanded-only">One carry calculation in our 100-million-digit primality test starts with 30 multiplications. We checked <strong>47,045,881 settings</strong> for grouping inputs and found just one that needs <strong>24</strong>. Look where column 19 crosses row 16.</p>
+    <nav class="examples" aria-label="Multiplier range">
+      <a href="#savings">1–17 · Ten best settings</a>
+      <a href="#savings-19">1–19 · One best setting</a>
+    </nav>
+    <div class="saving-layout">
+      <div>
+        <div class="controls">
+          <select id="scale-axes" aria-label="Choose two multipliers to vary"></select>
+          <div class="cut-key" aria-label="Multiplications saved">
+            <span>Saved</span>
+            <b data-cuts="0">0</b><b data-cuts="1">1</b><b data-cuts="2">2</b>
+            <b data-cuts="3">3</b><b data-cuts="4">4</b><b data-cuts="5">5</b>
+            <b data-cuts="6" class="expanded-only">6</b>
+          </div>
+        </div>
+        <div id="scale-map" role="group" aria-label="Multiplications saved by each pair. Select a square or use arrow keys."></div>
+        <p id="scale-map-note"></p>
+      </div>
+      <div>
+        <div class="controls">
+          <h2>Six multipliers</h2>
+          <div class="options">
+            <button id="scale-ones">All 1s</button>
+            <button class="step original-only" id="scale-prev" aria-label="Previous best setting">←</button>
+            <span class="original-only" id="scale-index"></span>
+            <button class="step original-only" id="scale-next" aria-label="Next best setting">→</button>
+            <button class="expanded-only" id="scale-reset">Show best</button>
+          </div>
+        </div>
+        <div id="scale-fields"></div>
+        <div id="scale-result" role="status"><strong></strong><span></span></div>
+        <table id="scale-rows">
+          <thead><tr><th>Row</th><th>Pivot</th><th>Group first</th><th>Products</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="caption">Each row starts with six multiplications. A dashed box marks one saved by combining inputs. <span class="original-only">Try the <a href="#savings-cf">C and F grid</a> to see where two bands meet.</span><span class="expanded-only">Change A from 19 to 18. Rows 2067 and 2010 each lose one saving.</span></p>
+      </div>
+    </div>
+    <details>
+      <summary>How can one multiplication replace three?</summary>
+      <p class="expanded-only">At the best setting, row 2070 gives b, d and e the same weight. Add them first, then multiply once. On row 2067 the weights of a, c and f have equal magnitude with opposite signs, so we can multiply <strong>a − c − f</strong> once. Those two rows save four multiplications. Two other rows save one each.</p>
+      <p class="original-only">In the <a href="#savings">first setting</a>, row 2070 uses E as its pivot. After removing a common factor, the weights on a, d and f are 3, 3 and −3. Compute <strong>3(a + d − f)</strong> in place of 3a + 3d − 3f. That saves two multiplications. Three more rows each save one.</p>
+      <p>The six capital letters set the scales for the six inputs a through f. One input per row acts as the pivot to change coordinates. The others can form disjoint pairs with equal or double weights, or triples with equal weights, allowing sign changes. The browser checks all six pivots for each row.</p>
+      <p>Preparing sums and changing pivots also cost time. We still need a measured reduction in total test time.</p>
+    </details>
+    <details>
+      <summary>What made 19 possible?</summary>
+      <p>We started with the ten best settings through 17. Rounding the weights before changing coordinates let four settings fit the available integer range in one signed test case and zero in the other two. Changing coordinates first let <strong>all ten</strong> fit in each case. Both approaches stayed inside the error bound. They sometimes chose different carries near a rounding boundary.</p>
+      <p>With multipliers through 18, the best groups still saved five. At 19 we found the first group that saves six. Its first weight would overflow a signed 32-bit integer under the old method. The revised calculation passed 8,064 checks across six examples and one synthetic case. The candidates await primality tests. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_output.md">Reproduce the calculations</a></p>
     </details>
   </section>
   <section id="twins" hidden>
@@ -1691,6 +1857,222 @@ function showReduction(key) {
   });
   render();
 }
+const scaleNames = "ABCDEF";
+const outputFields = [2070, 2067, 2049, 2015, 2010];
+const residues = [2105, 2102, 2097, 2090, 2084, 2081];
+const bestThrough17 = [
+  [5, 4, 9, 10, 5, 11], [5, 8, 9, 10, 5, 11], [5, 14, 9, 10, 5, 11],
+  [5, 16, 9, 10, 5, 11], [15, 8, 9, 10, 5, 11], [15, 16, 9, 10, 5, 11],
+  [15, 8, 9, 5, 5, 11], [15, 16, 9, 5, 5, 11],
+  [7, 8, 9, 10, 7, 11], [14, 16, 9, 10, 14, 11]
+];
+
+// Each row needs one pivot and five weighted terms. The small integer
+// cross products here are exact and below the smallest field modulus.
+function joinPlan(scales, field) {
+  let best = {saved: 0, groups: [], pivot: 0};
+  for (const pivot of residues.keys()) {
+    const weights = residues.map((t, i) => scales[i] * (t - residues[pivot]));
+    const groups = [];
+    for (let i = 0; i < 6; i++) {
+      if (i === pivot) continue;
+      const equals = [];
+      for (let j = i + 1; j < 6; j++) {
+        if (j === pivot) continue;
+        const x = weights[i] * (residues[j] - field);
+        const y = weights[j] * (residues[i] - field);
+        const sign = Math.sign(x * y);
+        const a = Math.abs(x), b = Math.abs(y);
+        if (a === b || a === 2*b || b === 2*a) {
+          const pair = [[i, a > b ? 2 : 1], [j, sign * (a < b ? 2 : 1)]];
+          groups.push(pair);
+          if (a === b) {
+            for (const term of equals) groups.push([pair[0], term, pair[1]]);
+            equals.push(pair[1]);
+          }
+        }
+      }
+    }
+    // There can be at most two disjoint groups on five coordinates.
+    for (const group of groups) {
+      const consider = plan => {
+        const saved = plan.reduce((n, g) => n + g.length - 1, 0);
+        if (saved > best.saved) best = {saved, groups: plan, pivot};
+      };
+      consider([group]);
+      for (const other of groups) {
+        if (other.every(([j]) => group.every(([i]) => i !== j))) consider([group, other]);
+      }
+    }
+  }
+  return best;
+}
+
+function scanScales(scales) {
+  return outputFields.map(field => joinPlan(scales, field));
+}
+
+function cuts(plans) {
+  return plans.reduce((sum, plan) => sum + plan.saved, 0);
+}
+
+function groupText(group) {
+  return group.map(([i, coefficient], pos) => {
+    const sign = coefficient < 0 ? " − " : (pos ? " + " : "");
+    return sign + (Math.abs(coefficient) === 2 ? "2" : "") + scaleNames[i].toLowerCase();
+  }).join("");
+}
+
+function showSavings(key) {
+  const expanded = key === "savings-19";
+  const limit = expanded ? 19 : 17;
+  const bestScales = expanded ? [[19, 16, 9, 2, 1, 1]] : bestThrough17;
+  const section = $("savings");
+  section.classList.toggle("expanded", expanded);
+  section.querySelector("h1").textContent = expanded
+    ? "One way to skip six multiplications" : "Ten ways to skip five multiplications";
+  section.querySelectorAll("nav a").forEach(link => {
+    if (link.hash === (expanded ? "#savings-19" : "#savings")) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  let scales = bestScales[0].slice();
+  const axes = $("scale-axes");
+  const map = $("scale-map");
+  let across, down;
+  axes.replaceChildren();
+  for (let i = 0; i < 6; i++) {
+    for (let j = i + 1; j < 6; j++) {
+      axes.add(new Option(scaleNames[i] + " across · " + scaleNames[j] + " down", i + "," + j));
+    }
+  }
+  axes.value = key === "savings-cf" ? "2,5" : "0,1";
+  const fields = Array.from(scaleNames, (name, i) => {
+    const label = document.createElement("label");
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Multiplier " + name);
+    for (let n = 1; n <= limit; n++) select.add(new Option(n, n));
+    label.append(name, select);
+    select.onchange = () => {
+      scales[i] = Number(select.value);
+      if (i === across || i === down) render();
+      else drawMap();
+    };
+    return label;
+  });
+  $("scale-fields").replaceChildren(...fields);
+  const ticks = [], cells = [];
+  map.replaceChildren(document.createElement("span"));
+  function tick(value, horizontal) {
+    const node = document.createElement("span");
+    node.textContent = value;
+    ticks.push({value, horizontal, node});
+    map.append(node);
+  }
+  for (let x = 1; x <= limit; x++) tick(x, true);
+  for (let y = 1; y <= limit; y++) {
+    tick(y, false);
+    for (let x = 1; x <= limit; x++) {
+      const button = document.createElement("button");
+      button.onclick = () => {
+        scales[across] = x;
+        scales[down] = y;
+        render();
+      };
+      button.onkeydown = event => {
+        const moves = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+        const move = moves[event.key];
+        if (!move) return;
+        event.preventDefault();
+        const col = x + move[0], row = y + move[1];
+        if (col < 1 || col > limit || row < 1 || row > limit) return;
+        const next = cells[(row - 1)*limit + col - 1].button;
+        next.focus();
+        next.click();
+      };
+      cells.push({x, y, button});
+      map.append(button);
+    }
+  }
+
+  function drawMap() {
+    [across, down] = axes.value.split(",").map(Number);
+    const sample = scales.slice();
+    let hits = 0;
+    for (const {x, y, button} of cells) {
+      sample[across] = x;
+      sample[down] = y;
+      const saved = cuts(scanScales(sample));
+      if (saved === (expanded ? 6 : 5)) hits++;
+      button.textContent = saved;
+      button.dataset.cuts = saved;
+      button.setAttribute("aria-label", scaleNames[across] + " " + x + ", " +
+        scaleNames[down] + " " + y + ", " + saved + " saved");
+    }
+    const total = document.createElement("strong");
+    total.textContent = hits + (hits === 1 ? " gold square" : " gold squares");
+    $("scale-map-note").replaceChildren(total, " here. Click or use the arrow keys to change " +
+      scaleNames[across] + " and " + scaleNames[down] + ".");
+    render();
+  }
+
+  function render() {
+    const index = bestScales.findIndex(best => best.every((value, i) => value === scales[i]));
+    $("scale-index").textContent = index < 0 ? "Show best" : "Best " + (index + 1) + " of 10";
+    function browse(direction) {
+      const current = index < 0 && direction < 0 ? 0 : index;
+      scales = bestScales[(current + direction + bestScales.length) % bestScales.length].slice();
+      drawMap();
+    }
+    $("scale-prev").onclick = () => browse(-1);
+    $("scale-next").onclick = () => browse(1);
+    fields.forEach((label, i) => {
+      label.classList.toggle("axis", i === across || i === down);
+      label.querySelector("select").value = scales[i];
+    });
+    for (const {value, horizontal, node} of ticks) {
+      node.classList.toggle("current", value === scales[horizontal ? across : down]);
+    }
+    for (const {x, y, button} of cells) {
+      const active = x === scales[across] && y === scales[down];
+      button.classList.toggle("cross", x === scales[across] || y === scales[down]);
+      button.setAttribute("aria-pressed", active);
+      button.tabIndex = active ? 0 : -1;
+    }
+    const plans = scanScales(scales);
+    const saved = cuts(plans);
+    $("scale-result").querySelector("strong").textContent = (30 - saved) + " multiplications";
+    $("scale-result").querySelector("span").textContent = saved + " saved out of 30";
+    const body = $("scale-rows").tBodies[0];
+    body.replaceChildren();
+    plans.forEach(({pivot, saved, groups}, i) => {
+      const row = body.insertRow();
+      row.insertCell().textContent = outputFields[i];
+      row.insertCell().textContent = scaleNames[pivot];
+      row.insertCell().textContent = groups.map(groupText).join(",  ") || "—";
+      const products = row.insertCell();
+      for (let j = 0; j < 6; j++) {
+        const mark = document.createElement("i");
+        if (j >= 6 - saved) mark.className = "skip";
+        products.append(mark);
+      }
+      products.append(" " + (6 - saved));
+    });
+  }
+
+  axes.onchange = drawMap;
+  $("scale-reset").onclick = () => showSavings(key);
+  $("scale-ones").onclick = () => {
+    scales.fill(1);
+    drawMap();
+  };
+  document.querySelectorAll("#savings a[href^='#savings']").forEach(link => {
+    link.onclick = () => {
+      if (location.hash === link.hash) deepLink();
+    };
+  });
+  drawMap();
+}
+
 function deepLink() {
   const key = location.hash.slice(1);
   const entry = windows.find(w => w.key === key);
@@ -1701,6 +2083,7 @@ function deepLink() {
   if (entry || position) view = "decimal";
   else if (key === "reduction" || key === "reduction-188806") view = "reduction";
   else if (/^echo(-188806)?(-run|-end)?$/.test(key)) view = "echo";
+  else if (["savings", "savings-cf", "savings-19"].includes(key)) view = "savings";
   else if (paired) view = "comparison";
   else if (twins) view = "twins";
   document.querySelectorAll("[data-view]").forEach(link => {
@@ -1712,6 +2095,7 @@ function deepLink() {
   if (view === "decimal") showMirror(entry, position);
   else if (view === "reduction") showReduction(key);
   else if (view === "echo") showEcho(key);
+  else if (view === "savings") showSavings(key);
   else if (view === "twins") showTwins(key === "opposites");
   else if (paired) compare(key === "inverse");
   else {
