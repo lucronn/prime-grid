@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>63 entries</summary>
+<summary>69 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -72,6 +72,12 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Exact rank after removing the known base-five zeros
 - Sparse square columns and the apparent gain at odd circle counts
 - Exact packed squares and a 0.017% arithmetic ceiling on the released grid
+- Dyadic power targets and smaller sufficient five-parts
+- Ordinary count precision and the cost of a composite pass
+- A modulo-six nomination and an unsigned two-series product
+- Two colors for the angular exception
+- A fixed-list error guarantee with two extra count readings
+- Incomplete square wheels leave exponentially many coordinates
 
 </details>
 
