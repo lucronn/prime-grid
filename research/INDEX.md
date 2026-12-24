@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>155 entries</summary>
+<summary>157 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -164,6 +164,8 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A short Farey split for signed counts and the cost of cancellation
 - Unit output in the native T4 images and a two-median projection
 - The 13-number line through a 100-million divisor cutoff
+- All aligned widths from one pass over the quadratic graph
+- A sublinear count for the aligned ordinary detail
 
 </details>
 

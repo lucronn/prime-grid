@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,918 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,920 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 17:19:05 UTC |
+| Pattern research ledger | 2026-12-24 17:28:42 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,8 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | A sublinear count for the aligned ordinary detail | 1 | 2 | — |
+| 2026-12-24 | All aligned widths from one pass over the quadratic graph | 1 | 3 | — |
 | 2026-12-24 | The 13-number line through a 100-million divisor cutoff | 0 | 1 | — |
 | 2026-12-24 | Unit output in the native T4 images and a two-median projection | 1 | 2 | — |
 | 2026-12-24 | A short Farey split for signed counts and the cost of cancellation | 1 | 3 | — |
@@ -34,8 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Matched 100-million-digit grids at the next prime | 0 | 1 | — |
 | 2026-12-24 | A square of triangular sums and two more bits per affine class | 1 | 5 | — |
 | 2026-12-24 | Count every denominator class and test the cost of combining them | 1 | 7 | — |
-| 2026-12-24 | Reusing an old plane and changing the six exit coordinates | 1 | 2 | — |
-| 2026-12-24 | Count a complete subsequence of the square screen by its lift | 1 | 3 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 155 | 203 | 408 |
+| [2026-12-24](INDEX.md#2026-12-24) | 157 | 205 | 413 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
