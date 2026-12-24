@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,808 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,809 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 11:54:24 UTC |
+| Pattern research ledger | 2026-12-24 12:04:08 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Reciprocal affine signs on the physical fourth-power grid | 1 | 5 | — |
 | 2026-12-24 | Changing affine moduli and a four-position bound for each joint sign | 1 | 1 | — |
 | 2026-12-24 | Whole-input quartic marks identify every grid product but fail to predict even hit counts | 1 | 6 | — |
 | 2026-12-24 | Two-column arithmetic matches 23,068,672 middle words and models 18.05% fewer memory requests | 1 | 3 | 5.18 / 5.51 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | A perfect decision at the first temporal sign still needs at least 2,910 T4-years | 2 | 1 | 5.57 / 5.63 |
 | 2026-12-24 | Shared higher coordinates still exclude a 0.1% saving from selective screening | 1 | 2 | 4.00 / 4.01 |
 | 2026-12-24 | A selective extension through 85 bits saves at most 0.052% under the fitted cost model | 2 | 4 | 16.69 / 17.06 |
-| 2026-12-24 | Deferring one lookup per lane cuts synthetic T4 screening time by 10.13% in two trials | 1 | 3 | 21.47 / 22.92 · 20.05 / 20.53 · 19.28 / 19.66 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 45 | 90 | 171 |
+| [2026-12-24](INDEX.md#2026-12-24) | 46 | 91 | 176 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
