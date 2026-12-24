@@ -107753,3 +107753,50 @@ Final M4 replays on one low-priority thread used
 1.78 CPU / 1.80 wall seconds for the cube and
 0.21 CPU / 0.24 wall seconds for supply.
 Pilot and independent checks were additional.
+
+## 2026-12-23 · Nine bits restore a missing quarter transform but the extra square costs more than it saves
+
+[Interval and carry proof](gfn_discovery_interval_repair.md)
+· [Repair replay](gfn_discovery_interval_repair.py)
+· [Trace and low bits](gfn_discovery_parity_lift.md)
+· [Tag checks](gfn_discovery_parity_lift.py)
+· [Sparse decision](gfn_discovery_sparse_trigger.md)
+· [Branch checks](gfn_discovery_sparse_trigger.py)
+· [Row-specific guard](gfn_discovery_twist_phase.md)
+· [Supply check](gfn_discovery_twist_phase.py)
+
+At q = 1,092,616,193 the binary carry recovers any one
+omitted quarter from nine low bits per square coefficient.
+The packed repair passed 58,240 words in 1,680 reduced-length
+updates including both cofactor multipliers, two inverse
+conventions and guard endpoints. A full-length synthetic
+tag square matched an independent formula at 2,097,152
+positions. All 420 damaged tags changed the repaired answer.
+The host run used 8.59 CPU / 8.80 wall seconds.
+
+At the existing guard, parity and six more low bits always
+leave multiple interval lifts. This is an interval guarantee.
+For two missing quarters, actual squares can agree on all
+coefficients modulo 16 and 262,144 exact folded integer sums.
+The side checks used 4.25 CPU / 4.28 wall seconds.
+
+At one missing quarter, a full scalar radix-two tag pass
+already costs 2,752,512 visits against 2,578,432 saved.
+Two packed dot products with shuffles leave only 25.34375
+lane instructions per coefficient for all remaining work.
+Retire that tag pass. Next test whether tags can be shared
+or the same repair can pay for a larger omission.
+
+A direct sparse square works on 19 initial inputs. At the
+first timed 484 residue, the probability that any branch
+fits the optimistic sparse budget is below 2^−530218
+under independent redraws. This leaves later states open.
+The sparse replay used 1.06 CPU / 1.09 wall seconds.
+
+The sharper smooth-twist row bound allows at most 678,955
+raw choices at k ≥ 19 under the relaxed assumptions, short
+of 1,548,532 jobs. Its replay used 1.37 CPU / 1.39 wall
+seconds. All runs used one low-priority M4 thread. Pilots
+and independent checks were additional. No new candidate
+labels or GPU costs. Keep 93,490.705158 conditional T4-years
+at .500089126765061 modeled delivery.
