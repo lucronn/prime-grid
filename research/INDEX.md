@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>39 entries</summary>
+<summary>43 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -48,6 +48,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A selective extension through 85 bits saves at most 0.052% under the fitted cost model
 - Shared higher coordinates still exclude a 0.1% saving from selective screening
 - A perfect decision at the first temporal sign still needs at least 2,910 T4-years
+- Repeated pooled queries need identifiable hits to reach half odds
+- A joint parity signal clears 54% in an oracle model but its explicit screen is infeasible
+- Sustained T4 screening saves 10.18% in 256 paired visits across 32 windows
+- Two-column arithmetic matches 23,068,672 middle words and models 18.05% fewer memory requests
 
 </details>
 

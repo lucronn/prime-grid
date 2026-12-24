@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,802 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,806 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 11:35:11 UTC |
+| Pattern research ledger | 2026-12-24 11:46:14 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,16 +26,16 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Two-column arithmetic matches 23,068,672 middle words and models 18.05% fewer memory requests | 1 | 3 | 5.18 / 5.51 |
+| 2026-12-24 | Sustained T4 screening saves 10.18% in 256 paired visits across 32 windows | 1 | 4 | 21.91 / 23.92 |
+| 2026-12-24 | A joint parity signal clears 54% in an oracle model but its explicit screen is infeasible | 1 | 3 | — |
+| 2026-12-24 | Repeated pooled queries need identifiable hits to reach half odds | 3 | 3 | — |
 | 2026-12-24 | A perfect decision at the first temporal sign still needs at least 2,910 T4-years | 2 | 1 | 5.57 / 5.63 |
 | 2026-12-24 | Shared higher coordinates still exclude a 0.1% saving from selective screening | 1 | 2 | 4.00 / 4.01 |
 | 2026-12-24 | A selective extension through 85 bits saves at most 0.052% under the fitted cost model | 2 | 4 | 16.69 / 17.06 |
 | 2026-12-24 | Deferring one lookup per lane cuts synthetic T4 screening time by 10.13% in two trials | 1 | 3 | 21.47 / 22.92 · 20.05 / 20.53 · 19.28 / 19.66 |
 | 2026-12-24 | An exact supply limit from sixteen sets of class counts | 2 | 3 | 7.43 / 7.87 |
 | 2026-12-24 | Shared divisor classes fail to identify a better half of the candidate list | 2 | 3 | 11.64 / 12.53 |
-| 2026-12-24 | Following confirmed grid matches saves 25.25% of CPU time early and costs 2.55% later | 1 | 2 | 10.71 / 11.09 |
-| 2026-12-24 | Bounding the value of avoiding shared divisor classes | 3 | 3 | 13.55 / 14.95 |
-| 2026-12-24 | Two existing buffers reach the field-line minimum and miss the time target | 5 | 3 | 27.99 / 30.21 |
-| 2026-12-24 | Four-mark formulas preserve the archive and lose on serial timing | 2 | 4 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 39 | 82 | 151 |
+| [2026-12-24](INDEX.md#2026-12-24) | 43 | 88 | 164 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
