@@ -119,6 +119,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
 .examples a { color: var(--muted) }
 .examples a[aria-current] { color: var(--first) }
 #decimal .intro { max-width: 81ch }
+#decimal .intro .teal { color: var(--open) }
 .runs { position: relative; height: 48px; margin-top: 17px }
 .runs a {
   position: absolute;
@@ -199,6 +200,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
 #reading, #carry-reading { font: 500 clamp(14px, 2vw, 19px) var(--mono); color: var(--ink); padding-block: 10px }
 #story { color: var(--muted); max-width: 75ch }
 .verdict { margin-top: 20px; display: grid; gap: 6px; font-size: 15px }
+.verdict + .caption { margin-top: 14px; max-width: 80ch }
 .verdict strong { display: inline-block; min-width: 3em; color: var(--value) }
 .pair-title { display: flex; gap: 8px; align-items: baseline; margin: 18px 0 7px }
 .pair-title span { color: var(--muted); font-size: 14px }
@@ -359,7 +361,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   </header>
   <section id="decimal" hidden>
     <h1>Two mirrors in 100 million digits</h1>
-    <p class="intro">The digits in these two numbers add to nine for <strong>12,582,911</strong> columns in a row. Near the middle they do it for <strong>242,582</strong> columns. The next two longest runs last just <strong>seven</strong>.</p>
+    <p class="intro">For <strong class="teal">12,582,911 columns</strong> the two digits match. A single 1 over 2 separates them from <strong>12,582,911 columns</strong> where the digits add to nine. Select a gold number to visit one of the four longest runs of nines.</p>
     <nav class="runs" aria-label="The four longest runs of sums of nine">
       <a href="#mirror-seven-a" style="--at:28.975%" aria-label="Seven columns starting at digit 28,975,975">7</a>
       <a href="#mirror-short" style="--at:49.67%" aria-label="242,582 columns starting at digit 49,670,989">242,582</a>
@@ -368,11 +370,12 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
     </nav>
     <div class="ruler">
       <i class="equal" style="--length:24956785"></i><i style="--length:24714203"></i>
-      <i class="mirror" style="--length:242582"></i><i style="--length:24923242"></i>
+      <i class="mirror" style="--length:242582"></i><i style="--length:12340330"></i>
+      <i class="equal" style="--length:12582911"></i><i style="--length:1"></i>
       <i class="mirror" style="--length:12582911"></i><i style="--length:1"></i><i class="equal" style="--length:12582912"></i>
       <input id="scrub" type="range" min="1" max="100002636" aria-label="Explore any digit in both numbers">
     </div>
-    <div class="scale"><span>1</span><b>Equal digits</b><b>Sum of nine</b><span>100,002,636</span></div>
+    <div class="scale"><a href="#mirror-first" aria-label="First digits">1</a><b>Equal digits</b><b>Sum of nine</b><a href="#mirror-end" aria-label="Last digits">100,002,636</a></div>
     <nav id="windows" aria-label="Decimal windows"></nav>
     <div id="zoom"><h2 id="window-title"></h2><span id="range"></span></div>
     <div id="tape" class="tape" role="group" aria-label="Negative sign, positive sign and column sum"></div>
@@ -391,10 +394,12 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <p class="open"><strong>−</strong><span id="minus-check"></span></p>
       <p class="other"><strong>+</strong><span id="plus-check"></span></p>
     </div>
+    <p class="caption">We can predict the 1 over 2 pattern for 202 pairs. In 92 of them, only one number passes all 628 divisor checks. The upper number passes in 46 cases and the lower in 46.</p>
     <details>
       <summary>Why do both mirrors appear?</summary>
       <p>Start at shift zero with 22,000 + 646,000√2. Raising this to the power 4,194,304 pulls out a factor of 10<sup>12,582,912</sup>. Call that factor B. Write the remaining power as X + Y√2.</p>
       <p>Both numbers leave remainder 1 on division by B. In the next block of 12,582,912 digits the positive sign gives 4Y and the negative sign gives B − 4Y. Their sum is B. The rightmost digits add to ten, carrying one into every pair that adds to nine.</p>
+      <p>The subtraction borrows one from the block to its left. That block ends in 2, so only its last digit changes, from 2 to 1. All 12,582,911 earlier digits in the block match. Across both full numbers, 53,825,551 digit pairs match and 16,533,189 add to nine.</p>
       <p>In the sum of the two numbers, the terms with opposite signs cancel. The square of 4Y leaves a gap of 242,582 zeros. The 9 + 2 just to the right sends a carry through that gap. Every pair in it must add to nine to keep the carry going and leave a zero behind.</p>
       <p>The build expands both numbers and checks all 100,002,636 columns. Select a run length above the ruler or drag the marker to load a slice. The browser also checks both numbers for divisors. <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md">Proof and reproduction</a></p>
     </details>
@@ -825,21 +830,32 @@ const mirrorStart = digitCount - 2*tail + 1;
 const carry = digitCount - tail;
 const shortStart = 49670989;
 const shortCarry = 49913571;
+const matchStart = mirrorStart-tail;
+const boundary = {start: mirrorStart-8, minus: "7893939199999999", plus: "7893939200000000"};
 const windows = [
-  {key: "mirror-first", label: "First digits", title: "An identical beginning",
+  {key: "mirror-first", title: "An identical beginning",
     start: 1, focus: 0, minus: "2220019464922912", plus: "2220019464922912",
     story: "Both numbers start with the same 24,956,785 digits. Choose First split to see where they part."},
   {key: "mirror-split", label: "First split", title: "The first difference",
     start: prefix-7, focus: 8, minus: "1245400884144803", plus: "1245400847050223",
     story: "The first 24,956,785 digits match. At the next position, the negative sign gives 8 and the positive sign gives 4."},
+  {key: "mirror-eight", label: "Eight equal", title: "Eight matching digits",
+    start: 36685830, focus: 4, minus: "4258228842226052", plus: "5964228842229658",
+    story: "Outside the matching beginning, middle block and ending, this is the longest exact match. Both rows read 22884222."},
   {key: "mirror-short", label: "Short mirror", title: "The first of 242,582 nines",
     start: shortStart-8, focus: 8, minus: "3794181727380355", plus: "0399149472619644",
     story: "The 7 and 4 add to eleven. One place to the right, 2 and 7 begin a run of nines that ends at digit 49,913,570."},
   {key: "mirror-eleven", label: "9 + 2 carry", title: "A carry crosses the short mirror",
     start: shortCarry-8, focus: 8, minus: "1143909592721114", plus: "8856090422774334",
     story: "The 9 and 2 add to eleven. Their carry travels left through 242,582 pairs adding to nine. That’s exactly twice the 121,291 pairs of 9s and 0s in the long mirror."},
-  {key: "mirror-start", label: "Long mirror", title: "The first of 12,582,911 nines",
-    start: mirrorStart-8, focus: 8, minus: "7893939199999999", plus: "7893939200000000",
+  {key: "mirror-match", label: "Long match", title: "The first of 12,582,911 matches",
+    start: matchStart-8, focus: 8, minus: "4198153390165136", plus: "3119343790165136",
+    story: "After 3 and 7, the digits line up from 62,253,901 through 74,836,811. Choose 1 over 2 to see what breaks the tie."},
+  {key: "mirror-bridge", label: "1 over 2", title: "Where matches turn into nines",
+    ...boundary, focus: 7,
+    story: "To the left, 12,582,911 pairs match. To the right, just as many add to nine. Borrowing one turns the upper 2 into a 1."},
+  {key: "mirror-start", title: "The first of 12,582,911 nines",
+    ...boundary, focus: 8,
     story: "The last pair before the mirror adds to three. Then a run of 121,291 nines above 121,291 zeros begins."},
   {key: "mirror", label: "9s and 0s", title: "The run ends, the mirror continues",
     start: mirrorStart+121291-5, focus: 5, minus: "9999960635741758", plus: "0000039364258241",
@@ -847,7 +863,7 @@ const windows = [
   {key: "mirror-carry", label: "2 + 8 carry", title: "One pair adds to ten",
     start: carry-9, focus: 9, minus: "6076649472000000", plus: "3923350528000000",
     story: "The 2 and 8 produce a carry. Moving left, that one travels through all 12,582,911 pairs that add to nine. To the right, the two numbers match again."},
-  {key: "mirror-end", label: "Last digits", title: "An identical ending",
+  {key: "mirror-end", title: "An identical ending",
     start: digitCount-15, focus: 15, minus: "0000000000000001", plus: "0000000000000001",
     story: "Each number ends in 12,582,911 zeros followed by a single 1. The matching tail alone is longer than ten million digits."},
   {key: "mirror-seven-a", title: "Seven in a row before the short mirror",
@@ -887,7 +903,7 @@ function showWindow(entry) {
   $("story").textContent = entry.story;
   function style(index) {
     const position = entry.start + index;
-    if (position === shortCarry || position === carry) return "carry";
+    if (position === shortCarry || position === carry || position === mirrorStart-1) return "carry";
     if (entry.minus[index] === entry.plus[index]) return "match";
     return Number(entry.minus[index]) + Number(entry.plus[index]) === 9 ? "nine" : "";
   }
@@ -959,11 +975,15 @@ function setJump(position) {
   $("forward").disabled = position === digitCount;
 }
 function describePosition(position) {
-  if (position <= prefix) return windows[0];
+  if (position <= prefix) return windows.find(entry => entry.key === "mirror-first");
   if (position >= shortStart && position < shortCarry) {
     return {title: "Inside the short mirror", story: "Every column from 49,670,989 through 49,913,570 adds to nine."};
   }
   if (position === shortCarry) return windows.find(entry => entry.key === "mirror-eleven");
+  if (position >= matchStart && position < mirrorStart-1) {
+    return {title: "Inside the long match", story: "The digits match from 62,253,901 through 74,836,811. Select 1 over 2 to see the transition."};
+  }
+  if (position === mirrorStart-1) return windows.find(entry => entry.key === "mirror-bridge");
   if (position >= mirrorStart && position < carry) {
     return {title: "Inside the long mirror", story: "Every column from 74,836,813 through 87,419,723 adds to nine."};
   }

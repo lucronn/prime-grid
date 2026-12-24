@@ -63,30 +63,30 @@ static char *expand(mpz_srcptr bt, mpz_srcptr v, mpz_srcptr base, int sign) {
 }
 
 /* One-based inclusive positions. Check maximality at both ends as well. */
-static int check_runs(const char *a, const char *b) {
-    const struct { int first, last; } runs[] = {
-        {28975975, 28975981}, {49670989, 49913570},
-        {56961356, 56961362}, {HEAD+1, HEAD+BLOCK-1}
-    };
-    const size_t count = sizeof runs / sizeof runs[0];
+struct run { int first, last; };
+
+static int check_runs(const char *a, const char *b, const struct run *runs,
+                      size_t count, int minimum, int expected, int equal) {
+    const char *kind = equal ? "equal pairs" : "sums of nine";
     size_t found = 0;
     int length = 0, total = 0;
     for (int pos = 1; pos <= DIGITS+1; ++pos) {
-        if (pos <= DIGITS && (a[pos-1]-'0') + (b[pos-1]-'0') == 9) {
+        int x = a[pos-1] - '0', y = b[pos-1] - '0';
+        if (pos <= DIGITS && (equal ? x == y : x + y == 9)) {
             ++length;
             ++total;
             continue;
         }
-        if (length >= 7) {
+        if (length >= minimum) {
             if (found == count || runs[found].first != pos-length || runs[found].last != pos-1)
                 return 0;
-            printf("Verified %d sums of nine at %d through %d.\n", length, pos-length, pos-1);
+            printf("Verified %d %s at %d through %d.\n", length, kind, pos-length, pos-1);
             ++found;
         }
         length = 0;
     }
-    printf("Found %d sums of nine across %d columns.\n", total, DIGITS);
-    return found == count && total == 16533189;
+    printf("Found %d %s across %d columns.\n", total, kind, DIGITS);
+    return found == count && total == expected;
 }
 
 int main(int argc, char **argv) {
@@ -118,10 +118,19 @@ int main(int argc, char **argv) {
     char *a = expand(norm, v, base, -1);
     char *b = expand(norm, v, base, 1);
     mpz_clears(norm, v, base, NULL);
-    if (!a || !b || memcmp(a, b, 24956785) != 0 ||
+    const struct run nines[] = {
+        {28975975, 28975981}, {49670989, 49913570},
+        {56961356, 56961362}, {HEAD+1, HEAD+BLOCK-1}
+    };
+    const struct run matches[] = {
+        {1, 24956785}, {36685834, 36685841},
+        {HEAD-BLOCK+1, HEAD-1}, {HEAD+BLOCK+1, DIGITS}
+    };
+    if (!a || !b || a[HEAD-1] != '1' || b[HEAD-1] != '2' ||
         a[24956785] != '8' || b[24956785] != '4' || strspn(b + HEAD, "0") != 121291 ||
         a[HEAD+BLOCK-1] != '2' || b[HEAD+BLOCK-1] != '8' ||
-        !check_runs(a, b)) {
+        !check_runs(a, b, nines, sizeof nines / sizeof nines[0], 7, 16533189, 0) ||
+        !check_runs(a, b, matches, sizeof matches / sizeof matches[0], 8, 53825551, 1)) {
         fprintf(stderr, "Decimal expansion failed verification\n");
         return 1;
     }

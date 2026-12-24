@@ -37,9 +37,12 @@ both candidates even though their outcomes here differ.
 | --- | ---: | --- |
 | 1–24,956,785 | 24,956,785 | Equal, then [8 versus 4](https://lucronn.github.io/prime-grid/pell/#mirror-split) |
 | 28,975,975–28,975,981 | 7 | [Seven sums of nine](https://lucronn.github.io/prime-grid/pell/#mirror-seven-a) |
+| 36,685,834–36,685,841 | 8 | [Eight matching digits](https://lucronn.github.io/prime-grid/pell/#mirror-eight) |
 | 49,670,989–49,913,570 | 242,582 | [Short mirror](https://lucronn.github.io/prime-grid/pell/#mirror-short) |
 | 49,913,571 | 1 | [Nine plus two carries one](https://lucronn.github.io/prime-grid/pell/#mirror-eleven) |
 | 56,961,356–56,961,362 | 7 | [Seven more sums of nine](https://lucronn.github.io/prime-grid/pell/#mirror-seven-b) |
+| 62,253,901–74,836,811 | 12,582,911 | [Matching block](https://lucronn.github.io/prime-grid/pell/#mirror-match) |
+| 74,836,812 | 1 | [A 1 above a 2](https://lucronn.github.io/prime-grid/pell/#mirror-bridge) |
 | 74,836,813–74,958,103 | 121,291 | [Nine above zero](https://lucronn.github.io/prime-grid/pell/#mirror-start) |
 | 74,958,104–87,419,723 | 12,461,620 | [Changing digits that still sum to nine](https://lucronn.github.io/prime-grid/pell/#mirror) |
 | 87,419,724 | 1 | [Two plus eight carries one](https://lucronn.github.io/prime-grid/pell/#mirror-carry) |
@@ -95,6 +98,50 @@ runs reach seven columns, with lengths 7, 242,582, 7 and 12,582,911
 in reading order. These measurements describe this pair of integers.
 The divisor results for the two signs still differ.
 
+## Two runs of the same length
+
+The full scan found **53,825,551** equal pairs. Apart from the shared
+prefix and suffix, two maximal runs reach eight places. One reads
+22884222. The other matches the long mirror in length, down to a
+single column. [Compare the two runs](https://lucronn.github.io/prime-grid/pell/#mirror-bridge)
+
+Write $V^2/2=BC+r$ with $0\le r<B$. Since $1<BV<B^2$, the integer
+parts after removing the last two blocks of length $L$ are
+
+$$
+\lfloor P_-/B^2\rfloor=B^2T^2+B(C+TV)+r-1,
+\qquad
+\lfloor P_+/B^2\rfloor=B^2T^2+B(C-TV)+r.
+$$
+
+Here $r$ ends in 2. The borrow only changes that digit. The preceding
+$L-1$ positions match exactly because $2TV$ is nonzero modulo ten,
+so the next digits to the left differ. In group 23,458 they are 3
+and 7. To the right of the 1 and 2, the blocks $B-V$ and $V$ give
+$L-1$ consecutive nines followed by the carry.
+
+**A sufficient condition.** Take any of the 5,625 scaled sign pairs
+in the [census](gfn_family_four_sign_pell24_census.py). Let $x,y$
+be the shifted coordinates after removing 1,000. Check that
+$5\nmid xy$ and $|x|+|y|\sqrt{2}<1000$. Exactly 202 pass these
+conditions, all at shift zero with positive coordinates.
+
+For these inputs set $T=(x^2-2y^2)^m$ and take $V$ to be four
+times the radical coefficient of $(x+y\sqrt{2})^m$.
+The positive integer $(1000-x)^2-2y^2$ is at least one, so
+$u=x+y\sqrt{2}<1000-1/2000$. The even power gives
+$0<V\le\sqrt{2}u^m<B$, since
+$\sqrt{2}\exp(-m/2000000)<1$. The census checks the final
+digit of $V^2/2$ by trace doubling and verifies $5\nmid T$.
+The final digit is 2 in every case, forcing the same boundary.
+
+The recorded 628-divisor screens leave both numbers open in 79
+pairs, just the negative sign in 46, just the positive sign in 46
+and neither in 31. A separate evaluation from the full coordinates
+using the sum of two squares reproduced every result. The condition
+predicts the decimal pattern. It gives neither row an advantage
+on these screens. Primality remains unknown for each survivor.
+
 ## Leading digits across two groups
 
 The [opposite stripes](https://lucronn.github.io/prime-grid/pell/#stripes)
@@ -141,8 +188,9 @@ nice -n 19 /tmp/pell-mirror mirror
 The [generator](gfn_family_four_sign_pell24_mirror.c) forms both
 complete rows. Above the last two blocks, the integer is
 $(BT-\sigma V/2)^2+(V/2)^2$ with a borrow of one for the negative
-sign. The generator checks every column and all four maximal runs
-of length at least seven. The viewer loads one slice per jump, with
+sign. The generator checks every column, every run of at least
+seven nines and every match of at least eight places. The viewer
+loads one slice per jump, with
 up to 131,072 columns plus 15 places of overlap. Identical slices
 share one copy. The [browser tests](../../tests/check_magic.py)
 also stream both rows, verify every overlap and check each full
@@ -158,7 +206,7 @@ d2ced7e03996934f17face41dd99ea1ef2b54d069c5121bb6f6cb6c2790ecb0b
 
 The exact verification took 13.97 CPU seconds and 14.23 elapsed seconds
 on one low-priority M4 thread. Peak RSS was 572,211,200 bytes. The
-full two-row build and scan took 18.73 user and 0.24 system seconds,
-19.35 elapsed, with 581,632,000 bytes peak RSS.
+full two-row build and scan took 18.24 user and 0.24 system seconds,
+18.91 elapsed, with 579,993,600 bytes peak RSS.
 The negative sign still requires a primality test. The result earns
 zero discovery speedup.

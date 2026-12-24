@@ -27,6 +27,8 @@ def boundaries(x, y):
     assert x*y and (x % 5 or y % 5)
     assert max(abs(x), abs(y)) < 40000
     assert extra == sum(x*y % 5**i == 0 for i in range(1, 8))
+    if extra == 0:
+        assert 8*radical*radical % 10 == 2
     return extra
 
 
@@ -36,6 +38,7 @@ def census():
     words = b64decode(data["words"])
     index = 0
     counts, outcomes, phases = Counter(), Counter(), Counter()
+    matched = Counter()
     for a, b, first, length in iter_unpack("<4H", b64decode(data["groups"])):
         for step in range(length):
             index += 1
@@ -50,7 +53,14 @@ def census():
                 extra = boundaries(x, y)
                 extensions.append(extra)
                 counts[extra] += 1
-                outcomes[(mask >> (2*column)) & 3] += 1
+                outcome = (mask >> (2*column)) & 3
+                outcomes[outcome] += 1
+                # This integer test for |x| + |y|sqrt(2) < 1000 bounds
+                # the unscaled radical. The proof appears in the digit notes.
+                if extra == 0 and abs(x) < 1000 and (1000-abs(x))**2 > 2*y*y:
+                    assert column == 4 and x > 0 and y > 0
+                    assert (x*x-2*y*y) % 5 != 0
+                    matched[outcome] += 1
                 x, y = x+2*y, x+y
             lit = [i for i, e in enumerate(extensions) if e]
             assert lit == [lit[0], lit[0]+3, lit[0]+6]
@@ -58,6 +68,8 @@ def census():
             if index == 23458 or max(extensions) == 5:
                 print("Group", index, extensions)
     assert index == 311037 and counts.total() == outcomes.total() == 5625
+    assert matched == {0: 31, 1: 46, 2: 46, 3: 79}
+    print("Equal runs flanking 1 over 2, by open signs", sorted(matched.items()))
     print("Extra tail places", sorted(counts.items()))
     print("Open signs (minus=1, plus=2)", sorted(outcomes.items()))
     print("First extended shift", sorted(phases.items()))

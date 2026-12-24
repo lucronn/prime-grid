@@ -6,6 +6,8 @@ Can we identify promising prime candidates cheaply enough to save more computati
 
 ## Two mirrors inside a pair of 100,002,636-digit numbers
 
+At digit **74,836,812**, a 1 sits above a 2. To its left, 12,582,911 pairs of digits match. To its right, 12,582,911 pairs add to nine. A short calculation predicts this pattern in 202 pairs of numbers. In the 92 pairs where only one number passes the divisor screen, each row wins exactly 46 times. [See the transition](https://lucronn.github.io/prime-grid/pell/#mirror-bridge) · [Proof and counts](research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md#two-runs-of-the-same-length)
+
 Jump to any digit in either number. Across all **100,002,636 columns**, the four longest runs of pairs adding to nine span **12,582,911**, **242,582**, **7** and **7** columns. The shorter of the two big runs begins at digit 49,670,989. At its other end, a 9 and a 2 send a carry through every column in the run. [Explore the short mirror](https://lucronn.github.io/prime-grid/pell/#mirror-short) · [Follow the carry](https://lucronn.github.io/prime-grid/pell/#mirror-eleven) · [Digit 100,000,000](https://lucronn.github.io/prime-grid/pell/#mirror-100000000) · [Full scan and proof](research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md#the-short-mirror)
 
 In **all 18 pairs** on two more boards, the numbers share 8,388,609 final digits. One member of each pair has a divisor and the other passes all 628 checks. At the first difference, the digit offsets repeat **6, 6, 8**. Switch signs to get **4, 4, 2**. [All 18 reversed](https://lucronn.github.io/prime-grid/pell/#opposites) · [Proof and counts](research/prime-pattern-research/gfn_family_four_sign_pell24_opposites.md)

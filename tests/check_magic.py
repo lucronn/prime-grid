@@ -278,18 +278,33 @@ def check_mirror(page, url):
     expect(page.locator("#tape .nine")).to_have_count(16)
     expect(page.locator("#minus-check")).to_contain_text("628 checks")
     expect(page.locator("#plus-check")).to_contain_text("167,772,161 and 116,031,225,857")
+    # Presets use embedded digits for instant navigation. Compare each with
+    # its full expansion, including the two windows at the borrow.
+    for entry in page.evaluate("windows"):
+        tile, offset = divmod(entry["start"] - 1, 1 << 17)
+        body = (VIEWER.with_name("mirror") / f"pair-{tile}.js").read_text()
+        rows = body.split('"')[1::2]
+        assert rows[0][offset:offset+16] == entry["minus"], entry["key"]
+        assert rows[-1][offset:offset+16] == entry["plus"], entry["key"]
     for label, expected in [
-        ("First digits", "1  ·  2 + 2 = 4"),
         ("First split", "24,956,786  ·  8 + 4 = 12"),
+        ("Eight equal", "36,685,834  ·  2 + 2 = 4"),
         ("Short mirror", "49,670,989  ·  2 + 7 = 9"),
         ("9 + 2 carry", "49,913,571  ·  9 + 2 = 11"),
-        ("Long mirror", "74,836,813  ·  9 + 0 = 9"),
+        ("Long match", "62,253,901  ·  9 + 9 = 18"),
         ("9s and 0s", "74,958,104  ·  6 + 3 = 9"),
         ("2 + 8 carry", "87,419,724  ·  2 + 8 = 10"),
-        ("Last digits", "100,002,636  ·  1 + 1 = 2"),
+        ("1 over 2", "74,836,812  ·  1 + 2 = 3"),
     ]:
         page.get_by_role("button", name=label, exact=True).click()
         expect(page.locator("#reading")).to_have_text("Digit "+expected)
+    expect(page.locator("#tape .match")).to_have_count(7)
+    expect(page.locator("#tape .carry")).to_have_count(1)
+    expect(page.locator("#tape .nine")).to_have_count(8)
+    page.get_by_role("link", name="First digits", exact=True).click()
+    expect(page.locator("#reading")).to_have_text("Digit 1  ·  2 + 2 = 4")
+    page.get_by_role("link", name="Last digits", exact=True).click()
+    expect(page.locator("#reading")).to_have_text("Digit 100,002,636  ·  1 + 1 = 2")
 
     for index, start in enumerate((28_975_975, 49_670_989, 56_961_356, 74_836_813)):
         page.locator(".runs a").nth(index).click()
@@ -314,6 +329,8 @@ def check_mirror(page, url):
         (49792280, "2908430975924250", "7091569024075749"),
         (49913563, "1143909592721114", "8856090422774334"),
         (50000000, "3848897093305984", "3785562698554901"),
+        (62253893, "4198153390165136", "3119343790165136"),
+        (74836804, "7789393919999999", "7789393920000000"),
         (74836813, "9999999999999999", "0000000000000000"),
         (74958104, "6063574175808989", "3936425824191010"),
         (75098951, "3307673810393128", "6692326189606871"),
