@@ -108760,3 +108760,56 @@ for the paired replay, 3.21 CPU / 3.26 wall seconds for the
 independent count, 6.73 CPU / 6.76 wall seconds for rank
 and 7.97 CPU / 7.99 wall seconds for its independent grid
 check. Pilots and repeats extra. No GPU or cloud work.
+
+## 2026-12-23 · Five million signed candidates and a 32-product inverse scale
+
+[Separate range](gfn_family_four_sign_range.md)
+· [Guard checks](gfn_family_four_sign_range.py)
+· [Reversible weights](gfn_family_four_sign_units.md)
+· [Inventory](gfn_family_four_sign_units.py)
+· [Independent census](gfn_family_four_sign_recount.py)
+· [Fresh windows](gfn_family_four_sign_window.md)
+· [Line masks](gfn_family_four_sign_window.py)
+· [Paired timing](gfn_family_four_sign_host.md)
+· [Host arithmetic](gfn_family_four_sign_host.cpp)
+· [Host driver](gfn_family_four_sign_host.py)
+· [Deferred scale](gfn_family_four_sign_fold.md)
+· [Inverse code](gfn_family_four_sign_fold.cpp)
+· [Comparison](gfn_family_four_sign_fold.py)
+
+With the same eleven fields a sufficient width of 5,413
+admits 1,368,070 signed candidates through 36 bits.
+Store the state times (1+√2)^k and weight each raw square
+by (√2−1)^k before recovery. With k up to two, independent
+enumerations agree on 5,026,918 signed survivors, including
+669,232 complete pairs under the coupled guard.
+
+Direct screening through 38 bits removed 254,206, leaving
+4,772,712. Of 37,593 centers on full 13-cell lines, 94.906%
+survived against 94.954% on the interior. Even giving the
+joint feature table the outcomes, the best half gained at
+most .17060% and .16632% on the two successive windows.
+
+Coupled signs passed the reduced arithmetic checks but
+cost 7.42% extra CPU at length 16,384. At 2,097,152 words
+the unit is constant on four terminal quarters. Fold it
+into each scaled difference and pass on the unscaled sum.
+Only 32 extra products remain per inverse. All 187,427,328
+weighted words matched. Deferral saved 3.95% CPU against
+the strengthened immediate scale and cost 1.11% more than
+an ordinary inverse. Allow 2 MiB extra per field and plan.
+
+At assumed retention 38/86 the projected stock is 2,108,872.
+The 1,522,712-job sensitivity saves 1.16277% at equal
+prices. Deep survival, prime density and all-in cost with
+proof and independent verification remain open. Keep
+93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Next test the scale in a connected
+transform and carry against a matched unweighted control.
+
+One low-priority M4 thread used CPU / wall seconds of
+3.63 / 3.66 for range, 17.00 / 17.34 for units,
+9.42 / 9.58 for the independent count, 28.61 / 29.18
+for the fresh windows, 22.30 / 22.79 for the host and
+4.42 / 4.79 for the inverse. Pilots and repeats extra.
+No GPU or cloud work.
