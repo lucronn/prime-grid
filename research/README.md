@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,842 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,843 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 13:08:30 UTC |
+| Pattern research ledger | 2026-12-24 13:08:47 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | EFF award status and evidence for a valid discovery | 0 | 0 | — |
 | 2026-12-24 | First discovery on 48,249 panels, exact cache costs and a cheaper inverse sum | 3 | 6 | 80.49 / 80.99 · 4.81 / 5.02 · 1.71 / 1.74 |
 | 2026-12-24 | Taking the low digits first still requires many independent series | 1 | 1 | 1.87 / 1.93 |
 | 2026-12-24 | Allowing every input permutation still leaves negligible coefficient overlap | 1 | 1 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | A directed code removes 11,186,211 low bits from a coefficient index | 2 | 3 | 1.33 / 1.35 |
 | 2026-12-24 | A count reader on the measured 46-bit inventory would have 8.86 seconds | 1 | 1 | — |
 | 2026-12-24 | A fortyfold cyclic period reduction still leaves long coordinate lists | 1 | 1 | — |
-| 2026-12-24 | A common lift pairs the two circles without reducing the search | 1 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 79 | 133 | 245 |
+| [2026-12-24](INDEX.md#2026-12-24) | 80 | 133 | 245 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |

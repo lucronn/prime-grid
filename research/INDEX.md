@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>79 entries</summary>
+<summary>80 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -88,6 +88,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Allowing every input permutation still leaves negligible coefficient overlap
 - Taking the low digits first still requires many independent series
 - First discovery on 48,249 panels, exact cache costs and a cheaper inverse sum
+- EFF award status and evidence for a valid discovery
 
 </details>
 
