@@ -108994,3 +108994,61 @@ conditional T4-years at .500089126765061 modeled
 delivery. Next evaluate the arithmetic cost of a
 verified long segment with the checkpoint and range
 protection required for the full search.
+
+## 2026-12-23 · Thirteen-cell density reverses and reusing a point saves 40 to 45% in small proof checks
+
+[Thirteen positions](gfn_family_four_sign_centers.md)
+· [Density replay](gfn_family_four_sign_centers.py)
+· [Eight signs](gfn_family_four_sign_octants.md)
+· [Frozen ranking](gfn_family_four_sign_octants.py)
+· [Every word](gfn_family_four_sign_fixed_words.py)
+· [Order verification](gfn_family_four_sign_verify.md)
+· [Benchmark](gfn_family_four_sign_verify.py)
+· [Curve tests](gfn_family_four_sign_cmtest.md)
+· [Control](gfn_family_four_sign_cmtest.py)
+· [Grid limits](gfn_family_four_sign_horizon.md)
+· [Count](gfn_family_four_sign_horizon.py)
+· [Two rows](gfn_family_four_sign_rows.md)
+· [Replay](gfn_family_four_sign_rows.py)
+
+Of 57,958 distinct reduced signed norms, 29,213 survived
+the common screen. Euler failures settled 27,776 and
+two-curve abscissa certificates proved 1,437 primes.
+On eligible interiors, selecting the half with denser
+12-neighbor screens gave 1.84% higher yield at m = 4
+and 1.39% lower at m = 8. Both intervals include zero.
+One of nine full lines had a prime at the center.
+
+Eight Jacobi signs after the dyadic prefix gave 7.97%
+apparent training savings. Frozen mask 222 retained
+253 of 495 primes in 7,528 of 14,769 candidates,
+costing .97% extra per prime. Block interval for
+saving was −10.19% to +6.80%, shuffle tail .5116.
+At fixed scale 991, branch and base three, all 256
+words occurred on both labels at each smaller m.
+
+Reuse [F/s]Q and restart at its checked abscissa.
+All 512 valid and 1,024 damaged points were classified
+correctly. Six pairs per panel saved 40.11% and 45.38%
+CPU versus two literal ladders. The gain covers only
+checking submitted point orders. Two fixed-x curve
+tests passed the 522 controls but one generic branch
+still needs at least 332,192,805 nonlinear gates.
+
+The resident projection forces weight at most eight
+and at most 22,883,080 raw entries. Extra supply alone
+does not lower job price. Two scaled verification rows
+worked on three reduced noncyclic rings. The matched
+mixed segment model adds two products after setup.
+
+One low-priority M4 thread used 8.19 CPU / 8.41 wall seconds
+for ranking, 9.47 CPU / 9.51 wall seconds for fixed words,
+8.61 CPU / 8.80 wall seconds including density,
+5.47 CPU / 5.51 wall seconds for orders,
+1.11 CPU / 1.14 wall seconds for curves,
+0.76 CPU / 0.78 wall seconds for limits and
+2.94 CPU / 2.98 wall seconds for rows. Replays extra. No GPU or cloud.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Next measure a verified long segment
+including scale corrections and protected restart, since
+every candidate pays that cost.

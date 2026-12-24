@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,759 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,760 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 04:15:16 UTC |
+| Pattern research ledger | 2026-12-24 04:23:57 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Thirteen-cell density reverses and reusing a point saves 40 to 45% in small proof checks | 6 | 7 | 8.19 / 8.41 · 9.47 / 9.51 · 8.61 / 8.80 · 5.47 / 5.51 · 1.11 / 1.14 · 0.76 / 0.78 · 2.94 / 2.98 |
 | 2026-12-23 | Twelve connected squares with a seven-plane restart take about half the M4 time | 4 | 7 | — |
 | 2026-12-23 | 13-cell scores tie random selection while field reuse halves M4 step time | 6 | 11 | — |
 | 2026-12-23 | Connected quadratic squares use 29 to 32 percent less M4 time with packed conversion | 5 | 10 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Pairwise grid rules miss and the inverse bottleneck spans eleven fields | 2 | 5 | 13.26 / 13.37 · 1.67 / 1.72 · 36.47 / 37.40 · 20.61 / 21.38 · 3.17 / 3.19 · 32.63 / 33.38 |
 | 2026-12-23 | Grid combinations fit shuffled outcomes and an exact root shift passes full-size replay | 2 | 7 | 13.89 / 14.21 · 1.00 / 1.00 · 49.41 / 50.51 · 21.18 / 21.93 · 1.35 / 1.49 |
 | 2026-12-23 | What 13 overlapping strips recover and where the partial square fails | 2 | 6 | 9.51 / 9.85 · 9.12 / 9.29 · 52.26 / 52.50 · 12.00 / 12.10 |
-| 2026-12-23 | Three exact carry matches and the cost of speeding up mixed steps | 2 | 4 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 215 | 265 | 640 |
+| [2026-12-23](INDEX.md#2026-12-23) | 216 | 271 | 647 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

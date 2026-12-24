@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>215 entries</summary>
+<summary>216 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -224,6 +224,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Connected quadratic squares use 29 to 32 percent less M4 time with packed conversion
 - 13-cell scores tie random selection while field reuse halves M4 step time
 - Twelve connected squares with a seven-plane restart take about half the M4 time
+- Thirteen-cell density reverses and reusing a point saves 40 to 45% in small proof checks
 
 </details>
 
