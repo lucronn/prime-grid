@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>152 entries</summary>
+<summary>155 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -161,6 +161,9 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Matched 100-million-digit grids at the next prime
 - Unit outputs via both final inverse weights
 - Sharing signed endpoints across the screened prime candidates
+- A short Farey split for signed counts and the cost of cancellation
+- Unit output in the native T4 images and a two-median projection
+- The 13-number line through a 100-million divisor cutoff
 
 </details>
 
