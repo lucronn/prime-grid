@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>50 entries</summary>
+<summary>55 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -59,6 +59,11 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Padded paired squares cut request traffic but miss the instruction target
 - Seven words for the exact carry and six for the output on a zero strip
 - Sign frequencies and survival covariance release 54 fourth-power tests
+- Exact class counts and a second moment release 16 more fourth-power tests
+- Polynomial Jacobi signs at every dyadic power of a short seed
+- Pooling roots across arbitrarily long sign sequences
+- Reciprocal unit signs and the limiting law at moving auxiliary primes
+- Two moving unit indices lose both reduced comparisons and limit candidate supply
 
 </details>
 
