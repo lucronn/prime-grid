@@ -308,14 +308,63 @@ bound. All 209 records on a small complete period of 17,017
 shifts reproduced the conditional formula. Adding a prime
 to the slope alone produced a simultaneous strike.
 
+## How far can every pattern persist?
+
+Keep any setting of the 41 switches fixed. There are more
+than **$10^{663}$ different boards per setting** with matching
+first and last 15,000 digits on which none of the 41 marked
+numbers picks up an additional prime divisor from 115,000,604
+through $2^{32}=4,294,967,296$. This counts solutions. The
+specific version shown in the browser is verified through
+115,000,603.
+
+For its unique $0\le j_0<P$, shift along
+
+$$
+k=1+10^{15000}(j_0+Pt).
+$$
+
+Every complete block of $10^{15000}P$ consecutive k contains
+one solution. For $k\le10^{16000}$ the preceding digit bound
+still fixes the first 15,000 digits because $10^{31000}M<A/100$.
+The suffix is invariant for every t. For each later prime
+up through Y, the stride in k is a unit. Either the prime
+divides F and all entries are safe, or exactly 41 residues
+of t are forbidden. Apply the same Bonferroni calculation
+to the joint event of avoiding all these hits.
+
+Let H be $\lfloor(10^d-1)/S\rfloor$ for stride S. With
+$L=82\log(2)(\log(\log Y/\log Q)+1/\log Q)$ and even h,
+the count on the first H terms is bounded below by
+
+$$
+H \left[\exp(-LQ/(Q-41))-\frac{L^h}{h!}\right]-2(41Y)^h.
+$$
+
+| Condition | Y | d | S | h | Count exceeds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All 41 clear from Q onward | $2^{96}$ | 25,000 | 1 | 720 | $10^{24967}$ |
+| Any fixed setting, no later hits | $2^{96}$ | 25,000 | $10^{15000}P$ | 308 | $10^{9636}$ |
+| Same, with 15,000 digits fixed at each end | $2^{32}$ | 16,000 | $10^{15000}P$ | 56 | $10^{663}$ |
+
+The 256-bit interval check gave base-ten logarithms above
+24,967.15285, 9,636.66419 and 663.78285. An independent
+90-digit Decimal calculation rounded L upward to 75.63333
+and 13.19033 and recovered the same integer exponents.
+An initial order 60 in the last case had too much CRT
+rounding error. At 56 the combined error in the fraction
+is below $7.63\cdot10^{-13}$. The base replay with the three
+counts took 5.12 M4 CPU / 5.17 elapsed seconds. Existence
+of these large families leaves the task of locating and
+proving a particular prime open.
+
 ## Search cost
 
 The construction replaces searching for an intact pattern
 with a formula. It supplies $41\cdot10^{25000}$ distinct
-screened candidates. On a uniformly chosen shift the
-finite estimate also guarantees over 15.8% of the positions
-clear through $2^{96}$ individually. Finding those positions
-still requires work.
+screened candidates. For each marked position, over 15.8%
+of the shifts leave that position clear through $2^{96}$.
+Finding those shifts still requires work.
 
 The computed product of $1-1/p$ through 115 million is
 .03025019000594338938. The simple sieve-density heuristic

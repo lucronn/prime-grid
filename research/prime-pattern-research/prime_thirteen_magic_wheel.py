@@ -253,6 +253,31 @@ def finite_lift():
     print("Maximal lift ppm", ((lift-1)*10**6).str(15))
 
 
+def joint_clearance(controls):
+    """Lower bounds on full-board survival, including a fixed switch assignment."""
+    period = prod(controls)
+    stride = 10**15000 * period
+    log_q = arb(Q).log()
+    modulus = 10**8 * prod(primes_through(SMALL))
+    assert modulus*10**31000 < BASE**GAP // 100
+    for bits, digits, step, h, target in (
+        (96, 25000, 1, 720, 24967),
+        (96, 25000, stride, 308, 9636),
+        (32, 16000, stride, 56, 663),
+    ):
+        depth = 1 << bits
+        length = (10**digits-1)//step
+        harmonic = 2*arb(2).log()*((arb(depth).log()/log_q).log()+1/log_q)
+        mass = 41*harmonic
+        density = (-mass*Q/(Q-41)).exp()
+        boundary = 2*(41*arb(depth))**h/length
+        truncation = mass**h/factorial(h)
+        lower = length*(density-boundary-truncation)
+        assert lower > arb(10)**target
+        print("Joint bits, digits of shift allowance, order, log10 count lower bound",
+              bits, digits, h, lower.log_base(10).str(15))
+
+
 def pricing(v, survival):
     """Heuristic comparison. Allow every possible additional prime in v for free."""
     bits = v.bit_length()
@@ -279,14 +304,13 @@ if __name__ == "__main__":
     multiplier = construction()
     print("Construction CPU", process_time()-start)
     start = process_time()
-    controls = []
-    if args.viewer:
-        controls = [p for p in range(Q+1, Q+2000) if divisor(p) is None][:41]
-        assert len(controls) == 41
+    controls = [p for p in range(Q+1, Q+2000) if divisor(p) is None][:41]
+    assert len(controls) == 41 and all(multiplier % p for p in controls)
     with ctx.workprec(PRECISION):
-        density = verify(multiplier, controls)
+        density = verify(multiplier, controls if args.viewer else [])
     print("Independent reconstruction CPU", process_time()-start)
     with ctx.workprec(256):
         tiny_periods()
         finite_lift()
+        joint_clearance(controls)
         pricing(multiplier, density)
