@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>195 entries</summary>
+<summary>196 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -204,6 +204,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A real square recovers a full field and a quarter at a high T4 arithmetic cost
 - A quarter field suffices on two witness prefixes but coherent inputs defeat the cheap checks
 - Sharing a carry reduces sparse checking costs but a full scalar check exceeds the saving
+- One randomized endpoint check covers 312 million scheduled steps on a small modulus
 
 </details>
 

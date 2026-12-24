@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,739 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,740 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 00:58:32 UTC |
+| Pattern research ledger | 2026-12-24 01:06:44 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | One randomized endpoint check covers 312 million scheduled steps on a small modulus | 3 | 5 | 0.85 / 0.88 · 7.87 / 7.94 · 3.62 / 3.66 · 0.95 / 0.98 |
 | 2026-12-23 | Sharing a carry reduces sparse checking costs but a full scalar check exceeds the saving | 5 | 5 | 1.72 / 1.75 · 2.56 / 2.60 · 1.55 / 1.57 · 2.09 / 2.32 · 0.42 / 0.44 |
 | 2026-12-23 | A quarter field suffices on two witness prefixes but coherent inputs defeat the cheap checks | 5 | 5 | 35.86 / 36.13 · 3.17 / 3.24 · 1.33 / 1.36 · 3.74 / 3.85 |
 | 2026-12-23 | A real square recovers a full field and a quarter at a high T4 arithmetic cost | 5 | 5 | 8.82 / 8.99 · 3.89 / 3.99 · 0.42 / 0.49 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Native T4 carry costs and a cubic transform budget | 5 | 7 | 3.03 / 3.09 · 9.29 / 9.39 |
 | 2026-12-23 | A faster ternary carry using five output fields | 1 | 5 | 2.15 / 2.17 · 2.11 / 2.14 |
 | 2026-12-23 | Can signed rotations shorten the Miller exponent? | 2 | 1 | 0.61 / 0.63 · 0.25 / 0.30 |
-| 2026-12-23 | One fewer Lucas–Lehmer square and a limit on sparse endpoints | 2 | 2 | 2.69 / 2.71 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 195 | 200 | 538 |
+| [2026-12-23](INDEX.md#2026-12-23) | 196 | 203 | 543 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

@@ -107955,3 +107955,52 @@ including low-order errors against every terminal sign.
 One low-priority M4 thread, pilots and reruns extra.
 No GPU spend or new labels. Keep 93,490.705158 conditional
 T4-years at .500089126765061 modeled delivery.
+
+## 2026-12-23 · One randomized endpoint check covers 312 million scheduled steps on a small modulus
+
+[Shared check](gfn_discovery_lift_blocks.md)
+· [Grouped replay](gfn_discovery_lift_blocks.py)
+· [Full exponent](gfn_discovery_lift_blocks_audit.py)
+· [Cost and recovery](gfn_discovery_lift_blocks_price.py)
+· [Weight law](gfn_discovery_lift_colors.md)
+· [Small groups](gfn_discovery_lift_colors.py)
+· [Terminal power](gfn_discovery_lift_cushion.md)
+· [Side comparisons](gfn_discovery_lift_cushion.py)
+
+Summing random coefficients for overlapping windows of
+colors lets the two sides share products. At six colors
+and 15 shifts the miss bound is 9.403e−12 for a fixed
+error sequence with a prime-power order component above
+2^37. The terminal power removes all smaller components
+on a prime, including at the proof sides. An ordinary
+sliding binary weight can miss with probability 1/4.
+Enumeration covered 2,923 error vectors and 7,288
+low-order products in 0.41 CPU / 0.43 wall and 0.85 CPU
+/ 0.88 wall seconds respectively.
+
+The 484 exponent over 32 spans rejected 12 clustered
+sequences and three that pass both older rows. This
+control took 7.87 CPU / 7.94 wall seconds. At 298 spans
+the exact exponent supplied 3,278 blocks over 312,475,648
+steps. Modulo a product of two small primes, a paired
+order-eleven error passed but the tail restored all seven
+outputs. Choosing large errors after seeing the weights
+changed every output despite passing. A fresh draw caught
+them. Require independence of all samples and the check.
+The full audit took 3.62 CPU / 3.66 wall seconds.
+
+The 298-span check costs a modeled 6.784 s/span with 115
+extra wide images. An independent five-input table costs
+6.834 s with 51 images. With the proposed 109-operation
+core and folded check the first design leaves 184.96
+conditional T4-years before extra failures and overhead,
+or up to 1,818 full recovery runs using that same margin.
+The price search took 0.95 CPU / 0.98 wall seconds.
+A core above 113.70 loses the saving. The original 119
+fails. Next test whether a real radix-four schedule can
+reach the limit with exchanges and conversion included.
+
+One low-priority M4 thread, pilots and reruns extra. No
+new labels or GPU. Keep 93,490.705158 conditional T4-years
+at .500089126765061 modeled delivery pending a complete
+timing and reliability test.
