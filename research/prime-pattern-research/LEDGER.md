@@ -108206,3 +108206,48 @@ One low-priority thread. No accelerator or reserved outcomes.
 Retire line-density ranking. Next prioritize the cost of the
 repeated full-test arithmetic. Keep 93,490.705158 conditional
 T4-years at .500089126765061 modeled delivery.
+
+## 2026-12-23 · Spacing across 13 neighbors and a 132-round square with compact recovery
+
+[Gap rankings](gfn_family_four_gaps.md)
+· [Data replay](gfn_family_four_gaps.py)
+· [Compact square](gfn_discovery_lift_ports.md)
+· [Arithmetic](gfn_discovery_lift_ports.py)
+· [Dispatch and traffic](gfn_discovery_lift_ports_layout.py)
+· [One wider field](gfn_family_four_single_wide.md)
+· [Projection checks](gfn_family_four_single_wide.py)
+
+Order the 4,542,689 public 36-bit survivors by z. Test nearest
+gap, 13-point span, reflection and spacing regularity. The best
+half-list had 2,047,007 next-cut survivors versus 2,046,597.70
+matched. The .0200% gain for narrow spans had adjusted p .8248
+and block interval .999835–1.000556. This list retained 224,250
+known composites. Retire these four spacing rules.
+
+For the aligned arithmetic, storing one q word per quartet works
+with an opposite-root alarm. The two-slot spread makes the
+provisional sibling zero. Recover a missing q input from five S
+residues plus either a sixth residue or normalized feedback.
+At physical length both spreads recovered the 538 coherent wave
+and passed its successor, matching 92,274,688 field words.
+The wave caused 126,017 and 126,035 wrong predictions with 991
+of 1,024 groups firing in both cases. The weight-five miss
+persists. Keep the independent endpoint check.
+
+Pairing adjacent tiles reaches the 132-round work bound on 40
+blocks. A same-bank reorder restored the modeled 4 MiB cache
+guarantee from 23.23 to 155.78 MiB with the old auxiliary
+allowance. The real predictor and partials still raise counted
+requests by 20.4375 MiB. At 3.578 peak operations left, four
+wide-dot shuffles costing five exhaust the margin. For fourth
+powers, one wider field covered the centered range and passed
+1,052 projection checks, but an ordinary transfer overflowed
+and high-product stress pricing missed break-even.
+
+One low-priority M4 thread. CPU / elapsed seconds were
+5.84 / 5.94 for gaps, 6.31 / 6.55 for arithmetic, 1.19 / 1.21
+for layout and under .03 each for the wider-field replay.
+Pilots, reviews and repeats extra. No GPU or reserved outcomes.
+Next test whether the existing transform can absorb the quartet
+exchange before considering device work. Keep 93,490.705158
+conditional T4-years at .500089126765061 modeled delivery.
