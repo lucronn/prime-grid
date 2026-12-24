@@ -107901,3 +107901,57 @@ the existing carry without a second transform. One
 low-priority M4 thread, pilots and independent checks
 extra. No GPU or new labels. Keep 93,490.705158 conditional
 T4-years at .500089126765061 modeled delivery.
+
+## 2026-12-23 · Sharing a carry reduces sparse checking costs but a full scalar check exceeds the saving
+
+[One folded sum](gfn_discovery_lift_folded.md)
+· [Recovery checks](gfn_discovery_lift_folded.py)
+· [Even cofactor](gfn_discovery_lift_lazy.md)
+· [Feedback checks](gfn_discovery_lift_lazy.py)
+· [Jacobi collision limits](gfn_discovery_lift_pair.md)
+· [Quartic enumeration](gfn_discovery_lift_pair.py)
+· [Independent scalar check](gfn_discovery_lift_probe.md)
+· [Error replay](gfn_discovery_lift_probe.py)
+· [Signed column sums](gfn_discovery_lift_probe.cpp)
+
+Sharing the two halves of the quarter evaluation and
+folding just one lift cuts the extra modeled check at
+width 2,048 from 12.13934 to 1.73309 operations per
+word. This needs a certified bound of two error units
+per group. All 144 reduced checks and eight physical
+sparse checks passed. The replay took 1.72 CPU / 1.75
+wall seconds.
+
+Changing the q cofactor to 2U preserved all 11,648
+tested words. Omitting the correction from the five S
+outputs corrupted all five on 336 updates. Provisional
+q feedback works at the retained root but changed the
+sibling square on 96 controls. Use corrected feedback
+when combining the checks. Core cost stays 119. The
+cofactor replay took 2.56 CPU / 2.60 wall seconds.
+
+Neither the 538 nor 548 Jacobi pair extends through one
+quarter with the tested integral quartics and whole
+prime allocations. Across 24 root choices per fixture
+the test screened 13,877 center entries and 30,832
+offset entries with a 4e−9 input allowance in 1.55 CPU
+/ 1.57 wall seconds.
+
+For a first wrong lift independent of the evaluation
+choices, a determinant bound gives miss plus midpoint
+risk below 1.782e−11 per span with exact fallback.
+The scalar check caught 384 dense faults and all 16
+weight-five tests. Its 13 wide products already exceed
+the optimistic 9.03125 allowance. The replay took
+2.09 CPU / 2.32 wall seconds.
+
+The [GRH comparison](mersenne_miller_depth.md) again
+matched all 17,140 base and exponent pairs in 0.42 CPU
+/ 0.44 wall seconds. The base bound gives no reduction
+in ordinary exponentiation depth.
+
+Next test a shared check across many block endpoints,
+including low-order errors against every terminal sign.
+One low-priority M4 thread, pilots and reruns extra.
+No GPU spend or new labels. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled delivery.
