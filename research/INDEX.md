@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>18 entries</summary>
+<summary>19 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -27,6 +27,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Testing 13-cell lines at every address of a product
 - Timing fourth powers on a T4 and testing sensitivity to warm-up
 - Shared starts lose all 32 T4 visits and the grid has little power to measure a 1% yield gap
+- Testing 945 reflected pixel patterns against 43,080 known primes
 
 </details>
 

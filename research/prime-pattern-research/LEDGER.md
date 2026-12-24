@@ -110046,3 +110046,32 @@ zero billed CU and zero remaining assignments. M4 prices
 and synthetic inputs. Keep the working estimate of
 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery until sustained rates and yield have support.
+
+## 2026-12-24 · Testing 945 reflected pixel patterns against 43,080 known primes
+
+[Reflected pairs](prime_thirteen_four_mirrors.md)
+· [Overlay, optimization and transfer](prime_thirteen_four_mirrors.py)
+
+On 574,815 interior products in two released reduced-power
+panels, count pairs of surviving 36-bit screen pixels at
+equal distances on opposite sides. The literal 24-pair
+ranking found 30,929 and 7,762 primes at powers 2 and 4.
+Matched expectations were 30,959.35 and 7,738.24. Seeded
+random draws beat the overlay by 33 and 13 primes.
+
+Optimize every nonempty combination of axes and radii.
+Give each count any common inclusion probability with
+at least 90% retention in expectation. Even using every
+label, the best possible saving in tests per expected
+prime at power 2 is under .507657%. Four of 945 masks
+reach 1% at power 4. The best takes radii 2, 3 and 5 on
+both diagonals and fits a 1.156% saving. Transferred to
+power 2 it gives .0474%, .298 permutation SDs above
+matched expectation. The reverse transfer gives .4893%
+at 89.85% retention. No support for a search reorder.
+
+Frozen digest, two previously proved prime lists, 1,890
+optimizations with two-sided rounding and rational dual
+bounds. One M4 thread, freeze and final labeled run
+5.34 and 28.34 CPU seconds. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled delivery.
