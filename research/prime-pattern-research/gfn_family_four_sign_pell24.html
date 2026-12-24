@@ -617,7 +617,11 @@ function showWindow(entry) {
     }
     button.setAttribute("aria-label", "Digit " + fmt(position) + ", " + a + " plus " + b + " equals " + (a+b));
     button.onclick = () => read(i);
-    button.onpointerenter = event => { if (event.pointerType === "mouse") read(i); };
+    // Loading a slice can place a new column beneath a stationary pointer.
+    button.onpointermove = event => {
+      if (event.pointerType === "mouse" && (event.movementX || event.movementY) &&
+          button.getAttribute("aria-pressed") !== "true") read(i);
+    };
     button.onfocus = () => read(i);
     tape.append(button);
   }

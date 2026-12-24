@@ -163,6 +163,9 @@ def check_mirror(page, url):
         page.get_by_role("button", name=label, exact=True).click()
         expect(page.locator("#reading")).to_have_text("Digit "+expected)
 
+    # A new slice can appear under the mouse. Pin the requested digit until
+    # the user actually moves the pointer, even after layout settles.
+    page.locator("#tape button").nth(13).hover()
     for position, digits in [
         (74836813, "0000000000000000"),
         (74958104, "3936425824191010"),
@@ -175,6 +178,8 @@ def check_mirror(page, url):
         expect(page.locator("#reading")).to_contain_text(f"Digit {position:,}")
         expect(page.locator("#tape button span:nth-child(2)")).to_have_text(list(digits))
         expect(page.locator("#tape button span:last-child")).to_have_text(["9"]*16)
+        page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))")
+        expect(page.locator("#reading")).to_contain_text(f"Digit {position:,}")
     expect(page.locator("#forward")).to_be_disabled()
     page.click("#backward")
     expect(page.locator("#reading")).to_contain_text("87,419,707")
