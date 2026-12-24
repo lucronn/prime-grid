@@ -354,6 +354,34 @@ def check_savings(page, url):
         page.set_viewport_size({"width": width, "height": 860})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
 
+    page.click('#savings nav a[href="#savings-23"]')
+    board = page.locator("#neighbors")
+    result = page.locator("#scale-result strong")
+    expect(result).to_have_text("23 multiplications")
+    expect(page.locator("#scale-rows .skip")).to_have_count(7)
+    expect(board.locator("[data-count]")).to_have_count(9 * 12)
+    page.click("#neighbor-next")
+    expect(page.locator("#neighbor-index")).to_have_text("Setting 10")
+    page.click("#neighbor-back")
+    expect(page.locator("#neighbor-index")).to_have_text("Setting 1")
+    page.click('.saving-layout a[href="#savings-23-39"]')
+    active = board.locator('[aria-pressed="true"]')
+    expect(active).to_have_text("39")
+    board.locator('[data-index="38"][data-axis="5"][data-step="-1"]').click()
+    expect(result).to_have_text("27 multiplications")
+    expect(page.locator("#scale-rows .added")).to_have_count(4)
+    active.press("ArrowDown")
+    expect(result).to_have_text("26 multiplications")
+    expect(page.locator("#scale-rows tbody tr").nth(2)).to_contain_text("2e + f")
+    for width in (320, 390, 768, 840, 1280):
+        page.set_viewport_size({"width": width, "height": 860})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    page.click("#neighbor-reset")
+    expect(result).to_have_text("23 multiplications")
+    expect(page.locator("#scale-rows tbody tr").nth(2)).to_contain_text("2c + f")
+    page.click('#savings nav a[href="#savings-19"]')
+    expect(result).to_have_text("24 multiplications")
+
 
 def check_mirror(page, url):
     errors = []

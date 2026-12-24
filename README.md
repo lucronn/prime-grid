@@ -4,6 +4,10 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## How 30 multiplications became 23
+
+We found 193 ways to cut seven wide multiplications from the five output rows of a carry calculation. Changing one multiplier by one breaks the grouping. At setting 39, moving F from 32 to 33 to 34 takes the count from **27 to 23 to 26**. The extra cost of preparing the groups still matters for total test time. [Try all 193 settings](https://lucronn.github.io/prime-grid/pell/#savings-23) · [See the exception](https://lucronn.github.io/prime-grid/pell/#savings-23-39) · [Earlier 19×19 map](https://lucronn.github.io/prime-grid/pell/#savings-19) · [Proof and checks](research/prime-pattern-research/gfn_family_four_sign_pell24_output_global.md)
+
 ## Two mirrors inside a pair of 100,002,636-digit numbers
 
 At digit **74,836,812**, a 1 sits above a 2. To its left, 12,582,911 pairs of digits match. To its right, 12,582,911 pairs add to nine. A short calculation predicts this pattern in 202 pairs of numbers. In the 92 pairs where only one number passes the divisor screen, each row wins exactly 46 times. [See the transition](https://lucronn.github.io/prime-grid/pell/#mirror-bridge) · [Proof and counts](research/prime-pattern-research/gfn_family_four_sign_pell24_digits.md#two-runs-of-the-same-length)
