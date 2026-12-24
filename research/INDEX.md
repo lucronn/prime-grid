@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>113 entries</summary>
+<summary>117 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -122,6 +122,10 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Shared interval screening removes 837,564 more target candidates
 - Research note
 - Testing scalar formulas for the random quarter
+- A signed order witness and the exact shared middle exponent
+- A full-period quadratic moment and three-draw nomination
+- Replacing the high power with ordinary weighted gcd prefixes
+- One unweighted prefix modulo three rejects at least one third up to grid error
 
 </details>
 
