@@ -108305,3 +108305,64 @@ Next test whether the existing correction can produce
 b partials without a new exchange or spill. Keep
 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery.
+
+## 2026-12-23 · Can a dense 13-by-13 square distinguish promising line centers?
+
+[Five grids](gfn_family_four_square_lines.md)
+· [Original](gfn_family_four_square_lines.py)
+· [Disjoint products](gfn_family_four_square_panel.py)
+· [Adaptive ranking](gfn_family_four_adaptive_rank.md)
+· [Finite tests](gfn_family_four_adaptive_rank.py)
+· [Density bound](gfn_family_four_gate_density.md)
+· [Exact inequalities](gfn_family_four_gate_density.py)
+· [Sparse errors](gfn_discovery_lift_wide_alarm.md)
+· [Distance checks](gfn_discovery_lift_wide_alarm.py)
+· [Accumulation](gfn_discovery_lift_temporal.md)
+· [Kernels](gfn_discovery_lift_temporal.cuh)
+· [Replay](gfn_discovery_lift_temporal.py)
+· [Pricing](gfn_discovery_lift_temporal_price.py)
+· [Column](gfn_discovery_lift_column.cuh)
+· [Shared square](gfn_discovery_lift_column.py)
+
+On the fourth-power grid, require a full 13-cell line.
+Rank the 120 cells away from all four center lines by
+excess 32-to-36-bit survival. The best 1% of eligible
+centers showed 1.071% relative lift at 40 bits. A grid
+of disjoint products gave .924%. Freeze this rule for
+three more grids and exclude all previous products.
+
+The pooled test gave 19,101 survivors against 19,036.48
+matched in 21,130 places. Relative lift .339%, 95% block
+interval −.021% to +.700%, p .0678. The screen removed
+2,029 composites inside the selection and 1,602,224 across
+the three grids. Retire this ranking. The grids share
+screening primes. No terminal outcomes were opened.
+
+Under the independent-gate model, free adaptive signals
+with the specified posterior caps cannot replace even one
+trial against an ideal ranking at equal expected gross
+odds. Sieving the progression by 36 odd primes bounds
+the gain by .789267 and .790782 last-trial units at
+1,548,532 and 1,564,182 tests. This assumes known priors
+with upper and cutoff bounds and hidden terminal coins.
+The exact controls passed 960 comparisons, 10,240 interval
+checks and 2,707 list optimizers.
+
+Accumulating across 128 tiles lets two checks share
+sibling partials. First partial traffic drops from 3 to
+1.5 MiB. The pair catches four signed units per widened
+group and the old five-unit miss but misses eight units.
+Keep independent verification. The 538 wave caused 126,035
+wrong lifts. Both checks fired in all 32 groups. Recovery
+and a clean successor matched 46,137,344 field words.
+The fused T4 model leaves .917 µs per eligible step before
+launch and stalls. One extra carry instruction erases it.
+
+One low-priority M4 thread. CPU / elapsed seconds were
+5.50 / 5.81, 10.12 / 10.58 and 43.08 / 44.29 for the grids,
+.08 / .09 and .29 / .31 for ranking, 1.35 / 1.38 for
+distance, 16.24 / 16.78 for recovery and 2.12 / 2.18 for
+pricing. Pilots and repeats extra. No GPU. Next check
+whether the existing final barrier can absorb the vote.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery.

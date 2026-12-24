@@ -152,13 +152,20 @@ def square_panels(module, plan, j, ratio, panels, leaves):
     for m in (4, 64, width):
         corrected = (N//(8*m))*pow(R, -1, q)*(m*ratio) % q
         assert corrected == original
+    result = square_retained(module, field, ratio, values, leaves)
+    return result, projected_square(module, sibling, width, t, field, ratio)
+
+
+def square_retained(module, field, ratio, values, leaves):
+    """Square and interpolate the 16 retained sections."""
+    q = field[0]
     result = np.zeros((16, N//64), dtype=np.int64)
     for source, point in zip(values, leaves, strict=True):
         child = projected_square(module, source, 64, point, field, ratio)
         for i, dst in enumerate(result):
             weight = pow(16*pow(point, i, q), -1, q)
             dst[:] = (dst+weight*child) % q
-    return result.reshape(-1), projected_square(module, sibling, width, t, field, ratio)
+    return result.reshape(-1)
 
 
 def emission(plan, j, a, v, h, weighted_input):

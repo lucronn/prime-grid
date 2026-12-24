@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>202 entries</summary>
+<summary>203 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -211,6 +211,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Testing 13-cell lines and the price of skipping full primality tests
 - Spacing across 13 neighbors and a 132-round square with compact recovery
 - Testing three corners of a 13-by-13 grid and a shorter forward transform
+- Can a dense 13-by-13 square distinguish promising line centers?
 
 </details>
 

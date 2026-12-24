@@ -51,7 +51,7 @@ QC_INLINE void split(S (&v)[16], const Root* roots, S q) {
 // Mode 2 expects each quarter j preweighted by rho^j in the carry.
 // Its inputs must be bounded signed emissions or centered initial residues,
 // with each even/odd pair sum fitting int32_t. Canonical residues can overflow.
-template<int Mode>
+template<int Mode, bool TileAligned=false>
 QC_INLINE void packet(const S* input, S* output, I* partial, const S* weights,
                       const Root* roots, S q, int width, int pair, int lane) {
     constexpr int plane = Mode == 0 ? 128*32 : 512*32;
@@ -59,7 +59,13 @@ QC_INLINE void packet(const S* input, S* output, I* partial, const S* weights,
     const int row = lane/64;
     const int start = (2*pair+column/32)*plane+32*row+column%32;
     const int stride = width/512;
-    const int first = row*stride+pair/(64/stride);
+    // At width 65536 each 32-column tile has its own weight. At the
+    // original widths, several adjacent pairs broadcast the same weight.
+    int first;
+    if constexpr (TileAligned)
+        first = row*128+2*pair+column/32;
+    else
+        first = row*stride+pair/(64/stride);
     S v[16];
     I left = 0, right = 0;
     #pragma unroll
