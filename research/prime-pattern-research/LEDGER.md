@@ -109800,3 +109800,39 @@ GPU measurements in the price study. The sensitivity
 uses the stipulated terminal rates and independent draws.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery.
+
+## 2026-12-24 · Six possible 13-prime row patterns and a test with the center hidden
+
+[Patterns, proof and examples](prime_map_blind.md)
+· [Center-blind test and independent sieve](prime_map_blind.py)
+
+At width 32,767 a complete 7 × 7 row square above the small
+prime exceptions can hold at most 13 primes. Its center
+must be 23, 35, 37, 173, 175 or 187 modulo 210 to permit
+all 13. All six masks are locally admissible. Lifting to
+30,030 gives 30 classes and to 510,510 gives 230.
+
+Of 536,543,274 complete positive-arm centers, 241,717
+regular centers reach the check after 17. Just 19,217
+remain after 37, plus 16 edge cases handled separately.
+Division through 2,521 rules out all 13-prime row squares
+on the board. Before that last prime, 374,832,383 still
+has 13 survivors. One of the 19,217 centers has 12 actual
+primes. At 5,155,465 the last required entry 5,155,463
+equals 41 times 125,743. The spiral has different offsets.
+
+With at least ten visible primes and the center hidden,
+22 repeated row masks and 48 spiral masks have both
+possible answers in disjoint neighborhoods. After division
+through 37, seven and 21 still conflict. The lookup lost
+to the composite control in five of six comparisons.
+In all 3,361 eligible row placements the pattern determines
+the center modulo six. Inferred small-divisor exclusions
+covered 2,941 centers versus 3,159 from direct division
+through 13. A single prime imposes no requirement for
+13 neighboring primes.
+
+Final replay 3.91 CPU / 3.96 wall seconds on one low-priority
+M4 thread. Public small-integer data only. Pilots and
+repeats extra. Keep 93,490.705158 conditional T4-years
+at .500089126765061 modeled delivery.
