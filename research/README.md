@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,788 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,789 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 08:55:00 UTC |
+| Pattern research ledger | 2026-12-24 09:11:17 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Deeper screening saves 6.51% on smaller inputs and a GPU trial misses its target | 2 | 6 | 22.94 / 23.56 · 27.63 / 28.10 · 23.12 / 23.59 · 11.48 / 13.00 |
 | 2026-12-24 | Full proof exponents reverse a prefix ranking and 65.38% of measured T4 time goes to columns and carry | 1 | 5 | 9.90 / 11.56 · 8.06 / 8.20 · 7.08 / 7.32 |
 | 2026-12-24 | Wider transforms and a shorter folded square tested on the 100-million-digit chain | 1 | 4 | 31.14 / 31.96 |
 | 2026-12-24 | Periodic spacing skips 3,417,324 preliminary checks in the archived grid | 1 | 5 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Testing 945 reflected pixel patterns against 43,080 known primes | 1 | 1 | — |
 | 2026-12-24 | Shared starts lose all 32 T4 visits and the grid has little power to measure a 1% yield gap | 1 | 5 | — |
 | 2026-12-24 | Timing fourth powers on a T4 and testing sensitivity to warm-up | 1 | 2 | 9.28 / 11.57 |
-| 2026-12-24 | Testing 13-cell lines at every address of a product | 2 | 1 | 6.24 / 6.76 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 25 | 48 | 111 |
+| [2026-12-24](INDEX.md#2026-12-24) | 26 | 50 | 117 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |

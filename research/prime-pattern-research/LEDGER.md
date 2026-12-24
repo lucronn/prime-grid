@@ -110343,3 +110343,58 @@ wall seconds, seven scripts 8.06 CPU / 8.20 wall seconds,
 separate reconstruction 7.08 CPU / 7.32 wall seconds.
 Development, supervision and replays extra. Keep 93,490.705158
 conditional T4-years at target delivery .500089126765061.
+
+## 2026-12-24 · Deeper screening saves 6.51% on smaller inputs and a GPU trial misses its target
+
+[Selection and proof costs](gfn_family_four_factor_tail.md)
+· [Shared factors](gfn_family_four_factor_tail.py)
+· [Screen comparison](gfn_family_four_tail_depth.py)
+· [GPU experiment](gfn_family_join_balance.md)
+· [Dispatch plan](gfn_family_join_balance_plan.py)
+· [Static costs](gfn_family_join_balance_cost.py)
+· [Paired worker](gfn_family_join_balance.py)
+· [Scorer](gfn_family_join_balance_score.py)
+· [Timing log](gfn_family_join_balance.txt)
+
+We ranked products by how often others sharing their
+odd prime factors failed between 32 and 36 bits. Each
+half trained on the other half using 81 odd primes.
+We deferred 949,718 of 4,542,689 inputs, matching batches
+of 4,096 within each valuation. At 40 bits that set
+included 855,780 survivors against 855,777.48 expected,
+p = .5065.
+At reduced power four after the 16-bit screen it contained
+1,814 proved primes against 1,821.49 expected, p = .4254.
+
+On the same reduced family a direct 14 to 18 bit extension
+removed 48,477 of 220,990 inputs and saved 18.42% of
+CPU time including the extension and Euler replay. Two
+screens agreed through 19 bits. The 18-bit result covers
+the pooled quota, but 336 individual batches are still
+1,421 short in total. Starting at 16 bits and including
+Pocklington proofs gave 10.0562 versus 10.7568 CPU seconds
+or 6.51% less. A repeat saved 6.90%. All four lists
+contained the same 8,713 proved primes.
+An extension achieving the same omitted fraction from
+84.5 bits would reach roughly 106.84 bits under the simple
+inverse-depth model. That expands the numeric range
+about 5.29 million times.
+
+A static 16/12 assignment of 512 rows over 40 blocks
+minimizes summed scheduler peaks under the fixed prefix
+model. Estimated peak visits fell 3.205%, total visits
+rose .0033%. The known 100,042,392-digit composite passed
+34 state checks and 48 fault controls. The T4 saved .346%
+GPU and .338% including boundaries in 12,672 scored steps
+per arm. Five wins in eight and less than .5% pooled
+savings miss the pilot thresholds. Next measure the cost
+of keeping consecutive digits in registers, including
+both seed tiles.
+
+On a low-priority M4 thread the selection run took
+22.94 CPU / 23.56 wall seconds, depth 27.63 CPU / 28.10
+wall seconds, proof 23.12 CPU / 23.59 wall seconds and
+preflight 11.48 CPU / 13.00 wall seconds.
+T4 build 35.713 s, trial 275.794 s, reconciled idle
+at 531.082 s, zero metered CU. Keep 93,490.705158
+conditional T4-years at modeled delivery .500089126765061.
