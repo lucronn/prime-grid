@@ -108813,3 +108813,54 @@ One low-priority M4 thread used CPU / wall seconds of
 for the fresh windows, 22.30 / 22.79 for the host and
 4.42 / 4.79 for the inverse. Pilots and repeats extra.
 No GPU or cloud work.
+
+## 2026-12-23 · Connected quadratic squares use 29 to 32 percent less M4 time with packed conversion
+
+[Dense fractions](gfn_family_four_sign_chain.md)
+· [Connected walk](gfn_family_four_sign_chain.cpp)
+· [Driver](gfn_family_four_sign_chain.py)
+· [Timings](gfn_family_four_sign_packed.md)
+· [Conversions](gfn_family_four_sign_packed.h)
+· [Inverse](gfn_family_four_sign_inverse.h)
+· [Radix](gfn_family_four_sign_radix.h)
+· [Inverse controls](gfn_family_four_sign_fold.cpp)
+· [Sign controls](gfn_family_four_sign_host.cpp)
+· [Rotated carry](gfn_family_four_sign_rotate.md)
+· [Check](gfn_family_four_sign_rotate.py)
+· [Precision floor](gfn_family_four_sign_floor.md)
+· [Tail bounds](gfn_family_four_sign_floor.py)
+· [Power classes](gfn_family_four_sign_powers.md)
+· [Census](gfn_family_four_sign_powers.py)
+
+At 2,097,152 words, encode the known fraction 1/1000003
+densely by solving the radix relation modulo its denominator.
+After each of two connected weighted squares, verify the exact
+polynomial identity for the new fraction at every position.
+Deferring the unit alone missed its connected timing criterion.
+
+Project six 27-bit slices to all fields. Fold CRT cofactor
+inverses into normalization. Accumulate five 64-bit columns
+and use high bits and parity to subtract a small multiple of Q.
+All 288 reduced timing pairs favored this conversion over
+the general GMP path on CPU and wall. Four target steps per
+path took 5.148675 vs 3.520475 CPU seconds (31.624% saved).
+On the other sign and a second weight the reversed order
+saved 29.388%. All final digits matched. Wrong parity passed
+the range check in 4,083 of 4,103 controls.
+
+The rotated carry drops one reciprocal term and matched
+33,792 emitted residues. Its 17 extra field products already
+use up the simple price margin. A one-coefficient tail
+bound needs at least 29 bits beyond ten native fields
+and parity under the uniform redraw contract. Two square
+classes skip odd progression indices on 92 signed survivors
+through 38 bits. Saving on fixed-list lookups was .0008542%.
+
+One low-priority M4 thread used CPU / wall seconds of
+36.06 / 36.71 and 23.31 / 24.14 for the main and second
+comparisons, 1.04 / 1.06 for rotation, .10 / .11 for the
+floor and 1.22 / 1.26 for powers. Pilots and repeats extra.
+No GPU or cloud work. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled delivery. Next compare
+the rotated carry to the packed version at equal output
+checks, including the correction and transfer costs.
