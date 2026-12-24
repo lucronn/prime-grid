@@ -107800,3 +107800,55 @@ seconds. All runs used one low-priority M4 thread. Pilots
 and independent checks were additional. No new candidate
 labels or GPU costs. Keep 93,490.705158 conditional T4-years
 at .500089126765061 modeled delivery.
+
+## 2026-12-23 · A real square recovers a full field and a quarter at a high T4 arithmetic cost
+
+[Error and carry proof](gfn_discovery_real_lift.md)
+· [Replay](gfn_discovery_real_lift.py)
+· [Packed transform](gfn_discovery_real_lift.cpp)
+· [Byte templates](gfn_discovery_byte_template.md)
+· [Template checks](gfn_discovery_byte_template.py)
+· [Sharing across jobs](gfn_discovery_tag_packing.md)
+· [Sharing checks](gfn_discovery_tag_packing.py)
+· [Multiple omissions](gfn_discovery_tag_volume.md)
+· [Volume checks](gfn_discovery_tag_volume.py)
+
+A packed binary64 square predicts the lift after removing
+one full field within .011748 throughout the digit box
+under the original raw guard. With energy at most .26n
+and the existing parity, the projected error is below
+.797 against radius one for an additional omitted quarter.
+Independent midpoint draws add less than 10^−150 risk
+over a span. The fixed pilot has no such probability claim.
+
+The seven short parameter sets passed 58,240 words with
+1,680 connected squares. Ordinary uncompensated feedback
+missed the input error target 46,296 times. Each of three
+full-length predictor panels passed all 2,097,152 words.
+The M4 replay used 8.82 CPU / 8.99 wall seconds.
+
+Five quarters save 196.71875 lane instructions per word
+in the proportional model. The predictor plus projection
+uses 114 binary64 operations before integer repair and
+conversion. Retire that serial T4 route. Test whether a
+cheaper estimate admits a bounded exact fallback rate.
+
+At 24 steps of the 484 prefix even optimized periodic
+templates leave 148,481 nibble exceptions, costing 33.4
+times the one-quarter saving in literal pair enumeration.
+One 29-bit odd square shared by two jobs can give over
+12.45% fixed-job error under coefficientwise decoding.
+Across 32,640 pairs of omitted quarters every interval
+observation remains ambiguous through 14 total bits.
+These three replays used 3.89 CPU / 3.99 wall seconds.
+
+The [Miller replay](mersenne_miller_depth.md) rechecked
+17,140 pairs in 0.42 CPU / 0.49 wall seconds. Granting
+GRH bounds the base. The shifted generic check at
+p = 334,424,399 still uses 334,424,398 dependent squares.
+The known divisor settles this example independently.
+
+One low-priority M4 thread. Exploratory and independent
+checks were additional. No GPU spend or new labels. Keep
+93,490.705158 conditional T4-years at .500089126765061
+modeled delivery.

@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>192 entries</summary>
+<summary>193 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -201,6 +201,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Cubing passed 113,246,208 checks and exceeded the best squaring instruction budget by 12%
 - Base 3 rejects the grid example and every two-branch omission loses square information
 - Nine bits restore a missing quarter transform but the extra square costs more than it saves
+- A real square recovers a full field and a quarter at a high T4 arithmetic cost
 
 </details>
 
