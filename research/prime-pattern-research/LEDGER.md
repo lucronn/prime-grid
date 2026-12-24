@@ -109682,3 +109682,47 @@ cloud or new labels. Keep 93,490.705158 conditional T4-years
 at .500089126765061 modeled delivery for the 1,582,313-job
 reference. Next check unnecessary waits in the staged primary
 arithmetic.
+
+## 2026-12-24 · 26 signal patterns encode a 40-block square with one grid barrier in the prototype
+
+[Order proof and measurements](gfn_family_peer.md)
+· [Schedule and packing](gfn_family_peer.py)
+· [Independent address audit](gfn_family_peer_check.py)
+· [Critical work](gfn_family_peer_cost.py)
+· [Kernel prototype](gfn_family_peer_device.py)
+
+The staged 40-block dispatch needs 136,417 cross-block edges
+under exact transitive reduction. Waiting only for the preceding
+epoch gives 135,301 edges with 54,249 extra ordered pairs.
+All 5,680 node masks and publication decisions fit 26 codes
+in the five unused bits and existing padding. A matching and
+cover certify this minimum for the chosen masks. Independent
+clocks confirmed all 90,112 physical regions and 11,264 bootstrap
+words. Stale values, exact waits, a missing seed and an early
+inverse failed controls. The schedule used 2.23 CPU / 2.25 wall
+seconds.
+
+The standalone prototype replaces 141 grid handoffs by one
+cooperative reset, two block barriers per boundary and a
+private 160-byte progress buffer. With one successful poll
+per peer it requires 4,449 release stores and 6,193 warp
+polls. The host checked 5,816,320 lane visits. Across six
+Clang comparisons the prototype added 43 virtual sites. The
+frontend stubs out cooperative synchronization. Lane replay
+and compilation used 7.92 CPU / 8.56 wall seconds.
+
+With fixed additive inverse, forward and carry costs I,F,C,
+even free signaling saves zero critical arithmetic work when
+F is at most I+C. Both previous instruction proxies fall in
+this region. Over all nonnegative costs the maximum fractional
+decrease is 53/758 at (0,10,1). The exact and packed critical
+paths have equal cost throughout. The proof and sensitivity
+used 1.24 CPU / 1.27 wall seconds.
+
+At fixed quota and fees, 57.467 microseconds net per eligible
+internal launch suffices for 1% of the modeled bill. The
+prototype has no elapsed credit. One low-priority M4 thread,
+no GPU, cloud or new outcomes. Pilots and replays extra.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Next check native resource limits and
+the cooperative reset in a connected worker.

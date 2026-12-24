@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,772 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,773 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 06:49:49 UTC |
+| Pattern research ledger | 2026-12-24 06:54:00 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | 26 signal patterns encode a 40-block square with one grid barrier in the prototype | 1 | 4 | 2.23 / 2.25 · 7.92 / 8.56 · 1.24 / 1.27 |
 | 2026-12-24 | Equal-price swaps recover 1,569 grid positions and later screening limits lossless row cuts | 2 | 2 | 6.94 / 6.96 · 9.73 / 10.03 |
 | 2026-12-24 | The cheapest 1,548,532 inputs fit 16.25% fewer grid cells, but deeper screening needs extra supply | 2 | 7 | 6.25 / 6.73 · 6.92 / 7.08 · 3.93 / 6.95 · 92.30 / 95.63 · 4.60 / 5.20 |
 | 2026-12-24 | All 3,072 line patterns have both screen outcomes and consecutive carries save 3.95% on two checked prefixes | 2 | 14 | 9.59 / 10.06 · 7.83 / 8.72 · 7.87 / 8.31 · 72.32 / 74.69 · 77.37 / 79.66 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | A limit on early prime prediction and 2.32% less CPU time on two checked M4 prefixes | 3 | 9 | — |
 | 2026-12-24 | One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares | 2 | 7 | 6.47 / 6.51 |
 | 2026-12-24 | Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes | 3 | 7 | 52.04 / 52.52 · 49.42 / 49.75 · 158.58 / 161.21 · 130.21 / 132.34 · 24.97 / 30.38 |
-| 2026-12-23 | Six small primes explain all 232 zero readings and 13-point spacing reverses on transfer | 7 | 6 | 30.06 / 30.12 · 38.78 / 38.81 · 19.24 / 19.40 · 1.27 / 1.30 · 1.79 / 1.81 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 9 | 30 | 56 |
+| [2026-12-24](INDEX.md#2026-12-24) | 10 | 31 | 60 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
