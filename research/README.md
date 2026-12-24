@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,812 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,813 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 12:08:55 UTC |
+| Pattern research ledger | 2026-12-24 12:13:22 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Sign frequencies and survival covariance release 54 fourth-power tests | 1 | 4 | — |
 | 2026-12-24 | Seven words for the exact carry and six for the output on a zero strip | 1 | 2 | 3.11 / 3.66 |
 | 2026-12-24 | Padded paired squares cut request traffic but miss the instruction target | 1 | 6 | 20.68 / 21.44 · 28.49 / 30.00 |
 | 2026-12-24 | Shared divisors and the lower tail of a sign class | 1 | 4 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Two-column arithmetic matches 23,068,672 middle words and models 18.05% fewer memory requests | 1 | 3 | 5.18 / 5.51 |
 | 2026-12-24 | Sustained T4 screening saves 10.18% in 256 paired visits across 32 windows | 1 | 4 | 21.91 / 23.92 |
 | 2026-12-24 | A joint parity signal clears 54% in an oracle model but its explicit screen is infeasible | 1 | 3 | — |
-| 2026-12-24 | Repeated pooled queries need identifiable hits to reach half odds | 3 | 3 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 49 | 94 | 188 |
+| [2026-12-24](INDEX.md#2026-12-24) | 50 | 95 | 192 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |

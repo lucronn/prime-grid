@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>49 entries</summary>
+<summary>50 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -58,6 +58,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Shared divisors and the lower tail of a sign class
 - Padded paired squares cut request traffic but miss the instruction target
 - Seven words for the exact carry and six for the output on a zero strip
+- Sign frequencies and survival covariance release 54 fourth-power tests
 
 </details>
 
