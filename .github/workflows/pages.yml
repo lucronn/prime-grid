@@ -46,8 +46,9 @@ jobs:
       - name: Prepare the grid and research timeline
         if: github.ref == 'refs/heads/main'
         run: |
-          mkdir -p _site/milestones _site/digits _site/patterns
+          mkdir -p _site/milestones _site/digits _site/patterns _site/map
           cp 'Explore Prime Grid.html' _site/index.html
+          cp map/{index.html,style.css,counts.js,viewer.js} _site/map/
           cp patterns/{index.html,style.css,app.js} _site/patterns/
           cp digits/{index.html,viewer.js,style.css} _site/digits/
           mv digits/tiles _site/digits/
@@ -60,7 +61,7 @@ jobs:
             /^Copyright 2020 The Inter/ { print "/*"; license = 1 }
             license && /^-->/ { print "*/"; exit }
             license { print }
-          ' _site/index.html | tee -a _site/milestones/style.css _site/patterns/style.css >> _site/digits/style.css
+          ' _site/index.html | tee -a _site/milestones/style.css _site/patterns/style.css _site/map/style.css >> _site/digits/style.css
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
 

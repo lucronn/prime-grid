@@ -155,6 +155,49 @@ def check_heptagon_records(page):
     page.wait_for_function("selected === 267748472 && selectedLower && !frame")
 
 
+def check_pattern_map(page):
+    """Changing the silhouette preserves cells. Layouts have separate pattern catalogs."""
+    page.set_viewport_size({"width": 1280, "height": 820})
+    page.click("#full")
+    page.click("#map-overlay")
+    expect(page.locator("#center")).to_have_text("23,632,089")
+    for shape in ("square", "hexagon", "heptagon"):
+        page.click(f'[data-shape="{shape}"]')
+        page.wait_for_function("!frame")
+        marker = page.evaluate("screen(mapPoint(-52116699))")
+        page.locator("#board").click(position=marker)
+        expect(page.locator("#center")).to_have_text("52,116,699")
+        page.click("#copyList button:first-child")
+    page.click("#detail")
+    expect(page.locator(".hg-detail strong")).to_have_text("23,632,089")
+    page.get_by_text("Locate on pattern map", exact=False).click()
+    page.check("#keep")
+    page.click('[data-layout="spiral"]')
+    expect(page.locator("#center")).to_have_text("23,632,089")
+    assert page.evaluate("selected === -23632089 && cells.length === 49")
+    page.uncheck("#keep")
+    for layout, repeats, densest in [("staggered", 626, 10), ("rows", 212, 12), ("spiral", 9, 14)]:
+        page.click(f'[data-layout="{layout}"]')
+        page.select_option("#layer", "repeats")
+        assert page.evaluate("groups.length") == repeats
+        assert page.evaluate("data().counts.reduce((a,b) => a+b, 0)") == 56_382_196
+        assert page.evaluate("""Array.from(markers.keys()).every(k => {
+            const {x, y} = point(k);
+            return keyAt(x,y) === k;
+        })""")
+        for layer, count in [("max", densest), ("empty", 0), ("isolated", 1)]:
+            page.select_option("#layer", layer)
+            cells = page.evaluate("cells.map(c => c.n)")
+            assert sum(map(is_prime, cells)) == count
+    n = page.evaluate("selected")
+    page.click("#mirror")
+    page.reload()
+    expect(page.locator("#center")).to_have_text(f"{n:,}")
+    assert page.evaluate("selected") == -n
+    page.set_viewport_size({"width": 375, "height": 812})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_thirteen(page):
     """Verify the pinned scan and the mirrored run through the dashboard controls."""
     page.click("#layout-toggle")
@@ -1005,11 +1048,12 @@ def main():
         check_thirteen(page)
         check_milestones(page)
         check_heptagon_records(page)
+        check_pattern_map(page)
         check_astra(browser, launcher)
         browser.close()
     assert not errors, errors
     print(f"Verified eight widths, 405 shared runs, {len(result['checks'])} step checks, "
-          "repeated patterns, predictions and milestone charts.")
+          "repeated patterns, predictions, milestone charts and three whole-grid layouts.")
 
 
 if __name__ == "__main__":

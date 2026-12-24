@@ -224,6 +224,9 @@ function drawHeptagons(chart, item, key) {
   }
 
   const actions = add(chart, "div", undefined, "hg-actions");
+  const map = add(actions, "a", "Locate on pattern map →");
+  const layer = around ? item.id.slice("heptagon-".length) : centers.length >= 3 ? "repeats" : "dense";
+  map.href = "../map/index.html#layer=" + layer + "&center=" + code(half, center);
   const link = add(actions, "a", "Open center on grid →");
   link.href = "https://lucronn.github.io/prime-grid/?patch=" + code(half, center) + "&radius=" + extent;
   const save = add(actions, "a", "Download JSON");

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1b">
+  <title>Whole-grid patterns · Prime Grid</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../milestones/heptagons/ten.js"></script>
+  <script defer src="../milestones/heptagons/nine.js"></script>
+  <script defer src="../milestones/heptagons/empty.js"></script>
+  <script defer src="../milestones/heptagons/isolated.js"></script>
+  <script defer src="counts.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a id="back" href="../">← Prime Grid</a>
+    <h1>Whole-grid patterns</h1>
+    <span class="size">32,767 × 32,767 cells</span>
+    <form id="jump">
+      <input id="number" type="text" inputmode="numeric" aria-label="Go to number" placeholder="Go to number" required>
+      <button>Go</button>
+    </form>
+  </header>
+  <div class="toolbar">
+    <div class="control">
+      <span>Layout</span>
+      <div class="switch" id="layouts" role="group" aria-label="Number layout">
+        <button data-layout="staggered">Staggered</button>
+        <button data-layout="rows">Rows</button>
+        <button data-layout="spiral">Spiral</button>
+      </div>
+    </div>
+    <div class="control">
+      <span>Shape</span>
+      <div class="switch" id="shapes" role="group" aria-label="Cell and map shape">
+        <button data-shape="square" title="Square"><i></i>Square</button>
+        <button data-shape="hexagon" title="Hexagon"><i></i>Hexagon</button>
+        <button data-shape="heptagon" title="Heptagon"><i></i>Heptagon</button>
+      </div>
+    </div>
+    <label class="control">Show
+      <select id="layer">
+        <option value="repeats">Dense repeats · 3+ copies</option>
+        <option value="dense">All dense clusters</option>
+        <option value="max">Most primes</option>
+        <option value="empty">Largest empty patches</option>
+        <option value="isolated">Most isolated primes</option>
+        <option value="density">Prime density</option>
+      </select>
+    </label>
+  </div>
+  <div class="workspace">
+    <section class="plot" aria-label="Whole grid">
+      <div id="stage">
+        <canvas id="board" tabindex="0" aria-label="All 1,073,676,289 cells, by prime density. Select a marker or region. Arrow keys move the selection."></canvas>
+        <div class="zoom">
+          <button id="minus" aria-label="Zoom out">−</button>
+          <output id="scale">1×</output>
+          <button id="plus" aria-label="Zoom in">+</button>
+          <button id="fit">Fit all</button>
+        </div>
+        <div id="tooltip" hidden></div>
+      </div>
+      <div class="key">
+        <span class="ramp">4% <i></i> 7%+ primes</span>
+        <span id="matches"><i></i><span></span></span>
+        <span id="copies"><i></i>Selected pattern</span>
+      </div>
+    </section>
+    <aside>
+      <div id="browse">
+        <div class="row">
+          <strong id="pattern"></strong>
+          <div class="pair" id="steps">
+            <button id="prev" aria-label="Previous pattern">‹</button>
+            <button id="next" aria-label="Next pattern">›</button>
+          </div>
+        </div>
+        <div id="summary"></div>
+        <div class="row" id="placements">
+          <div id="copyList"></div>
+        </div>
+      </div>
+      <div id="inspect" aria-live="polite">
+        <div class="row"><h2 id="center"></h2><span id="side"></span></div>
+        <p id="measure"></p>
+        <div class="row pin">
+          <label><input type="checkbox" id="keep"> Keep center across layouts</label>
+          <button id="mirror" title="Same numbers on the opposite arm">Mirror</button>
+        </div>
+      </div>
+      <div id="patch">
+        <canvas id="cells" tabindex="0" aria-label="Selected neighborhood. Hover or tap to inspect a cell. Arrow keys move by one cell."></canvas>
+      </div>
+      <output id="readout"></output>
+      <div class="row links">
+        <a id="detail">View record →</a>
+        <a id="gridLink">Open in original grid →</a>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <span id="tile"></span>
+    <span>Scroll to zoom · Drag to pan · Select a dot or region</span>
+    <details>
+      <summary>How to read this map</summary>
+      <p>Each tile counts every prime in 151 × 151 cells. The two arms both run from 1 to 536,838,145. Each integer above 1 appears twice.</p>
+      <p>Rows and staggered columns use the same numbers in reading order, with 1 in the middle. The spiral winds two opposite arms around 1. Shape changes the outline and the cell symbols. Layout changes the neighborhoods used to find patterns.</p>
+      <p id="method"></p>
+      <p>Gold rings show one pattern. Each copy has the same prime positions in the same orientation and uses different prime values. A mirror reuses those values. Empty and isolated patches include only complete rings. Select a blank spot for an independent neighborhood check. Tap a cell in the close-up to check its number.</p>
+    </details>
+  </footer>
+</main>
+</body>
+</html>

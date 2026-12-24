@@ -37,6 +37,16 @@ Two larger lines let you replace six primes while keeping the first four power s
 
 ## Explore the grid
 
+Open **Pattern map** to see all 1,073,676,289 cells at width 32,767. Each color counts every prime in a 151 × 151 tile. Select a white dot to highlight a pattern in gold and inspect its copies. **Keep center across layouts** follows the same number as you switch layouts. **Shape** changes the outline and cell symbols independently. [Whole-grid map](https://lucronn.github.io/prime-grid/map/)
+
+| Layout | Dense patches | Patterns with 3+ copies | Most primes in a patch |
+| --- | --- | ---: | ---: |
+| [Staggered](https://lucronn.github.io/prime-grid/map/#layout=staggered) | 9+ in 37 cells | 626 | 10 |
+| [Rows](https://lucronn.github.io/prime-grid/map/#layout=rows&shape=square) | 10+ in 49 cells | 212 | 12 |
+| [Two-arm spiral](https://lucronn.github.io/prime-grid/map/#layout=spiral&shape=hexagon) | 10+ in 49 cells | 9 | 14 |
+
+Rows and the spiral use complete 7 × 7 squares on a single arm. A copy must match every prime position in the same orientation. The opposite arm rotates these patches by 180° and repeats their numbers, so the map counts each pattern once and plots both locations. Staggered columns use six nearest neighbors and the existing heptagon catalogs for each half. The different patch sizes and thresholds affect the counts.
+
 The December 23 heptagon scan checked every complete 37-cell patch in each half at width 32,767. One arrangement of ten primes has four copies using 40 distinct primes. Each stored placement has an interactive grid, a link and a JSON download. [Ten-prime repeats](https://lucronn.github.io/prime-grid/milestones/#heptagon-ten) · [Nine-prime repeats](https://lucronn.github.io/prime-grid/milestones/#heptagon-nine) · [Empty patches](https://lucronn.github.io/prime-grid/milestones/#heptagon-empty) · [Isolated primes](https://lucronn.github.io/prime-grid/milestones/#heptagon-isolated) · [Two exceptions](https://lucronn.github.io/prime-grid/milestones/#heptagon-exceptions) · [Counts and method](milestones/heptagons/README.md)
 
 Each heptagon represents one integer. Clicking a gap selects the nearest cell. Alternate columns sit half a cell apart vertically, so a step down a column still adds or subtracts the grid width. Pick **Full grid** to see the seven-sided overview, then click a sample to zoom to its number.
@@ -80,6 +90,13 @@ This scan finds **405 recurring prime sequences** across eight layouts. The long
 - **Verification.** A browser test drives the same controls as a visitor. Python independently checks the primes, spacing and endpoint counts. GitHub Pages publishes the viewer after the checks pass. [Test source](tests/check_dashboard.py) · [Workflow](.github/workflows/pages.yml)
 
 ## Run locally
+
+For the latest pattern map, open `map/index.html` from the current repository with the `milestones/heptagons` folder alongside `map` under the repository root. The saved counts load offline. A C++17 compiler can reproduce the row and spiral catalogs and check them against the saved data.
+
+```sh
+c++ -O3 -std=c++17 tests/scan_map.cpp -o /tmp/scan-prime-map
+/tmp/scan-prime-map | cmp - map/counts.js
+```
 
 Extract the [full research project](#full-research-project) and open any of these files directly in a browser. The ZIP includes the compiled studies and all 154 decimal tiles.
 
