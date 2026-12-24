@@ -14,13 +14,14 @@ from gfn_family_four_sign_interval import U, grid, power, programs, unit
 from gfn_family_four_sign_match import targets
 
 
-LENGTH = 102
 FIRST, WIDTH, INTERIORS = 12, 30, 3
+CARRY_FIRST, CARRY_WIDTH = 30, 48
+LENGTH = FIRST+WIDTH*INTERIORS
 TARGET = 1 << 21
 ARMS = "base", "fold", "pair"
 
 
-def extract(case, n, precision):
+def extract(case, n, precision, length=LENGTH, width=WIDTH):
     """Bound the full signed exponent using each real embedding separately."""
     x, y, _, sign = case
     m = 2*n
@@ -32,27 +33,29 @@ def extract(case, n, precision):
             factors.append(v*v-sign*s*v+1)
         exponent = (factors[0]*factors[1]-1)/2
         shift = int((exponent.log()/arb(2).log()).floor().unique_fmpz())
-        prefix = int((exponent / arb(2)**(shift-LENGTH)).floor().unique_fmpz())
-        assert prefix.bit_length() == LENGTH+1
-        leading_log = 2*m*arb(abs(x*x-2*y*y)).log() - (shift-LENGTH+1)*arb(2).log()
+        prefix = int((exponent / arb(2)**(shift-length)).floor().unique_fmpz())
+        assert prefix.bit_length() == length+1
+        leading_log = 2*m*arb(abs(x*x-2*y*y)).log() - (shift-length+1)*arb(2).log()
         assert prefix == int(leading_log.exp().floor().unique_fmpz())
         if n == TARGET:
             assert exponent > arb(10)**99_999_999/2
-            assert shift+2 < 2**WIDTH-2
+            assert shift+2 < 2**width-2
         return shift, prefix
 
 
-def prepare(case, n):
-    shift, exponent = extract(case, n, 256)
-    assert (shift, exponent) == extract(case, n, 384)
+def prepare(case, n, carry=False):
+    first, width = (CARRY_FIRST, CARRY_WIDTH) if carry else (FIRST, WIDTH)
+    length = first+width*INTERIORS
+    shift, exponent = extract(case, n, 256, length, width)
+    assert (shift, exponent) == extract(case, n, 384, length, width)
     if n == 64:
         x, y, _, sign = case
         norm = power.components(x, y, 2*n)[power.SIGNS.index(-sign)][2]
         exact = (norm-1)//2
-        assert exact.bit_length() == shift+1 and exact >> (shift-LENGTH) == exponent
+        assert exact.bit_length() == shift+1 and exact >> (shift-length) == exponent
     bits = bin(exponent)[3:]
     payload, reference, (counts,) = programs(
-        (*case, n), FIRST, WIDTH, INTERIORS, bits, styles=("decorated",))
+        (*case, n), first, width, INTERIORS, bits, styles=("decorated",))
     assert reference == exponent
     print("Input, words, exponent length, leading integer, timed ones, check ops",
           case, n, shift+1, exponent, bits[30:].count("1"), counts)
@@ -83,7 +86,8 @@ def summarize(samples, sequence, clocks, ticks, arms):
                   for i, cost in enumerate(totals)]
         print(name, "setup plan prefix draws check steps decode verdict restarts",
               *(f"{t:.6f}" for t in [setup, plan, prefix, draws, checks, decode, verdict, *restore]))
-        print(name, "72 squares then charged visits", *(f"{t:.6f}" for t in totals+visits))
+        steps = 144 if "carry" in arms else 72
+        print(name, steps, "squares then charged visits", *(f"{t:.6f}" for t in totals+visits))
         for a, b in combinations(range(len(arms)), 2):
             wins = sum(row[b] < row[a] for row in grouped)
             savings = []
@@ -95,6 +99,8 @@ def summarize(samples, sequence, clocks, ticks, arms):
             gain = 100*(1-totals[b]/totals[a])
             complete = 100*(1-visits[b]/visits[a])
             passed = wins >= 9 and min(savings) > 0 and complete > 0
+            if arms[b] == "carry" and name == "CPU":
+                passed = passed and gain >= 5
             print(name, arms[a], arms[b], "wins, gain %, each order, charged %, pass", wins,
                   *(round(t, 5) for t in (gain, *savings, complete)), passed)
 
@@ -111,16 +117,18 @@ def dense_report(output, weight, ticks):
                   round(gain, 5), "pass" if gain >= 2 else "fail")
 
 
-def run(cases, binary, check, physical, reverse, lanes=False, triage=False):
+def run(cases, binary, check, physical, reverse, lanes=False, triage=False, carry=False):
     arms = ("pair", "lanes") if lanes else ARMS
-    paths = len(arms)
     flags = ["--lanes"] if lanes else []
+    if carry:
+        arms, flags = ("lanes", "carry"), ["--carry"]
+    paths = len(arms)
     if triage:
         flags.append("--triage")
     jobs = [(case, 64) for case in cases]
     if physical:
         jobs.append((cases[2 if reverse else 1], TARGET))
-    experiments = [prepare(case, n) for case, n in jobs]
+    experiments = [prepare(case, n, carry) for case, n in jobs]
     data = " ".join(map(str, FIELDS))+f"\n{int(reverse)} {len(jobs)}\n"
     data += "".join(payload for payload, _, _ in experiments)
     output = iter(invoke(Path(__file__).with_suffix(".cpp"), binary, data, check, flags))
@@ -135,7 +143,7 @@ def run(cases, binary, check, physical, reverse, lanes=False, triage=False):
         for i in range(12):
             row = next(output)
             tag, trial, *values = row.split()
-            index = i%2 if lanes else min(i, 11-i)
+            index = i%2 if paths == 2 else min(i, 11-i)
             order = orders[index][::-1 if reverse else 1]
             assert tag == "block" and int(trial) == i and tuple(map(int, values[:paths])) == order
             measurements = list(map(int, values[paths:]))
@@ -154,6 +162,13 @@ def run(cases, binary, check, physical, reverse, lanes=False, triage=False):
         print("Verified words, weight, active at 30, row operations", n, case[2], active, ops)
         if n == TARGET:
             summarize(samples, sequence, list(map(int, times)), int(ticks), arms)
+        if carry and n == 64 and not check:
+            tag, weight, *timings = next(output).split()
+            assert tag == "carry" and int(weight) == case[2]
+            old, elapsed, new, wall = map(int, timings)
+            assert min(old, elapsed, new, wall) > 0
+            print("Carry pairs 32768", weight, "CPU ticks and wall ns", *timings,
+                  "savings %", round(100*(1-new/old), 5), round(100*(1-wall/elapsed), 5))
         if triage and case[2]:
             dense_report(output, case[2], int(ticks))
     assert list(output) == ["controls 960 300 108"]
@@ -168,7 +183,10 @@ def main():
     parser.add_argument("--reverse", action="store_true", help="Test weight two and reverse every order")
     parser.add_argument("--lanes", action="store_true", help="Compare Pair and four signed octets")
     parser.add_argument("--triage", action="store_true", help="Run both dense sizes instead of full prefixes")
+    parser.add_argument("--carry", action="store_true", help="Compare scalar and four-column carry on 175 bits")
     args = parser.parse_args()
+    if args.carry and (args.triage or args.lanes):
+        parser.error("carry uses the signed octets for both paths")
     if args.triage and (args.reverse or args.check_only):
         parser.error("triage already includes both weights and the reduced checks")
     lanes = args.lanes or args.triage
@@ -177,9 +195,9 @@ def main():
     assert [case[2] for case in cases] == [0, 1, 2]
     with TemporaryDirectory() as directory:
         binary = Path(directory)/"connected"
-        run(cases, binary, True, False, args.reverse, lanes)
+        run(cases, binary, True, False, args.reverse, lanes, carry=args.carry)
         physical = not (args.check_only or args.triage)
-        run(cases, binary, False, physical, args.reverse, lanes, args.triage)
+        run(cases, binary, False, physical, args.reverse, lanes, args.triage, args.carry)
 
 
 if __name__ == "__main__":

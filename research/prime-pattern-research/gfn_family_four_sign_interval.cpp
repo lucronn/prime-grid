@@ -17,7 +17,7 @@ unsigned replay(Checkers& engines, const std::array<Row, 2>& rows,
     return check.verdict(endpoint);
 }
 
-void run(int index, const Lift& lift, bool lanes) {
+void run(int index, const Lift& lift, bool lanes, bool carry) {
     int x, y, weight, sign, first, width, count;
     std::string bits;
     std::cin >> x >> y >> weight >> sign >> first >> width >> count >> bits;
@@ -31,7 +31,7 @@ void run(int index, const Lift& lift, bool lanes) {
     Label label(x, y, weight);
     Engine primary(lift, n, sign, label);
     std::vector<sign_radix4::Fold> folds;
-    if (lanes) folds = sign_radix4::tables(primary);
+    if (lanes || carry) folds = sign_radix4::tables(primary);
     Checkers checking{Engine(lift, n, sign, label), Engine(lift, n, sign, label)};
     fill_midpoints(primary.draws, 202612230u+index);
     for (auto& engine : checking) engine.draws = primary.draws;
@@ -58,7 +58,8 @@ void run(int index, const Lift& lift, bool lanes) {
             const int length = chunk ? width : first;
             for (int i = 0; i < length; ++i) {
                 const bool triple = bits[position++] == '1';
-                if (lanes) sign_radix4::paired_square<false, true>(primary, folds, triple);
+                if (carry) sign_radix4::paired_square<false, true, true>(primary, folds, triple);
+                else if (lanes) sign_radix4::paired_square<false, true>(primary, folds, triple);
                 else primary.square(triple);
             }
             if (chunk == count/2) {
@@ -116,10 +117,11 @@ void run(int index, const Lift& lift, bool lanes) {
 } // namespace
 
 int main(int argc, char** argv) {
-    bool lanes = false;
+    bool lanes = false, carry = false;
     for (int i = 1; i < argc; ++i) {
         const std::string arg(argv[i]);
         if (arg == "--lanes") lanes = true;
+        else if (arg == "--carry") carry = true;
         else assert(arg == "--check");
     }
     Fields fields;
@@ -128,5 +130,5 @@ int main(int argc, char** argv) {
     int cases;
     std::cin >> cases;
     std::cout << "clock " << CLOCKS_PER_SEC << std::endl;
-    for (int i = 0; i < cases; ++i) run(i, lift, lanes);
+    for (int i = 0; i < cases; ++i) run(i, lift, lanes, carry);
 }

@@ -85,8 +85,8 @@ def trial(folder):
     return trial_costs(folder, code, times)
 
 
-def trial_costs(folder, code, times):
-    """Price the paths of an already verified linked trial."""
+def trial_costs(folder, code, times, *, factor=None):
+    """Price one multiplier, or require both to agree for a common price."""
     counts = schedule(folder)
     costs = metrics(folder)
     trace = seam.move(seam.work.make_plan(10, True)[0])
@@ -101,11 +101,17 @@ def trial_costs(folder, code, times):
                 ops = Counter(opcode(body[i]) for i in routes[role])
                 assert ops["LDG.E.U8.SYS"] == (2+2*(role=="seed"))*(folder.name=="parity")
                 assert ops["STG.E.U8.SYS"] == (folder.name=="parity")
-    exits = [paths(v, times[k]) for k, v in code.items() if "direct_exit" in k]
-    assert len(exits) == 2 and exits[0] == exits[1]
-    table["end"] = tuple(MIDDLE*(a+b)+c for a, b, c in zip(table["F"], table["I"], exits[0]))
-    assert scaled(costs, 1) == scaled(costs, 3)
-    prices = [costs[1, label] for label in AXES]
+    exits = {k: paths(v, times[k]) for k, v in code.items() if "direct_exit" in k}
+    assert len(exits) == 2
+    if factor is None:
+        exit_cost, other = exits.values()
+        assert exit_cost == other and scaled(costs, 1) == scaled(costs, 3)
+        factor = 1
+    else:
+        assert factor in (1, 3)
+        exit_cost, = [v for k, v in exits.items() if f"ILi{factor}E" in k]
+    table["end"] = tuple(MIDDLE*(a+b)+c for a, b, c in zip(table["F"], table["I"], exit_cost))
+    prices = [costs[factor, label] for label in AXES]
     table["sum"] = tuple(sum(counts[k]*v for k, v in p.items()) for p in prices)
     table["peak"] = tuple(WIDTH*retimed(trace, p) for p in prices)
     assert all(int(v) == v for row in table.values() for v in row)

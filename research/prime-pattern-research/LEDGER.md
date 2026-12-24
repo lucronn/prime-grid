@@ -109388,3 +109388,56 @@ at .500089126765061 modeled discovery and proof. Next test
 whether a cheaper carry can preserve the square saving
 across a longer full-width stream. Both candidates remain
 unresolved.
+
+## 2026-12-24 · Testing the whole prime grid and saving 19.59% CPU time on two checked M4 prefixes
+
+[All grid offsets](prime_thirteen_four_joint.md)
+· [Joint bounds](prime_thirteen_four_joint.py)
+· [Zero-symbol bound](gfn_family_four_dyadic_cap.md)
+· [Rational check](gfn_family_four_dyadic_cap.py)
+· [Carry comparison](gfn_family_four_sign_carry.md)
+· [Four columns](gfn_family_four_sign_carry.h)
+· [Signed products](gfn_family_four_sign_lanes.h)
+· [Primary square](gfn_family_four_sign_radix4.h)
+· [Prefix comparison](gfn_family_four_sign_connected.cpp)
+· [Prefix driver](gfn_family_four_sign_connected.py)
+· [Long replay](gfn_family_four_sign_interval.cpp)
+· [Interval driver](gfn_family_four_sign_interval.py)
+· [High-word split](gfn_family_reverse_head.md)
+· [Arithmetic](gfn_family_reverse_head.py)
+· [Compilation](gfn_family_reverse_compile.py)
+· [Linked audit](gfn_family_reverse_native.py)
+· [Multiplier costs](gfn_discovery_parity_work.py)
+
+The [physical screen](gfn_family_four_even_census.md)
+removed 958,594 of 5,051,947 rows from 32 to 40 bits.
+Beyond a prospective 84.375-bit cut the modeled chance of
+any dyadic zero from powers of three is below .889 ppm,
+fewer than 1.377 expected flags on 1,548,532 rows. Give a
+single row all exceptional coordinates and neighbor flags
+at every nonzero shift through 2²⁹ in both directions.
+Under independent uniform units or fixed signs, even these
+combined improve further screen survival by less than
+.889 ppm for retention of at least 5%. The bound concerns
+the modeled extension. Exhausted 4,095 small policies
+under each law. Final checks .04 / .06 and .13 / .15
+CPU / elapsed seconds.
+
+Four adjacent carry columns with signed high words and
+a shared shift won 24 of 24 blocks on two full-width
+175-bit prefixes. Pooled CPU fell 46.626% on 288 squares,
+19.592% with setup, warmup, two check rows and restart.
+Elapsed savings were 46.799% and 19.724%. The 64-word
+stream matched GMP after 1,048,576 steps. Reduced trial
+6.24 / 6.99, prefixes 94.77 / 95.83 and 94.63 / 95.15,
+long check 16.88 / 17.61. Both primalities remain open.
+
+The other family's 16/32 split matched all 71,912 floors
+and 115,343,360 field words. Neither variant passed the
+linked SM75 spacing test across both controls and mixed
+slices. Host replay 17.70 / 18.56, guest builds 17.92 /
+18.12, audit 1.54 / 1.56. One low-priority M4 thread or
+one-core compiler guest. Pilots and repeats extra. No GPU
+or cloud runs. Keep 93,490.705158 conditional T4-years at
+.500089126765061 modeled discovery and proof. Next measure
+the carry at ordinary check spacing on larger rings.

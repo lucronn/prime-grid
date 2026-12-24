@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,766 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,767 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 05:31:38 UTC |
+| Pattern research ledger | 2026-12-24 05:46:38 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Testing the whole prime grid and saving 19.59% CPU time on two checked M4 prefixes | 5 | 13 | — |
 | 2026-12-24 | A limit on early prime prediction and 2.32% less CPU time on two checked M4 prefixes | 3 | 9 | — |
 | 2026-12-24 | One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares | 2 | 7 | 6.47 / 6.51 |
 | 2026-12-24 | Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes | 3 | 7 | 52.04 / 52.52 · 49.42 / 49.75 · 158.58 / 161.21 · 130.21 / 132.34 · 24.97 / 30.38 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Thirteen-cell density reverses and reusing a point saves 40 to 45% in small proof checks | 6 | 7 | 8.19 / 8.41 · 9.47 / 9.51 · 8.61 / 8.80 · 5.47 / 5.51 · 1.11 / 1.14 · 0.76 / 0.78 · 2.94 / 2.98 |
 | 2026-12-23 | Twelve connected squares with a seven-plane restart take about half the M4 time | 4 | 7 | — |
 | 2026-12-23 | 13-cell scores tie random selection while field reuse halves M4 step time | 6 | 11 | — |
-| 2026-12-23 | Connected quadratic squares use 29 to 32 percent less M4 time with packed conversion | 5 | 10 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 3 | 8 | 18 |
+| [2026-12-24](INDEX.md#2026-12-24) | 4 | 13 | 25 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |

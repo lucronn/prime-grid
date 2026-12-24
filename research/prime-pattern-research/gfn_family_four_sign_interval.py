@@ -138,7 +138,7 @@ def check(case, exponent, digits):
     assert not power.agrees(restored, generator, value+1)
 
 
-def run(cases, binary, short, lanes=False):
+def run(cases, binary, short, lanes=False, carry=False):
     start = process_time()
     experiments = [prepare(case, 49, 65, 63, 2026122360+i) for i, case in enumerate(cases)]
     if not short:
@@ -147,6 +147,8 @@ def run(cases, binary, short, lanes=False):
     data = " ".join(map(str, FIELDS))+f"\n{len(experiments)}\n"+"".join(e[0] for e in experiments)
     print("Python preparation CPU", round(process_time()-start, 6))
     flags = ("--lanes",) if lanes else ()
+    if carry:
+        flags = ("--carry",)
     head, *rows = invoke(source, binary, data, short, flags)
     ticks = int(head.split()[1])
     checks = set()
@@ -188,13 +190,15 @@ if __name__ == "__main__":
         raise SystemExit("Enable checks")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-only", action="store_true")
-    parser.add_argument("--lanes", action="store_true", help="Use four signed octets for primary squares")
+    primary = parser.add_mutually_exclusive_group()
+    primary.add_argument("--lanes", action="store_true", help="Use four signed octets for primary squares")
+    primary.add_argument("--carry", action="store_true", help="Use four signed octets and four-column carry")
     args = parser.parse_args()
     verify_bounds()
     cases = list(targets())
     assert len(cases) == 3
     with TemporaryDirectory() as work:
         binary = Path(work)/"interval"
-        run(cases, binary, True, args.lanes)
+        run(cases, binary, True, args.lanes, args.carry)
         if not args.check_only:
-            run(cases, binary, False, args.lanes)
+            run(cases, binary, False, args.lanes, args.carry)

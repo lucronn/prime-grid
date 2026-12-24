@@ -43,14 +43,26 @@ struct Dot {
         right = vmlal_high_s32(right, a, b);
     }
 
-    Lane reduce(Lane q, Lane inverse) const {
+    Dot operator+(const Dot& other) const {
+        return {vaddq_s64(left, other.left), vaddq_s64(right, other.right)};
+    }
+
+    Dot operator-(const Dot& other) const {
+        return {vsubq_s64(left, other.left), vsubq_s64(right, other.right)};
+    }
+
+    Lane quotient(Lane q, Lane inverse) const {
         // q(2-q) = 1 mod 2^32. Cancel the low words, then take the signed
         // high words. The same factor of 2^-32 applies to every output.
         const Lane low = vuzp1q_s32(vreinterpretq_s32_s64(left), vreinterpretq_s32_s64(right));
         const Lane m = vmulq_s32(low, inverse);
         const auto a = vmlsl_s32(left, vget_low_s32(m), vget_low_s32(q));
         const auto b = vmlsl_high_s32(right, m, q);
-        return center(vuzp2q_s32(vreinterpretq_s32_s64(a), vreinterpretq_s32_s64(b)), q);
+        return vuzp2q_s32(vreinterpretq_s32_s64(a), vreinterpretq_s32_s64(b));
+    }
+
+    Lane reduce(Lane q, Lane inverse) const {
+        return center(quotient(q, inverse), q);
     }
 };
 

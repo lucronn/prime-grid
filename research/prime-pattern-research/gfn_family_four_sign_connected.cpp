@@ -13,11 +13,9 @@ namespace {
 using namespace sign_interval;
 using namespace sign_radix4;
 
-enum Path { Base, Folded, Paired, Lanes };
-constexpr int block = 6;
+enum Path { Base, Folded, Paired, Lanes, Carry };
 constexpr int warm = 30;
 constexpr int visits = 12;
-constexpr int total = warm+visits*block;
 
 struct Counts {
     int fields = 0, zeros = 0, squares = 0;
@@ -59,7 +57,7 @@ void field_checks(const Lift& lift, const Label& label, int sign, Counts& counts
     }
 }
 
-template<bool scalar, bool lanes>
+template<bool scalar, bool lanes, bool fast_carry>
 void schoolbook(const Lift& lift, const Label& label, int sign, Counts& counts) {
     for (int n : {64, 128, 256}) {
         Machine<scalar> machine(lift, n, sign, label);
@@ -69,7 +67,23 @@ void schoolbook(const Lift& lift, const Label& label, int sign, Counts& counts) 
         for (bool triple : {false, true, true, false}) {
             Trace trace(n);
             const Vec expected = direct_square(label, sign, state);
-            paired_square<scalar, lanes>(machine, folds, triple, &trace);
+            if constexpr (fast_carry) {
+                for (int i = 0; i < n; i += 4) {
+                    machine.draws[i] = 0;
+                    machine.draws[i+1] = 65535;
+                }
+                const State input = machine.save_state();
+                Trace control(n);
+                paired_square<scalar, lanes>(machine, folds, triple, &control);
+                const State output = machine.save_state();
+                machine.load_state(input);
+                paired_square<scalar, lanes, true>(machine, folds, triple, &trace);
+                assert(control.k == trace.k && control.d == trace.d);
+                assert(control.h == trace.h && control.projected == trace.projected);
+                assert(output.data == machine.images && output.parity == machine.parity);
+            } else {
+                paired_square<scalar, lanes>(machine, folds, triple, &trace);
+            }
             machine.leave(state);
             check_step(machine, expected, trace, triple ? 3 : 1, state);
             ++counts.squares;
@@ -120,6 +134,7 @@ void advance(Engine& machine, const std::vector<Fold>& folds, int path,
             case Folded: square<true, true, true>(machine, folds, triple, nullptr); break;
             case Paired: paired_square(machine, folds, triple); break;
             case Lanes: paired_square<false, true>(machine, folds, triple); break;
+            case Carry: paired_square<false, true, true>(machine, folds, triple); break;
             default: std::abort();
         }
     }
@@ -162,13 +177,43 @@ void dense(const Lift& lift, const Label& label, int sign, int n) {
     std::cout << std::endl;
 }
 
+void carry_pairs(const Lift& lift, const Label& label, int sign) {
+    const int n = 32768;
+    Engine primary(lift, n, sign, label);
+    primary.enter(rotated_start(label, n, sign, primary.u));
+    const auto folds = tables(primary);
+    std::array<State, 2> states;
+    states[1] = primary.save_state();
+    exchange(primary, states[0]);
+    std::array<Time, 2> cost;
+    const std::string bits = "10100110";
+    for (int pos = 0; pos < int(bits.size()); ++pos) {
+        for (int turn = 0; turn < 2; ++turn) {
+            const int index = (turn+pos+label.k)%2;
+            exchange(primary, states[index]);
+            auto step = [&] { advance(primary, folds, index ? Carry : Lanes, bits, pos, 1); };
+            if (pos < 2) step();
+            else cost[index].measure(step);
+            exchange(primary, states[index]);
+        }
+        same(states);
+    }
+    std::cout << "carry " << label.k;
+    for (auto& time : cost) report(time);
+    std::cout << std::endl;
+}
+
 template<size_t paths>
 void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
            const std::array<Path, paths>& arms) {
     int first, width, interiors;
     std::string bits;
     std::cin >> first >> width >> interiors >> bits;
-    assert(first == 12 && width == 30 && interiors == 3 && bits.size() == total);
+    const bool fast_carry = arms.back() == Carry;
+    const int block = fast_carry ? 12 : 6;
+    assert(first == (fast_carry ? 30 : 12) && width == (fast_carry ? 48 : 30));
+    assert(interiors == 3 && int(bits.size()) == warm+block*visits);
+    assert(first+interiors*width == int(bits.size()));
     std::array<Row, 2> rows;
     for (auto& row : rows) row.read();
     assert(std::cin);
@@ -225,7 +270,7 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
         const int done = pos+block;
         if (done == first+width) {
             for (int path : order)
-                recover(primary, states[path], restarts[path], path == int(paths)-1);
+                recover(primary, states[path], restarts[path], fast_carry || path == int(paths)-1);
             same(states);
         }
         if (done == first+width || done == first+2*width) {
@@ -258,28 +303,30 @@ void visit(const Lift& lift, const Label& label, int sign, int n, bool reverse,
     for (const auto& time : restarts) report(time);
     std::cout << std::endl;
 }
-template<bool lanes>
+
+template<bool lanes, bool fast_carry = false>
 void controls(const Lift& lift, const Label& label, Counts& counts) {
     for (int orientation : {1, -1}) {
         field_checks<lanes>(lift, label, orientation, counts);
-        schoolbook<false, lanes>(lift, label, orientation, counts);
+        schoolbook<false, lanes, fast_carry>(lift, label, orientation, counts);
     }
     Label scalar(1, 0, 0);
     scalar.radix.real = label.radix.real;
-    schoolbook<true, lanes>(lift, scalar, 1, counts);
+    schoolbook<true, lanes, fast_carry>(lift, scalar, 1, counts);
 }
 } // namespace
 
 int main(int argc, char** argv) {
-    bool short_only = false, lanes = false, triage = false;
+    bool short_only = false, lanes = false, triage = false, fast_carry = false;
     for (int i = 1; i < argc; ++i) {
         const std::string option(argv[i]);
         if (option == "--check") short_only = true;
         else if (option == "--lanes") lanes = true;
         else if (option == "--triage") triage = true;
+        else if (option == "--carry") fast_carry = true;
         else std::abort();
     }
-    assert(!triage || (lanes && !short_only));
+    assert(!triage || (lanes && !short_only && !fast_carry));
     Fields fields;
     for (U& q : fields) std::cin >> q;
     Lift lift(fields, false);
@@ -293,11 +340,14 @@ int main(int argc, char** argv) {
         assert(std::cin && (n == 64 || (n == int(target) && !short_only)));
         Label label(x, y, k);
         if (n == 64) {
-            if (lanes) controls<true>(lift, label, counts);
+            if (fast_carry) controls<true, true>(lift, label, counts);
+            else if (lanes) controls<true>(lift, label, counts);
             else controls<false>(lift, label, counts);
         }
-        if (lanes) visit(lift, label, sign, n, reverse, std::array{Paired, Lanes});
+        if (fast_carry) visit(lift, label, sign, n, reverse, std::array{Lanes, Carry});
+        else if (lanes) visit(lift, label, sign, n, reverse, std::array{Paired, Lanes});
         else visit(lift, label, sign, n, reverse, std::array{Base, Folded, Paired});
+        if (fast_carry && n == 64 && !short_only) carry_pairs(lift, label, sign);
         if (triage && k) {
             dense(lift, label, sign, 32768);
             dense(lift, label, sign, target);

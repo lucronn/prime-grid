@@ -1,6 +1,6 @@
 #pragma once
 
-#include "gfn_family_four_sign_lanes.h"
+#include "gfn_family_four_sign_carry.h"
 
 namespace sign_radix4 {
 using namespace sign_fused;
@@ -233,7 +233,7 @@ std::vector<Fold> tables(const Machine<scalar>& machine) {
     return folds;
 }
 
-template<bool scalar, bool signed_terminal = false>
+template<bool scalar, bool signed_terminal = false, bool fast_carry = false>
 void paired_square(Machine<scalar>& machine, const std::vector<Fold>& folds,
                    bool triple, Trace* trace = nullptr) {
     machine.prepare_square();
@@ -242,7 +242,8 @@ void paired_square(Machine<scalar>& machine, const std::vector<Fold>& folds,
         const auto* fold = slot < 5 ? &folds[slot] : nullptr;
         paired_field<signed_terminal>(machine.plan[slot], machine.mod[slot], machine.images[slot], weighted, fold);
     }
-    machine.carry(triple, trace);
+    if constexpr (fast_carry) sign_carry::carry(machine, triple, trace);
+    else machine.carry(triple, trace);
 }
 
 } // namespace sign_radix4
