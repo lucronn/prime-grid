@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-24
 
 <details>
-<summary>80 entries</summary>
+<summary>89 entries</summary>
 
 - Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
 - One possible neighbor hit in 16 million divisor and offset pairs, plus a limit on faster squares
@@ -89,6 +89,15 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Taking the low digits first still requires many independent series
 - First discovery on 48,249 panels, exact cache costs and a cheaper inverse sum
 - EFF award status and evidence for a valid discovery
+- One fifth-power witness removes a second long attempt
+- Short prime witnesses and larger sliding windows
+- Four odd order components on the measured grid
+- Complete cyclic folds erase the scalar in characteristic two
+- Scalar rank on the progression and the matching-power exception
+- A single low-width recurrence can store arbitrary answers
+- The table allowance changes the winning proof comparison
+- Protect one middle power and triple only the final decision
+- Sharp random-prefix odds from whole-list counts
 
 </details>
 
