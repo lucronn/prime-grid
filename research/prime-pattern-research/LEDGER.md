@@ -109171,3 +109171,59 @@ for neighborhoods, 45.53 CPU / 46.13 wall seconds for squares,
 Development and replays extra. No cloud or accelerator.
 Retain 93,490.705158 conditional T4-years at .500089126765061
 modeled discovery and proof. No new target labels.
+
+## 2026-12-23 · Six small primes explain all 232 zero readings and 13-point spacing reverses on transfer
+
+[Spacing](prime_thirteen_four_gaps.md)
+· [Rankings](prime_thirteen_four_gaps.py)
+· [Fixed three](gfn_family_four_early_words.md)
+· [Eight signs](gfn_family_four_early_words.py)
+· [Torsion](gfn_cm_halves.md)
+· [Halves](gfn_cm_halves.py)
+· [Offset bound](gfn_discovery_offset_depth.md)
+· [Root checks](gfn_discovery_offset_depth.py)
+· [Rotation layers](gfn_family_four_sign_layers.md)
+· [Sign checks](gfn_family_four_sign_layers.py)
+
+Among 1,397,502 eligible centers on two overlapping
+reduced fourth-power panels, the tightest half of
+13-point windows selected .353% fewer and .766% more
+primes than matched expectation. Symmetry selected
+.368% more and 1.554% fewer. All intervals include one.
+
+On disjoint seeds every regular eight-bit word after
+the early base-three power occurred on both primes and
+composites at each power. A table fitted at n = 2 gained
+5.55% there. At n = 4 it retained 4,297 primes against
+4,353.19 expected and missed 4,416. Free continuation
+cost 6.99% extra arithmetic per prime. Five small primes
+explain 231 of 232 zero cases. The last had 8,972,801
+as a divisor. The full fourth-power exponent excludes
+all six via q = 1 modulo 2^24.
+
+All 22,292 eligible elliptic signs pass, including on
+649 composites. Cyclotomic fields of power-of-two order
+supply exactly nine finite squared torsion abscissas on
+y² = x³ − x, already present at level eight. Across both
+base strips, free multiplicative identities at 256 small
+offsets can save at most 27 of 332,192,429 binary rounds
+even with free bounded rational starts. On the signed
+grid, varying the base with the dyadic projection of
+three allows 83,886,080 free signs across four powers.
+
+At fixed [span counts](gfn_family_intervals.md) and
+[mixed rate](gfn_family_column_middle.md), 491,049,068
+times 1,047,024 steps at 5.269105334318 ms cost 85,844.89
+modeled T4-years. A 2% cut there saves 1,716.90 years,
+exceeding the 1,693.87 [screen bill](gfn_family_column_forty_cutoffs.py).
+Next measure the mixed arithmetic on longer connected
+runs with both checks and recovery.
+
+One low-priority M4 thread used 30.06 CPU / 30.12 wall seconds
+for spacing, 38.78 CPU / 38.81 wall seconds for the sign table,
+19.24 CPU / 19.40 wall seconds for the zero follow-ups,
+.26 CPU / .28 wall seconds for halves, 1.27 CPU / 1.30 wall
+seconds for offsets and 1.79 CPU / 1.81 wall seconds for layers.
+Development and replays extra. No accelerator or cloud.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof. No new target labels.

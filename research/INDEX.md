@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>218 entries</summary>
+<summary>219 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -227,6 +227,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Thirteen-cell density reverses and reusing a point saves 40 to 45% in small proof checks
 - Vector arithmetic cuts M4 square time 29% at full size and verifies a million steps at reduced size
 - Testing prime yield around 13 by 13 squares and the cost of exact M4 arithmetic
+- Six small primes explain all 232 zero readings and 13-point spacing reverses on transfer
 
 </details>
 
