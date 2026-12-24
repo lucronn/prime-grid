@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,897 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,898 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 15:42:33 UTC |
+| Pattern research ledger | 2026-12-24 15:52:16 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | One shared 52-bit offset for the square sum | 1 | 4 | — |
 | 2026-12-24 | A shifted fourth power gives a deterministic interval test | 1 | 6 | — |
 | 2026-12-24 | Quadratic frequency progressions and the single interval | 1 | 5 | — |
 | 2026-12-24 | Can two proof bits share one transform? | 0 | 2 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | What a determinant of averaged quadratic shears can read | 1 | 2 | — |
 | 2026-12-24 | Ten exact modular squares with binary32 recovery cost more than eleven | 1 | 4 | — |
 | 2026-12-24 | Two quadratic permutations give an exact prime decision | 1 | 2 | — |
-| 2026-12-24 | Global formulas on a screened progression and abelian permutation signs | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 134 | 185 | 352 |
+| [2026-12-24](INDEX.md#2026-12-24) | 135 | 186 | 356 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
