@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,733 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,734 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 00:10:57 UTC |
+| Pattern research ledger | 2026-12-24 00:21:39 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Cubing passed 113,246,208 checks and exceeded the best squaring instruction budget by 12% | 5 | 8 | 12.31 / 13.69 · 2.61 / 2.63 · 2.29 / 2.34 · 0.15 / 0.16 |
 | 2026-12-23 | Native T4 carry costs and a cubic transform budget | 5 | 7 | 3.03 / 3.09 · 9.29 / 9.39 |
 | 2026-12-23 | A faster ternary carry using five output fields | 1 | 5 | 2.15 / 2.17 · 2.11 / 2.14 |
 | 2026-12-23 | Can signed rotations shorten the Miller exponent? | 2 | 1 | 0.61 / 0.63 · 0.25 / 0.30 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | How much faster must screening get to skip full prime tests? | 1 | 1 | 10.19 / 10.26 · 10.22 / 10.34 |
 | 2026-12-23 | Sharing 96 power chains across the fourth-power prime screen | 2 | 3 | 11.25 / 11.67 · 11.03 / 11.68 |
 | 2026-12-23 | Does field GRH save full primality tests? | 2 | 2 | 28.40 / 29.18 |
-| 2026-12-23 | Counting shorter survivors at 49 prime search depths | 2 | 3 | 22.68 / 23.28 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 189 | 174 | 507 |
+| [2026-12-23](INDEX.md#2026-12-23) | 190 | 179 | 515 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

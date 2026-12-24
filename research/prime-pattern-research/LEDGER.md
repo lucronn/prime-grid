@@ -107652,3 +107652,53 @@ The one-vCPU compiler used 9.29 CPU / 9.39 wall seconds.
 The separate arithmetic, scheduling and pricing checks
 are recorded in their notes. No new candidate labels,
 GPU allocation or paid compute.
+
+## 2026-12-23 · Cubing passed 113,246,208 checks and exceeded the best squaring instruction budget by 12%
+
+[Full transform and pricing](gfn_discovery_trit_wings.md)
+· [Terminal bounds](gfn_discovery_trit_octet.md)
+· [Dense cube formula](gfn_discovery_trit_dense.md)
+· [Orientation proof](gfn_discovery_trit_pairing.md)
+· [Address audit](gfn_discovery_trit_layout.md)
+· [CUDA probes](gfn_discovery_trit_wings.cuh)
+· [Host replay](gfn_discovery_trit_wings.cpp)
+· [Compiler comparison](gfn_discovery_trit_wings.py)
+· [Signed octets](gfn_discovery_trit_octet.cuh)
+· [Octet checks](gfn_discovery_trit_octet.py)
+· [Dense oracle](gfn_discovery_trit_dense.h)
+· [Range check](gfn_discovery_trit_pairing.py)
+· [Layout check](gfn_discovery_trit_layout.py)
+
+All 54 full-length synthetic field transforms matched
+independent ordered triple counts at every position. Six
+damaged transforms failed. One set of paired orientation
+rules saved 38,797,312 corrections per cube relative to
+the best tested rule ignoring the entering bit. All 70
+field primes meet the signed bounds. The last reader and
+next writer of each middle scratch word share a lane. This
+allows removal of four barriers. The full host replay
+used 12.31 CPU / 13.69 wall seconds on one M4 thread.
+
+All thirteen sm_75 functions compiled without spills.
+A separate instruction trace confirmed the sums. The
+17-field transforms alone cost 243,970,048 or 244,514,816
+warp instruction visits. The complete binary steps allow
+217,744,615 or 217,640,710 visits per trit after the reset
+reserve. Even with free carry, grid and resets, both forms
+exceed the highest-cost binary control at every wide/high
+price between one and two ordinary visits.
+
+Including carry and dispatch with free setup puts the
+better cubic version 25.85–25.94% over the best binary
+visit budget. Giving the cubic columns the binary price
+still requires reducing the middle from 2,012 to at most
+1,471.26 and 1,468.82 visits per warp. Retire this version.
+A future cubic design needs fewer field passes or a cheaper
+middle before integration. Keep 93,490.705158 conditional
+T4-years. These counts provide no device timing.
+
+The final one-vCPU build used 2.61 CPU / 2.63 wall
+seconds. Pricing used 2.29 CPU / 2.34 wall seconds.
+The independent count took 0.15 CPU / 0.16 wall
+seconds. Component replays and pilots were additional.
+No candidate labels, GPU time or Colab expenditure.
