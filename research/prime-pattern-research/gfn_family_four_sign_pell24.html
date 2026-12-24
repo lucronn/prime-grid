@@ -631,6 +631,79 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   #scale-map button:is(:hover, :focus-visible, [aria-pressed=true]) { outline-offset: 0 }
   #scale-map button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--paper) }
 }
+#bridge { --four: #77addc; --five: #243952 }
+#bridge .intro { max-width: 82ch }
+#bridge-options { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+#bridge-options span { display: flex; gap: 3px }
+#bridge-options button { min-width: 43px; padding: 4px 10px; font-size: 15px }
+#bridge-options span button:first-child { border-radius: 7px 2px 2px 7px }
+#bridge-options span button:last-child { border-radius: 2px 7px 7px 2px }
+#bridge-bands { font-weight: 600; color: var(--open) }
+#bridge .legend { gap: 6px 16px }
+#bridge-view { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 5px }
+#bridge-axis, #bridge-map button {
+  display: grid;
+  grid-template-rows: 23px repeat(6, clamp(30px, 4.5vw, 44px)) 26px;
+  align-items: stretch;
+  gap: 3px;
+  padding: 5px 0;
+  color: var(--muted);
+  font: 13px var(--mono);
+}
+#bridge-axis { text-align: right }
+#bridge-axis span { align-self: center }
+#bridge-axis strong { color: var(--open); align-self: center }
+#bridge-map {
+  display: grid;
+  --visible: 42;
+  --gap: 2px;
+  grid-template-columns: repeat(42, calc((100% + var(--gap)) / var(--visible) - var(--gap)));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scrollbar-color: #68849f var(--paper);
+  padding: 2px 4px;
+  gap: var(--gap);
+}
+#bridge-map button { background: transparent; border: 0; border-radius: 4px; scroll-snap-align: start }
+#bridge-map button:is(:hover, :focus-visible, [aria-pressed=true]) {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+#bridge-map button[aria-pressed=true] { outline-color: var(--first); color: var(--first); background: #413226 }
+#bridge-map button:focus-visible { outline-color: white }
+#bridge-map :is(span, b) { display: grid; place-items: center; border-radius: 2px }
+#bridge-map b { font-weight: 500; color: var(--ink); background: var(--five) }
+#bridge-map [data-value="3"] { background: var(--open); color: #092e2a }
+#bridge-map [data-value="4"] { background: var(--four); color: #09263a }
+#bridge-map [data-value="23"] { background: var(--first); color: var(--paper); font-weight: 700 }
+#bridge-stats { margin-top: 13px; font-size: 14px }
+#bridge-index { min-width: 115px; text-align: center }
+#bridge-scales { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 15px var(--mono) }
+#bridge-scales b { color: var(--open); font-weight: 500 }
+#bridge-scales .changed { color: var(--first) }
+#bridge-total { color: var(--first); font-size: 19px }
+#bridge-rule { display: flex; gap: 12px 36px; align-items: center; flex-wrap: wrap; margin: 22px 0 15px }
+#bridge-math { font: 500 clamp(19px, 3.4vw, 31px) var(--mono); color: var(--open); white-space: nowrap }
+#bridge-math.split { color: var(--other) }
+#bridge-finding { max-width: 52ch }
+#bridge .examples { margin: 12px 0 }
+#bridge .examples a { color: var(--open) }
+#bridge details { overflow-wrap: anywhere }
+@media (max-width: 1150px) { #bridge-map { --visible: 21 } }
+@media (max-width: 760px) { #bridge-map { --visible: 14 } }
+@media (max-width: 525px) { #bridge-map { --visible: 9 } }
+@media (max-width: 365px) { #bridge-map { --visible: 7 } }
+@media (max-width: 640px) {
+  #bridge-options { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px }
+  #bridge-options button { flex: 1; padding: 5px 3px; min-width: 0 }
+  #bridge .legend { padding-block: 10px; font-size: 13px }
+  #bridge-map { --gap: 3px }
+  #bridge-stats { justify-content: center }
+  #bridge-scales { order: 1; font-size: 13px; gap: 5px 12px; justify-content: center }
+  #bridge-total { font-size: 16px }
+  #bridge-rule { margin-top: 14px }
+}
 </style>
 </head>
 <body>
@@ -641,6 +714,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <a href="#mirror" data-view="decimal">Digit mirrors</a>
       <a href="#reduction" data-view="reduction">First reduction</a>
       <a href="#echo" data-view="echo">One bit later</a>
+      <a href="#ratio" data-view="bridge">The 5:8 ratio</a>
       <a href="#savings-23" data-view="savings">Savings map</a>
       <a href="#twins" data-view="twins">Matching tails</a>
       <a href="#stripes" data-view="comparison">Stripes</a>
@@ -774,6 +848,46 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <p>Divide 3<sup id="echo-exponent"></sup> by each candidate and keep the remainder. Both exponents have a 1 next, so square each remainder, multiply by three and take its remainder again. This gives the result for 3<sup id="echo-next"></sup>.</p>
       <p>Two independent, evenly distributed decimal digits match about 10% of the time. Both examples reach close to that rate in the second step. Their primality is still unknown.</p>
       <p><a id="echo-bound" href="#reduction">See the original prediction</a> · <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_echo.md">Exact arithmetic and reproduction</a></p>
+    </details>
+  </section>
+  <section id="bridge" hidden>
+    <h1>One ratio in all 42 settings</h1>
+    <p class="intro">Inside a primality test, we found 42 ways to cut three rows from five multiplications to three each. All 42 use the same <strong>5 to 8</strong> ratio for B and C. Try <strong>B +1</strong>, then <strong>D +1</strong> and watch row 2097.</p>
+    <div id="bridge-options" role="group" aria-label="Change one input across all 42 settings"></div>
+    <div class="controls">
+      <div class="legend" aria-label="Multiplications per row">
+        <span class="open">3 products</span><span style="--value:var(--four)">4 products</span><span style="--value:var(--five)">5 products</span>
+      </div>
+      <p id="bridge-bands" role="status"></p>
+    </div>
+    <div id="bridge-view">
+      <div id="bridge-axis" aria-hidden="true"><span>Set</span><span>2105</span><span>2102</span><strong>2097</strong><span>2090</span><span>2084</span><span>2081</span><span>Total</span></div>
+      <div id="bridge-map" role="group" aria-label="Select a setting. Use the left and right arrows to move between columns."></div>
+    </div>
+    <div id="bridge-stats" class="controls">
+      <div class="options">
+        <button class="step" id="bridge-prev" aria-label="Previous setting">←</button>
+        <strong id="bridge-index"></strong>
+        <button class="step" id="bridge-next" aria-label="Next setting">→</button>
+      </div>
+      <div id="bridge-scales"></div>
+      <strong id="bridge-total" aria-live="polite"></strong>
+    </div>
+    <div id="bridge-rule">
+      <div id="bridge-math"></div>
+      <p id="bridge-finding" aria-live="polite"></p>
+    </div>
+    <nav class="examples" aria-label="Ratio examples">
+      <a href="#ratio">Four gold columns</a>
+      <a href="#ratio-28">The doubled term</a>
+      <a href="#ratio-27-e-plus">A saving moves to another row</a>
+    </nav>
+    <details>
+      <summary>Why does 5 to 8 work?</summary>
+      <p>Each column gives the minimum number of wide multiplications for each of six rows in the input conversion. Each row starts with five terms. In row 2097, the weights on b and c are B divided by 30 and C divided by 48. These denominators come from 2097 − 2067 and 2097 − 2049. Their ratio reduces to 5 to 8. Equal weights let us add the inputs before multiplying.</p>
+      <p>In 38 columns, a has the same weight too. Three others group b + c + e, and column 28 uses b + c + 2e. Gold marks the four columns where row 2090 also saves a multiplication. Their E values are 142, 213, 284 and 852. Each divides 852 exactly.</p>
+      <p>We searched positive whole-number scales with a sum up to 2,235 and counted multiples together. Of 420 changes by one, 416 cost more and four tie. These counts measure one stage of the arithmetic. Preparing the groups also takes time. The pattern gives no evidence that a candidate is prime.</p>
+      <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_output_bridge_triple.md">Proof, data and reproduction</a> · <a href="#savings-23">Explore the output stage</a></p>
     </details>
   </section>
   <section id="savings" hidden>
@@ -2356,6 +2470,177 @@ function showSavings(key) {
   drawMap();
 }
 
+// Generated by gfn_family_four_sign_pell24_output_bridge_map.py. Six product counts per
+// column, in the order shown, for the original and A−, A+, …, E+.
+const bridgeCases = [
+  [[63, 70, 112, 18, 426], ["353553", "454554", "444554", "454454", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 36, 213], ["353553", "454554", "444554", "454454", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 54, 426], ["353553", "454554", "444554", "454454", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 81, 355], ["353553", "454553", "444554", "454554", "354554", "454554", "454554", "453553", "453553", "453554", "453554"]],
+  [[63, 70, 112, 90, 142], ["353453", "454554", "444554", "454454", "454454", "454454", "454454", "453554", "453554", "453454", "453554"]],
+  [[63, 70, 112, 90, 213], ["353453", "454553", "444553", "454454", "454454", "454454", "454454", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 90, 284], ["353453", "454554", "444554", "454454", "454454", "454454", "454454", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 90, 852], ["353453", "454554", "444554", "454454", "454454", "454454", "454454", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 144, 213], ["353553", "454553", "444554", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 162, 355], ["353553", "454553", "444553", "454554", "354554", "454554", "454554", "453554", "453554", "353554", "353554"]],
+  [[63, 70, 112, 180, 142], ["353553", "454554", "444554", "354454", "354554", "454554", "454554", "453554", "453554", "353454", "353554"]],
+  [[63, 70, 112, 180, 213], ["353553", "454554", "444554", "454454", "454554", "454554", "454554", "453554", "453554", "353454", "453554"]],
+  [[63, 70, 112, 180, 710], ["353553", "454553", "444554", "454454", "454554", "454554", "454554", "453554", "453554", "453554", "353554"]],
+  [[63, 70, 112, 198, 213], ["353553", "454553", "444553", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 324, 355], ["353553", "454553", "444553", "454554", "354554", "454554", "454554", "453554", "453554", "353554", "353554"]],
+  [[63, 70, 112, 342, 213], ["353553", "454554", "444554", "454554", "454554", "454554", "454554", "453554", "453554", "353554", "453554"]],
+  [[63, 70, 112, 342, 710], ["353553", "454553", "444554", "454454", "454554", "454554", "454554", "453554", "453554", "453554", "353554"]],
+  [[63, 70, 112, 360, 71], ["353553", "454554", "444554", "354454", "454554", "454554", "454554", "453554", "453554", "453554", "453454"]],
+  [[63, 70, 112, 360, 142], ["353553", "454554", "444554", "454454", "454554", "454554", "454554", "453554", "453554", "353554", "453554"]],
+  [[63, 70, 112, 360, 213], ["353553", "454554", "444553", "454454", "454554", "454554", "454554", "453554", "453554", "453454", "453554"]],
+  [[63, 70, 112, 360, 426], ["353553", "454554", "444553", "454454", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 360, 852], ["353553", "454554", "444553", "454454", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 378, 213], ["353553", "454553", "444554", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 414, 426], ["353553", "454554", "444554", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[63, 70, 112, 486, 355], ["353553", "454553", "444553", "454554", "354554", "454554", "454554", "453553", "453553", "453554", "453554"]],
+  [[63, 70, 112, 504, 710], ["353553", "454553", "444553", "454554", "454554", "454554", "454554", "453553", "453553", "453554", "353554"]],
+  [[77, 140, 224, 198, 406], ["353553", "453554", "453554", "454554", "454554", "454554", "454554", "453554", "453554", "354553", "354543"]],
+  [[77, 140, 224, 198, 812], ["353553", "453554", "453554", "454554", "454554", "454554", "454554", "453554", "453554", "454553", "354553"]],
+  [[77, 140, 224, 396, 406], ["353553", "453554", "453554", "454554", "454554", "454554", "454554", "453554", "453554", "454553", "354543"]],
+  [[77, 280, 448, 198, 812], ["353553", "453554", "453554", "454554", "454554", "454554", "454554", "453554", "453554", "354553", "454553"]],
+  [[126, 140, 224, 72, 213], ["353553", "454553", "454554", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[126, 140, 224, 180, 213], ["353553", "454553", "454553", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "353554"]],
+  [[126, 140, 224, 288, 213], ["353553", "454553", "454553", "454554", "454554", "454554", "454554", "453554", "453554", "353554", "453554"]],
+  [[126, 140, 224, 324, 71], ["353553", "454554", "454554", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "353554"]],
+  [[126, 140, 224, 360, 213], ["353553", "454554", "454553", "454554", "454554", "454554", "454554", "453554", "453554", "453454", "353554"]],
+  [[126, 140, 224, 396, 213], ["353553", "454553", "454553", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "353554"]],
+  [[126, 140, 224, 576, 213], ["353553", "454553", "454553", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[126, 140, 224, 612, 213], ["353553", "454554", "454553", "454554", "454554", "454554", "454554", "453554", "453554", "353554", "453554"]],
+  [[126, 140, 224, 684, 213], ["353553", "454553", "454554", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "353554"]],
+  [[126, 140, 224, 720, 639], ["353553", "454554", "454554", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[126, 140, 224, 756, 213], ["353553", "454553", "454553", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]],
+  [[126, 140, 224, 1368, 213], ["353553", "454553", "454554", "454554", "454554", "454554", "454554", "453554", "453554", "453554", "453554"]]
+];
+
+function showBridge(key) {
+  const [, number, letter, direction] = key.split("-");
+  const names = "ABCDE";
+  const fields = [2105, 2102, 2097, 2090, 2084, 2081];
+  let index = Number(number || 5) - 1;
+  let mode = letter ? 2 * names.indexOf(letter.toUpperCase()) + (direction === "plus" ? 2 : 1) : 0;
+  const options = $("bridge-options");
+  const map = $("bridge-map");
+  options.replaceChildren();
+  map.replaceChildren();
+
+  function choice(parent, title, action) {
+    const button = document.createElement("button");
+    button.textContent = title;
+    button.onclick = () => {
+      mode = action;
+      render();
+    };
+    parent.append(button);
+    return button;
+  }
+
+  const buttons = [choice(options, "Original", 0)];
+  for (const name of names) {
+    const group = document.createElement("span");
+    options.append(group);
+    buttons.push(choice(group, name + " −1", buttons.length));
+    buttons.push(choice(group, name + " +1", buttons.length));
+  }
+
+  function selectColumn(i, focus) {
+    index = (i + bridgeCases.length) % bridgeCases.length;
+    render();
+    if (focus) columns[index].focus({preventScroll: true});
+  }
+  const columns = bridgeCases.map((_, i) => {
+    const button = document.createElement("button");
+    button.onclick = () => selectColumn(i, false);
+    button.onkeydown = event => {
+      const jumps = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: bridgeCases.length - 1};
+      if (!Object.hasOwn(jumps, event.key)) return;
+      event.preventDefault();
+      selectColumn(jumps[event.key], true);
+    };
+    map.append(button);
+    return button;
+  });
+  $("bridge-prev").onclick = () => selectColumn(index - 1, false);
+  $("bridge-next").onclick = () => selectColumn(index + 1, false);
+
+  function total(code) {
+    return Array.from(code).reduce((n, digit) => n + Number(digit), 0);
+  }
+
+  function render() {
+    const slot = Math.floor((mode - 1) / 2);
+    const delta = mode % 2 ? -1 : 1;
+    const [original, states] = bridgeCases[index];
+    const values = original.slice();
+    if (mode) values[slot] += delta;
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", mode === i));
+    let intact = 0;
+    columns.forEach((button, i) => {
+      const code = bridgeCases[i][1][mode];
+      const count = total(code);
+      if (code[2] === "3") intact++;
+      button.setAttribute("aria-pressed", i === index);
+      button.tabIndex = i === index ? 0 : -1;
+      const breakdown = fields.map((field, j) => field + " uses " + code[j]).join(", ");
+      button.setAttribute("aria-label", "Setting " + (i+1) + ", " + count + " products. " + breakdown);
+      const cells = [i + 1, ...code, count].map((value, row) => {
+        const el = document.createElement(row === 0 || row === 7 ? "span" : "b");
+        el.textContent = value;
+        if (row) el.dataset.value = value;
+        return el;
+      });
+      button.replaceChildren(...cells);
+    });
+    const active = columns[index].getBoundingClientRect();
+    const frame = map.getBoundingClientRect();
+    if (active.left < frame.left + 3 || active.right > frame.right - 3) {
+      map.scrollLeft += active.left - frame.left + (active.width - frame.width) / 2;
+    }
+    $("bridge-bands").textContent = "Row 2097 uses 3 products in " + intact + " of 42";
+    $("bridge-index").textContent = "Setting " + (index+1) + " of 42";
+    $("bridge-scales").replaceChildren(...values.map((value, i) => {
+      const label = document.createElement(i === 1 || i === 2 ? "b" : "span");
+      if (i === slot) label.className = "changed";
+      label.textContent = names[i] + " " + value;
+      return label;
+    }));
+    const before = total(states[0]);
+    const after = total(states[mode]);
+    $("bridge-total").textContent = (mode ? before + " → " : "") + after + " products";
+
+    const [a, b, c, , e] = values;
+    const equal = 48*b === 30*c;
+    const math = $("bridge-math");
+    math.classList.toggle("split", !equal);
+    math.textContent = b + "/30" + (equal ? " = " : " ≠ ") + c + "/48";
+    let message;
+    if (!equal) {
+      message = "The weights on b and c split. Row 2097 now needs four products in every column.";
+    } else if (states[mode][2] === "4") {
+      message = "The weights on b and c still match. The third term drops out of their group, so row 2097 needs four products.";
+    } else {
+      let group = "a + b + c";
+      if (30*a !== 27*b) group = 30*e === 87*b ? "b + c + e" : "b + c + 2e";
+      math.textContent += " = " + (b/10) + "/3";
+      message = "Row 2097 multiplies (" + group + ") by " + (b/10) + "/3 once. Two more products cover the other inputs.";
+    }
+    if (mode && before === after) {
+      const gained = fields.find((_, i) => states[mode][i] < states[0][i]);
+      const lost = fields.find((_, i) => states[mode][i] > states[0][i]);
+      message = "Row " + lost + " needs one more product. Row " + gained + " saves one, keeping the total at " + after + ".";
+    }
+    $("bridge-finding").textContent = message;
+    const suffix = mode ? "-" + names[slot].toLowerCase() + (delta > 0 ? "-plus" : "-minus") : "";
+    const link = index === 4 && !mode ? "#ratio" : "#ratio-" + (index+1) + suffix;
+    if (location.hash !== link) history.replaceState(null, "", link);
+  }
+  render();
+}
+
 function deepLink() {
   const key = location.hash.slice(1);
   const entry = windows.find(w => w.key === key);
@@ -2366,6 +2651,7 @@ function deepLink() {
   if (entry || position) view = "decimal";
   else if (key === "reduction" || key === "reduction-188806") view = "reduction";
   else if (/^echo(-188806)?(-run|-end)?$/.test(key)) view = "echo";
+  else if (/^ratio(?:-(?:[1-9]|[1-3]\d|4[0-2])(?:-[a-e]-(?:plus|minus))?)?$/.test(key)) view = "bridge";
   else if (["savings", "savings-cf", "savings-19", "savings-23", "savings-23-39"].includes(key)) view = "savings";
   else if (paired) view = "comparison";
   else if (twins) view = "twins";
@@ -2378,6 +2664,7 @@ function deepLink() {
   if (view === "decimal") showMirror(entry, position);
   else if (view === "reduction") showReduction(key);
   else if (view === "echo") showEcho(key);
+  else if (view === "bridge") showBridge(key);
   else if (view === "savings") showSavings(key);
   else if (view === "twins") showTwins(key === "opposites");
   else if (paired) compare(key === "inverse");

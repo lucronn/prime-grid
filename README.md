@@ -4,6 +4,10 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## One ratio in all 42 settings
+
+In the input stage of a giant-number calculation, exactly 42 scale settings up to common multiples let three of the six rows each use three wide multiplications. All 42 have **B to C in the ratio 5 to 8**. Change B or C by one and the bright band in row 2097 disappears in all 168 trials. Change D by one and it survives all 84 trials. The full input stage needs at least 22 wide multiplications under this model. Four examples use 23. [Try the 42 settings](https://lucronn.github.io/prime-grid/pell/#ratio) · [Watch a saving move](https://lucronn.github.io/prime-grid/pell/#ratio-27-e-plus) · [Proof and reproduction](research/prime-pattern-research/gfn_family_four_sign_pell24_output_bridge_triple.md)
+
 ## How 30 multiplications became 23
 
 We found 193 ways to cut seven wide multiplications from the five output rows of a carry calculation. Changing one multiplier by one breaks the grouping. At setting 39, moving F from 32 to 33 to 34 takes the count from **27 to 23 to 26**. The extra cost of preparing the groups still matters for total test time. [Try all 193 settings](https://lucronn.github.io/prime-grid/pell/#savings-23) · [See the exception](https://lucronn.github.io/prime-grid/pell/#savings-23-39) · [Earlier 19×19 map](https://lucronn.github.io/prime-grid/pell/#savings-19) · [Proof and checks](research/prime-pattern-research/gfn_family_four_sign_pell24_output_global.md)

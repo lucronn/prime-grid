@@ -308,6 +308,40 @@ def check_echo(page):
     expect(page.locator("#echo-forward")).to_be_disabled()
 
 
+def check_bridge(page, url):
+    page.goto(url+"#ratio")
+    board = page.locator("#bridge-map")
+    selected = board.locator('[aria-pressed="true"]')
+    expect(board.locator("button")).to_have_count(42)
+    expect(board.locator('[data-value="3"]')).to_have_count(126)
+    expect(board.locator('[data-value="23"]')).to_have_count(4)
+    expect(page.locator("#bridge-math")).to_have_text("70/30 = 112/48 = 7/3")
+    expect(page.locator("#bridge-total")).to_have_text("23 products")
+    for letter, matches in zip("ABCDE", (4, 0, 0, 42, 38), strict=True):
+        for sign in ("−1", "+1"):
+            page.get_by_role("button", name=letter+" "+sign, exact=True).click()
+            expect(page.locator("#bridge-bands")).to_contain_text(f"in {matches} of 42")
+    page.click('#bridge a[href="#ratio-28"]')
+    expect(page.locator("#bridge-finding")).to_contain_text("b + c + 2e")
+    page.click('#bridge a[href="#ratio-27-e-plus"]')
+    expect(page.locator("#bridge-finding")).to_contain_text("Row 2084 saves one")
+    expect(page.locator("#bridge-total")).to_have_text("24 → 24 products")
+    page.reload()
+    expect(page.locator("#bridge-index")).to_have_text("Setting 27 of 42")
+    selected.press("ArrowRight")
+    expect(page.locator("#bridge-index")).to_have_text("Setting 28 of 42")
+    page.locator("#bridge-options button").first.click()
+    expect(page.locator("#bridge-total")).to_have_text("24 products")
+    for width in (320, 390, 768, 1152, 1280):
+        page.set_viewport_size({"width": width, "height": 860})
+        selected.press("End")
+        expect(selected).to_be_in_viewport(ratio=0.95)
+        page.click("#bridge-next")
+        expect(selected).to_be_in_viewport(ratio=0.95)
+        expect(page.locator("#bridge-index")).to_have_text("Setting 1 of 42")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+
+
 def check_savings(page, url):
     page.goto(url+"#savings")
     grid = page.locator("#scale-map")
@@ -485,6 +519,7 @@ def check_mirror(page, url):
         expect(page.locator("#gap-reading")).to_contain_text("Difference 4")
     check_echo(page)
     check_savings(page, url)
+    check_bridge(page, url)
     for view in ("mirror", "reduction", "echo", "echo-188806-run", "stripes", "inverse"):
         page.goto(url+"#"+view)
         for width in (320, 390, 768, 1152):
