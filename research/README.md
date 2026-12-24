@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,895 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,896 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 15:28:15 UTC |
+| Pattern research ledger | 2026-12-24 15:33:13 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Quadratic frequency progressions and the single interval | 1 | 5 | — |
 | 2026-12-24 | Can two proof bits share one transform? | 0 | 2 | — |
 | 2026-12-24 | Limits of complete quadratic sums for the single interval | 1 | 4 | — |
 | 2026-12-24 | One unsigned interval replaces both centered square sums | 1 | 3 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Two quadratic permutations give an exact prime decision | 1 | 2 | — |
 | 2026-12-24 | Global formulas on a screened progression and abelian permutation signs | 0 | 1 | — |
 | 2026-12-24 | Primitive tilings of lengths three and four | 1 | 2 | — |
-| 2026-12-24 | Matrix dimension after arbitrary changes preserving each orbit parity | 0 | 1 | — |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 132 | 183 | 341 |
+| [2026-12-24](INDEX.md#2026-12-24) | 133 | 184 | 346 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
