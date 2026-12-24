@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>199 entries</summary>
+<summary>200 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -208,6 +208,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - A shifted radix-four square fits six witness panels and fails on a coherent wave
 - Full-size carry recovery catches both coherent waves and misses an injected pattern
 - Most of a 21.6 percent survival gap comes from 17 and 97
+- Testing 13-cell lines and the price of skipping full primality tests
 
 </details>
 

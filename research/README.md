@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,743 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,744 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 01:30:17 UTC |
+| Pattern research ledger | 2026-12-24 01:39:00 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Testing 13-cell lines and the price of skipping full primality tests | 5 | 7 | — |
 | 2026-12-23 | Most of a 21.6 percent survival gap comes from 17 and 97 | 1 | 4 | 45.43 / 46.14 · 6.16 / 6.25 · 23.88 / 24.32 · 5.71 / 5.86 |
 | 2026-12-23 | Full-size carry recovery catches both coherent waves and misses an injected pattern | 4 | 6 | — |
 | 2026-12-23 | A shifted radix-four square fits six witness panels and fails on a coherent wave | 4 | 6 | 4.22 / 4.76 · 0.19 / 0.21 · 58.81 / 59.70 · 0.93 / 0.96 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | A real square recovers a full field and a quarter at a high T4 arithmetic cost | 5 | 5 | 8.82 / 8.99 · 3.89 / 3.99 · 0.42 / 0.49 |
 | 2026-12-23 | Nine bits restore a missing quarter transform but the extra square costs more than it saves | 4 | 4 | 8.59 / 8.80 · 4.25 / 4.28 · 1.06 / 1.09 · 1.37 / 1.39 |
 | 2026-12-23 | Base 3 rejects the grid example and every two-branch omission loses square information | 5 | 5 | 0.42 / 0.44 · 2.86 / 2.92 · 8.76 / 8.79 · 1.78 / 1.80 · 0.21 / 0.24 |
-| 2026-12-23 | Cubing passed 113,246,208 checks and exceeded the best squaring instruction budget by 12% | 5 | 8 | 12.31 / 13.69 · 2.61 / 2.63 · 2.29 / 2.34 · 0.15 / 0.16 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 199 | 212 | 557 |
+| [2026-12-23](INDEX.md#2026-12-23) | 200 | 217 | 564 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

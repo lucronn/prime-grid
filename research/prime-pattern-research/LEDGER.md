@@ -108157,3 +108157,52 @@ Repeats extra. No GPU or reserved outcomes. Retire the ranking.
 Next compare shared direct-screen cost per certain removal at
 the proposed depth. Keep 93,490.705158 conditional T4-years
 for .500089126765061 modeled delivery.
+
+## 2026-12-23 · Testing 13-cell lines and the price of skipping full primality tests
+
+[Line forecasts](gfn_family_four_lines.md)
+· [Grid replay](gfn_family_four_lines.py)
+· [Residue ranking limits](gfn_family_four_swaps.md)
+· [Finite checks](gfn_family_four_swaps.py)
+· [Overlapping screens](gfn_family_four_overlap.md)
+· [Kernel](gfn_family_four_overlap.cuh)
+· [Packer](gfn_family_four_overlap.py)
+· [Thread audit](gfn_family_four_overlap_check.py)
+· [Staging proof](gfn_family_four_staging.md)
+· [Schedules](gfn_family_four_staging.py)
+· [Cost per test avoided](gfn_family_four_marginal.md)
+· [Prices](gfn_family_four_marginal.py)
+
+Choose one grid location per distinct z. Use the 32 to 36 bit
+survival of neighbors to predict the next cut on 4,542,689
+centers. The best half-list, full rising diagonals, gained
+.02689% with adjusted p .6856. Requiring all 12 neighbors on
+any of four lines left 237,366 centers. At 40 bits 213,819
+passed against 213,876.23 matched, ratio .99973 with block
+interval .99854–1.00091. These are screening outcomes.
+The direct extension removed 449,336 known composites.
+
+At the earlier 85-bit quota of 1,539,276, free residue ranking
+of orders 2, 120 and 840 can save at most 30, 1,962 and 12,145
+tests beyond shortest-first under field GRH, the coset model,
+a common terminal multiplier and independent outcomes. All
+25,772 small comparisons passed. For full-grid fees with
+constant primary rates and adequate supply, one fixed cut
+dominates a delayed schedule on both cap and mean at half
+gross odds. Checked 40,014 finite schedules.
+
+The reordered kernel reproduced 1,505,438 confirmed triples.
+Block barriers fell from 13 to 8 and product warps from 64
+to 59. All three widths passed the thread and ballot checks.
+The serialized CPU run was 1.59% slower. The nominal move
+from 84.375 to 84.4375 bits avoids 1,149 full tests but
+costs 21.8124 T4-days each for 21.3370 released. It needs
+a 2.288936% drop in timed screening cost to break even.
+
+Final M4 CPU / elapsed seconds were 8.79 / 8.86 for lines,
+11.04 / 11.60 for the kernel, 10.49 / 10.87 for prices and
+under .2 each for the finite checks. Pilots and repeats extra.
+One low-priority thread. No accelerator or reserved outcomes.
+Retire line-density ranking. Next prioritize the cost of the
+repeated full-test arithmetic. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled delivery.
