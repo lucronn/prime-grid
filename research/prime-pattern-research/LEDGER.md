@@ -107702,3 +107702,54 @@ seconds. Pricing used 2.29 CPU / 2.34 wall seconds.
 The independent count took 0.15 CPU / 0.16 wall
 seconds. Component replays and pilots were additional.
 No candidate labels, GPU time or Colab expenditure.
+
+## 2026-12-23 · Base 3 rejects the grid example and every two-branch omission loses square information
+
+[Miller witness](mersenne_miller_depth.md)
+· [Miller checks](mersenne_miller_depth.py)
+· [Missing branches](gfn_discovery_quarter_mask.md)
+· [Mask replay](gfn_discovery_quarter_mask.py)
+· [Field reuse](gfn_discovery_field_reuse.md)
+· [Carry checks](gfn_discovery_field_reuse.py)
+· [Local cube](gfn_discovery_trit_alias.md)
+· [Cube checks](gfn_discovery_trit_alias.py)
+· [Twist supply](gfn_discovery_twist_capacity.md)
+· [Supply replay](gfn_discovery_twist_capacity.py)
+
+At p = 334,424,399 the known divisor q = 17,055,644,349,001
+gives 3^((M−1)/2) mod q = 7,718,214,244,573. This proves
+3 is the first Miller witness for M = 2^p−1. The reduction
+uses the divisor at k = 25,500. The earlier screen ended at
+25,000. The GRH cutoff governs the base. Ordinary shifted
+powering still uses 334,424,398 consecutive squarings.
+
+On each public binary fixture all 946 pairs of missing
+quarter branches gave two inputs with identical retained
+squares and input parity, but different answers. Either
+restored branch distinguished them. For a mask chosen from
+the draw table alone the worst fixed input has error above
+2.502×10⁻¹⁰ if the decoder must answer. This exceeds the
+2×10⁻¹¹ allowance. The proportional saving was 3.75% of
+interior instruction visits before shared costs.
+
+All 648 rank checks reached full dimension. The old field
+and parity data leave every fixed next transform coordinate
+undetermined on the guarded domain. The local 15-field
+cube also fails within a window of 521,503 positions.
+With the first smooth-twist guard and compatible field
+primes, strict field-word savings leave at most 2,713
+raw choices for k ≥ 19 versus at least 1,548,532 jobs.
+
+These tests concern universal arithmetic and specified
+observations. Next price input-aware checks or a verified
+fallback before omitting branches. Retain 93,490.705158
+conditional T4-years at .500089126765061 modeled delivery.
+No new candidate labels, GPU work or Colab expenditure.
+
+Final M4 replays on one low-priority thread used
+0.42 CPU / 0.44 wall seconds for Miller,
+2.86 CPU / 2.92 wall seconds for masks,
+8.76 CPU / 8.79 wall seconds for reuse,
+1.78 CPU / 1.80 wall seconds for the cube and
+0.21 CPU / 0.24 wall seconds for supply.
+Pilot and independent checks were additional.

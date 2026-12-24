@@ -154,3 +154,38 @@ includes that counterexample. On the M4 the sign comparison took
 GMP Jacobi symbols and shifted powers took 0.10 CPU / 0.10 wall
 seconds. The large input required only logarithms and reduction
 modulo 3.
+
+## The first witness at p = 334,424,399
+
+The [recorded divisor](prime_thirteen_predict.md#prize-sized-picks)
+$q=17{,}055{,}644{,}349{,}001=2\cdot25{,}500p+1$ is enough to
+settle this particular case. The earlier grid stopped at $k=25{,}000$.
+A single modular power gives $2^p\bmod q=1$, proving $q\mid N$.
+Also $1<q<N$. This already proves compositeness. [PrimeNet](https://www.mersenne.org/M334424399)
+
+We can check Miller's first witness independently of GRH using
+this same divisor. Trial division verifies that p is prime. For
+each prime $r\mid q$, the order of 2 modulo r is p, so $r>p$.
+Since $q<p^2$, q itself is prime. Hence we can reduce the
+exponent $d=2^{p-1}-1$ modulo $q-1$.
+
+$$
+\begin{aligned}
+d\bmod(q-1)&=15{,}870{,}778{,}703{,}343,\\
+3^d\bmod q&=7{,}718{,}214{,}244{,}573,\\
+3^{d+1}\bmod q&=6{,}098{,}998{,}384{,}718.
+\end{aligned}
+$$
+
+The middle value differs from both signs of 1. A pass modulo
+N would force the same sign modulo q, so **3 is the first
+Miller witness**. Base 2 passes by the identity above. These
+are residues modulo the small divisor. The full-size power
+chain was unnecessary because the divisor was already known.
+
+The first control used $M_{11}=23\cdot89$. Base 3 gives the
+locally passing residue 1 modulo 23, despite failing modulo
+2047. The [updated replay](mersenne_miller_depth.py) checks
+both divisors, including the rejection modulo 89, against the
+full residue 1565. The small-base sweep and the new check
+together used 0.42 CPU / 0.44 wall seconds on one M4 thread.

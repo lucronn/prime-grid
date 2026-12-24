@@ -93,6 +93,23 @@ def check_small():
     print("Exponents with nonunit bases in range", sorted(nonunit_cases))
 
 
+def base_three_at_divisor(p, k):
+    """Reduce the Miller power modulo an already known small divisor of M_p."""
+    assert p > 2 and all(p % i for i in range(2, isqrt(p) + 1))
+    q = 2 * k * p + 1
+    assert 3 < q < p * p and q.bit_length() < p
+    assert pow(2, p, q) == 1 and pow(2, p, q + 2) != 1
+    # For every prime divisor r of q, 2 has order p modulo r.
+    # Thus r >= p+1, so q < p^2 proves q prime.
+    exponent = (pow(2, p - 1, q - 1) - 1) % (q - 1)
+    assert exponent % p == 0 and pow(2, exponent, q) == 1
+    residue = pow(3, exponent, q)
+    shifted = pow(3, exponent + 1, q)
+    assert shifted == 3 * residue % q
+    assert (residue in (1, q - 1)) == (shifted in (3, q - 3))
+    return q, exponent, residue, shifted
+
+
 def target_counts():
     p = 334_424_399
     assert expected_sign(3, p) == -1
@@ -113,7 +130,17 @@ def target_counts():
         print("Target p, digits, cutoff", p, sizes.pop(), cutoffs.pop())
         print("LL steps and shifted Miller steps per unit", p - 2, p - 1)
 
+    for k, q in ((1, 23), (4, 89)):
+        small = base_three_at_divisor(11, k)
+        assert small == (q, 1023 % (q - 1), 1565 % q, 601 % q)
+        assert (small[2] in (1, q - 1)) == (q == 23)
+    result = base_three_at_divisor(p, 25_500)
+    assert result[2] not in (1, result[0] - 1)
+    print("Known divisor, d mod (q-1), direct and shifted base 3 mod q", *result)
+
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable the arithmetic checks")
     check_small()
     target_counts()
