@@ -4,6 +4,15 @@
 
 Entries use the dates recorded in the research ledger. Expand a day to browse its headings in journal order.
 
+## 2026-12-24
+
+<details>
+<summary>1 entries</summary>
+
+- Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
+
+</details>
+
 ## 2026-12-23
 
 <details>

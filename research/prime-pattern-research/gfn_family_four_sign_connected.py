@@ -1,0 +1,159 @@
+"""Replay true Euler prefixes on three connected signed-square paths."""
+
+import argparse
+from itertools import permutations
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from flint import arb, ctx
+from gmpy2 import powmod
+
+from gfn_family_four_sign_fused import check_tables
+from gfn_family_four_sign_host import FIELDS, invoke
+from gfn_family_four_sign_interval import U, grid, power, programs, unit
+from gfn_family_four_sign_match import targets
+
+
+LENGTH = 102
+FIRST, WIDTH, INTERIORS = 12, 30, 3
+TARGET = 1 << 21
+ARMS = "base", "fold", "pair"
+
+
+def extract(case, n, precision):
+    """Bound the full signed exponent using each real embedding separately."""
+    x, y, _, sign = case
+    m = 2*n
+    with ctx.workprec(precision):
+        root = arb(2).sqrt()
+        factors = []
+        for s in (root, -root):
+            v = (x+y*s)**m
+            factors.append(v*v-sign*s*v+1)
+        exponent = (factors[0]*factors[1]-1)/2
+        shift = int((exponent.log()/arb(2).log()).floor().unique_fmpz())
+        prefix = int((exponent / arb(2)**(shift-LENGTH)).floor().unique_fmpz())
+        assert prefix.bit_length() == LENGTH+1
+        leading_log = 2*m*arb(abs(x*x-2*y*y)).log() - (shift-LENGTH+1)*arb(2).log()
+        assert prefix == int(leading_log.exp().floor().unique_fmpz())
+        if n == TARGET:
+            assert exponent > arb(10)**99_999_999/2
+            assert shift+2 < 2**WIDTH-2
+        return shift, prefix
+
+
+def prepare(case, n):
+    shift, exponent = extract(case, n, 256)
+    assert (shift, exponent) == extract(case, n, 384)
+    if n == 64:
+        x, y, _, sign = case
+        norm = power.components(x, y, 2*n)[power.SIGNS.index(-sign)][2]
+        exact = (norm-1)//2
+        assert exact.bit_length() == shift+1 and exact >> (shift-LENGTH) == exponent
+    bits = bin(exponent)[3:]
+    payload, reference, (counts,) = programs(
+        (*case, n), FIRST, WIDTH, INTERIORS, bits, styles=("decorated",))
+    assert reference == exponent
+    print("Input, words, exponent length, leading integer, timed ones, check ops",
+          case, n, shift+1, exponent, bits[30:].count("1"), counts)
+    return payload, exponent, counts
+
+
+def confirm(case, exponent, digits):
+    x, y, k, sign = case
+    assert len(digits) == 64
+    generator = power.components(x, y, 128)[power.SIGNS.index(-sign)]
+    expected = int(powmod(3, exponent, generator[2]))*U
+    a, b = grid.eighth(x, y)
+    c, d = power.project(power.shift(digits, 1), [0]*64, a, b)
+    u, v = unit(k)
+    value = c*u+2*d*v, c*v+d*u
+    assert power.agrees(value, generator, expected)
+    assert not power.agrees(value, generator, expected+1)
+
+
+def summarize(samples, sequence, clocks, ticks):
+    for column, name, unit_cost in ((0, "CPU", ticks), (1, "wall", 10**9)):
+        grouped = [[row[2*i+column] for i in range(3)] for row in samples]
+        totals = [sum(group)/unit_cost for group in zip(*grouped, strict=True)]
+        setup, plan, prefix, draws, checks, decode, verdict, *restore = (
+            t/unit_cost for t in clocks[column::2])
+        common = setup+prefix+draws+checks+decode+verdict
+        visits = [common+cost+restore[i]+(plan if i else 0) for i, cost in enumerate(totals)]
+        print(name, "setup plan prefix draws check steps decode verdict restarts",
+              *(f"{t:.6f}" for t in [setup, plan, prefix, draws, checks, decode, verdict, *restore]))
+        print(name, "72 squares then charged visits", *(f"{t:.6f}" for t in totals+visits))
+        for a, b in ((0, 1), (0, 2), (1, 2)):
+            wins = sum(row[b] < row[a] for row in grouped)
+            savings = []
+            for first in (a, b):
+                selected = [row for i, row in enumerate(grouped)
+                            if sequence[i].index(first) < sequence[i].index(a+b-first)]
+                assert len(selected) == 6
+                savings.append(100*(1-sum(row[b] for row in selected)/sum(row[a] for row in selected)))
+            gain = 100*(1-totals[b]/totals[a])
+            complete = 100*(1-visits[b]/visits[a])
+            passed = wins >= 9 and min(savings) > 0 and complete > 0
+            print(name, ARMS[a], ARMS[b], "wins, gain %, each order, charged %, pass", wins,
+                  *(round(t, 5) for t in (gain, *savings, complete)), passed)
+
+
+def run(cases, binary, check, physical, reverse):
+    jobs = [(case, 64) for case in cases]
+    if physical:
+        jobs.append((cases[2 if reverse else 1], TARGET))
+    experiments = [prepare(case, n) for case, n in jobs]
+    data = " ".join(map(str, FIELDS))+f"\n{int(reverse)} {len(jobs)}\n"
+    data += "".join(payload for payload, _, _ in experiments)
+    output = iter(invoke(Path(__file__).with_suffix(".cpp"), binary, data, check))
+    tag, ticks = next(output).split()
+    assert tag == "clock"
+    orders = list(permutations(range(3)))
+    for (case, n), (_, exponent, ops) in zip(jobs, experiments, strict=True):
+        tag, size, weight, active = next(output).split()
+        assert tag == "start" and (int(size), int(weight)) == (n, case[2])
+        assert 0 < int(active) <= n
+        samples, sequence = [], []
+        for i in range(12):
+            row = next(output)
+            tag, trial, *values = row.split()
+            order = orders[min(i, 11-i)][::-1 if reverse else 1]
+            assert tag == "block" and int(trial) == i and tuple(map(int, values[:3])) == order
+            measurements = list(map(int, values[3:]))
+            assert len(measurements) == 6 and min(measurements) > 0
+            samples.append(measurements)
+            sequence.append(order)
+            if n == TARGET:
+                print(row)
+        if n == 64:
+            tag, *digits = next(output).split()
+            assert tag == "endpoint"
+            confirm(case, exponent, list(map(int, digits)))
+        tag, squares, products, *times = next(output).split()
+        assert tag == "checked" and (int(squares), int(products)) == ops
+        assert len(times) == 20 and min(map(int, times)) >= 0
+        print("Verified words, weight, active at 30, row operations", n, case[2], active, ops)
+        if n == TARGET:
+            summarize(samples, sequence, list(map(int, times)), int(ticks))
+    assert list(output) == ["controls 960 300 108"]
+    print("UBSan" if check else "Optimized", "960 fields, 300 zero projections, 108 direct squares")
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Enable interval and arithmetic checks")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-only", action="store_true", help="Use reduced rings for both builds")
+    parser.add_argument("--reverse", action="store_true", help="Test weight two and reverse every order")
+    args = parser.parse_args()
+    check_tables()
+    cases = list(targets())
+    assert [case[2] for case in cases] == [0, 1, 2]
+    with TemporaryDirectory() as directory:
+        binary = Path(directory)/"connected"
+        run(cases, binary, True, False, args.reverse)
+        run(cases, binary, False, not args.check_only, args.reverse)
+
+
+if __name__ == "__main__":
+    main()

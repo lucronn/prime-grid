@@ -91,11 +91,18 @@ def reference(ops, samples, correction, row, width, first, count, run):
 def prepare(case, first, width, count, seed):
     bits = Random(seed).getrandbits(first+count*width)
     stream = format(bits, f"0{first+count*width}b")
+    return programs(case, first, width, count, stream)
+
+
+def programs(case, first, width, count, stream, styles=("reference", "decorated")):
+    """Compile the selected checker schedules for the binary exponent suffix."""
+    assert len(stream) == first+count*width and set(stream) <= {"0", "1"}
     text = [" ".join(map(str, (*case, first, width, count))), stream]
     chunks = [int(stream[:first], 2)]
     chunks.extend(int(stream[j:j+width], 2) for j in range(first, len(stream), width))
     totals = []
-    for style in ("reference", "decorated"):
+    for style in styles:
+        assert style in ("reference", "decorated")
         squares = products = 0
         for row in (0, 1):
             correction = sum(c << (row*(count-i)) for i, c in enumerate(chunks))
@@ -110,7 +117,7 @@ def prepare(case, first, width, count, seed):
             products += actual
             text.append(code)
         totals.append((squares, products))
-    return "\n".join(text)+"\n", (1 << len(stream))+bits, totals
+    return "\n".join(text)+"\n", (1 << len(stream))+int(stream, 2), totals
 
 
 def check(case, exponent, digits):

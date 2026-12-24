@@ -109227,3 +109227,56 @@ seconds for offsets and 1.79 CPU / 1.81 wall seconds for layers.
 Development and replays extra. No accelerator or cloud.
 Keep 93,490.705158 conditional T4-years at .500089126765061
 modeled discovery and proof. No new target labels.
+
+## 2026-12-24 · Limits on all 13-point ranking cutoffs and a 3.62% M4 saving on checked prime-test prefixes
+
+[Cutoff bounds](prime_thirteen_four_thresholds.md)
+· [Exact replay](prime_thirteen_four_thresholds.py)
+· [Paired square](gfn_family_four_sign_radix4.h)
+· [Range and cost proof](gfn_family_four_sign_radix4.md)
+· [Connected benchmark](gfn_family_four_sign_connected.md)
+· [Euler bits](gfn_family_four_sign_connected.py)
+· [Three paths](gfn_family_four_sign_connected.cpp)
+· [Shared checker](gfn_family_four_sign_interval.h)
+· [Original interval](gfn_family_four_sign_interval.cpp)
+· [Programs](gfn_family_four_sign_interval.py)
+
+On 663,161 disjoint reduced evaluation rows with 43,558
+proven primes, allow every common quantile, both directions
+and arbitrary mixtures of the span, mirror and learned
+early-sign rankings. At 37.830405% expected recall even
+knowing the answers allows at most .66721% fewer tests
+with spacing or .98143% with free signs. At 99% recall
+the latter bound falls to .08043%.
+An early prefix charge of .76843% per rejected sign row
+already wipes out the advantage over spacing at the
+comparison recall. Even the conservative charge reaches
+5.32451%. From power two to four, optimized spacing used
+1.024% extra work per prime and the combined rule used
+1.460% extra. The reverse gave .066% lower costs, just
+.12 standard deviations in hits. Retire cutoff tuning.
+First sweep 52.04 CPU / 52.52 wall seconds. A second
+inventory repeated all 24 optima and tested charges and
+transfer in 49.42 CPU / 49.75 wall seconds.
+
+Pairing adjacent transform layers and absorbing two
+conversions removes 3,520 MiB of logical array visits
+per square. Compare actual 103-bit Euler prefixes on
+two signed candidates at 2,097,152 words. Both checked
+endpoints and protected restarts agreed. Pair beat Base
+on 9/12 and 10/12 six-step blocks with positive savings
+in both orders. Across 144 measured steps per method
+CPU fell 10.436%, or 3.621% with the short check schedule,
+setup and recovery. Elapsed savings were 10.289% and
+3.555%. Against Fold alone the first run failed the
+order check. The T4 path already groups four levels and
+absorbs normalization. No full primality test completed.
+
+One low-priority M4 thread used 158.58 CPU / 161.21 wall seconds
+for weight one and 130.21 CPU / 132.34 wall seconds for
+weight two in reverse order. The reduced original
+interval used 24.97 CPU / 30.38 wall seconds.
+Development and replays extra. No cloud or accelerator.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled discovery and proof. Next check the device
+butterfly instruction cost inside its existing groups.
