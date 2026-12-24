@@ -7,7 +7,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 ## 2026-12-23
 
 <details>
-<summary>204 entries</summary>
+<summary>205 entries</summary>
 
 - Reusing middle transform roots wins 12 of 12 sustained T4 comparisons
 - Distinct primary jobs at both recovery tariffs
@@ -213,6 +213,7 @@ Entries use the dates recorded in the research ledger. Expand a day to browse it
 - Testing three corners of a 13-by-13 grid and a shorter forward transform
 - Can a dense 13-by-13 square distinguish promising line centers?
 - Trimming the fourth-power grid and grouping powers in one timed search
+- Exact seed limits and the cost of free screening on the fourth-power grid
 
 </details>
 

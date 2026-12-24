@@ -108418,3 +108418,48 @@ Next compare deleting entire seed groups against deleting
 individual keys at the same supply requirement. Keep
 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery.
+
+## 2026-12-23 · Exact seed limits and the cost of free screening on the fourth-power grid
+
+[Proof and pricing](gfn_family_four_seed_floor.md)
+· [Seed census](gfn_family_four_seed_floor.py)
+· [Screen limit](gfn_family_four_screen_limit.py)
+
+Among the 4,093,353 public 40-bit survivors, omitting the
+ten cheapest right primes misses the 3,640,000 cutoff by
+1,918. Substitute 347 for 421. Overlap with the other nine
+omissions saves 2,696 candidates. Disjoint loss charges
+prove the exact limit of ten primes on either side alone.
+Together at most eleven side labels or seven distinct primes
+can go. All 75 viable sevens were counted. The best keeps
+3,685,369 candidates with 2,635 and 2,474 keys.
+
+Seven omissions permit at most ten missing side labels.
+With groups of at most six shared odd primes this proves
+at least 89 ladder starts. The construction uses 89 and
+1,816 scalar squares, still three warps and 63 square rounds.
+The witnesses passed independent multiplication and sorting.
+Checked 126 toy subsets, 13,106 CRT entries and 86 group
+starts. Moving four products earlier in each of three
+original sextets lowers scheduled recovery batches from
+eight to seven without changing the 200 products.
+
+At the frozen CPU transfer ratio the trimmed plan costs
+91,668.142876 conditional T4-years at 1,540,626 tests.
+Give the full grid free late work and setup. Its minimum
+over 49 depths is 89,889.306320 years at 85 bits. Also
+give every job the shortest height and draw the cheapest
+distinct shallow classes with no shortage, packing or
+sorting charge. This bounds savings from any subset under
+these prices and yield assumptions at 2.1462% nominally
+and 2.1309% under .99 yield. A 2.27% cut in the primary
+and retry arithmetic alone would beat both limits. The
+nominal saving would be 1,969.474482 years at fixed quota.
+
+One low-priority M4 thread used 8.42 CPU / 8.72 elapsed
+seconds for the seed bound and 17.95 / 18.10 for prices.
+Pilots and repeats extra. No GPU or new outcomes. Keep
+93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. Next test reductions in the repeated
+full-test arithmetic, charging all conversions, checks
+and recovery against the funded step mix.
