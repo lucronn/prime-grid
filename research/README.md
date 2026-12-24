@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,752 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,753 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 02:58:44 UTC |
+| Pattern research ledger | 2026-12-24 03:14:21 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | Pairwise grid rules miss and the inverse bottleneck spans eleven fields | 2 | 5 | 13.26 / 13.37 · 1.67 / 1.72 · 36.47 / 37.40 · 20.61 / 21.38 · 3.17 / 3.19 · 32.63 / 33.38 |
 | 2026-12-23 | Grid combinations fit shuffled outcomes and an exact root shift passes full-size replay | 2 | 7 | 13.89 / 14.21 · 1.00 / 1.00 · 49.41 / 50.51 · 21.18 / 21.93 · 1.35 / 1.49 |
 | 2026-12-23 | What 13 overlapping strips recover and where the partial square fails | 2 | 6 | 9.51 / 9.85 · 9.12 / 9.29 · 52.26 / 52.50 · 12.00 / 12.10 |
 | 2026-12-23 | Three exact carry matches and the cost of speeding up mixed steps | 2 | 4 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Testing three corners of a 13-by-13 grid and a shorter forward transform | 4 | 5 | — |
 | 2026-12-23 | Spacing across 13 neighbors and a 132-round square with compact recovery | 3 | 4 | — |
 | 2026-12-23 | Testing 13-cell lines and the price of skipping full primality tests | 5 | 7 | — |
-| 2026-12-23 | Most of a 21.6 percent survival gap comes from 17 and 97 | 1 | 4 | 45.43 / 46.14 · 6.16 / 6.25 · 23.88 / 24.32 · 5.71 / 5.86 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 208 | 239 | 601 |
+| [2026-12-23](INDEX.md#2026-12-23) | 209 | 241 | 604 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

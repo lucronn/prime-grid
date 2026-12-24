@@ -65,8 +65,9 @@ void interface_check(const State& live, Image& work, const Draws& draws,
         for (int i=0; i<n; ++i) {
             const int64_t x = int(digits[i]);
             const int64_t y = int(work[offset(i)]);
-            assert(std::abs(y)<q && (y-x*(i<n/2 ? 1 : beta))%q==0);
-            wrong_half += (y-x*(i<n/2 ? beta : 1))%q!=0;
+            const bool upper = weighted_carry && i>=n/2;
+            assert(std::abs(y)<q && (y-x*(upper ? beta : 1))%q==0);
+            wrong_half += (y-x*(upper ? 1 : beta))%q!=0;
             if (i>=n/2) wrong_root += (y+x*beta)%q!=0;
         }
 

@@ -101,13 +101,15 @@ def extremes(folder):
           len(calls)*2048, len(calls)*2048*11)
 
 
-def dense(folder):
+def dense(folder, *, transform=None, weighted=True):
     radix = base.RADIX
     assert pow(radix, N, FACTOR) == FACTOR-1
-    files = build(radix, **OPTIONS)
+    files = build(radix, **OPTIONS) if transform is None else transform(radix)
+    assert weighted or transform is not None
     with patch.object(checkpoint, "plan", base.winner):
         files.update(tables(radix))
     files["rootshift_constants.hpp"] = constants(base.winner(radix))
+    files["rootshift_constants.hpp"] += f"constexpr bool weighted_carry = {str(weighted).lower()};\n"
     cooperative = _replace(cooperative_host(), "namespace {", "namespace host_carry {")
     files["cooperative_host.hpp"] = _replace(cooperative, "using namespace ring;",
                                              "using namespace ring; using ring::pitch; using ring::fields;")
@@ -115,6 +117,12 @@ def dense(folder):
     replay = staged_columns(files[rounded.LAYOUT])
     replay = _replace(replay, "void replay(U* data, const Bank* w)",
                       "void replay(U* data, const Bank* w, bool after_columns=false)")
+    if transform is not None:
+        marker = "void replay(U* data, const Bank* w, bool after_columns=false)"
+        replay = _replace(replay, marker, '#include "gfn_family_four_rootshift_native.h"\n'+marker)
+        replay = _replace(replay, "    columns<true>(data,&staged);",
+                          "    if (after_columns) columns<true>(data,&staged);\n"
+                          "    else folded_inverse(data,&staged);")
     files["replay.hpp"] = _replace(replay, "    columns<false>(data,&staged);",
                                   "    if (!after_columns) columns<false>(data,&staged);")
     for name, body in files.items():

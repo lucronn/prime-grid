@@ -108610,3 +108610,54 @@ for rankings, 1.00 CPU / 1.00 wall seconds for bounds,
 21.18 CPU / 21.93 wall seconds for replay. Legacy defaults
 passed in 1.35 CPU / 1.49 wall seconds. Pilots and repeats
 extra. No GPU or new primality outcomes.
+
+## 2026-12-23 · Pairwise grid rules miss and the inverse bottleneck spans eleven fields
+
+[Grid models](gfn_family_four_flag_pairs.md)
+· [Regression replay](gfn_family_four_flag_pairs.py)
+· [Compiled costs, subsets and rank proof](gfn_family_four_rootshift_native.md)
+· [Audit and rank checks](gfn_family_four_rootshift_native.py)
+· [Pitched inverse](gfn_family_four_rootshift_native.h)
+· [Host replay](gfn_family_four_rootshift_replay.py)
+· [Interface](gfn_family_four_rootshift_replay.h)
+
+Pool the 17 binary flags on 4,542,689 candidates into
+17 single effects or 153 single and pair effects. Train
+on one height parity and rank the other, then reverse.
+At 2,271,257 picks the two rules select 45.70 and
+154.70 fewer next-screen survivors than expected. The
+pair result is −.00756% with a 95% block interval of
+−.03813% to +.02149%. Retire both rankings.
+
+A two-bit quotient replaces 6,291,456 generic inverse
+products on six fixed fields per internal square. Both
+versions passed the dense CPU check at 100,042,392 digits
+including 46,137,344 subsequent ordinary inverse words
+each. All eight native builds passed the allocation gates.
+Preweighting with signed tiles and a short counter saves
+1.75752% aggregate encoded spacing versus the published
+control while adding .07685% peak visits and 3.33121%
+aggregate wait sites. The inverse fold adds 45,056
+reconvergence sites per square. No variant earned timing.
+
+Even free inverse work on the six fixed fields changes
+zero peak spacing epochs. Across all 2,048 subsets on the
+three-pair control the best ten reach .67822% peak saving
+with that whole role free. A uniform saving on all eleven
+requires 83 net encoded spacing units per inverse warp
+to pass the 1.2031% scenario threshold on both measures.
+The two final products cost 123. One shared scalar plus
+depth-five signed additions fails a necessary rank test on
+159 of 160 variable cases. A separate single-shift model
+fails on all 160. Next seek a joint change of scale across
+stages on all fields. These are static sensitivities.
+
+One low-priority M4 thread used 13.26 CPU / 13.37 wall seconds
+for rankings, 1.67 CPU / 1.72 wall seconds for rank,
+36.47 CPU / 37.40 wall seconds for the new replay,
+20.61 CPU / 21.38 wall seconds for the prior path and
+3.17 CPU / 3.19 wall seconds for the audit. The one-core
+compiler recorded 32.63 CPU / 33.38 wall seconds for its
+children. Setup, pilots and repeats extra.
+Keep 93,490.705158 conditional T4-years at .500089126765061
+modeled delivery. No GPU or new primality outcomes.
