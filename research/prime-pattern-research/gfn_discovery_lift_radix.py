@@ -85,10 +85,13 @@ def roots4(m):
 
 
 def predict(lib, normalized, arm):
-    mode, shear, fuse = ARMS[arm]
+    # Keep the published five-arm comparison fixed.
+    mode, shear, fuse = (3, True, True) if arm == "partial" else ARMS[arm]
     x = np.ascontiguousarray(normalized, dtype=np.float64)
     m = len(x)//2
     assert len(x) == 2*m and 4 <= m <= N//2 and m == 4**((m.bit_length()-1)//2)
+    if mode == 3 and m < 16:
+        raise ValueError("pruning needs one outer stage before the terminal")
     assert np.max(np.abs(x)) <= 1
     words = np.minimum(np.rint(x*H), H-1).astype(np.int32)
     answer = np.empty_like(words)
@@ -98,7 +101,7 @@ def predict(lib, normalized, arm):
     if not lib.shifted(m, words, shears if shear else ordinary, last, scaled,
                        answer, mode, shear, fuse):
         raise OverflowError("outside the signed prediction guard")
-    if mode != 2:
+    if mode < 2:
         answer = np.roll(answer, 1)
         answer[0] *= -1
     return answer.astype(np.float64)/SCALE

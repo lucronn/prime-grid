@@ -203,7 +203,7 @@ def physical(lib):
 
 
 def inverse(plan, q, rho, raw, image, bits, alternate, stats):
-    """Use only one q evaluation and all ten other fields."""
+    """Use the selected q evaluation(s) and all ten other fields."""
     n = len(raw)
     rows = [[] for _ in raw]
     for column, (t, base, target, scale) in enumerate(plan.fields):
@@ -215,14 +215,16 @@ def inverse(plan, q, rho, raw, image, bits, alternate, stats):
             source = [w*fixed % t for w in square(image[column])]
             assert all((x*base-y*target) % t == 0 for x, y in zip(source, raw, strict=True))
         if t == q:
-            # Spread the retained evaluation over four inverse positions.
+            # Set omitted evaluations to zero in the inverse four-point map.
+            selected = rho if isinstance(rho, tuple) else (rho,)
+            assert selected and set(selected) <= set(roots(t))
             width = n//4
             for i in range(width):
                 block = source[i::width]
-                retained = evaluate(block, rho, t)
-                spread = [retained*pow(4*pow(rho, j, t), -1, t) % t for j in range(4)]
-                assert all(evaluate(spread, r, t) == (retained if r == rho else 0)
-                           for r in roots(t))
+                retained = {r: evaluate(block, r, t) for r in selected}
+                spread = [sum(y*pow(4*pow(r, j, t), -1, t) for r, y in retained.items()) % t
+                          for j in range(4)]
+                assert all(evaluate(spread, r, t) == retained.get(r, 0) for r in roots(t))
                 source[i::width] = spread
         limit = output_limit(t)
         for row, x in zip(rows, source, strict=True):

@@ -1,5 +1,6 @@
 // Single-precision arithmetic replay. Keep the separate binary64 reference.
 #include "gfn_discovery_real_lift.cpp"
+#include <algorithm>
 #include <bit>
 #include <cstdint>
 
@@ -50,9 +51,10 @@ Word rotate(Word a, Word w, bool backwards = false) {
 }
 
 template<bool inverse, bool shear, bool scaled = false>
-void stage4(std::vector<Word>& x, int nodes, const float* table4, float factor) {
+void stage4(std::vector<Word>& x, int nodes, const float* table4, float factor,
+            int first_node = 0) {
     const int stride = int(x.size())/(4*nodes);
-    for (int block = 0; block < nodes; ++block) {
+    for (int block = first_node; block < nodes; ++block) {
         const float* root = table4 + 4*((nodes-1)/3+block);
         const Word w{root[0], root[1]}, w2{root[2], root[3]};
         const int start = 4*stride*block;
@@ -85,8 +87,8 @@ void stage4(std::vector<Word>& x, int nodes, const float* table4, float factor) 
 }
 
 template<bool predecessor>
-void terminal(std::vector<Word>& x, const float* roots) {
-    for (int j = 0; j < int(x.size()); j += 4) {
+void terminal(std::vector<Word>& x, const float* roots, int first = 0) {
+    for (int j = first; j < int(x.size()); j += 4) {
         const Word t{roots[j/2], roots[j/2+1]};
         const Word a = x[j], b = x[j+1], c = x[j+2], d = x[j+3];
         const Word aa = add(a, a), bb = add(b, b), cc = add(c, c);
@@ -117,20 +119,24 @@ bool run_square(int m, const int32_t* input, const float* roots, const float* la
     std::vector<Word> x(m);
     for (int j = 0; j < m; ++j)
         x[j] = {float(input[j]), float(input[j+m])};
+    // The first child owns the first quarter of every deeper level.
+    const bool partial = mode == 3;
     for (int count = 1; count < stop; count *= 4)
-        stage4<false, shear>(x, count, roots, factor);
-    if (mode == 2)
-        terminal<true>(x, last);
+        stage4<false, shear>(x, count, roots, factor, partial ? count/4 : 0);
+    if (mode >= 2)
+        terminal<true>(x, last, partial ? m/4 : 0);
     else if (mode == 1)
         terminal<false>(x, last);
     else
         for (auto& y : x)
             y = power(y, {2*y.real, 0});
+    if (partial)
+        std::fill_n(x.begin(), m/4, Word{});
     for (int count = stop/4; count; count /= 4) {
         if (count == 1 && fuse_scale)
             stage4<true, false, true>(x, count, scaled, factor);
         else
-            stage4<true, shear>(x, count, roots, factor);
+            stage4<true, shear>(x, count, roots, factor, partial ? count/4 : 0);
     }
     for (int j = 0; j < m; ++j) {
         Word y = fuse_scale && stop > 1 ? x[j] : scale(x[j], factor);
@@ -147,7 +153,8 @@ extern "C" bool shifted(int m, const int32_t* input, const float* roots,
                         const float* last, const float* scaled, int32_t* output,
                         int mode, bool shear, bool fuse_scale) {
     assert(m >= 4 && m <= (1 << 20) && std::has_single_bit(unsigned(m)));
-    assert(std::countr_zero(unsigned(m)) % 2 == 0 && mode >= 0 && mode <= 2);
+    assert(std::countr_zero(unsigned(m)) % 2 == 0 && mode >= 0 && mode <= 3);
+    assert(mode != 3 || m >= 16);
     const auto fn = shear ? radix::run_square<true> : radix::run_square<false>;
     return fn(m, input, roots, last, scaled, output, mode, fuse_scale);
 }

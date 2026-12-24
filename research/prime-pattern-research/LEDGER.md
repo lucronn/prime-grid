@@ -108515,3 +108515,52 @@ One low-priority M4 thread used 1.44, 1.05, 15.05, 37.78 and
 trials, interval and prices. Pilots and repeats extra. No GPU
 or new outcomes. Next test the precision required for partial
 real transforms on existing dense and coherent-wave controls.
+
+## 2026-12-23 · What 13 overlapping strips recover and where the partial square fails
+
+[Strip overlays and exact paths](gfn_family_four_overlays.md)
+· [Rankings](gfn_family_four_overlays.py)
+· [Hidden rectangle](gfn_family_four_quadrant.py)
+· [Partial real square](gfn_discovery_lift_partial_octet.md)
+· [Margin checks](gfn_discovery_lift_partial_octet.py)
+· [Native arithmetic](gfn_discovery_lift_radix.cpp)
+· [Transform driver](gfn_discovery_lift_radix.py)
+· [Modular inverse](gfn_discovery_lift_quarters.py)
+
+Learn 13 row matches on half the columns and use them on
+the other half. Repeat after transposing and swapping halves.
+The matched half-list had 2,524.80 excess survivors inside
+the 32-to-36-bit screen. At 40 bits it had 2,046,662 against
+2,046,597.70 matched, ten fewer than random peers. Gain
+.00314%, 95% block interval −.02504% to +.03005%, p .42290.
+It retained 224,595 known composites. The direct screen
+removed all 449,336 from the 4,542,689 inputs.
+
+Hide one rectangle and join row and column hits for each
+screening prime separately. Three-edge paths recovered
+26,157 of 127,828 first-band composite removals. Allowing
+longer paths recovered another 809. In the next band both
+methods recovered just 150 of 112,968. Traversal, independent
+components and direct powers agreed. The shared lookup
+already computes the axis keys. Retire the ranking and
+graph shortcut for the deep screen.
+
+A unit in the eight-term ring suppresses the missing
+real frequency pair while retaining half a modular field.
+All 192 short connected squares and 2,240 oracle fault
+checks passed. Six full-length prefix inputs and the
+omitted frequency wave cleared both rounding margins.
+A retained wave at frequency three forced at least 25
+incorrect roundings on each field. Even with cheaper
+outer layers and free modular rescaling, 84.5 visits per
+word exceed the 78.6875 gross credit on the older controls.
+
+One low-priority M4 thread used 9.51 CPU / 9.85 wall seconds
+for ranking, 9.12 CPU / 9.29 wall seconds for graph checks
+and 52.26 CPU / 52.50 wall seconds for the partial square.
+Legacy checks took 12.00 CPU / 12.10 wall seconds.
+Pilots and repeats extra.
+No GPU or new terminal labels. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled delivery. Next price
+combining exact conversion and the first forward butterfly,
+including any new exchanges and increased live words.

@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,750 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,751 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 02:40:33 UTC |
+| Pattern research ledger | 2026-12-24 02:47:56 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | What 13 overlapping strips recover and where the partial square fails | 2 | 6 | 9.51 / 9.85 · 9.12 / 9.29 · 52.26 / 52.50 · 12.00 / 12.10 |
 | 2026-12-23 | Three exact carry matches and the cost of speeding up mixed steps | 2 | 4 | — |
 | 2026-12-23 | Exact seed limits and the cost of free screening on the fourth-power grid | 1 | 2 | — |
 | 2026-12-23 | Trimming the fourth-power grid and grouping powers in one timed search | 4 | 9 | — |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Testing 13-cell lines and the price of skipping full primality tests | 5 | 7 | — |
 | 2026-12-23 | Most of a 21.6 percent survival gap comes from 17 and 97 | 1 | 4 | 45.43 / 46.14 · 6.16 / 6.25 · 23.88 / 24.32 · 5.71 / 5.86 |
 | 2026-12-23 | Full-size carry recovery catches both coherent waves and misses an injected pattern | 4 | 6 | — |
-| 2026-12-23 | A shifted radix-four square fits six witness panels and fails on a coherent wave | 4 | 6 | 4.22 / 4.76 · 0.19 / 0.21 · 58.81 / 59.70 · 0.93 / 0.96 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 206 | 235 | 592 |
+| [2026-12-23](INDEX.md#2026-12-23) | 207 | 237 | 595 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |
