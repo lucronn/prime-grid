@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,737 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,738 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 00:43:05 UTC |
+| Pattern research ledger | 2026-12-24 00:50:46 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-23 | A quarter field suffices on two witness prefixes but coherent inputs defeat the cheap checks | 5 | 5 | 35.86 / 36.13 · 3.17 / 3.24 · 1.33 / 1.36 · 3.74 / 3.85 |
 | 2026-12-23 | A real square recovers a full field and a quarter at a high T4 arithmetic cost | 5 | 5 | 8.82 / 8.99 · 3.89 / 3.99 · 0.42 / 0.49 |
 | 2026-12-23 | Nine bits restore a missing quarter transform but the extra square costs more than it saves | 4 | 4 | 8.59 / 8.80 · 4.25 / 4.28 · 1.06 / 1.09 · 1.37 / 1.39 |
 | 2026-12-23 | Base 3 rejects the grid example and every two-branch omission loses square information | 5 | 5 | 0.42 / 0.44 · 2.86 / 2.92 · 8.76 / 8.79 · 1.78 / 1.80 · 0.21 / 0.24 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-23 | Can signed rotations shorten the Miller exponent? | 2 | 1 | 0.61 / 0.63 · 0.25 / 0.30 |
 | 2026-12-23 | One fewer Lucas–Lehmer square and a limit on sparse endpoints | 2 | 2 | 2.69 / 2.71 |
 | 2026-12-23 | How much precision can a fourth-power prime test omit? | 1 | 2 | — |
-| 2026-12-23 | Can signed powers share work in a fourth-power prime proof? | 1 | 1 | 1.93 / 2.06 · 1.93 / 2.01 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-23](INDEX.md#2026-12-23) | 193 | 191 | 528 |
+| [2026-12-23](INDEX.md#2026-12-23) | 194 | 196 | 533 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |
 | [2026-12-20](INDEX.md#2026-12-20) | 449 | 584 | 646 |

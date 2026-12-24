@@ -107852,3 +107852,52 @@ One low-priority M4 thread. Exploratory and independent
 checks were additional. No GPU spend or new labels. Keep
 93,490.705158 conditional T4-years at .500089126765061
 modeled delivery.
+
+## 2026-12-23 · A quarter field suffices on two witness prefixes but coherent inputs defeat the cheap checks
+
+[Quarter prediction](gfn_discovery_lift_quarters.md)
+· [Carry replay](gfn_discovery_lift_quarters.py)
+· [Spectral guard](gfn_discovery_lift_modes.md)
+· [Wave controls](gfn_discovery_lift_modes.py)
+· [Sharp radius](gfn_discovery_lift_geometry.md)
+· [Box checks](gfn_discovery_lift_geometry.py)
+· [Input collision](gfn_discovery_lift_inputs.md)
+· [Jacobi checks](gfn_discovery_lift_inputs.py)
+· [Sparse correction](gfn_discovery_lift_syndrome.md)
+· [Syndrome checks](gfn_discovery_lift_syndrome.py)
+
+A binary32 square, parity and one retained quarter of one
+field passed the projected decision bounds on all 2,097,152
+positions for each of two signed representations of the
+484 and 538 witness prefixes at 27 steps. These standalone
+panels start with directly converted inputs. A 31-bit
+carry using its own feedback passed 11,648 short-ring
+words. The main M4 pass took 35.86 CPU / 36.13 wall seconds.
+
+At q = 1,102,053,377 the sharp interval radius improves
+30.2156% to .0008951018. Of 3,072 damaged targets, 3,058
+still gave feasible box answers. With an entire field
+removed, two guarded actual squares can agree on all ten
+retained fields, all binary32 inputs and parity. Jacobi
+sums give a lift separation of four at 538. These checks
+took 3.17 CPU / 3.24 wall seconds.
+
+At q = 1,092,616,193 one extra 1/2048 branch corrects
+weight two per group. A zero syndrome can miss weight
+five. The replay used 1.33 CPU / 1.36 wall seconds.
+The .073 wave at 538 defeats the local .75 residual check
+on at least 85 quartets even at this prime.
+
+A component threshold of 6,000 costs at most 1.054e−13
+trigger probability per span under independent redraws.
+A many-frequency input below 4,496 still forces at least
+297 wrong boxes at the first prime. The spectral replay
+took 3.74 CPU / 3.85 wall seconds.
+
+The direct shuffle schedule uses 119 lane operations
+against 118.03125 saved before checks. Retire it. Next
+test whether exact side information can be acquired from
+the existing carry without a second transform. One
+low-priority M4 thread, pilots and independent checks
+extra. No GPU or new labels. Keep 93,490.705158 conditional
+T4-years at .500089126765061 modeled delivery.
