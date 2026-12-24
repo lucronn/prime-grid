@@ -6,11 +6,11 @@ Can a cheap screen improve the odds of finding a prime enough to justify its own
 
 ## Research activity
 
-The pattern research ledger contains **1,798 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
+The pattern research ledger contains **1,799 dated entries**. The direct search report has **220 update headings**. These counts include experiments, proofs, corrections and negative results.
 
 | Source | Last saved |
 | --- | --- |
-| Pattern research ledger | 2026-12-24 11:21:54 UTC |
+| Pattern research ledger | 2026-12-24 11:27:56 UTC |
 | Mersenne search report | 2026-12-20 14:12:04 UTC |
 
 ## Reported projections
@@ -26,6 +26,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Date | Research topic | Reports cited | Code files cited | CPU / elapsed (s) |
 | --- | --- | ---: | ---: | --- |
+| 2026-12-24 | Deferring one lookup per lane cuts synthetic T4 screening time by 10.13% in two trials | 1 | 3 | 21.47 / 22.92 · 20.05 / 20.53 · 19.28 / 19.66 |
 | 2026-12-24 | An exact supply limit from sixteen sets of class counts | 2 | 3 | 7.43 / 7.87 |
 | 2026-12-24 | Shared divisor classes fail to identify a better half of the candidate list | 2 | 3 | 11.64 / 12.53 |
 | 2026-12-24 | Following confirmed grid matches saves 25.25% of CPU time early and costs 2.55% later | 1 | 2 | 10.71 / 11.09 |
@@ -35,7 +36,6 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 | 2026-12-24 | Packing screening heads reduces reads but extra bank work erases the gain | 5 | 0 | 2.34 / 4.40 |
 | 2026-12-24 | The fifteen-term transform passes arithmetic and loses after screening | 5 | 2 | — |
 | 2026-12-24 | Three bitmap bits save 7.04% of screening time on two T4 runs and 13-cell rankings miss primes | 2 | 4 | 20.97 / 22.52 · 24.26 / 24.77 · 40.05 / 40.90 · 105.23 / 106.57 |
-| 2026-12-24 | Deeper screening saves 6.51% on smaller inputs and a GPU trial misses its target | 2 | 6 | 22.94 / 23.56 · 27.63 / 28.10 · 23.12 / 23.59 · 11.48 / 13.00 |
 
 ## From the direct search report
 
@@ -52,7 +52,7 @@ Timings show individual runs recorded in each entry, in CPU seconds / elapsed se
 
 | Ledger date | Entries | Distinct reports cited | Distinct code files cited |
 | --- | ---: | ---: | ---: |
-| [2026-12-24](INDEX.md#2026-12-24) | 35 | 77 | 141 |
+| [2026-12-24](INDEX.md#2026-12-24) | 36 | 78 | 144 |
 | [2026-12-23](INDEX.md#2026-12-23) | 219 | 285 | 669 |
 | [2026-12-22](INDEX.md#2026-12-22) | 104 | 46 | 215 |
 | [2026-12-21](INDEX.md#2026-12-21) | 485 | 416 | 541 |

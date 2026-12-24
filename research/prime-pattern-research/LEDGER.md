@@ -110852,3 +110852,49 @@ quantify the maximum full-test saving of selectively
 obtaining extra divisor information only on a promising
 subset, charging the fixed and variable parts of the
 two-axis screen before considering a device run.
+
+## 2026-12-24 · Deferring one lookup per lane cuts synthetic T4 screening time by 10.13% in two trials
+
+[Protocol and measured lookup traffic](gfn_family_four_deferred.md)
+· [Device generator and host tests](gfn_family_four_deferred.py)
+· [Supervised comparison](gfn_family_four_deferred_t4.py)
+· [Paired pricing](gfn_family_four_deferred_price.py)
+· [First trial](gfn_family_four_deferred.txt)
+· [Replication](gfn_family_four_deferred_repeat.txt)
+
+The three-bit filter admits only about one query in forty.
+Hold the first eligible query in each GPU thread and process
+all held queries on a shared final iteration. Later admissions
+and two-bucket probes run immediately. Every list and exact
+comparison survives. On 342,400 synthetic queries the modeled
+warp reads fell 45.80% and bank service fell 25.94%. The
+serialized host replay matched all 27,080,216 archived bytes
+including the 1,505,438 physical hits through 40 bits.
+
+Both automatically released T4 trials matched all 141 records
+of their respective archives, each using 16 synthetic windows
+twice in mirrored launch orders. Deferral won all 64 paired
+visits. Scored time fell from 4.381083381 to 3.937339701
+seconds, 1.11270× throughput. Panels 8 and 9 saved 10.04%
+and 10.22%. Both trials ran cool at 47–55 and 38–44 °C.
+
+Repricing 49 cutoffs in the fourth-power model at .500089126765061
+delivery gives a 154.106 or 161.114 conditional T4-year
+saving, .1674% or .1750% of total work. At a fixed depth
+zero full tests are removed. Shifting from 84.4375 to 84.5625
+bits drops 1,547,383 primaries to 1,545,090 and saves 4,557
+retry grants. At half transfer the savings fall to 1,148
+tests and 75–79 T4-years. Both prices include setup, recovery,
+proof and independent confirmation. Supply, field GRH, terminal
+yield, sustained throughput and device reliability remain
+assumptions. Preserve the [separate working estimate](gfn_family_intervals.md#recount-of-the-existing-schedule)
+of 93,490.705158 conditional T4-years. No new prime labels.
+
+One low-priority local numerical thread. Preflights took
+21.47 CPU / 22.92 wall seconds and 20.05 CPU / 20.53 wall seconds.
+The two-panel pricing took 19.28 CPU / 19.66 wall seconds.
+GPU trials took 7.897 and 7.515 seconds. A busy account
+prevented one launch and a separate watchdog setup timed out
+before the replay. All three assignments released idle with
+zero metered units. Next measure sustained speed above 74 °C
+with the same controls.
