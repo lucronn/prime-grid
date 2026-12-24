@@ -94,6 +94,81 @@ The other 36 marked positions on that board passed.
 | 11 | 15,233,923 | 144,282,767 |
 | 13 | 15,293,983 | 145,549,757 |
 
+## Was one five-hit line surprising?
+
+**About one per million is expected.** This is a check
+after seeing the boards. Choose a starting shift uniformly
+from 1 through $10^{25000}-999999$ and inspect one million
+consecutive shifts. The table gives expected counts for that
+experiment using the actual prime divisors in the new band.
+The observed column uses the first million consecutive shifts.
+
+| Event | Expected per million | Observed |
+| --- | ---: | ---: |
+| All 13 clear | 818,615.557 | 818,062 |
+| Exactly five struck on the line | 0.947008 | 1 |
+| At least five struck on the line | 0.966906 | 1 |
+| All 41 clear | 531,946.118 | 531,048 |
+| Exactly seven struck anywhere | 2.587461 | 2 |
+| At least seven struck anywhere | 2.768279 | 2 |
+
+Each new prime forbids distinct shifts at distinct sites.
+The slope in the congruence below is nonzero and all seeds
+are distinct modulo p. In a full period, the probability
+that m specified sites all pass is
+
+$$
+C_m=\prod_{115000000<p\le153380000}(1-m/p).
+$$
+
+The product runs over primes. For n sites the probability
+that exactly j are struck follows by inclusion-exclusion
+over which of those j also survived,
+
+$$
+P_{n,j}=\binom{n}{j}\sum_{i=0}^j(-1)^i\binom{j}{i}C_{n-j+i}.
+$$
+
+For the actual finite interval, write L = 2,050,980 and
+$H=10^{25000}-999999$. Truncating the two Bonferroni
+bounds at orders 23 and 24, each CRT progression incurs
+a rounding error below one in its count. The absolute error
+in each $C_m$ is at most
+
+$$
+2(mL)^{24}/H + (m\sum_p 1/p)^{24}/24! < 2.6\cdot10^{-29}
+$$
+
+for $1\le m\le41$, uniformly in the location of the
+interval. Take $C_0=1$. This suffices after multiplying by
+the binomial coefficients above. Sum the single-board
+probabilities over the million offsets by linearity of
+expectation. This avoids assuming independence of the
+boards or even of the positions on one board.
+
+For reproducibility, enclose $\sum_p p^{-d}$ between
+$s_d/2^{150}$ and $(s_d+L)/2^{150}$ using the following
+integer sums $s_d=\sum_p\lfloor 2^{150}/p^d\rfloor$ in
+order from d = 1 to 5.
+
+~~~text
+21973104115253472616153162986209057215434388
+166081433645313086438552455929921840
+1263968099664288102256991414
+9684977880104469491
+74703693279
+~~~
+
+For $-\log C_m$ multiply each enclosure by $m^d/d$ and
+sum. The omitted tail lies between zero and
+$L(m/Q)^6/[6(1-m/Q)]$ for $Q=115000000$. Arb at 230 bits
+enclosed the two exact-hit expectations at 0.94700818341922
+and 2.587461094970 within $10^{-11}$. A separate odd sieve
+with six terms, decimal scaling and repeated differences
+reproduced the rounded table. The two checks cost 1.37 and
+1.16 M4 CPU seconds. These frequencies describe the sieve,
+with primality of every survivor still open.
+
 ## How to check a million shifts at once
 
 Using $F,A,r,M$ from the [construction](prime_thirteen_magic_wheel.md#why-every-board-works),
