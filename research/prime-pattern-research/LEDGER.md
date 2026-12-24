@@ -109921,3 +109921,37 @@ bound .21 / .23 and pricing 11.07 / 11.72. Initial
 freeze, digest checks and repeats extra. No new
 target outcomes or GPU measurements. Keep 93,490.705158
 conditional T4-years at .500089126765061 modeled delivery.
+
+## 2026-12-24 · Testing 13-cell lines at every address of a product
+
+[Results and ceilings](prime_thirteen_four_alias.md)
+· [Rankings and checks](prime_thirteen_four_alias.py)
+
+The original spacing 30,030 has a [composite neighbor](prime_thirteen_four_grid.md)
+in every placement on this fourth-power inventory. Tested
+a different pattern on the product grid. Of 4,093,353
+distinct 40-bit survivors, 721,959 occur at multiple
+addresses. Average the four 13-cell lines through every
+address after excluding the center and deduplicating
+neighbors at each address. Freeze all ten ranked lists
+before loading the certified reduced prime outcomes.
+
+After 16-bit screening and edge exclusions, the matched
+90% rule recovered 30,905 primes versus 30,959.35 expected
+at power 2, then 7,764 versus 7,738.24 at power 4.
+Switching from first address to the mean lost 37 and
+gained eight respectively. Even choosing the best of
+first, last and mean with perfect hindsight in each
+stratum yields only 31,196 at power 2. Saving 1% of tests
+per prime required 31,273. Keep the existing order.
+
+The 574,815 interior products include 103,321 with
+multiple addresses. Both primary 95% block intervals
+include equal yield. Scalar checks passed. Separate counts verified
+both list ceilings. One low-priority M4 thread
+used 6.24 CPU / 6.76 wall seconds to freeze and 23.18 /
+23.35 to score. Repeating with exact ceilings used
+23.98 / 24.94 seconds. Development and further replays
+extra. No new target outcomes or GPU time for this
+test. Retain 93,490.705158 conditional T4-years at
+.500089126765061 modeled delivery.
