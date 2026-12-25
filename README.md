@@ -4,9 +4,17 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## Three grids, one divisor scan
+
+At three positions, all three 100-million-digit copies have known divisors. The two outer grids lost 172 candidates and a five-million list lost 180,749. The tenth entry of the original line of 13 appears in both counts. Two programs agreed on all **180,920 distinct composites**. [Replay the scan](https://lucronn.github.io/prime-grid/shared/#sieve) · [Inspect the tenth entry](https://lucronn.github.io/prime-grid/shared/#sieve-9) · [Reproduce the results](research/prime-pattern-research/prime_thirteen_tail.md)
+
+## One step, 4,732 patterns
+
+The remainders shared 183,587,145 consecutive bits. One step later, two adjacent strips of 21 bits each identified every row. At 130 digits we also proved two prime pairs. One pair breaks at 100 million digits, where the first number has a factor of 197,013,743. [Move the divider](https://lucronn.github.io/prime-grid/shared/) · [See the last two ties](https://lucronn.github.io/prime-grid/shared/#ties) · [Verify the four primes](https://lucronn.github.io/prime-grid/shared/#twins) · [Compare the same seed](https://lucronn.github.io/prime-grid/shared/#sieve-1009)
+
 ## 100 million digits at every grid point
 
-All 2,366 numbers in one copy clear every prime divisor through 100 million. Replace each N with 2N − 1 and every entry is divisible by 3. Repeat the move and every entry clears the sieve again. All three copies have exactly 100 million digits per number. The survivors have open primality status. In the 130-digit control we proved **53 primes** and verified all decisions independently. [Inspect the three copies](https://lucronn.github.io/prime-grid/junction/#lift) · [Reproduce the checks](research/prime-pattern-research/prime_thirteen_hull_lift.py)
+All 2,366 numbers in one copy clear every prime divisor through 100 million. Replace each N with 2N − 1 and every entry is divisible by 3. Repeat the move and every entry clears the same sieve again. All three copies have exactly 100 million digits per number. The deeper scan leaves 4,560 outer numbers unresolved. In the 130-digit control we proved **53 primes** on the first board and **67** on the last. [Inspect the three copies](https://lucronn.github.io/prime-grid/junction/#lift) · [Reproduce the checks](research/prime-pattern-research/prime_thirteen_shared_power.md)
 
 ## Two ways to reach 15 primes
 

@@ -47,6 +47,8 @@
     if (focus) site.button.focus();
     document.querySelector("#lift-location").textContent =
       "Column " + (site.x+1) + " · B " + site.b + " · Seed " + format(site.seed);
+    const index = site.a*169 + site.b*13 + site.x;
+    document.querySelector("#lift-sieve").href = "../shared/#sieve-" + index;
     readings.forEach((row, i) => {
       const multiplier = site.coefficient << BigInt(i);
       const prefix = head*multiplier / 10n**46n;

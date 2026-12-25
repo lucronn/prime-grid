@@ -170,7 +170,7 @@
     </section>
     <section id="lift" aria-labelledby="lift-title">
       <h2 id="lift-title">100 million digits at every grid point</h2>
-      <p>All 2,366 numbers in the first copy clear every prime divisor through 100 million. Double each number and subtract one. Now <strong>every number is divisible by 3</strong>. Repeat the move and all 2,366 clear the sieve again. Primality of the survivors is open.</p>
+      <p>All 2,366 numbers in the first copy clear every prime divisor through 100 million. Double each number and subtract one. Now <strong>every number is divisible by 3</strong>. Repeat the move and all 2,366 clear the same sieve again. Extending the search to 200 million ruled out <a href="../shared/#sieve">172 numbers on the two outer grids</a>.</p>
       <div class="star-view">
         <div class="lift-board">
           <div class="chooser">
@@ -186,15 +186,18 @@
           <div class="turn"><button id="lift-mid">Merged midpoint</button><button id="lift-corner">Prime corner</button></div>
           <div id="lift-location" role="status"></div>
           <div id="lift-readings">
-            <div><span>First copy</span><b>Clears sieve</b><code></code><code></code></div>
+            <div><span>First copy</span><b>Clear to 100M</b><code></code><code></code></div>
             <div><span>2N − 1</span><b>Divisible by 3</b><code></code><code></code></div>
-            <div><span>4N − 3</span><b>Clears sieve</b><code></code><code></code></div>
+            <div><span>4N − 3</span><b>Clear to 100M</b><code></code><code></code></div>
           </div>
           <p>Each copy shows its first and last 24 digits.</p>
+          <p><a id="lift-sieve" href="../shared/#sieve">Check this position through 200 million</a></p>
           <h3 id="lift-verdict"></h3>
           <code id="lift-control"></code>
         </div>
       </div>
+      <p>Compare <a href="../shared/">4,732 patterns before and after one step</a> or
+        <a href="../shared/#twins">verify two pairs of 130-digit primes</a>.</p>
       <details>
         <summary>How did the whole grid change at once?</summary>
         <p>For each original value n, calculate <strong>N = 1 + (10¹⁷ + n) × P × 2<sup>187,940,951</sup></strong>. P is the product of the primes from 5 through 100 million. Every copy leaves remainder 1 at each of those primes. All entries are odd. Modulo 3 the three copies have remainders 2, 0 and 2.</p>

@@ -1,8 +1,12 @@
 """Check the published prime lines, lattice, overlays and live-value counts."""
 
+from base64 import b64decode
+from hashlib import sha256
 from itertools import combinations, product
+from json import loads
 from math import prod
 from pathlib import Path
+from struct import pack
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -261,6 +265,7 @@ def check_lift(page, sites, original, step_a, step_b):
                 winners.add((x, a, b))
     assert len(winners) == 53 and len(winners & sites) == 8
     page.click("#lift-corner")
+    expect(page.locator("#lift-sieve")).to_have_attribute("href", "../shared/#sieve-1086")
     expect(page.locator("#lift-verdict")).to_have_text("130 digits · Proven prime")
     expect(page.locator("#lift-control")).to_have_text(str(1 + ((10**17+4_408_854_227_035_963)*wheel << 255)))
     page.locator('#lift-grid button[aria-pressed=true]').press("ArrowUp")
@@ -268,6 +273,60 @@ def check_lift(page, sites, original, step_a, step_b):
     page.click("#lift-prev")
     expect(page.locator("#lift-layer")).to_contain_text("A = 5")
     page.click("#lift-mid")
+
+
+def check_shared(page):
+    url = (ROOT / "research/prime-pattern-research/prime_thirteen_shared.html").as_uri()
+    page.goto(url + "#ties")
+    readings = b64decode(page.locator("#windows").text_content())
+    assert sha256(readings[32:]).hexdigest() == "04289bcecc93acacfa95884550cfcbbd41395fc3d3f580b6ea58a015a6c6c8a7"
+    expect(page.locator("#counts")).to_contain_text("4,730")
+    expect(page.locator(".tie-row")).to_have_text(["Row 582", "Row 1,514", "Row 391", "Row 3,646"])
+    strips = page.locator(".tie-row").evaluate_all(
+        "rows => rows.map(row => Array.from(row.children, pixel => pixel.className))")
+    for left, right in (strips[:2], strips[2:]):
+        assert left[:20] == right[:20] and left[20] != right[20]
+    page.click("#close-ties")
+    for start in (0, 21):
+        page.click(f'[data-width="21"][data-start="{start}"]')
+        expect(page.locator("#counts")).to_contain_text("4,732")
+    page.locator("#batch").press("End")
+    expect(page.locator("#range")).to_contain_text("4,681–4,732")
+    expect(page.locator("#next")).to_be_disabled()
+    expect(page.locator("#proof")).to_have_text("Verified 120 primes in 4,732 tests.")
+    for button in page.locator("#pairPick button").all():
+        button.click()
+        low, high = map(int, page.locator("#pairs code").all_text_contents())
+        assert high == 4*low-3 and (2*low-1) % 3 == 0
+        assert all(len(str(n)) == 130 and pow(3, n//2, n) == n-1 for n in (low, high))
+
+    # The independent replay hashes little-endian (prime, board index) pairs.
+    strikes = loads(page.locator("#strikes").text_content())
+    events = b"".join(pack("<II", q, i) for q, i in strikes)
+    assert sha256(events).hexdigest() == "002903a490203b5dbe81c41caf5215c1a4a8c48f2331266321d52a22ad760c19"
+    outputs = page.locator("#boards output")
+    for site, left, right in [(1408, 172942529, 122455577), (1912, 129871349, 105141301),
+                              (2309, 173111899, 111428131)]:
+        page.click(f'[data-site="{site}"]')
+        expect(outputs).to_have_text([f"{left:,}", "3", f"{right:,}"])
+        expect(page.locator("#boards .matched")).to_have_count(3)
+    page.locator("#limit").press("Home")
+    expect(page.locator("#screened")).to_contain_text("4,732 unresolved")
+    page.locator("#limit").fill("150")
+    expect(page.locator("#screened")).to_contain_text("104 composite")
+    page.click('[data-site="9"]')
+    expect(page.locator("#screened")).to_contain_text("4,560 unresolved")
+    expect(outputs).to_have_text(["172,181,431", "3", "Unresolved"])
+    page.locator("#boards canvas").first.press("ArrowRight")
+    expect(outputs).to_have_text(["Unresolved", "3", "Unresolved"])
+    page.goto(url + "#sieve-1009")
+    expect(outputs).to_have_text(["197,013,743", "3", "Unresolved"])
+    expect(page.locator("#position")).to_contain_text("7,161,189,884,577,433")
+    page.click('[data-site="1492"]')
+    expect(outputs.first).to_have_text("106,086,931 · 126,534,869")
+    for width in (320, 390, 701, 1152):
+        page.set_viewport_size({"width": width, "height": 850})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def check_mirrors(page, sites, original, step_a, step_b):
@@ -351,6 +410,7 @@ if __name__ == "__main__":
         errors = []
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         check_junction(page)
+        check_shared(page)
         check_schedule(page)
         assert not errors, errors
         browser.close()

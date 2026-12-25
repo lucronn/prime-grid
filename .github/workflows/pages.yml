@@ -6,6 +6,7 @@ on:
     paths:
       - '**'
       - '!research/**'
+      - 'research/prime-pattern-research/prime_thirteen_shared.html'
       - 'research/prime-pattern-research/prime_thirteen_magic_lift.html'
       - 'research/prime-pattern-research/prime_thirteen_magic_scan_data.js'
       - 'research/prime-pattern-research/gfn_family_four_sign_pell24.html'
@@ -60,13 +61,14 @@ jobs:
         run: python3 tests/check_patterns.py
       - name: Check the 100-million-digit square, switches and shared divisors
         run: python3 tests/check_magic.py
-      - name: Check the three prime lines and both seven-barrier schedules
+      - name: Check the prime lines, shared bits, divisor replay and GPU schedules
         run: python3 tests/check_examples.py
       - name: Prepare the grid and research timeline
         if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p _site/milestones _site/digits _site/patterns _site/map _site/magic _site/pell
-          mkdir -p _site/junction _site/schedule
+          mkdir -p _site/junction _site/schedule _site/shared
+          cp research/prime-pattern-research/prime_thirteen_shared.html _site/shared/index.html
           cp junction/{index.html,style.css,viewer.js,lattice.js,box.js,overlay.js,overlay.css,star.js,star.css} _site/junction/
           cp junction/{solids.js,solids-data.js,solids.css} _site/junction/
           cp junction/{hulls.js,hulls.css} _site/junction/
