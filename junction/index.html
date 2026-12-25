@@ -7,8 +7,10 @@
   <title>Three lines, 38 primes · Prime Grid</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="overlay.css">
+  <link rel="stylesheet" href="star.css">
   <script src="viewer.js" defer></script>
   <script src="lattice.js" defer></script>
+  <script src="star.js" defer></script>
   <script src="box.js" defer></script>
   <script src="overlay.js" defer></script>
 </head>
@@ -22,7 +24,7 @@
     </nav>
     <h1>Three lines, 38 primes</h1>
     <p>The eighth prime in the original line of 13 starts two more runs. Each step along a line adds the same number. Pick a dot to inspect a prime or a cross to see what stops the run.</p>
-    <p class="jump"><a href="#box">Find the eight prime corners ↓</a><a href="#overlay">Overlay the two grids ↓</a></p>
+    <p class="jump"><a href="#star">35 mirror pairs ↓</a><a href="#five">Five on a diagonal ↓</a><a href="#box">Eight prime corners ↓</a><a href="#overlay">Overlay two grids ↓</a></p>
 
     <figure>
       <div class="tracks">
@@ -41,9 +43,56 @@
         <button id="next" aria-label="Next number">→</button>
       </figcaption>
     </figure>
+    <section id="star" aria-labelledby="star-title">
+      <h2 id="star-title">35 pairs around one prime</h2>
+      <p>Start at 14,933,623 and take six steps along each of the three axes. You land on <strong>4,854,021,634,600,843</strong>. This prime sits halfway between 35 pairs of primes, the most at any of the 2,366 points in the 13 × 14 × 13 grid.</p>
+      <div class="star-view">
+        <div>
+          <canvas id="rays" role="img" aria-label="35 lines through the center prime. Each line joins two primes. Use the pair selector to read their values."></canvas>
+          <div class="turn">Drag to rotate or tap a dot <button id="turn-star">Turn 30°</button><button id="reset-star">Reset view</button></div>
+        </div>
+        <div>
+          <div class="chooser">
+            <button id="previous-ray" aria-label="Previous prime pair">←</button>
+            <b id="ray-number"></b>
+            <button id="next-ray" aria-label="Next prime pair">→</button>
+          </div>
+          <input id="ray-slider" type="range" min="1" value="1" aria-label="Pair by increasing distance from the center">
+          <div id="ray-data" role="status" aria-atomic="true">
+            <div class="lower"><span>Lower prime</span><b id="small-prime"></b></div>
+            <div class="gap"></div>
+            <div class="middle"><span>Center prime</span><b id="middle-prime"></b></div>
+            <div class="gap"></div>
+            <div class="upper"><span>Upper prime</span><b id="large-prime"></b></div>
+          </div>
+          <p>Every pair adds up to <strong id="ray-sum"></strong>.</p>
+        </div>
+      </div>
+      <details>
+        <summary>How unusual are 35 pairs?</summary>
+        <p>The grid has 385 primes. Of their 73,920 possible pairs, 1,370 have a midpoint that is also a prime in the grid. The next best prime has 29 pairs. The center has room for pairs in more directions than points near an edge.</p>
+        <p>Keep the center and the 38 primes on the original lines fixed. Shuffle the 346 other marks among the 1,053 remaining sites that clear every prime divisor through 719. At this fixed center the average is 30.04 pairs, with a 15.81% chance of at least 35. We picked the center after seeing the counts, so this comparison is exploratory.</p>
+        <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_junction.py">Reproduce the counts on GitHub ↗</a></p>
+      </details>
+    </section>
+    <section id="five" aria-labelledby="five-title">
+      <h2 id="five-title">Five primes on one diagonal</h2>
+      <p>The <a href="#star">center prime</a> is second in the grid’s only diagonal run of five or more equally spaced primes. Hold A at six steps and move one column left and one B step up. Each move adds <strong>445,167,407,564,880</strong>.</p>
+      <div class="star-view">
+        <div>
+          <div id="five-grid" role="img" aria-label="Prime sites at A equals six, with five consecutive diagonal primes. The gold point is the center prime."></div>
+          <div class="slice-key"><span>Prime</span><span>Run</span><span>Center</span><span>Stop</span></div>
+        </div>
+        <div>
+          <p>Select a term to locate it in the slice. The crosses show where the run ends.</p>
+          <div id="five-terms" role="group" aria-label="Five primes and both neighboring composites"></div>
+          <p id="five-reading" role="status"></p>
+        </div>
+      </div>
+    </section>
     <section id="box" aria-labelledby="box-title">
       <h2 id="box-title">One box with eight prime corners</h2>
-      <p>Use the three steps as axes and the three run lengths as dimensions. The 13 × 14 × 13 grid contains 385 primes. Of <strong>553,644</strong> axis-aligned boxes, just one has a prime at every corner.</p>
+      <p>The grid contains 385 primes. Of <strong>553,644</strong> axis-aligned boxes, just one has a prime at every corner. Another 18 pairs elsewhere in the grid share the same sum as its four diagonals.</p>
       <div class="box-view">
         <div>
           <div id="projection" role="group" aria-label="Eight prime corners. Select a corner to see the opposite pair.">

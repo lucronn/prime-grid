@@ -148,6 +148,86 @@ def overlay():
     print("Expected matches and tail", mean, float(mean), float(sum(law[len(shared):])))
 
 
+def midpoint_shuffle(values, primes, center, observed):
+    """Exact tail for one fixed center, chosen after inspecting the grid."""
+    wheel = prod(primes_through(719))
+    eligible = {v for v in values if gcd(v, wheel) == 1}
+    fixed = {PIVOT + r*GAP for r in ALL} | {center}
+    assert fixed <= primes <= eligible and len(fixed) == 39
+    free = len(eligible - fixed)
+    take = len(primes - fixed)
+    assert (free, take) == (1053, 346)
+    needed = Counter()
+    for low in eligible:
+        high = 2*center-low
+        if low < center and high in eligible:
+            needed[len({low, high} - fixed)] += 1
+    assert needed == {1: 16, 2: 230}
+
+    def ways(r):
+        # Opposite pairs are disjoint. Choose r of them, i with a fixed end,
+        # fill their 2r-i required sites, then complete the draw freely.
+        return sum(comb(needed[1], i)*comb(needed[2], r-i)
+                   * comb(free-2*r+i, take-2*r+i)
+                   for i in range(max(0, 2*r-take), min(r, needed[1])+1))
+
+    # Binomial inversion for P(X >= observed) from the sums of C(X,r).
+    count = sum((-1)**(r-observed)*comb(r-1, observed-1)*ways(r)
+                for r in range(observed, sum(needed.values())+1))
+    mean = Fraction(ways(1), ways(0))
+    tail = Fraction(count, ways(0))
+    assert mean == Fraction(8_319_743, 276_939)
+    assert round(tail*10000) == 1581
+    print("Fixed-center shuffle mean, tail", float(mean), float(tail))
+
+
+def prime_midpoints(values, columns):
+    """Enumerate pairs by integer value, independently of grid reflections."""
+    coords = {ANCHORS[x]+a*A+b*B: (x, a, b)
+              for (a, b), xs in columns.items() for x in xs}
+    primes = set(coords)
+    center = ANCHORS[6] + 6*A + 6*B
+    assert center == 4_854_021_634_600_843 and center in primes
+    totals = Counter(p+q for p, q in combinations(primes, 2))
+    assert sum(totals.values()) == 73_920 and len(totals) == 14_223
+    assert totals[9_262_875_861_546_716] == 22
+    assert sorted((totals[2*v], v) for v in values)[-1] == (35, center)
+    assert max(totals[2*v] for v in values if v != center) == 31
+    assert max(totals[2*p] for p in primes if p != center) == 29
+    assert sum(totals[2*p] for p in primes) == 1370
+    directions = set()
+    for p in primes:
+        other = 2*center-p
+        if p >= center or other not in primes:
+            continue
+        offset = tuple(u-6 for u in coords[p])
+        assert coords[other] == tuple(6-v for v in offset)
+        directions.add(tuple(v//gcd(*offset) for v in offset))
+    assert len(directions) == 35 and sum(all(d) for d in directions) == 26
+    print("Midpoint, mirror sum, distinct directions", center, 2*center, len(directions))
+
+    # Each non-axis run has a unique first two terms at its chosen step.
+    # Check arithmetic in the integers as well as collinearity on the grid.
+    runs = []
+    for p, q in combinations(sorted(primes), 2):
+        step = q-p
+        if p-step in primes or p+2*step not in primes:
+            continue
+        delta = tuple(v-u for u, v in zip(coords[p], coords[q], strict=True))
+        if delta.count(0) >= 2:
+            continue
+        length = 2
+        while p+length*step in primes:
+            assert coords[p+length*step] == tuple(u+length*d for u, d in zip(coords[p], delta, strict=True))
+            length += 1
+        runs.append((length, p, step))
+    assert Counter(run[0] for run in runs) == {3: 1118, 4: 39, 5: 1}
+    assert max(runs) == (5, center-(B-GAP), B-GAP)
+    assert (center-2*(B-GAP)) % 529 == (center+4*(B-GAP)) % 97 == 0
+    print("Longest diagonal length, start, step", max(runs))
+    midpoint_shuffle(values, primes, center, totals[2*center])
+
+
 def prime_lattice(viewer):
     """Use the full lengths of all three runs, with the original as x."""
     levels_a, levels_b = range(14), range(13)
@@ -163,6 +243,7 @@ def prime_lattice(viewer):
             if prime:
                 columns[a, b].add(x)
     assert len(values) == 2366 and sum(map(len, columns.values())) == 385
+    prime_midpoints(values, columns)
 
     # A rectangle in the A,B plane gives one box per pair of common columns.
     histogram = Counter()

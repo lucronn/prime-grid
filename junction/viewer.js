@@ -7,6 +7,13 @@ const lines = [
   { id: "B", label: "Line B", start: pivot, step: 445167407594910, count: 13, factor: 1201 }
 ];
 const format = n => n.toLocaleString("en-US");
+
+// Grid values and pair sums can exceed Number.MAX_SAFE_INTEGER.
+function latticeValue(x, a, b) {
+  return BigInt(lines[0].start) + BigInt(x)*BigInt(lines[0].step)
+    + BigInt(a)*BigInt(lines[1].step) + BigInt(b)*BigInt(lines[2].step);
+}
+
 const marks = [];
 let active;
 

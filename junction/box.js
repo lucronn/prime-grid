@@ -12,12 +12,6 @@
     return [.055 + .66*x/12 + .23*b/12, .82 + .116*x/12 - .62*a/13 - .158*b/12];
   }
 
-  // The largest pair is above Number.MAX_SAFE_INTEGER. Convert before adding.
-  function value(x, a, b) {
-    return BigInt(lines[0].start) + BigInt(x)*BigInt(lines[0].step)
-      + BigInt(a)*BigInt(lines[1].step) + BigInt(b)*BigInt(lines[2].step);
-  }
-
   // Three bits choose the low or high endpoint on each axis. Complementing
   // all three gives the opposite corner, and changing one gives an edge.
   for (let index = 0; index < 8; index++) {
@@ -25,7 +19,7 @@
     const a = index & 2 ? 12 : 0;
     const b = index & 4 ? 11 : 0;
     const [left, top] = project(x, a, b);
-    const number = value(x, a, b);
+    const number = latticeValue(x, a, b);
     const coords = "Column " + (x + 1) + " · " + a + " A steps · " + b + " B steps";
     const button = document.createElement("button");
     button.style.left = left * 100 + "%";

@@ -75,6 +75,7 @@ def check_lattice(page, original, step_a, step_b):
         if prime:
             sites.add((x, a, b))
     assert len(sites) == 385
+    check_mirrors(page, sites, original, step_a, step_b)
 
     # Start from pairs of original columns, independently of the generator's
     # common-column count. Two complete rows at separate B levels make a box.
@@ -117,6 +118,52 @@ def check_lattice(page, original, step_a, step_b):
     grid.locator('[data-col="8"][data-row="2"]').click()
     page.keyboard.press("ArrowRight")
     expect(page.locator("#compare-result")).to_have_text("Extra match 1 of 4")
+
+
+def check_mirrors(page, sites, original, step_a, step_b):
+    values = {original[x]+a*step_a+b*step_b for x, a, b in sites}
+    center = original[6]+6*(step_a+step_b)
+    assert center in values
+    pairs = sorted(((n, 2*center-n) for n in values if n < center and 2*center-n in values),
+                   reverse=True)
+    assert len(pairs) == 35
+    assert sum(1 for p, q in combinations(values, 2) if p+q == 9_262_875_861_546_716) == 22
+    for i, (lower, upper) in enumerate(pairs, 1):
+        expect(page.locator("#ray-number")).to_have_text(f"Pair {i} of 35")
+        expect(page.locator("#small-prime")).to_have_text(f"{lower:,}")
+        expect(page.locator("#middle-prime")).to_have_text(f"{center:,}")
+        expect(page.locator("#large-prime")).to_have_text(f"{upper:,}")
+        expect(page.locator("#ray-sum")).to_have_text(f"{2*center:,}")
+        expect(page.locator("#ray-data .gap")).to_have_text([f"+ {upper-center:,}"]*2)
+        page.click("#next-ray")
+    expect(page.locator("#ray-slider")).to_have_value("1")
+    page.click("#previous-ray")
+    expect(page.locator("#ray-slider")).to_have_value("35")
+    page.locator("#ray-slider").press("Home")
+    expect(page.locator("#ray-number")).to_have_text("Pair 1 of 35")
+    canvas = page.locator("#rays")
+    initial = canvas.evaluate("el => el.toDataURL()")
+    page.click("#turn-star")
+    assert canvas.evaluate("el => el.toDataURL()") != initial
+    page.click("#reset-star")
+    assert canvas.evaluate("el => el.toDataURL()") == initial
+
+    step = step_b - 30_030
+    buttons = page.locator("#five-terms button")
+    expect(buttons).to_have_count(7)
+    for i, button in enumerate(buttons.all()):
+        n = center+(i-2)*step
+        assert (n in values) == (0 < i < 6)
+        expect(button).to_contain_text(f"{n:,}")
+        button.click()
+        expect(page.locator("#five-grid .active")).to_have_count(1)
+        expect(page.locator("#five-reading")).to_contain_text(f"Column {9-i} · {4+i} B steps")
+        if i in (0, 6):
+            factor = 529 if i == 0 else 97
+            assert n % factor == 0
+            expect(page.locator("#five-reading")).to_contain_text(f"{factor} × {n//factor:,}")
+    page.locator("#five-grid .center").click()
+    expect(buttons.nth(2)).to_have_attribute("aria-pressed", "true")
 
 
 def check_schedule(page):

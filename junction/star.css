@@ -1,0 +1,142 @@
+.star-view {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 6%;
+  align-items: center;
+  margin: 20px 0;
+}
+#rays {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.16;
+  touch-action: none;
+  cursor: grab;
+}
+#rays:active { cursor: grabbing }
+.turn, .slice-key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.turn button, #star details a, #five a { color: #67e7cf }
+.turn { flex-wrap: wrap; row-gap: 0 }
+.turn button { padding: 10px 4px }
+.turn button:hover { text-decoration: underline }
+#ray-slider {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  height: 30px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+#ray-data { padding-left: 22px }
+#ray-data .lower { --dot: #5fe6ca }
+#ray-data .middle { --dot: var(--gold) }
+#ray-data .upper { --dot: #d9a5ff }
+#ray-data span { color: var(--muted); font-size: 14px }
+#ray-data b {
+  display: block;
+  position: relative;
+  color: var(--dot);
+  font: 500 clamp(18px, 2.35vw, 27px)/1.4 var(--mono);
+  letter-spacing: -.04em;
+}
+#ray-data b::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+#ray-data .gap {
+  border-left: 1px dashed #557395;
+  margin: 0 0 -10px -17.5px;
+  padding: 9px 0 17px 18px;
+  color: var(--muted);
+  font: 14px/1.35 var(--mono);
+}
+.star-view p { font-size: 15px; margin: 16px 0 0 }
+#five-grid {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  grid-template-rows: repeat(13, minmax(0, 1fr));
+  aspect-ratio: 1;
+  width: min(100%, 412px);
+  margin: auto;
+  position: relative;
+}
+#five-grid span { display: grid; place-items: center; position: relative }
+#five-grid span::before {
+  content: "";
+  width: 13%;
+  aspect-ratio: 1;
+  background: #314864;
+  border-radius: 50%;
+}
+#five-grid .prime::before { width: 38%; background: #90baff }
+#five-grid .term { cursor: pointer; color: #ff9393 }
+#five-grid .term::before {
+  content: "×";
+  width: auto;
+  aspect-ratio: auto;
+  background: var(--bg);
+  font: 600 21px/1 Inter, sans-serif;
+  z-index: 1;
+}
+#five-grid .term.prime::before {
+  content: "";
+  width: 50%;
+  aspect-ratio: 1;
+  background: #5fe6ca;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+#five-grid .term.center::before { background: var(--gold) }
+#five-grid .active { outline: 2px solid white; border-radius: 50% }
+#five-grid::before {
+  content: "";
+  position: absolute;
+  left: calc(2.5 / 13 * 100%);
+  top: calc(2.5 / 13 * 100%);
+  width: calc(6 / 13 * 100% * 1.414214);
+  height: 2px;
+  background: #5fe6ca;
+  transform-origin: left center;
+  transform: rotate(45deg);
+}
+.slice-key { margin-top: 14px; flex-wrap: wrap; gap: 4px 14px }
+.slice-key span::before { content: "●"; color: #90baff; margin-right: 5px }
+.slice-key span:nth-child(2)::before { color: #5fe6ca }
+.slice-key span:nth-child(3)::before { color: var(--gold) }
+.slice-key span:last-child::before { content: "×"; font-size: 19px; color: #ff9393 }
+#five-terms { display: grid; margin: 14px 0 }
+#five-terms button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 12px;
+  color: #ff9393;
+  font: 500 clamp(14px, 1.8vw, 20px)/1.35 var(--mono);
+}
+#five-terms span { font: 14px/1.3 Inter, sans-serif }
+#five-terms .prime { color: #5fe6ca }
+#five-terms .center { color: var(--gold) }
+#five-terms button:hover { background: #122239 }
+#five-terms [aria-pressed=true] { background: #1c304a; box-shadow: inset 3px 0 currentColor }
+#five-reading { min-height: 3em; color: var(--text); font-variant-numeric: tabular-nums }
+@media (max-width: 790px) {
+  .star-view { grid-template-columns: 1fr; gap: 10px; max-width: 460px; margin: 16px auto }
+  #rays { aspect-ratio: 1; touch-action: pan-y }
+  #ray-data b { font-size: clamp(18px, 5.6vw, 25px) }
+  #ray-data .gap { padding-block: 6px 12px }
+  #five-terms button { padding-inline: 7px; font-size: clamp(14px, 4.6vw, 20px) }
+  .turn, .slice-key { font-size: 13px; gap: 4px 10px }
+}

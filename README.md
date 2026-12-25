@@ -4,6 +4,10 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## 35 prime pairs share one midpoint
+
+The eighth prime in our line of 13 starts two other prime lines. Use the three steps as axes and move six steps along each. You reach **4,854,021,634,600,843**, a prime at the midpoint of 35 distinct prime pairs. It is also the second prime on the grid’s only five-prime diagonal. In a shuffle that preserves the original lines, the center and the small-divisor screen, this fixed point reaches 35 pairs or more 15.81% of the time. We chose it after seeing the grid. [Rotate the 35 pairs](https://lucronn.github.io/prime-grid/junction/#star) · [Follow the diagonal](https://lucronn.github.io/prime-grid/junction/#five) · [Eight prime corners](https://lucronn.github.io/prime-grid/junction/#box) · [Overlay the grids](https://lucronn.github.io/prime-grid/junction/#overlay) · [Reproduce the counts](research/prime-pattern-research/prime_thirteen_junction.py)
+
 ## Thirteen settings share one pair of pivots
 
 We found 632 ways for three output rows to use four multiplications each while two rows share a starting value. Only 13 of these settings cut the full five-row calculation from 30 products to 23 with two shared starting values. All 13 use **2105 and 2102**. Just one of 182 changes to that pair costs a single extra product. The cost of preparing the inputs still keeps this design below the modeled threshold for a faster test. [Compare all 15 pairs](https://lucronn.github.io/prime-grid/pell/#pivots) · [See the only 24](https://lucronn.github.io/prime-grid/pell/#pivots-1-2102-2097) · [Proof and reproduction](research/prime-pattern-research/gfn_family_four_sign_pell24_output_cones.md)
