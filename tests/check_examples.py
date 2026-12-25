@@ -125,6 +125,21 @@ def check_solids(page, sites, original, step_a, step_b):
     boxes = page.evaluate("primeSolids")
     assert len(boxes) == 179
     assert len({tuple(box["center"]) for box in boxes}) == 35
+    # Recount boxes touching each mirror pair without the generator's offset search.
+    midpoint = original[6] + 6*(step_a+step_b)
+    values = {original[x]+a*step_a+b*step_b for x, a, b in sites}
+    counts = {n-midpoint: 0 for n in values if n > midpoint and 2*midpoint-n in values}
+    for box in boxes:
+        if box["center"] != [6, 6, 6]:
+            continue
+        for signs in product((-1, 1), repeat=3):
+            x, a, b = (sum(s*v for s, v in zip(signs, axis, strict=True))//2
+                       for axis in zip(*box["edges"], strict=True))
+            gap = x*30_030 + a*step_a + b*step_b
+            if gap > 0:
+                counts[gap] += 1
+    assert max(counts.values()) == counts[step_b-30_030] == 13
+    assert [i for i, d in enumerate(sorted(counts), 1) if counts[d] == 13] == [8, 12, 19, 27]
     assert sorted(box["volume"] for box in boxes) == [box["volume"] for box in boxes]
     assert [box for box in boxes if box["count"] == box["primes"]] == [boxes[0]]
     # Check every rendered count against the independent integer generator.
@@ -152,9 +167,8 @@ def check_solids(page, sites, original, step_a, step_b):
     for _ in range(9):
         seen.add(int(page.inner_text("#solid-point").replace(",", "")))
         canvas.press("ArrowRight")
-    center = original[6] + 6*(step_a+step_b)
-    assert len(seen) == 9 and {center, center-step_b+30_030, center+step_b-30_030} <= seen
-    assert seen <= {original[x]+a*step_a+b*step_b for x, a, b in sites}
+    assert len(seen) == 9 and {midpoint, midpoint-step_b+30_030, midpoint+step_b-30_030} <= seen
+    assert seen <= values
     for group, total in (("center", 63), ("line", 13), ("all", 179)):
         page.select_option("#solid-set", group)
         page.click("#solid-prev")

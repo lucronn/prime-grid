@@ -668,6 +668,7 @@ footer a { color: var(--ink) }
   nav { height: 60px; gap: 18px; font-size: 13px }
   .brand { gap: 8px; font-size: 18px }
   .intro p { font-size: 15px; margin-top: 12px }
+  .intro a { white-space: normal }
   .activity { order: 3; padding-top: 24px; border-top: 1px solid var(--line); gap: 14px }
   .explorer { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 28px; border: 0; padding: 0 }
   article { position: static; padding: 17px 20px 21px; scroll-margin-top: 12px }

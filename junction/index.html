@@ -114,6 +114,13 @@
         <p>We checked every parallelepiped with eight prime corners and a prime center in the 13 × 14 × 13 grid. Across 35 centers we found 179. Only the first reaches volume 2. Each of the other 178 contains at least one composite number. The cube view preserves which points lie inside and where they sit along each edge.</p>
         <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_junction.py">Reproduce the search on GitHub ↗</a></p>
       </details>
+      <details>
+        <summary>Why does 13 show up again?</summary>
+        <p>The gold diagonal belongs to <strong>13 boxes</strong>. Among the <a href="#star">35 mirror pairs</a>, pairs 8, 12, 19 and 27 tie for the most boxes at this center. The gold diagonal is pair 8.</p>
+        <p>To check how surprising that is, keep the 38 original primes, the center and both ends of pair 8 fixed. Shuffle the other prime marks among sites that clear all prime divisors through 719. Count arrangements with exactly 35 mirror pairs at the center.</p>
+        <p>Under that model, pair 8 belongs to an average of 9.00 boxes with a standard deviation of 3.18. The observed 13 is 1.26 standard deviations above the mean. We picked this diagonal after exploring the grid.</p>
+        <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_solid_pairs.py">Reproduce the exact comparison ↗</a></p>
+      </details>
     </section>
     <section id="five" aria-labelledby="five-title">
       <h2 id="five-title">Five primes on one diagonal</h2>
