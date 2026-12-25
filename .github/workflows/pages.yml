@@ -75,6 +75,7 @@ jobs:
           cp junction/{lift.js,lift.css} _site/junction/
           cp schedule/{index.html,style.css,viewer.js,paths.js} _site/schedule/
           cp 'Explore Prime Grid.html' _site/index.html
+          cp -R five-prime-paths _site/
           cp research/prime-pattern-research/prime_thirteen_magic_lift.html _site/magic/index.html
           cp research/prime-pattern-research/prime_thirteen_magic_scan_data.js _site/magic/
           cp research/prime-pattern-research/gfn_family_four_sign_pell24.html _site/pell/index.html

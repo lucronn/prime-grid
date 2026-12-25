@@ -1,0 +1,394 @@
+WEBVTT
+
+00:01.250 --> 00:02.669
+Watch the colored dots.
+
+00:02.670 --> 00:05.310
+These five patterns are
+made of prime numbers.
+
+00:05.671 --> 00:07.873
+Slide the dots along the diagonal,
+
+00:07.874 --> 00:10.786
+and all five patterns cast
+exactly the same shadow.
+
+00:11.147 --> 00:12.974
+Now tilt the view halfway back.
+
+00:12.975 --> 00:14.802
+You can tell all five apart.
+
+00:14.803 --> 00:16.905
+What makes that first angle so special?
+
+00:18.600 --> 00:21.295
+Start with thirteen primes in
+an arithmetic progression.
+
+00:21.296 --> 00:24.614
+That means the gap between
+neighbors is always the same.
+
+00:24.975 --> 00:28.932
+Here, the first prime is a little over
+two hundred and seventeen million.
+
+00:28.933 --> 00:33.071
+Each step adds two million, six hundred
+twelve thousand, six hundred and ten.
+
+00:33.432 --> 00:36.356
+Look six numbers to either
+side of each prime.
+
+00:36.357 --> 00:38.674
+The horizontal axis shows the row number.
+
+00:38.675 --> 00:41.296
+The vertical axis shows how far we moved.
+
+00:41.657 --> 00:45.804
+Of these one hundred and sixty nine
+integers, exactly twenty five are prime.
+
+00:45.805 --> 00:49.953
+Every extra prime sits either six
+above the center, or six below it.
+
+00:50.314 --> 00:52.922
+One choice in each row gives us a path.
+
+00:52.923 --> 00:55.977
+A shadow records how many
+dots land at each position,
+
+00:55.978 --> 00:57.776
+forgetting their colors and their names.
+
+00:59.480 --> 01:01.655
+Let's zoom in on rows one through four.
+
+01:01.656 --> 01:03.831
+Keep the middle two primes where they are.
+
+01:04.192 --> 01:06.724
+In row one, choose the prime six higher.
+
+01:06.725 --> 01:09.257
+In row four, choose the prime six lower.
+
+01:09.618 --> 01:13.791
+To cast this diagonal shadow, take the
+row number and add half the offset.
+
+01:14.152 --> 01:16.102
+Six divided by two is three.
+
+01:16.103 --> 01:18.640
+So the first prime lands in position four.
+
+01:18.641 --> 01:21.177
+The fourth prime travels
+back to position one.
+
+01:21.538 --> 01:23.039
+The primes traded places.
+
+01:23.040 --> 01:26.155
+The shadow still counts
+one dot at every position.
+
+01:27.880 --> 01:31.074
+Across the full board, four
+pairs of rows allow this trick.
+
+01:31.435 --> 01:34.039
+We can swap one with four, two with five,
+
+01:34.040 --> 01:36.014
+four with seven, or ten with thirteen.
+
+01:36.375 --> 01:39.552
+Choosing two of these swaps
+gives six possible combinations.
+
+01:39.553 --> 01:42.072
+But look at the pair highlighted here.
+
+01:42.433 --> 01:43.888
+Both swaps need row four.
+
+01:43.889 --> 01:47.664
+One asks for the lower prime and
+the other asks for the higher one.
+
+01:47.665 --> 01:49.378
+A path can only pick one.
+
+01:49.739 --> 01:52.107
+That leaves five ways to make two swaps.
+
+01:52.108 --> 01:54.476
+Fill every unused row
+with its center prime.
+
+01:56.200 --> 01:57.733
+Here are the five paths.
+
+01:57.734 --> 01:59.172
+First, count by row.
+
+01:59.173 --> 02:02.335
+Each path has one prime in
+each of the thirteen rows.
+
+02:02.696 --> 02:04.197
+Next, count by column.
+
+02:04.198 --> 02:08.999
+Each path places two primes below the
+center, nine on it, and two above it.
+
+02:09.360 --> 02:11.623
+Finally, cast the diagonal shadow.
+
+02:11.624 --> 02:13.887
+Every swap exchanges two positions,
+
+02:13.888 --> 02:16.995
+so all thirteen spots
+are filled exactly once.
+
+02:17.356 --> 02:20.277
+These three views give the
+same counts for every path.
+
+02:20.278 --> 02:23.198
+Now watch what happens between
+the rows and the diagonal.
+
+02:24.920 --> 02:28.722
+At half tilt, each colored prime
+travels just one and a half rows.
+
+02:28.723 --> 02:31.554
+The two ends of a swap
+meet at their midpoint.
+
+02:31.915 --> 02:33.340
+Each doubled dot counts twice.
+
+02:33.341 --> 02:38.123
+In path A, the two piles land at two
+and a half, and three and a half.
+
+02:38.484 --> 02:42.223
+Path E puts them at five and a
+half, and eleven and a half.
+
+02:42.224 --> 02:44.581
+Every path now has a
+different pair of piles.
+
+02:44.942 --> 02:48.578
+Yet all five shadows have the same
+average and the same variance.
+
+02:48.579 --> 02:52.790
+Even the original lists of primes agree
+in their sums and sums of squares.
+
+02:54.520 --> 02:58.384
+To understand every angle, call
+the distance a mint dot moves, h.
+
+02:58.385 --> 03:01.058
+A coral dot moves the
+same distance in reverse.
+
+03:01.419 --> 03:05.501
+A swap starting at row i sends its
+two points toward one another.
+
+03:05.502 --> 03:07.684
+At three, they have traded places.
+
+03:08.045 --> 03:09.322
+Their sum never changes.
+
+03:09.323 --> 03:12.796
+And the change in their sum
+of squares depends only on h.
+
+03:12.797 --> 03:14.348
+It ignores the starting row.
+
+03:14.709 --> 03:17.534
+Every path makes two
+swaps, so their averages
+
+03:17.535 --> 03:19.554
+and variances agree at every angle.
+
+03:19.915 --> 03:22.195
+Now cube the landing positions instead.
+
+03:22.196 --> 03:25.506
+Expand the two cubes and
+subtract the original cubes.
+
+03:25.507 --> 03:28.010
+This time, the starting row survives.
+
+03:29.720 --> 03:33.109
+Add the changes for two swaps,
+starting at rows i and j.
+
+03:33.110 --> 03:35.569
+The only part that
+varies from path to path
+
+03:35.570 --> 03:37.773
+is the sum of those two starting rows.
+
+03:38.134 --> 03:39.535
+Read down the list.
+
+03:39.536 --> 03:42.322
+Three, eleven, six, twelve, and fourteen.
+
+03:42.323 --> 03:44.025
+All five sums are different.
+
+03:44.386 --> 03:47.746
+These curves show the
+change in the sum of cubes.
+
+03:47.747 --> 03:50.681
+At zero and three, the
+common multiplier vanishes.
+
+03:50.682 --> 03:52.149
+All five curves meet.
+
+03:52.510 --> 03:56.307
+For every other value of h,
+the multiplier is nonzero.
+
+03:56.308 --> 04:00.440
+Different totals mean different shadows,
+even for an arbitrarily small tilt.
+
+04:00.801 --> 04:03.105
+Every direction except
+the column view can be
+
+04:03.106 --> 04:05.848
+written this way, up to a change of scale.
+
+04:05.849 --> 04:07.353
+We already checked the columns.
+
+04:07.354 --> 04:08.592
+That completes the proof.
+
+04:10.320 --> 04:12.028
+Three unused rows have another trick.
+
+04:12.029 --> 04:15.960
+Move the prime in row three up
+by six, in every path at once.
+
+04:16.321 --> 04:17.709
+The shadows change together.
+
+04:17.710 --> 04:21.382
+We can also move row nine
+down, and row eleven up.
+
+04:21.383 --> 04:22.770
+Each choice is independent.
+
+04:23.131 --> 04:26.874
+Three switches, with two settings
+each, make eight groups of five.
+
+04:26.875 --> 04:29.085
+The proof still works because each shared
+
+04:29.086 --> 04:31.585
+move adds the same amount to every path.
+
+04:33.280 --> 04:35.727
+How rare is a five way match?
+
+04:35.728 --> 04:38.495
+The project's archive contains
+five hundred and ninety
+
+04:38.496 --> 04:41.264
+six boards built from thirteen
+term prime progressions.
+
+04:41.625 --> 04:44.290
+Together they give nearly
+seven hundred thousand paths,
+
+04:44.291 --> 04:47.917
+and more than twenty two billion
+pairs to compare within those boards.
+
+04:48.278 --> 04:51.496
+Matching shadows must agree in
+their first two power sums.
+
+04:51.497 --> 04:55.924
+That simple rule leaves about two and
+a half million pairs for exact checks.
+
+04:56.285 --> 04:58.652
+Two programs checked the
+survivors independently.
+
+04:58.653 --> 05:00.665
+One solved for possible directions.
+
+05:00.666 --> 05:04.814
+The other lined up individual dots
+and counted the full shadows.
+
+05:05.175 --> 05:05.927
+They agreed.
+
+05:05.928 --> 05:07.532
+Five was the largest group.
+
+05:07.533 --> 05:10.557
+All eight groups of five
+came from this single board.
+
+05:10.558 --> 05:12.445
+No pair matched from four directions.
+
+05:14.160 --> 05:17.150
+The primes decide where the dots can go.
+
+05:17.151 --> 05:20.141
+Geometry explains why different
+choices can look identical.
+
+05:20.502 --> 05:24.512
+The discovery is the exact pattern
+and its maximum in this archive.
+
+05:24.513 --> 05:27.889
+Finding a hundred million digit
+prime remains an open challenge.
+
+05:28.250 --> 05:30.070
+Three views hide the differences.
+
+05:30.071 --> 05:32.212
+Every other angle brings them back.
