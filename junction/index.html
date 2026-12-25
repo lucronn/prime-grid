@@ -6,7 +6,11 @@
   <meta name="theme-color" content="#080f1b">
   <title>Three lines, 38 primes · Prime Grid</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="overlay.css">
   <script src="viewer.js" defer></script>
+  <script src="lattice.js" defer></script>
+  <script src="box.js" defer></script>
+  <script src="overlay.js" defer></script>
 </head>
 <body>
   <main>
@@ -18,6 +22,7 @@
     </nav>
     <h1>Three lines, 38 primes</h1>
     <p>The eighth prime in the original line of 13 starts two more runs. Each step along a line adds the same number. Pick a dot to inspect a prime or a cross to see what stops the run.</p>
+    <p class="jump"><a href="#box">Find the eight prime corners ↓</a><a href="#overlay">Overlay the two grids ↓</a></p>
 
     <figure>
       <div class="tracks">
@@ -36,6 +41,52 @@
         <button id="next" aria-label="Next number">→</button>
       </figcaption>
     </figure>
+    <section id="box" aria-labelledby="box-title">
+      <h2 id="box-title">One box with eight prime corners</h2>
+      <p>Use the three steps as axes and the three run lengths as dimensions. The 13 × 14 × 13 grid contains 385 primes. Of <strong>553,644</strong> axis-aligned boxes, just one has a prime at every corner.</p>
+      <div class="box-view">
+        <div>
+          <div id="projection" role="group" aria-label="Eight prime corners. Select a corner to see the opposite pair.">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="box-key">
+            <span class="original">6 original steps</span><span class="A">12 A steps</span><span class="B">11 B steps</span>
+          </div>
+        </div>
+        <div class="diagonal">
+          <div class="chooser">
+            <button id="back-pair" aria-label="Previous diagonal">←</button>
+            <b id="pair-label"></b>
+            <button id="next-pair" aria-label="Next diagonal">→</button>
+          </div>
+          <div class="addition" role="status" aria-atomic="true">
+            <div id="near-coords"></div>
+            <div id="near-value"></div>
+            <div id="far-coords"></div>
+            <div id="far-value"></div>
+            <div id="corner-sum"></div>
+          </div>
+          <p>Pick a corner to trace its diagonal. Opposite corners always add to the same number because each pair uses all three moves exactly once.</p>
+          <label><input type="checkbox" id="show-cloud" checked> Show the other 377 primes</label>
+        </div>
+      </div>
+      <details>
+        <summary>How we checked all 553,644 boxes</summary>
+        <p>Start in any of the 13 original columns. Add step A up to 13 times and step B up to 12 times. To make a box, choose two positions on each axis. That gives 78 × 91 × 78 possibilities.</p>
+        <p>We checked the 7,098 rectangles in the A–B plane. For each rectangle, count the original columns where all four corners are prime. We found 6,997 rectangles with zero such columns, 100 with one and a single rectangle with two.</p>
+        <p>That rectangle joins columns 3 and 9 at A levels 0 and 12 and B levels 0 and 11. The four green edges each span 6 × 30,030 = <strong>180,180</strong>. The diagram uses grid steps for scale.</p>
+        <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_junction.py">Reproduce the count on GitHub ↗</a></p>
+      </details>
+    </section>
+    <section id="overlay" aria-labelledby="overlay-title">
+      <h2 id="overlay-title">Four more matches off the cross</h2>
+      <p>Each grid starts with the original 13 primes across the top. Moving down one row adds step A in one grid and step B in the other. The two lines guarantee 25 matches along the top and down column 8. Gold marks the four extra matches.</p>
+      <div id="compare"></div>
+      <details>
+        <summary>How unusual are four extra matches?</summary>
+        <p>Exclude the cross and rule out numbers with a prime divisor up to 719. Of the remaining squares, 28 can hold primes on both grids. Shuffling the prime marks independently among the available squares on each grid gives an average of 3.32 matches and a 43.27% chance of four or more.</p>
+      </details>
+    </section>
     <section id="why">
       <h2>Why the eighth prime?</h2>
       <p>Try starting both lines at another original prime. A cross means one of the first 13 terms would be divisible by 17. Only <strong>position 8</strong> clears both checks.</p>

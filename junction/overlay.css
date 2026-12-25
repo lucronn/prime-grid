@@ -1,0 +1,85 @@
+#compare {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(290px, 400px);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 20px clamp(24px, 6vw, 80px);
+  margin-top: 18px;
+}
+#compare-layers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-self: end;
+  gap: 6px;
+}
+#compare-layers button {
+  border-bottom: 2px solid var(--line);
+  padding: 6px 0 10px;
+  font-size: 15px;
+}
+#compare-layers button[data-layer="overlay"] { --color: var(--gold) }
+#compare-layers button:is(:hover, [aria-pressed="true"]) { color: var(--color); border-color: var(--color) }
+#compare-layers span { display: block; font-size: 13px; color: var(--muted) }
+#comparison-grid {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  grid-template-rows: repeat(14, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+}
+#comparison-grid > * { display: grid; place-items: center; min-width: 0; min-height: 0 }
+#comparison-grid span { font: clamp(11px, 1.5vw, 14px) var(--mono); color: var(--muted) }
+#comparison-grid .guide { background: #1c334f; color: white }
+#comparison-grid button { background: #101e31; box-shadow: inset 0 0 0 1px var(--bg); border-radius: 4px }
+#comparison-grid button:hover { box-shadow: inset 0 0 0 1px var(--muted) }
+#comparison-grid button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px white }
+#comparison-grid button:focus-visible { position: relative; z-index: 1 }
+#comparison-grid button::before, #compare-layers button::before {
+  content: "";
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #3d5066;
+}
+#compare[data-mode="overlay"] [data-kind="A"]::before,
+#compare[data-mode="A"] :is([data-kind="A"], [data-kind="cross"], [data-kind="extra"])::before,
+#compare-layers button.A::before { background: #90baff; width: 51% }
+#compare[data-mode="overlay"] [data-kind="B"]::before,
+#compare[data-mode="B"] :is([data-kind="B"], [data-kind="cross"], [data-kind="extra"])::before,
+#compare-layers button.B::before { background: #d9a5ff; width: 43%; border-radius: 1px; transform: rotate(45deg) }
+#compare[data-mode="overlay"] [data-kind="cross"]::before { background: #5fe6ca; width: 55%; border-radius: 2px }
+#compare[data-mode="overlay"] [data-kind="extra"]::before,
+#compare-layers button[data-layer="overlay"]::before {
+  background: var(--gold);
+  width: 76%;
+  clip-path: polygon(50% 0, 66% 34%, 100% 50%, 66% 66%, 50% 100%, 34% 66%, 0 50%, 34% 34%);
+}
+#compare #compare-layers button::before {
+  display: inline-block;
+  width: .65em;
+  margin-right: .5em;
+  vertical-align: .04em;
+}
+#compare #compare-layers button[data-layer="overlay"]::before { width: 1em; vertical-align: -.12em }
+#compare-position { font-size: clamp(19px, 2.5vw, 26px); font-weight: 600; letter-spacing: -.035em }
+#compare-result { color: var(--muted); font-size: 15px }
+#compare-result[data-kind="extra"] { color: var(--gold) }
+#compare-result[data-kind="cross"] { color: #5fe6ca }
+#compare-reading :is(.A, .B) { color: var(--color); margin-top: 15px; font-size: 14px }
+#compare-reading b { display: block; color: var(--text); font: clamp(18px, 2.5vw, 26px)/1.5 var(--mono) }
+#next-match { color: var(--gold); padding: 8px 15px; margin-top: 20px; border: 1px solid var(--line); border-radius: 7px }
+#next-match:hover { border-color: var(--gold) }
+
+@media (max-width: 730px) {
+  #compare { grid-template-columns: minmax(0, 1fr); max-width: 460px; gap: 12px; margin: 12px auto 0 }
+  #comparison-grid { grid-row: auto }
+  #compare-reading { display: flex; flex-direction: column; position: relative }
+  #compare-reading :is(.A, .B) { display: flex; flex-wrap: wrap; gap: 0 4px; margin-top: 8px }
+  #compare-reading b { width: 100%; font-size: 18px }
+  #compare-position { font-size: 17px }
+  #compare-result { font-size: 14px }
+  #next-match { position: absolute; margin: 0; right: 0; padding: 10px 8px; font-size: 13px }
+}

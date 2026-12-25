@@ -67,7 +67,7 @@ jobs:
         run: |
           mkdir -p _site/milestones _site/digits _site/patterns _site/map _site/magic _site/pell
           mkdir -p _site/junction _site/schedule
-          cp junction/{index.html,style.css,viewer.js} _site/junction/
+          cp junction/{index.html,style.css,viewer.js,lattice.js,box.js,overlay.js,overlay.css} _site/junction/
           cp schedule/{index.html,style.css,viewer.js,paths.js} _site/schedule/
           cp 'Explore Prime Grid.html' _site/index.html
           cp research/prime-pattern-research/prime_thirteen_magic_lift.html _site/magic/index.html

@@ -1,5 +1,6 @@
-"""Check the published junction coordinates and live-value counts."""
+"""Check the published prime lines, lattice, overlays and live-value counts."""
 
+from itertools import combinations, product
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -42,6 +43,80 @@ def check_junction(page):
         expect(button.locator("span")).to_have_text(["✓" if ok else "×" for ok in passed])
         button.click()
         expect(page.locator("#value")).to_have_text(f"{start:,}")
+    check_lattice(page, original, *wide)
+
+
+def prime_in_lattice(n):
+    """The first twelve prime bases suffice for these odd integers below 2**64."""
+    assert 37 < n < 2**64 and n % 2
+    odd = n-1
+    while odd % 2 == 0:
+        odd //= 2
+    for base in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        value = pow(base, odd, n)
+        if value == 1:
+            continue
+        power = odd
+        while value != n-1:
+            power *= 2
+            if power >= n-1:
+                return False
+            value = value*value % n
+    return True
+
+
+def check_lattice(page, original, step_a, step_b):
+    rows = page.evaluate("primeRows")
+    sites = set()
+    for x, a, b in product(range(13), range(14), range(13)):
+        n = original[x] + a*step_a + b*step_b
+        prime = prime_in_lattice(n)
+        assert rows[b][a][x] == str(int(prime))
+        if prime:
+            sites.add((x, a, b))
+    assert len(sites) == 385
+
+    # Start from pairs of original columns, independently of the generator's
+    # common-column count. Two complete rows at separate B levels make a box.
+    boxes = []
+    for xx, aa in product(combinations(range(13), 2), combinations(range(14), 2)):
+        levels = [b for b in range(13) if all((x, a, b) in sites for x, a in product(xx, aa))]
+        boxes.extend((xx, aa, bb) for bb in combinations(levels, 2))
+    assert boxes == [((2, 8), (0, 12), (0, 11))]
+    numbers = {original[x] + a*step_a + b*step_b for x, a, b in product(*boxes[0])}
+    corners = page.locator("#projection button")
+    expect(corners).to_have_count(8)
+    seen = set()
+    for button in corners.all():
+        button.click()
+        pair = [int(page.locator(selector).inner_text().replace(",", ""))
+                for selector in ("#near-value", "#far-value")]
+        assert sum(pair) == 9_262_875_861_546_716 and pair[1] in numbers
+        seen.add(pair[0])
+        expect(page.locator("#corner-sum")).to_have_text(f"{sum(pair):,}")
+    assert seen == numbers
+    page.click("#next-pair")
+    expect(page.locator("#pair-label")).to_have_text("Diagonal 2 of 4")
+    page.click("#back-pair")
+    expect(page.locator("#pair-label")).to_have_text("Diagonal 1 of 4")
+    page.uncheck("#show-cloud")
+    page.check("#show-cloud")
+
+    grid = page.locator("#comparison-grid")
+    expect(grid.locator("button")).to_have_count(169)
+    expect(grid.locator('[data-kind="cross"]')).to_have_count(25)
+    expect(grid.locator('[data-kind="extra"]')).to_have_count(4)
+    for x, y in ((9, 2), (13, 2), (13, 9), (9, 11)):
+        expect(page.locator("#compare-position")).to_have_text(f"Column {x}, row {y}")
+        for label, step in (("a", step_a), ("b", step_b)):
+            expect(page.locator("#compare-"+label)).to_have_text(f"{original[x-1]+(y-1)*step:,}")
+        page.click("#next-match")
+    for mode in ("A", "B", "overlay"):
+        page.click(f'[data-layer="{mode}"]')
+        expect(page.locator("#compare")).to_have_attribute("data-mode", mode)
+    grid.locator('[data-col="8"][data-row="2"]').click()
+    page.keyboard.press("ArrowRight")
+    expect(page.locator("#compare-result")).to_have_text("Extra match 1 of 4")
 
 
 def check_schedule(page):
