@@ -4,6 +4,10 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## 100 million digits at every grid point
+
+All 2,366 numbers in one copy clear every prime divisor through 100 million. Replace each N with 2N − 1 and every entry is divisible by 3. Repeat the move and every entry clears the sieve again. All three copies have exactly 100 million digits per number. The survivors have open primality status. In the 130-digit control we proved **53 primes** and verified all decisions independently. [Inspect the three copies](https://lucronn.github.io/prime-grid/junction/#lift) · [Reproduce the checks](research/prime-pattern-research/prime_thirteen_hull_lift.py)
+
 ## Two ways to reach 15 primes
 
 The nine-prime box can grow into 64 distinct convex shapes, including the original, with every enclosed grid point prime. The two largest share 14 primes and add one tip each. Joining the tips forces a composite exactly halfway between them. With symmetry around a prime required, the largest three-dimensional all-prime shape anywhere on this grid contains 11 sites. [Rotate the shapes and merge the tips](https://lucronn.github.io/prime-grid/junction/#fifteen) · [Proof and replay](research/prime-pattern-research/prime_thirteen_hulls.md)

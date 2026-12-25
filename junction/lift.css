@@ -1,0 +1,60 @@
+#lift a { color: #67e7cf }
+#lift .star-view { align-items: start; grid-template-columns: 1fr 1fr }
+.lift-board { max-width: 446px; width: 100%; margin: auto }
+#lift-grid {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  margin: 14px 0;
+}
+#lift-grid button {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+#lift-grid button:is(:hover, [aria-pressed=true]) {
+  box-shadow: inset 0 0 0 1.5px white;
+  background: #1e3049;
+}
+#lift-grid button::before, .lift-key span::before {
+  content: "";
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: #415b79;
+  width: 18%;
+}
+#lift-grid .original::before, .lift-key span:first-child::before {
+  width: 42%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.6px #90baff;
+}
+#lift-grid .proven::before, .lift-key span:nth-child(2)::before { width: 52%; background: #5fe6ca }
+#lift-grid .proven.original::before, .lift-key span:nth-child(3)::before {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #ffca7340;
+}
+.lift-key { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 14px }
+#lift .lift-key span::before { display: inline-block; width: 11px; margin-right: 6px }
+.lift-inspector { min-width: 0 }
+.lift-inspector .turn { justify-content: start; font-size: 16px }
+.lift-inspector button { padding-left: 0 }
+#lift-location { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
+#lift-readings > div { margin-top: 18px; padding-left: 16px; border-left: 2px solid currentColor; color: #d9a5ff }
+#lift-readings > div:nth-child(2) { color: #ff9393 }
+#lift-readings span { color: var(--text); margin-right: 16px }
+#lift-readings b { font-size: 14px }
+#lift-readings code {
+  display: block;
+  color: var(--text);
+  font: 500 clamp(16px, 1.94vw, 21px)/1.45 var(--mono);
+  letter-spacing: .015em;
+}
+#lift-readings code:last-child { color: var(--muted) }
+#lift-verdict { font-size: 17px; margin: 20px 0 6px }
+#lift-control { display: block; font: 15px/1.4 var(--mono); overflow-wrap: anywhere; color: var(--muted) }
+@media (max-width: 790px) {
+  #lift .star-view { grid-template-columns: minmax(0, 1fr) }
+  .lift-key { gap: 6px 10px; font-size: clamp(11px, 3.3vw, 14px) }
+  #lift-readings code { font-size: clamp(15px, 4.75vw, 21px) }
+  #lift-location { font-size: 13px }
+}

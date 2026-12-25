@@ -1,6 +1,7 @@
 """Check the published prime lines, lattice, overlays and live-value counts."""
 
 from itertools import combinations, product
+from math import prod
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -78,6 +79,7 @@ def check_lattice(page, original, step_a, step_b):
     check_mirrors(page, sites, original, step_a, step_b)
     check_solids(page, sites, original, step_a, step_b)
     check_hulls(page, sites, original, step_a, step_b)
+    check_lift(page, sites, original, step_a, step_b)
 
     # Start from pairs of original columns, independently of the generator's
     # common-column count. Two complete rows at separate B levels make a box.
@@ -228,6 +230,44 @@ def check_hulls(page, sites, original, step_a, step_b):
     assert merged == first | second | {(7, 9, 6)}
     assert merged-sites == {(7, 9, 6)}
     assert by_value[73*81_445_619_473_831] == (7, 9, 6)
+
+
+def check_lift(page, sites, original, step_a, step_b):
+    page.click("#lift-mid")
+    expect(page.locator("#lift-readings code")).to_have_text([
+        "207207264647291657499886…", "…243680970872585694740481",
+        "414414529294583314999773…", "…487361941745171389480961",
+        "828829058589166629999546…", "…974723883490342778961921",
+    ])
+    wheel = prod(n for n in range(5, 98) if all(n % d for d in range(2, n)))
+    rows = page.evaluate("""() => Array.from({length:14}, () => {
+        const cells = Array.from(document.querySelectorAll('#lift-grid button'), el => el.className);
+        document.querySelector('#lift-next').click();
+        return cells;
+    })""")
+    winners = set()
+    for index, row in enumerate(rows):
+        a = (index+9) % 14
+        assert len(row) == 169
+        for pos, classes in enumerate(row):
+            x, b = pos%13, 12-pos//13
+            seed = original[x] + a*step_a + b*step_b
+            n = 1 + ((10**17 + seed)*wheel << 255)
+            assert n%12 == 5 and 10**129 <= n < 10**130
+            passed = pow(3, n//2, n) == n-1
+            assert ("original" in classes) == ((x, a, b) in sites)
+            assert ("proven" in classes) == passed
+            if passed:
+                winners.add((x, a, b))
+    assert len(winners) == 53 and len(winners & sites) == 8
+    page.click("#lift-corner")
+    expect(page.locator("#lift-verdict")).to_have_text("130 digits · Proven prime")
+    expect(page.locator("#lift-control")).to_have_text(str(1 + ((10**17+4_408_854_227_035_963)*wheel << 255)))
+    page.locator('#lift-grid button[aria-pressed=true]').press("ArrowUp")
+    expect(page.locator("#lift-location")).to_contain_text("Column 8 · B 6")
+    page.click("#lift-prev")
+    expect(page.locator("#lift-layer")).to_contain_text("A = 5")
+    page.click("#lift-mid")
 
 
 def check_mirrors(page, sites, original, step_a, step_b):

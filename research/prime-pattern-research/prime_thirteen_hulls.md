@@ -174,3 +174,101 @@ check all 2,366 values by deterministic Miller–Rabin below $2^{64}$
 and inspect every point in the 65 viewer states. These finite-grid
 counts give no measured change to the cost of finding a 100-million-digit
 prime.
+
+## Scaling the grid · protocol before the arithmetic check
+
+Try an affine copy of all 2,366 sites using $C=10^{17}$,
+$P=\prod_{5\le p\le B,\ p\ {\rm prime}}p$, and
+$N(n)=1+(C+n)P2^e$. Set $B=100\,000\,000$. Pick the least
+nonnegative $e$ giving exactly 100 million decimal digits for
+every site with $N(n)\equiv5\bmod12$. Reject the construction
+if any coefficient is even or at least $2^e$, boundaries are
+uncertain, or any site has a prime divisor through B. Check all
+17 displayed sites' first and last 24 digits. Independently
+rebuild the primorial bounds from a segmented prime stream.
+
+As a smaller control use $B=97$, 130 digits, the same rule and
+all 2,366 original values. Compare base 3 with independent
+primality decisions at every site. Inspect which of the 17
+are prime on this copy. These are construction and correctness
+tests. No predictor is being fit.
+
+## The three copies
+
+[Explore all the grid sites](https://lucronn.github.io/prime-grid/junction/#lift)
+and [replay the verification](prime_thirteen_hull_lift.py) using the
+same command as above with the script name changed.
+
+All three copies use the same 2,366 distinct seeds. The shared
+multiplier is positive, so within each copy the sites are distinct
+and all midpoint, line and containment relations hold. The exponents
+are 187,940,951, 187,940,952 and 187,940,953. Each increase of one
+applies the map $N\mapsto 2N-1$ to the entire board.
+
+| Exponent | First 24 digits of the merged midpoint | Last 24 digits | Grid-wide result |
+| ---: | --- | --- | --- |
+| 187,940,951 | 207207264647291657499886 | 243680970872585694740481 | All clear through 100 million |
+| 187,940,952 | 414414529294583314999773 | 487361941745171389480961 | All divisible by 3 |
+| 187,940,953 | 828829058589166629999546 | 974723883490342778961921 | All clear through 100 million |
+
+In each case **every number has exactly 100 million digits**.
+The first and third boards give 4,732 distinct candidates. Their
+primality remains open. The three ranges are disjoint by their
+leading digits. The repeated groups 207 and 414 occur in this
+selected example. The third prefix is already 828829, since
+doubling the digits to the right carries into the sixth position.
+
+### The shared screen
+
+Every seed has $C+n\equiv5\bmod6$. The product $P$ is 1 modulo 6
+and has 144,251,800 bits. Each candidate is odd and leaves remainder
+1 at every prime from 5 through 100 million. The only remaining
+screen is 3. The residues modulo 12 of the three boards are 5, 9, 5.
+This proves the screen simultaneously for every site, including
+sites that were composite in the original grid.
+
+Let $D=100\,000\,000$ and $F=P2^{187940951}$. Round the numerator
+and denominator of $F/10^{D-70}$ in opposite directions using
+384-bit MPFR arithmetic. Both floors agree on the integer $H$ below.
+
+~~~text
+H = 19557905294721607714413136220326050730373608868847064
+F mod 10^24 = 776872266566359538728960
+~~~
+
+A separate segmented sieve counts 5,761,455 primes including 2 and
+3. An Arb enclosure from the prime blocks lies strictly between
+$H$ and $H+1$ after scaling. Exact modular multiplication verifies
+the suffix and the residue modulo 3. For each $m=(C+n)2^j$,
+$j=0,1,2$, the lower and upper integer quotients of $Hm$ and
+$(H+1)m+1$ by $10^{46}$ coincide and have 24 digits. The extra
+unit more than covers the final addition of 1. This certifies the
+length and prefix without expanding the number. The previous
+exponent leaves the smallest entry too short.
+
+### The proof test and the smaller grid
+
+Each survivor has $N=1+k2^e$ with $k=(C+n)P$ odd and $k<2^e$.
+If $N$ is prime, $N\equiv5\bmod12$ gives Legendre symbol
+$(3/N)=-1$, so $3^{(N-1)/2}\equiv-1\bmod N$. Conversely, a
+pass forces the multiplicative order of 3 modulo **every** prime
+divisor to contain the full factor $2^e$. Each divisor is then at
+least $2^e+1>\sqrt{N}$, which proves primality.
+
+With the product stopped at 97, the least qualifying exponent for
+130 digits is 255. The base-3 test proved **53 primes**. FLINT
+agreed on all 2,366 outcomes. Eight of the 385 original prime sites
+are prime in this copy. A uniform placement of 53 marks would
+average 8.624 overlaps. This one board supplies no evidence of
+predictive enrichment. At the first corner of the five-prime
+diagonal, $(7,6,5)$, the 130-digit prime is
+
+~~~text
+2322805805244414719037965573754232179443187090483169909060689052984903195478156950541906185147320010450812106021021860713967124481
+~~~
+
+One low-priority M4 thread took 3.56 user seconds and 3.78
+elapsed, with 284,229,632 bytes peak resident memory for the small
+proofs and the three large-board checks together. A proof test at
+100 million digits still requires the full modular power for each
+candidate. No large proof tests, GPU use or campaign savings.

@@ -10,12 +10,14 @@
   <link rel="stylesheet" href="star.css">
   <link rel="stylesheet" href="solids.css">
   <link rel="stylesheet" href="hulls.css">
+  <link rel="stylesheet" href="lift.css">
   <script src="viewer.js" defer></script>
   <script src="lattice.js" defer></script>
   <script src="star.js" defer></script>
   <script src="solids-data.js" defer></script>
   <script src="solids.js" defer></script>
   <script src="hulls.js" defer></script>
+  <script src="lift.js" defer></script>
   <script src="box.js" defer></script>
   <script src="overlay.js" defer></script>
 </head>
@@ -29,7 +31,7 @@
     </nav>
     <h1>Three lines, 38 primes</h1>
     <p>The eighth prime in the original line of 13 starts two more runs. Each step along a line adds the same number. Pick a dot to inspect a prime or a cross to see what stops the run.</p>
-    <p class="jump"><a href="#star">35 mirror pairs ↓</a><a href="#nine">Nine out of nine ↓</a><a href="#fifteen">Two ways to reach 15 ↓</a><a href="#five">Five on a diagonal ↓</a><a href="#box">Axis-aligned box ↓</a><a href="#overlay">Overlay two grids ↓</a></p>
+    <p class="jump"><a href="#star">35 mirror pairs ↓</a><a href="#nine">Nine out of nine ↓</a><a href="#fifteen">Two ways to reach 15 ↓</a><a href="#lift">100M digits ↓</a><a href="#five">Five on a diagonal ↓</a><a href="#box">Axis-aligned box ↓</a><a href="#overlay">Overlay two grids ↓</a></p>
 
     <figure>
       <div class="tracks">
@@ -164,6 +166,45 @@
       <details>
         <summary>How far can mirror symmetry take us?</summary>
         <p>Choose any prime in this grid as the center. Require every point to have an opposite point the same distance away. Among all three-dimensional convex shapes with only prime grid points, exactly one symmetric shape reaches <strong>11</strong>, and none reaches 13. It’s the original box plus pair 3 of the <a href="#star">35 mirror pairs</a>.</p>
+      </details>
+    </section>
+    <section id="lift" aria-labelledby="lift-title">
+      <h2 id="lift-title">100 million digits at every grid point</h2>
+      <p>All 2,366 numbers in the first copy clear every prime divisor through 100 million. Double each number and subtract one. Now <strong>every number is divisible by 3</strong>. Repeat the move and all 2,366 clear the sieve again. Primality of the survivors is open.</p>
+      <div class="star-view">
+        <div class="lift-board">
+          <div class="chooser">
+            <button id="lift-prev" aria-label="Previous A layer">←</button>
+            <b id="lift-layer"></b>
+            <button id="lift-next" aria-label="Next A layer">→</button>
+          </div>
+          <div id="lift-grid" role="group" aria-label="13 by 13 grid. Use arrow keys to explore columns and B steps."></div>
+          <div class="lift-key"><span>Original prime</span><span>130-digit prime</span><span>Both</span></div>
+          <p>In a smaller copy we proved <strong>53 primes</strong> of 130 digits. Eight occupy original prime sites. Pick a dot to see the same position at both scales.</p>
+        </div>
+        <div class="lift-inspector">
+          <div class="turn"><button id="lift-mid">Merged midpoint</button><button id="lift-corner">Prime corner</button></div>
+          <div id="lift-location" role="status"></div>
+          <div id="lift-readings">
+            <div><span>First copy</span><b>Clears sieve</b><code></code><code></code></div>
+            <div><span>2N − 1</span><b>Divisible by 3</b><code></code><code></code></div>
+            <div><span>4N − 3</span><b>Clears sieve</b><code></code><code></code></div>
+          </div>
+          <p>Each copy shows its first and last 24 digits.</p>
+          <h3 id="lift-verdict"></h3>
+          <code id="lift-control"></code>
+        </div>
+      </div>
+      <details>
+        <summary>How did the whole grid change at once?</summary>
+        <p>For each original value n, calculate <strong>N = 1 + (10¹⁷ + n) × P × 2<sup>187,940,951</sup></strong>. P is the product of the primes from 5 through 100 million. Every copy leaves remainder 1 at each of those primes. All entries are odd. Modulo 3 the three copies have remainders 2, 0 and 2.</p>
+        <p>Multiplying every starting value by the same positive constant and adding the same offset preserves the lines, midpoints and faces of the shapes. The <a href="#fifteen">merged midpoint</a> starts with 207207 in the first copy and 414414 in the second.</p>
+      </details>
+      <details>
+        <summary>How do we prove a prime at the smaller scale?</summary>
+        <p>For 130 digits we stop the product at 97 and set the exponent to 255. Each number has the form N = k × 2<sup>e</sup> + 1 with k odd and smaller than 2<sup>e</sup>. All leave remainder 5 modulo 12. By Proth’s theorem and quadratic reciprocity, N is prime exactly when 3<sup>(N−1)/2</sup> leaves remainder N−1 modulo N.</p>
+        <p>The browser performs this test on the 130-digit layer you select. Independent primality checks agreed on all 2,366 results. The same proof test applies to the two surviving 100-million-digit copies. Each number needs its own computation.</p>
+        <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_hulls.md#the-three-copies">Reproduce the digit bounds and proof checks ↗</a></p>
       </details>
     </section>
     <section id="five" aria-labelledby="five-title">
