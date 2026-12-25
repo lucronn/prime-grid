@@ -365,6 +365,26 @@ def check_balance(page, url):
             passing.append((u, v, w))
     assert admissible == 36 and passing == [(*weights[:2], weights[2]+q)]
 
+    # Unlimited integer representatives. The first two absolute values in
+    # the peak bound contribute at least 2067 |3u+v| by subtraction.
+    u, v, w = map(abs, weights)
+    assert max(u, v, w)*2 < q
+    excluded = min(
+        6201*(q-u) + 4046*v + 4020*w,
+        6201*u + 4046*(q-v) + 4020*w,
+        6201*u + 4046*v + 4020*(q+w),
+    )
+    assert excluded == 7_279_556_171_065
+    original = 2070*(2*u+v+w) + 2067*(w-u) + 6113*v + 4020*w
+    shifted = 2070*abs(q-w-2*u-v) + 2067*(q-w+u) + 6113*v + 4020*(q-w)
+    assert (original, shifted) == (7_185_158_969_070, 6_186_761_751_201)
+    assert 1000*shifted < 386*(q << 14) < 1000*original < 1000*excluded
+
+    page.goto(url+"#balance-proof")
+    expect(page.locator("#balance-proof p").last).to_be_visible()
+    page.set_viewport_size({"width": 320, "height": 860})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1280, "height": 860})
     page.goto(url+"#balance")
     bars = page.locator("#balance-bars button")
     expect(bars).to_have_count(32)

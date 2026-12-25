@@ -798,6 +798,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   #pivot-board { gap: 2px }
 }
 #balance .intro { max-width: 86ch }
+#balance-proof :is(.first, .open) { color: var(--value) }
 #balance .legend { padding-block: 0 }
 #balance-limit { color: var(--first); font-size: 14px }
 #balance-limit::before {
@@ -1112,6 +1113,16 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <p>Each input ranges from minus to plus 2¹⁸ times its corresponding value in (2070, 2067, 2049, 2015, 2010). A linear sum takes its extremes at the corners of this box. Bars measure absolute sums from the horizontal center. The dashed lines mark the limit where ½ + |sum| / (q × 2³²) reaches 0.886. The worst bound falls from 0.897369403 to 0.842153853. Of 36 weight triples that fit the word and partial sum limits, only this one clears that check.</p>
       <p>The grid checks input, output and combined bounds for these specific formulas. Passing the checks makes 23 combinations eligible for timing. The percentage measures the peak before reduction. Speed and primality still require separate tests.</p>
       <p><a href="https://github.com/lucronn/prime-grid/blob/main/tests/check_magic.py">Reproduce the corner checks</a> · <a href="#pivots">Compare the pivot pairs</a></p>
+    </details>
+    <details id="balance-proof">
+      <summary>Why this peak is the smallest possible, even with unlimited precision</summary>
+      <p>Keep the three expressions 2a − b, a + 2c + d and a + b + 2e. Call their weights u, v and w. We want the same remainder for every integer input. The coefficients of d, e and b fix v, 2w and w − u modulo q = 1,103,626,241. Since q is odd, each weight can change only by a whole multiple of q.</p>
+      <p>Divide the peak absolute sum by 2¹⁸ and call it N. Choosing the sign of each input to match its coefficient gives the exact maximum over the box.</p>
+      <p class="first">N = 2070 |2u + v + w| + 2067 |w − u| + 6113 |v| + 4020 |w|</p>
+      <p>Subtract the two expressions inside the first two absolute values. The w terms cancel. By the triangle inequality those two weighted terms together contribute at least 2067 |3u + v|, which is at least 6201 |u| − 2067 |v|. So every choice satisfies</p>
+      <p class="first">N ≥ 6201 |u| + 4046 |v| + 4020 |w|.</p>
+      <p>Start with the three weights closest to zero, (−278,481,113, −268,494,969, −540,734,742). Changing u requires |u| ≥ 825,145,128. Changing v requires |v| ≥ 835,131,272. Going beyond the two closest choices of w requires |w| ≥ 1,644,360,983. Even with the other two weights at their smallest magnitudes, each of these changes forces N to at least 7,279,556,171,065.</p>
+      <p>That leaves just two choices. The original gives 7,185,158,969,070. Adding q to w gives <strong class="open">6,186,761,751,201</strong>. Only the second clears the limit of 6,979,579,560,361.984. This proves the unique minimum for these three expressions across infinitely many equivalent integer weights.</p>
     </details>
   </section>
   <section id="pivots" hidden>
@@ -3061,7 +3072,9 @@ function showBalance(key) {
   const scale = Number(largest) / 92;
   const limit = 0.386 * Number(q << 32n);
   bars.style.setProperty("--limit", (100 - limit / scale) / 2 + "%");
-  let index = key === "balance" ? original : Number(key.split("-")[1]) - 1;
+  const proof = key === "balance-proof";
+  $("balance-proof").open = proof;
+  let index = key === "balance" || proof ? original : Number(key.split("-")[1]) - 1;
   const columns = corners.map(({before, after}, i) => {
     const button = document.createElement("button");
     button.setAttribute("aria-label", "Input " + (i + 1) + ", original sum " + fmt(before) + ", new sum " + fmt(after));
@@ -3112,7 +3125,8 @@ function showBalance(key) {
     const direction = change < 0 ? " smaller" : " larger";
     $("balance-delta").textContent = "Input " + (i+1) + " of 32. The absolute sum is " +
       Math.abs(change).toFixed(2) + "%" + direction + ". The dashed outline marks its mirror.";
-    const hash = i === original ? "#balance" : "#balance-" + (i+1);
+    const start = $("balance-proof").open ? "#balance-proof" : "#balance";
+    const hash = i === original ? start : "#balance-" + (i+1);
     if (location.hash !== hash) history.replaceState(null, "", hash);
   }
   select(index);
@@ -3166,7 +3180,7 @@ function deepLink() {
   if (entry || position) view = "decimal";
   else if (key === "reduction" || key === "reduction-188806") view = "reduction";
   else if (/^echo(-188806)?(-run|-end)?$/.test(key)) view = "echo";
-  else if (/^balance(?:-(?:[1-9]|[12]\d|3[0-2]))?$/.test(key)) view = "balance";
+  else if (/^balance(?:-(?:proof|[1-9]|[12]\d|3[0-2]))?$/.test(key)) view = "balance";
   else if (/^pivots(?:-([1-9]|1[0-3])-\d{4}-\d{4})?$/.test(key)) view = "pivots";
   else if (/^ratio(?:-(?:[1-9]|[1-3]\d|4[0-2])(?:-[a-e]-(?:plus|minus))?)?$/.test(key)) view = "bridge";
   else if (["savings", "savings-cf", "savings-19", "savings-23", "savings-23-39"].includes(key)) view = "savings";
@@ -3192,7 +3206,8 @@ function deepLink() {
     select(Number.isInteger(id) && id > 0 && id <= size ? id : 4751);
   }
   document.title = $(view).querySelector("h1").textContent + " · Prime Grid";
-  window.scrollTo(0, 0);
+  if (key === "balance-proof") $("balance-proof").scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", deepLink);
 deepLink();
