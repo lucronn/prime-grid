@@ -11,8 +11,7 @@ import numpy as np
 from flint import ctx, fmpz
 from gmpy2 import is_prime
 
-from prime_line_13 import GAP, START
-from prime_thirteen_records import trial_table
+from prime_line_13 import GAP, START, trial_table
 from structure import primes_through
 
 TERMS = range(13)

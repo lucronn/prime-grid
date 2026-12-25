@@ -16,6 +16,16 @@ END = START+12*GAP
 TWELVE = 147_692_845_283
 
 
+def trial_table(end):
+    """Odd primes through sqrt(end), with index j representing 2j+1."""
+    flags = np.ones((isqrt(end) + 1) // 2, dtype=bool)
+    flags[0] = False
+    for p in range(3, isqrt(isqrt(end)) + 1, 2):
+        if flags[p // 2]:
+            flags[p*p // 2::p] = False
+    return 2 * np.flatnonzero(flags) + 1
+
+
 def least_factor(n):
     return next((p for p in range(2, isqrt(n)+1) if n % p == 0), n)
 

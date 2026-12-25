@@ -11,6 +11,8 @@
 /digits/tiles/*
 !/digits/tiles/*.js
 !/patterns/
+!/junction/
+!/schedule/
 !/map/
 !/milestones/
 /milestones/*

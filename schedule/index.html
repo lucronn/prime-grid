@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1421">
+  <title>Seven barriers · Prime Grid</title>
+  <meta name="description" content="Trace 2,816 values through a GPU schedule for a 100-million-digit primality test and see why 1,331 must be live at once.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="paths.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Prime Grid">
+      <a href="../milestones/">← Milestones</a>
+      <a href="../junction/">38 primes</a>
+      <a href="../pell/#mirror">Digit mirrors</a>
+      <a href="../pell/#balance">Peak shift</a>
+    </nav>
+    <h1>Seven barriers, half the peak</h1>
+    <p class="intro">We redesigned one squaring step for a 100-million-digit prime test. The new schedule needs <strong>7 global waits</strong> instead of 141. Keeping those seven waits fixed, we cut the peak from <b class="before">2,728</b> to <b class="after">1,331</b> live values by using results sooner.</p>
+    <figure>
+      <div class="toolbar">
+        <div class="switch" role="group" aria-label="Work order">
+          <button data-mode="inputs" aria-pressed="false">Inputs first</button>
+          <button data-mode="early" aria-pressed="true">Use results early</button>
+        </div>
+        <div class="key"><span>Input to carry</span><span>Carry to output</span></div>
+      </div>
+      <div id="plot">
+        <canvas role="img" aria-label="Paths of 2,816 values through 142 iterations. Bright curves cross the selected barrier."></canvas>
+        <div id="markers" role="group" aria-label="Select a barrier"></div>
+      </div>
+      <figcaption>
+        <div class="reading" aria-live="polite">
+          <div>
+            <h2 id="where"></h2>
+            <p id="split"></p>
+          </div>
+          <div class="comparison">
+            <div>Inputs first<strong class="before" id="original"></strong></div>
+            <div>Used early<strong class="after" id="retimed"></strong></div>
+          </div>
+        </div>
+        <p>Time runs left to right. Follow a curve from input at the top through carry in the middle to output at the bottom. Select a barrier to highlight the values still in use.</p>
+        <p>The thin diagonal across the top bundles 11 inputs from the last tile. The first carry needs them too, so they cross every barrier.</p>
+      </figcaption>
+    </figure>
+    <section>
+      <h2>Why the smaller peak still costs time</h2>
+      <p>The original 141-barrier schedule peaks at 89 live values. Both seven-barrier orders leave 5,368 of 5,632 column jobs at least two iterations away from their carry. Each order moved <strong>515.69 MiB</strong> per square in all six cache simulations.</p>
+      <p>At 320 GB/s, the extra traffic would take 1,020–1,072 µs if it ran separately from the computation. Skipping 134 waits would save about 190–275 µs at the rates from two empty-grid tests. The 51.2% drop in live values has yet to translate into faster GPU tests.</p>
+      <details id="proof">
+        <summary>Why every seven-barrier schedule needs at least 1,331 values</summary>
+        <p>In this model, each of 128 tiles needs 22 inputs before its carry and 22 outputs afterward. All blocks publish their work together at a barrier. The first carry also needs 11 inputs from the last tile. Each of the 142 iterations fits 40 column jobs and at most one whole tile carry.</p>
+        <p>Seven barriers make eight groups. The two end groups prepare inputs and finish outputs. The six middle groups must all do carries. There are 14 iterations without a carry, so the two outermost carry groups together can handle at most ⌊(40 × 14 − 11) / 22⌋ = 24 tiles.</p>
+        <p>Count one group further in from each side. At most ⌊(40 × (14 + 24) − 11) / 22⌋ = 68 tiles fit in those four groups. That leaves at least 60 in the central pair.</p>
+        <p>At the fourth barrier, the first half of that pair still needs its outputs and the second half already needs its inputs. Including the 11 values from the last tile gives <strong>60 × 22 + 11 = 1,331</strong>. The early-use order reaches that bound.</p>
+      </details>
+      <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_column_adjacency24.md">Full proof and reproduction on GitHub ↗</a>
+    </section>
+    <noscript>Enable JavaScript to inspect the seven barriers.</noscript>
+  </main>
+</body>
+</html>

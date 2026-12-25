@@ -10,6 +10,7 @@ from time import perf_counter
 import numpy as np
 from flint import ctx, fmpz
 
+from prime_line_13 import trial_table
 from prime_thirteen_pairs import GAP, GAPS, SIZE, overlap_weight
 from prime_thirteen_extend import starts, verify
 from structure import primes_through, strong_prime_check
@@ -20,16 +21,6 @@ BOUND = 100_000_000_000
 LIMIT = 10 * BOUND
 RECORDS = {13: 14_933_623, 14: 834_172_298_383,
            15: 894_476_585_908_771, 16: 1_275_290_173_428_391}
-
-
-def trial_table(end):
-    """Odd primes through sqrt(end), with index j representing 2j+1."""
-    flags = np.ones((isqrt(end) + 1) // 2, dtype=bool)
-    flags[0] = False
-    for p in range(3, isqrt(isqrt(end)) + 1, 2):
-        if flags[p // 2]:
-            flags[p*p // 2::p] = False
-    return 2 * np.flatnonzero(flags) + 1
 
 
 def records():

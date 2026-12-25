@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080f1b">
+  <title>Three lines, 38 primes · Prime Grid</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Project">
+      <a href="../">Prime Grid</a>
+      <a href="../milestones/">Milestones</a>
+      <a href="../pell/#mirror">Digit mirrors</a>
+      <a href="../schedule/">GPU schedule</a>
+    </nav>
+    <h1>Three lines, 38 primes</h1>
+    <p>The eighth prime in the original line of 13 starts two more runs. Each step along a line adds the same number. Pick a dot to inspect a prime or a cross to see what stops the run.</p>
+
+    <figure>
+      <div class="tracks">
+        <div class="original">Original · 13 primes <strong>+30,030</strong></div>
+        <div class="A">Line A · 14 primes <strong>+363,836,195,652,930</strong></div>
+        <div class="B">Line B · 13 primes <strong>+445,167,407,594,910</strong></div>
+      </div>
+      <div id="map" role="group" aria-label="Three prime progressions. Use arrow keys to explore and Home to return to the junction."></div>
+      <figcaption>
+        <button id="prev" aria-label="Previous number">←</button>
+        <div role="status">
+          <div id="position"></div>
+          <strong id="value"></strong>
+          <div id="formula"></div>
+        </div>
+        <button id="next" aria-label="Next number">→</button>
+      </figcaption>
+    </figure>
+    <section id="why">
+      <h2>Why the eighth prime?</h2>
+      <p>Try starting both lines at another original prime. A cross means one of the first 13 terms would be divisible by 17. Only <strong>position 8</strong> clears both checks.</p>
+      <div id="matrix" role="group" aria-label="Try an original starting position"></div>
+      <p id="verdict" role="status"></p>
+      <details>
+        <summary>How the divisibility check works</summary>
+        <p>Divide every term by 17 and keep the remainder. Each step adds 12 on A or 4 on B, wrapping at 17. Starting with any of the 13 remainders 0, −s, −2s, …, −12s puts a zero in the run with step s. That leaves four possible starting remainders for each line.</p>
+        <p>Line A allows 2, 7, 12 and 14. Line B allows 4, 8, 12 and 16. Their only common remainder is 12. Among the original primes, only 15,143,833 has that remainder. Each of the 38 primes was also verified separately.</p>
+      </details>
+    </section>
+    <section id="breaks">
+      <h2>Two runs stop on the same divisors</h2>
+      <p>The very next numbers after the original run and line A share a greatest common divisor of <strong>589 = 19 × 31</strong>.</p>
+      <div class="original">Original <b>15,324,013 = 589 × 26,017</b></div>
+      <div class="A">Line A <b>5,093,706,754,284,853 = 589 × 8,648,059,005,577</b></div>
+    </section>
+    <footer>
+      <a href="../patterns/#lines">Explore the original 13</a>
+      <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_radial.md">Read the proof and search results</a>
+      <a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_junction.py">Verification code</a>
+    </footer>
+  </main>
+</body>
+</html>
