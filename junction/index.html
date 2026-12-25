@@ -8,9 +8,12 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="overlay.css">
   <link rel="stylesheet" href="star.css">
+  <link rel="stylesheet" href="solids.css">
   <script src="viewer.js" defer></script>
   <script src="lattice.js" defer></script>
   <script src="star.js" defer></script>
+  <script src="solids-data.js" defer></script>
+  <script src="solids.js" defer></script>
   <script src="box.js" defer></script>
   <script src="overlay.js" defer></script>
 </head>
@@ -24,7 +27,7 @@
     </nav>
     <h1>Three lines, 38 primes</h1>
     <p>The eighth prime in the original line of 13 starts two more runs. Each step along a line adds the same number. Pick a dot to inspect a prime or a cross to see what stops the run.</p>
-    <p class="jump"><a href="#star">35 mirror pairs ↓</a><a href="#five">Five on a diagonal ↓</a><a href="#box">Eight prime corners ↓</a><a href="#overlay">Overlay two grids ↓</a></p>
+    <p class="jump"><a href="#star">35 mirror pairs ↓</a><a href="#nine">Nine out of nine ↓</a><a href="#five">Five on a diagonal ↓</a><a href="#box">Axis-aligned box ↓</a><a href="#overlay">Overlay two grids ↓</a></p>
 
     <figure>
       <div class="tracks">
@@ -75,6 +78,43 @@
         <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_junction.py">Reproduce the counts on GitHub ↗</a></p>
       </details>
     </section>
+    <section id="nine" aria-labelledby="nine-title">
+      <h2 id="nine-title">Nine grid points, nine primes</h2>
+      <p>All 179 boxes have a prime center and eight prime corners. Only the first has primes at every grid point it contains. Four of the <a href="#star">35 mirror pairs</a> form its corners. The gold line joins the first three terms of the <a href="#five">five-prime diagonal</a>.</p>
+      <div class="star-view">
+        <div>
+          <canvas id="solid-plot" tabindex="0" role="group" aria-label="Grid points in the box. Use left and right arrows to inspect each one."></canvas>
+          <div class="solid-key"><span>Prime</span><span>Center</span><span>Composite</span></div>
+          <label class="solid-shape"><input id="solid-cube" type="checkbox" checked> Straighten the edges into a cube</label>
+        </div>
+        <div class="solid-controls">
+          <select id="solid-set" aria-label="Which boxes to explore">
+            <option value="all">All 179 boxes</option>
+            <option value="center">63 around the central prime</option>
+            <option value="line">13 sharing the gold diagonal</option>
+          </select>
+          <div class="chooser">
+            <button id="solid-prev" aria-label="Previous box">←</button>
+            <b id="solid-index"></b>
+            <button id="solid-next" aria-label="Next box">→</button>
+          </div>
+          <input id="solid-slider" type="range" min="1" max="179" value="1" aria-label="Box by increasing volume">
+          <div id="solid-info" role="status" aria-atomic="true">
+            <div class="solid-counts"><strong id="solid-score"></strong><span id="solid-volume"></span></div>
+            <p id="solid-note"></p>
+            <b id="solid-point"></b>
+          </div>
+          <p>Pick a point or use the left and right arrows on the diagram to inspect its number.</p>
+          <button id="solid-first">Back to nine primes</button>
+        </div>
+      </div>
+      <details>
+        <summary>Why is this the smallest possible box?</summary>
+        <p>Measure volume in grid cells. The three edge vectors from any corner add up to twice the vector from that corner to the center. When the center is a grid point, this makes the volume an even integer. A three-dimensional box must therefore have volume at least <strong>2</strong>.</p>
+        <p>We checked every parallelepiped with eight prime corners and a prime center in the 13 × 14 × 13 grid. Across 35 centers we found 179. Only the first reaches volume 2. Each of the other 178 contains at least one composite number. The cube view preserves which points lie inside and where they sit along each edge.</p>
+        <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_junction.py">Reproduce the search on GitHub ↗</a></p>
+      </details>
+    </section>
     <section id="five" aria-labelledby="five-title">
       <h2 id="five-title">Five primes on one diagonal</h2>
       <p>The <a href="#star">center prime</a> is second in the grid’s only diagonal run of five or more equally spaced primes. Hold A at six steps and move one column left and one B step up. Each move adds <strong>445,167,407,564,880</strong>.</p>
@@ -91,7 +131,7 @@
       </div>
     </section>
     <section id="box" aria-labelledby="box-title">
-      <h2 id="box-title">One box with eight prime corners</h2>
+      <h2 id="box-title">One axis-aligned box with eight prime corners</h2>
       <p>The grid contains 385 primes. Of <strong>553,644</strong> axis-aligned boxes, just one has a prime at every corner. Another 18 pairs elsewhere in the grid share the same sum as its four diagonals.</p>
       <div class="box-view">
         <div>

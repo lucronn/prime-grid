@@ -4,6 +4,10 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## Nine grid points, nine primes
+
+The three lines define a 13 × 14 × 13 grid with 385 primes. Among 179 parallelepipeds with eight prime corners and a prime center, one contains only primes. It has the smallest possible volume, two grid cells. Its gold diagonal follows the first three terms of the grid’s five-prime run. Compare all 179 by volume, or filter down to the 13 that share this diagonal and center. [Explore the boxes](https://lucronn.github.io/prime-grid/junction/#nine)
+
 ## 35 prime pairs share one midpoint
 
 The eighth prime in our line of 13 starts two other prime lines. Use the three steps as axes and move six steps along each. You reach **4,854,021,634,600,843**, a prime at the midpoint of 35 distinct prime pairs. It is also the second prime on the grid’s only five-prime diagonal. In a shuffle that preserves the original lines, the center and the small-divisor screen, this fixed point reaches 35 pairs or more 15.81% of the time. We chose it after seeing the grid. [Rotate the 35 pairs](https://lucronn.github.io/prime-grid/junction/#star) · [Follow the diagonal](https://lucronn.github.io/prime-grid/junction/#five) · [Eight prime corners](https://lucronn.github.io/prime-grid/junction/#box) · [Overlay the grids](https://lucronn.github.io/prime-grid/junction/#overlay) · [Reproduce the counts](research/prime-pattern-research/prime_thirteen_junction.py)

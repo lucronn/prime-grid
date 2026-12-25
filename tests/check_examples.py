@@ -76,6 +76,7 @@ def check_lattice(page, original, step_a, step_b):
             sites.add((x, a, b))
     assert len(sites) == 385
     check_mirrors(page, sites, original, step_a, step_b)
+    check_solids(page, sites, original, step_a, step_b)
 
     # Start from pairs of original columns, independently of the generator's
     # common-column count. Two complete rows at separate B levels make a box.
@@ -118,6 +119,48 @@ def check_lattice(page, original, step_a, step_b):
     grid.locator('[data-col="8"][data-row="2"]').click()
     page.keyboard.press("ArrowRight")
     expect(page.locator("#compare-result")).to_have_text("Extra match 1 of 4")
+
+
+def check_solids(page, sites, original, step_a, step_b):
+    boxes = page.evaluate("primeSolids")
+    assert len(boxes) == 179
+    assert len({tuple(box["center"]) for box in boxes}) == 35
+    assert sorted(box["volume"] for box in boxes) == [box["volume"] for box in boxes]
+    assert [box for box in boxes if box["count"] == box["primes"]] == [boxes[0]]
+    # Check every rendered count against the independent integer generator.
+    scores = page.locator("#solid-slider").evaluate("""slider => {
+      const scores = [];
+      for (let i = 1; i <= Number(slider.max); i++) {
+        slider.value = i;
+        slider.dispatchEvent(new Event('input'));
+        scores.push(document.querySelector('#solid-score').textContent);
+      }
+      return scores;
+    }""")
+    assert scores == [f"{box['primes']} of {box['count']} prime" for box in boxes]
+    assert scores[-1] == "73 of 465 prime"
+    page.click("#solid-next")
+    expect(page.locator("#solid-score")).to_have_text("9 of 9 prime")
+    expect(page.locator("#solid-volume")).to_have_text("Volume 2")
+    canvas = page.locator("#solid-plot")
+    straight = canvas.evaluate("el => el.toDataURL()")
+    page.uncheck("#solid-cube")
+    assert canvas.evaluate("el => el.toDataURL()") != straight
+    page.check("#solid-cube")
+    assert canvas.evaluate("el => el.toDataURL()") == straight
+    seen = set()
+    for _ in range(9):
+        seen.add(int(page.inner_text("#solid-point").replace(",", "")))
+        canvas.press("ArrowRight")
+    center = original[6] + 6*(step_a+step_b)
+    assert len(seen) == 9 and {center, center-step_b+30_030, center+step_b-30_030} <= seen
+    assert seen <= {original[x]+a*step_a+b*step_b for x, a, b in sites}
+    for group, total in (("center", 63), ("line", 13), ("all", 179)):
+        page.select_option("#solid-set", group)
+        page.click("#solid-prev")
+        expect(page.locator("#solid-index")).to_have_text(f"Box {total} of {total}")
+        page.click("#solid-first")
+        expect(page.locator("#solid-index")).to_have_text(f"Box 1 of {total}")
 
 
 def check_mirrors(page, sites, original, step_a, step_b):
