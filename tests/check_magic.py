@@ -1,6 +1,7 @@
 """Exercise the published affine boards, their controls and the measured comparisons."""
 
 from hashlib import sha256
+from itertools import product
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -342,6 +343,68 @@ def check_bridge(page, url):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
 
 
+def check_balance(page, url):
+    """Independently enumerate the allowed weight shifts and all 32 sign choices."""
+    q = 1_103_626_241
+    radii = [v << 18 for v in (2070, 2067, 2049, 2015, 2010)]
+    a, b, c, d, e = radii
+    sizes = (2*a+b, a+2*c+d, a+b+2*e)
+    weights = (-278_481_113, -268_494_969, -540_734_742)
+    # Every signed 32-bit representative is within two moduli of these weights.
+    choices = [[v+j*q for j in range(-2, 3) if -2**31 <= v+j*q < 2**31] for v in weights]
+    admissible = 0
+    passing = []
+    for u, v, w in product(*choices):
+        partial = sum(abs(x)*size for x, size in zip((u, v, w), sizes, strict=True))
+        if partial + (q << 31) >= 2**63:
+            continue
+        admissible += 1
+        coefficients = (2*u+v+w, w-u, 2*v, v, 2*w)
+        peak = sum(abs(x)*r for x, r in zip(coefficients, radii, strict=True))
+        if peak * 1000 < 386 * (q << 32):
+            passing.append((u, v, w))
+    assert admissible == 36 and passing == [(*weights[:2], weights[2]+q)]
+
+    page.goto(url+"#balance")
+    bars = page.locator("#balance-bars button")
+    expect(bars).to_have_count(32)
+    expect(page.locator("#balance-drop")).to_have_text("13.90%")
+    expect(page.locator("#balance-grid b")).to_have_count(52)
+    expect(page.locator("#balance-grid b.open")).to_have_count(16)
+    expect(page.locator("#balance-grid b.first")).to_have_count(7)
+
+    def displayed(selector):
+        return int(page.locator(selector).inner_text().replace("−", "-").replace(",", ""))
+
+    smaller = 0
+    for i, signs in enumerate(product((-1, 1), repeat=5)):
+        a, b, c, d, e = (s*r for s, r in zip(signs, radii, strict=True))
+        before = -1366191937*a - 262253629*b - 536989938*c - 268494969*d - 1081469484*e
+        after = -262565696*a + 841372612*b - 536989938*c - 268494969*d + 1125782998*e
+        bars.nth(i).click()
+        assert displayed("#balance-before") == before
+        assert displayed("#balance-after") == after
+        assert displayed("#balance-mod") == before % q == after % q
+        smaller += abs(after) < abs(before)
+    assert smaller == 20
+    page.click("#balance-new")
+    page.reload()
+    assert displayed("#balance-after") == -1_621_822_472_506_834_944
+    page.click("#balance-flip")
+    assert displayed("#balance-after") == 1_621_822_472_506_834_944
+    page.click("#balance-original")
+    assert displayed("#balance-before") == -1_883_546_312_787_886_080
+    page.locator("#balance-signs button").last.click()
+    bars.nth(30).press("ArrowRight")
+    expect(bars.last).to_have_attribute("aria-pressed", "true")
+    page.click('#balance-grid a[href="#ratio-7"]')
+    expect(page.locator("#bridge-index")).to_have_text("Setting 7 of 42")
+    page.click('header a[href="#balance"]')
+    page.click('#balance-grid a[href="#pivots-3-2105-2102"]')
+    expect(page.locator("#pivot-setting")).to_have_text("Setting 3")
+    expect(page.locator("#pivot-total")).to_contain_text("= 23")
+
+
 def check_savings(page, url):
     page.goto(url+"#savings")
     grid = page.locator("#scale-map")
@@ -520,7 +583,8 @@ def check_mirror(page, url):
     check_echo(page)
     check_savings(page, url)
     check_bridge(page, url)
-    for view in ("mirror", "reduction", "echo", "echo-188806-run", "stripes", "inverse"):
+    check_balance(page, url)
+    for view in ("mirror", "reduction", "echo", "echo-188806-run", "balance", "pivots", "stripes", "inverse"):
         page.goto(url+"#"+view)
         for width in (320, 390, 768, 1152):
             page.set_viewport_size({"width": width, "height": 860})
