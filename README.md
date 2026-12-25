@@ -4,6 +4,10 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## Thirteen settings share one pair of pivots
+
+We found 632 ways for three output rows to use four multiplications each while two rows share a starting value. Only 13 of these settings cut the full five-row calculation from 30 products to 23 with two shared starting values. All 13 use **2105 and 2102**. Just one of 182 changes to that pair costs a single extra product. The cost of preparing the inputs still keeps this design below the modeled threshold for a faster test. [Compare all 15 pairs](https://lucronn.github.io/prime-grid/pell/#pivots) · [See the only 24](https://lucronn.github.io/prime-grid/pell/#pivots-1-2102-2097) · [Proof and reproduction](research/prime-pattern-research/gfn_family_four_sign_pell24_output_cones.md)
+
 ## One ratio in all 42 settings
 
 In the input stage of a giant-number calculation, exactly 42 scale settings up to common multiples let three of the six rows each use three wide multiplications. All 42 have **B to C in the ratio 5 to 8**. Change B or C by one and the bright band in row 2097 disappears in all 168 trials. Change D by one and it survives all 84 trials. The full input stage needs at least 22 wide multiplications under this model. Four examples use 23. [Try the 42 settings](https://lucronn.github.io/prime-grid/pell/#ratio) · [Watch a saving move](https://lucronn.github.io/prime-grid/pell/#ratio-27-e-plus) · [Proof and reproduction](research/prime-pattern-research/gfn_family_four_sign_pell24_output_bridge_triple.md)

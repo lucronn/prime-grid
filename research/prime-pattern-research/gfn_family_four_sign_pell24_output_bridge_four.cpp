@@ -209,6 +209,7 @@ struct ShortRows {
 };
 } // namespace
 
+#ifndef PELL_BRIDGE_FOUR_LIBRARY
 int main(int argc, char** argv) {
     bool pass = argc == 2 && std::string_view(argv[1]) == "--pass";
     bool exact = argc == 2 && std::string_view(argv[1]) == "--exact";
@@ -252,3 +253,4 @@ int main(int argc, char** argv) {
     for (int n : counts) std::cerr << ' ' << n;
     std::cerr << '\n';
 }
+#endif

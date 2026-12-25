@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <numeric>
+#include <map>
 #include <string_view>
 #include <tuple>
 #include <vector>
@@ -80,7 +81,7 @@ struct Catalog {
     std::array<std::vector<std::array<Link,2>>,5> doubles;
     std::vector<Link> links;
     States seeds;
-    Catalog() {
+    explicit Catalog(std::map<State,int>* paired=nullptr) {
         for (int f = 0; f < 5; ++f) {
             for (int h = 0; h < 6; ++h) groups(f,h);
             assert(doubles[f].size() == 870);
@@ -94,7 +95,9 @@ struct Catalog {
                     if (!base.join(a[0]) || !base.join(a[1])) continue;
                     for (const auto& b : doubles[k]) {
                         State test = base;
-                        if (test.join(b[0]) && test.join(b[1])) seeds.push_back(test);
+                        if (!test.join(b[0]) || !test.join(b[1])) continue;
+                        seeds.push_back(test);
+                        if (paired) paired->try_emplace(test,bit(k)|bit(f));
                     }
                 }
             }
@@ -250,6 +253,19 @@ int sum(const Vector& v) {
 } // namespace
 
 int main(int argc, char** argv) {
+    if (argc==2 && std::string_view(argv[1])=="--pairs") {
+        // The recorded two destinations work at every positive
+        // multiple of each component. One such pair per state suffices.
+        std::map<State,int> paired;
+        const Catalog catalog(&paired);
+        assert(paired.size()==124178);
+        for (const auto& [s,mask] : paired) {
+            for (int x : s.value) std::cout << x << ' ';
+            for (int x : s.block) std::cout << x << ' ';
+            std::cout << mask << '\n';
+        }
+        return 0;
+    }
     const bool tuples = argc == 2 && std::string_view(argv[1]) == "--tuples";
     if (argc != 1 && !tuples) return 2;
     assert(score({19,16,9,2,1,1}) == 6);

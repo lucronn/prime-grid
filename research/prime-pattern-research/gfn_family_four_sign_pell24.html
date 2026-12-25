@@ -704,6 +704,99 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
   #bridge-total { font-size: 16px }
   #bridge-rule { margin-top: 14px }
 }
+#pivots { --four: #72e4c3; --five: #84bde9; --six: #243952 }
+#pivots .intro { max-width: 86ch }
+.pivot-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 35fr) minmax(0, 65fr);
+  gap: 24px clamp(26px, 5vw, 66px);
+}
+#pivots .caption { margin: 4px 0 12px }
+#pivot-pairs {
+  display: grid;
+  grid-template-columns: auto repeat(5, minmax(0,1fr));
+  grid-template-rows: 23px repeat(5, 1fr);
+  gap: 5px;
+  height: 298px;
+  align-items: stretch;
+  text-align: center;
+  color: var(--muted);
+  font: 14px var(--mono);
+}
+#pivot-pairs span { align-self: center }
+#pivot-pairs button {
+  padding: 0;
+  font-size: 19px;
+  background: color-mix(in srgb, var(--value) 16%, var(--paper));
+  color: var(--value);
+  border-color: color-mix(in srgb, var(--value) 45%, var(--paper));
+}
+#pivot-pairs button:is([aria-pressed=true], :hover) { background: var(--value); color: var(--paper) }
+#pivot-pairs button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 1px }
+#pivot-pairs button:focus-visible { outline: 3px dashed white; outline-offset: 2px }
+#pivot-score {
+  grid-area: 5 / 2 / 7 / 5;
+  text-align: center;
+  align-self: end;
+  color: var(--muted);
+  font: 14px/1.5 Inter, sans-serif;
+}
+#pivot-score strong { display: block; color: var(--first); font: 600 29px var(--mono) }
+#pivot-board { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px }
+#pivot-labels, #pivot-columns button {
+  display: grid;
+  grid-template-rows: 23px repeat(5, 40px) 35px;
+  padding: 3px 0;
+  gap: 5px;
+  font: 14px var(--mono);
+  color: var(--muted);
+  text-align: right;
+  align-items: center;
+}
+#pivot-columns { display: grid; grid-template-columns: repeat(13,minmax(26px,1fr)); gap: 4px; overflow-x: auto; padding: 3px }
+#pivot-labels { margin-block: 3px }
+#pivot-columns button { border: 0; background: transparent; text-align: center; border-radius: 3px }
+#pivot-columns button:is(:hover, [aria-pressed=true]) { outline: 2px solid var(--first); color: var(--first) }
+#pivot-columns button:focus-visible { outline: 2px solid white }
+#pivot-columns b {
+  display: grid;
+  place-items: center;
+  background: var(--six);
+  height: 100%;
+  border-radius: 3px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+#pivot-columns b[data-cost="4"] { background: var(--four); color: #092e2a }
+#pivot-columns b[data-cost="5"] { background: var(--five); color: #09263a }
+#pivot-columns b[data-cost="23"] { background: var(--first); color: var(--paper); font-weight: 700 }
+#pivot-columns b[data-cost="24"] { color: var(--open) }
+#pivots .legend { padding-block: 12px 0 }
+#pivot-readout { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 15px }
+#pivot-total { font-size: 20px; color: var(--first) }
+#pivot-readout .step { display: none }
+#pivot-weights { font: 14px/1.6 var(--mono); color: var(--muted); display: flex; gap: 0 16px; flex-wrap: wrap }
+#pivot-story { margin-top: 8px }
+#pivots .examples { margin-bottom: 0 }
+#pivots .examples a { color: var(--open) }
+@media (max-width: 840px) {
+  .pivot-layout { grid-template-columns: minmax(0,1fr) }
+  #pivot-pairs { height: 245px; max-width: 460px; font-size: 13px }
+  #pivot-pairs button { font-size: 17px }
+}
+@media (max-width: 530px) {
+  #pivot-columns { gap: 2px; grid-template-columns: repeat(13,minmax(0,1fr)) }
+  #pivot-columns button { min-width: 0 }
+  #pivot-readout .step { display: inline-block }
+  #pivot-weights { order: 1; width: 100%; gap: 0 10px }
+  #pivot-total { font-size: 15px }
+  #pivot-columns button, #pivot-labels { grid-template-rows: 22px repeat(5, 31px) 30px; gap: 3px; font-size: 12px }
+  #pivots .legend { font-size: 13px; gap: 5px 12px }
+  #pivot-score strong { font-size: 22px }
+  #pivot-columns b { font-size: clamp(12px, 3.4vw, 14px) }
+  #pivot-board { gap: 2px }
+}
 </style>
 </head>
 <body>
@@ -716,6 +809,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <a href="#echo" data-view="echo">One bit later</a>
       <a href="#ratio" data-view="bridge">The 5:8 ratio</a>
       <a href="#savings-23" data-view="savings">Savings map</a>
+      <a href="#pivots" data-view="pivots">Pivot pairs</a>
       <a href="#twins" data-view="twins">Matching tails</a>
       <a href="#stripes" data-view="comparison">Stripes</a>
       <a href="#4751" data-view="explorer">All groups</a>
@@ -881,6 +975,7 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <a href="#ratio">Four gold columns</a>
       <a href="#ratio-28">The doubled term</a>
       <a href="#ratio-27-e-plus">A saving moves to another row</a>
+      <a href="#pivots">Explore the 13 two-pivot settings</a>
     </nav>
     <details>
       <summary>Why does 5 to 8 work?</summary>
@@ -888,6 +983,56 @@ header nav a[aria-current], header nav a:hover { color: var(--ink); text-decorat
       <p>In 38 columns, a has the same weight too. Three others group b + c + e, and column 28 uses b + c + 2e. Gold marks the four columns where row 2090 also saves a multiplication. Their E values are 142, 213, 284 and 852. Each divides 852 exactly.</p>
       <p>We searched positive whole-number scales with a sum up to 2,235 and counted multiples together. Of 420 changes by one, 416 cost more and four tie. These counts measure one stage of the arithmetic. Preparing the groups also takes time. The pattern gives no evidence that a candidate is prime.</p>
       <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_output_bridge_triple.md">Proof, data and reproduction</a> · <a href="#savings-23">Explore the output stage</a></p>
+    </details>
+  </section>
+  <section id="pivots" hidden>
+    <h1>13 settings, one pair</h1>
+    <p class="intro">Inside a 100-million-digit primality test, five rows can share two starting values called pivots. Of 632 settings we checked, only 13 cut the total from 30 multiplications to 23 with two pivots. All 13 need <strong>2105 and 2102</strong>.</p>
+    <div class="pivot-layout">
+      <div>
+        <h2>Choose two pivots</h2>
+        <p class="caption">Best total for each pair across all 13 sets.</p>
+        <div id="pivot-pairs" role="group" aria-label="15 pivot pairs">
+          <div id="pivot-score"><strong id="pivot-count"></strong>settings at 23</div>
+        </div>
+      </div>
+      <div>
+        <h2 id="pivot-heading"></h2>
+        <p class="caption">Select a column to see how the five rows share the work.</p>
+        <div id="pivot-board">
+          <div id="pivot-labels" aria-hidden="true"><span>Set</span><span>2070</span><span>2067</span><span>2049</span><span>2015</span><span>2010</span><span>Total</span></div>
+          <div id="pivot-columns" role="group" aria-label="13 settings"></div>
+        </div>
+        <div class="legend">
+          <span style="--value:var(--four)">4 products</span>
+          <span style="--value:var(--five)">5 products</span>
+          <span style="--value:var(--six)">6 products</span>
+        </div>
+      </div>
+    </div>
+    <div id="pivot-readout" role="status">
+      <div class="controls">
+        <div class="options">
+          <button class="step" id="pivot-prev" aria-label="Previous setting">←</button>
+          <h2 id="pivot-setting"></h2>
+          <button class="step" id="pivot-next" aria-label="Next setting">→</button>
+        </div>
+        <div id="pivot-weights"></div>
+        <strong id="pivot-total"></strong>
+      </div>
+      <p id="pivot-story"></p>
+    </div>
+    <nav class="examples" aria-label="Compare pivot pairs">
+      <a href="#pivots">All 13 reach 23</a>
+      <a href="#pivots-1-2102-2097">The only 24</a>
+      <a href="#pivots-2-2097-2081">All savings disappear</a>
+    </nav>
+    <details>
+      <summary>How did we narrow it to 632?</summary>
+      <p>We started with one carry calculation in a 100-million-digit primality test. Each setting assigns a positive whole number to each of six inputs, with a total up to 2,615. A pivot is a value we prepare once and can reuse in several rows.</p>
+      <p>To reach 22 multiplications with two pivots, three rows would each need to use four products, and at least two of those rows would have to share a pivot. Two independent checks found the same 632 settings that meet those conditions. Even with unrestricted pivot choices, the best of these needs 23. The triangle compares the 13 settings that reach 23 with just two pivots. Nine remain after grouping multiples together.</p>
+      <p>Only one of the 182 swaps away from the winning pair costs just one more multiplication. The counts cover this stage alone. Preparing the pivots and grouping the terms also take time.</p>
+      <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/gfn_family_four_sign_pell24_output_cones.md">Proof, data and reproduction</a> · <a href="#ratio">Explore the input stage</a></p>
     </details>
   </section>
   <section id="savings" hidden>
@@ -2641,6 +2786,123 @@ function showBridge(key) {
   render();
 }
 
+// Each setting stores the 30 independently replayed product counts in
+// outputFields × residues order. Take a minimum separately in each row.
+const pivotCases = [[[285,348,729,60,68,33],["545556","645665","666666","465666","656666"]],[[336,560,180,70,35,28],["466666","466666","546566","656666","666666"]],[[342,106,162,115,10,22],["456556","646656","455565","656666","666666"]],[[437,848,81,92,80,55],["455556","545555","466566","666666","656666"]],[[437,1696,81,92,160,55],["455556","545555","466566","666666","656666"]],[[672,1120,360,140,70,56],["466666","466666","546566","656666","666666"]],[[684,106,324,115,10,44],["456566","646656","465566","656666","666666"]],[[684,212,324,115,20,44],["456556","646656","455565","656666","666666"]],[[684,212,324,230,20,44],["456556","646656","455565","656666","666666"]],[[684,954,324,115,20,44],["456566","546656","456566","656666","666666"]],[[760,464,324,80,51,44],["455555","646566","666666","466666","656666"]],[[1026,318,486,345,30,66],["456556","646656","455565","656666","666666"]],[[1368,212,648,230,20,88],["456566","646656","465566","656666","666666"]]];
+
+function showPivots(key) {
+  const [, number, first, second] = key.split("-").map(Number);
+  const pairs = $("pivot-pairs");
+  const columns = $("pivot-columns");
+  pairs.replaceChildren($("pivot-score"));
+  columns.replaceChildren();
+  let index = (number || 1) - 1;
+  let active;
+  function move(step) {
+    index = (index + step + pivotCases.length) % pivotCases.length;
+    render();
+  }
+  $("pivot-prev").onclick = () => move(-1);
+  $("pivot-next").onclick = () => move(1);
+  const settings = pivotCases.map((_, i) => {
+    const button = document.createElement("button");
+    button.onclick = () => {
+      index = i;
+      render();
+    };
+    button.onkeydown = event => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+      settings[index].focus({preventScroll: true});
+    };
+    columns.append(button);
+    return button;
+  });
+
+  function label(value, row, column) {
+    const span = document.createElement("span");
+    span.textContent = value;
+    span.style.gridArea = row + " / " + column;
+    pairs.append(span);
+  }
+
+  for (let a = 0; a < residues.length - 1; a++) {
+    label(residues[a], a+2, 1);
+    label(residues[a+1], 1, a+2);
+    for (let b = a+1; b < residues.length; b++) {
+      const plans = pivotCases.map(([, rows]) => {
+        const costs = rows.map(row => Math.min(row[a], row[b]));
+        return {costs, total: costs.reduce((sum, cost) => sum + cost, 0)};
+      });
+      const best = Math.min(...plans.map(plan => plan.total));
+      const button = document.createElement("button");
+      button.textContent = best;
+      const name = residues[a] + " and " + residues[b];
+      button.setAttribute("aria-label", name + ", best total " + best);
+      button.setAttribute("aria-pressed", "false");
+      button.style.gridArea = (a+2) + " / " + (b+1);
+      button.style.setProperty("--value", best === 23 ? "var(--first)" :
+        best === 24 ? "var(--four)" : best < 27 ? "var(--five)" : "var(--muted)");
+      pairs.append(button);
+      const pair = {a, b, name, plans, button};
+      if (!active || (first === residues[a] && second === residues[b])) active = pair;
+      button.onclick = () => {
+        active.button.setAttribute("aria-pressed", "false");
+        active = pair;
+        render();
+      };
+    }
+  }
+
+  function render() {
+    const {a, b, name, plans, button} = active;
+    button.setAttribute("aria-pressed", "true");
+    $("pivot-heading").textContent = "Pivots " + name;
+    $("pivot-count").textContent = plans.filter(plan => plan.total === 23).length + " / " + plans.length;
+    settings.forEach((column, i) => {
+      const {costs, total} = plans[i];
+      column.setAttribute("aria-pressed", index === i);
+      column.tabIndex = index === i ? 0 : -1;
+      const labels = costs.map((cost, f) => "row " + outputFields[f] + " uses " + cost);
+      column.setAttribute("aria-label", "Setting " + (i+1) + ", " + total + " products, " + labels.join(", "));
+      const cells = [i+1, ...costs, total].map((value, j) => {
+        const cell = document.createElement(j ? "b" : "span");
+        if (j) cell.dataset.cost = value;
+        cell.textContent = value;
+        return cell;
+      });
+      column.replaceChildren(...cells);
+    });
+    const [values, rows] = pivotCases[index];
+    const {costs, total} = plans[index];
+    $("pivot-setting").textContent = "Setting " + (index+1);
+    $("pivot-weights").replaceChildren(...values.map((value, i) => {
+      const item = document.createElement("span");
+      item.textContent = scaleNames[i] + " " + value;
+      return item;
+    }));
+    $("pivot-total").textContent = costs.join(" + ") + " = " + total;
+    const changes = [];
+    const uses = new Map();
+    rows.forEach((row, f) => {
+      const pivot = row[a] === row[b] ? "Either pivot" : "Pivot " + residues[row[a] < row[b] ? a : b];
+      if (!uses.has(pivot)) uses.set(pivot, []);
+      uses.get(pivot).push(outputFields[f]);
+      const before = Math.min(row[0], row[1]);
+      if (costs[f] !== before) changes.push(outputFields[f] + " (" + before + " → " + costs[f] + ")");
+    });
+    const work = Array.from(uses, ([pivot, fields]) =>
+      pivot + " covers " + (fields.length === 1 ? "row " : "rows ") + fields.join(", ") + ".");
+    if (changes.length) work.push("The swap changes " + (changes.length === 1 ? "row " : "rows ") + changes.join(", ") + ".");
+    $("pivot-story").textContent = work.join(" ");
+    const link = !index && a === 0 && b === 1 ? "#pivots" :
+      "#pivots-" + (index+1) + "-" + residues[a] + "-" + residues[b];
+    if (location.hash !== link) history.replaceState(null, "", link);
+  }
+  render();
+}
+
 function deepLink() {
   const key = location.hash.slice(1);
   const entry = windows.find(w => w.key === key);
@@ -2651,6 +2913,7 @@ function deepLink() {
   if (entry || position) view = "decimal";
   else if (key === "reduction" || key === "reduction-188806") view = "reduction";
   else if (/^echo(-188806)?(-run|-end)?$/.test(key)) view = "echo";
+  else if (/^pivots(?:-([1-9]|1[0-3])-\d{4}-\d{4})?$/.test(key)) view = "pivots";
   else if (/^ratio(?:-(?:[1-9]|[1-3]\d|4[0-2])(?:-[a-e]-(?:plus|minus))?)?$/.test(key)) view = "bridge";
   else if (["savings", "savings-cf", "savings-19", "savings-23", "savings-23-39"].includes(key)) view = "savings";
   else if (paired) view = "comparison";
@@ -2665,6 +2928,7 @@ function deepLink() {
   else if (view === "reduction") showReduction(key);
   else if (view === "echo") showEcho(key);
   else if (view === "bridge") showBridge(key);
+  else if (view === "pivots") showPivots(key);
   else if (view === "savings") showSavings(key);
   else if (view === "twins") showTwins(key === "opposites");
   else if (paired) compare(key === "inverse");
