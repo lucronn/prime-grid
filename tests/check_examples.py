@@ -77,6 +77,7 @@ def check_lattice(page, original, step_a, step_b):
     assert len(sites) == 385
     check_mirrors(page, sites, original, step_a, step_b)
     check_solids(page, sites, original, step_a, step_b)
+    check_hulls(page, sites, original, step_a, step_b)
 
     # Start from pairs of original columns, independently of the generator's
     # common-column count. Two complete rows at separate B levels make a box.
@@ -175,6 +176,58 @@ def check_solids(page, sites, original, step_a, step_b):
         expect(page.locator("#solid-index")).to_have_text(f"Box {total} of {total}")
         page.click("#solid-first")
         expect(page.locator("#solid-index")).to_have_text(f"Box 1 of {total}")
+
+
+def check_hulls(page, sites, original, step_a, step_b):
+    # Read every point through the keyboard inspector, independently of the
+    # viewer's coordinate transformation and bit masks.
+    page.click('[data-hull="merge"]')
+    expect(page.locator("#hull-score")).to_have_text("16 primes, 1 composite")
+    expect(page.locator("#hull-detail")).to_have_text("73 × 81,445,619,473,831")
+    canvas = page.locator("#hull-plot")
+    start = canvas.evaluate("el => el.toDataURL()")
+    page.click("#hull-turn")
+    assert canvas.evaluate("el => el.toDataURL()") != start
+    page.click("#hull-reset")
+    assert canvas.evaluate("el => el.toDataURL()") == start
+
+    by_value = {original[x]+a*step_a+b*step_b: (x, a, b)
+                for x, a, b in product(range(13), range(14), range(13))}
+    names = ("box", "mirror", "first", "second", "merge")
+    for name, total in zip(names, (9, 11, 15, 15, 17), strict=True):
+        page.click(f'[data-hull="{name}"]')
+        if name != "merge":
+            expect(page.locator("#hull-score")).to_have_text(f"{total} of {total} prime")
+    page.click("#hull-prev")
+    expect(page.locator("#hull-position")).to_have_text("Shape 64 of 64")
+    page.click("#hull-next")
+    expect(page.locator("#hull-position")).to_have_text("Both tips")
+    records = page.locator("#hull-slider").evaluate("""slider => {
+      const shapes = [];
+      for (let i = 1; i <= Number(slider.max); i++) {
+        slider.value = i;
+        slider.dispatchEvent(new Event('input'));
+        const shape = [];
+        for (let n = 0; n < 18; n++) {
+          const value = document.querySelector('#hull-number').textContent;
+          if (shape.length && shape[0] === value) break;
+          shape.push(value);
+          document.querySelector('#hull-plot').dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowRight'}));
+        }
+        shapes.push(shape);
+      }
+      return shapes;
+    }""")
+    shapes = [frozenset(by_value[int(v.replace(",", ""))] for v in record) for record in records]
+    assert len(shapes) == len(set(shapes)) == 65
+    assert all(shapes[0] <= shape <= sites for shape in shapes[:-1])
+    assert [len(s) for s in shapes[:-1]] == [9]+[10]*5+[11]*12+[12]*18+[13]*17+[14]*9+[15]*2
+    first, second, merged = shapes[-3:]
+    assert first-second == {(3, 6, 9)} and second-first == {(11, 12, 3)}
+    assert {(12-b, 6, b) for b in range(5, 10)} <= first
+    assert merged == first | second | {(7, 9, 6)}
+    assert merged-sites == {(7, 9, 6)}
+    assert by_value[73*81_445_619_473_831] == (7, 9, 6)
 
 
 def check_mirrors(page, sites, original, step_a, step_b):

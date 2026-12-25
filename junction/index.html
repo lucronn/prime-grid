@@ -9,11 +9,13 @@
   <link rel="stylesheet" href="overlay.css">
   <link rel="stylesheet" href="star.css">
   <link rel="stylesheet" href="solids.css">
+  <link rel="stylesheet" href="hulls.css">
   <script src="viewer.js" defer></script>
   <script src="lattice.js" defer></script>
   <script src="star.js" defer></script>
   <script src="solids-data.js" defer></script>
   <script src="solids.js" defer></script>
+  <script src="hulls.js" defer></script>
   <script src="box.js" defer></script>
   <script src="overlay.js" defer></script>
 </head>
@@ -27,7 +29,7 @@
     </nav>
     <h1>Three lines, 38 primes</h1>
     <p>The eighth prime in the original line of 13 starts two more runs. Each step along a line adds the same number. Pick a dot to inspect a prime or a cross to see what stops the run.</p>
-    <p class="jump"><a href="#star">35 mirror pairs ↓</a><a href="#nine">Nine out of nine ↓</a><a href="#five">Five on a diagonal ↓</a><a href="#box">Axis-aligned box ↓</a><a href="#overlay">Overlay two grids ↓</a></p>
+    <p class="jump"><a href="#star">35 mirror pairs ↓</a><a href="#nine">Nine out of nine ↓</a><a href="#fifteen">Two ways to reach 15 ↓</a><a href="#five">Five on a diagonal ↓</a><a href="#box">Axis-aligned box ↓</a><a href="#overlay">Overlay two grids ↓</a></p>
 
     <figure>
       <div class="tracks">
@@ -120,6 +122,48 @@
         <p>To check how surprising that is, keep the 38 original primes, the center and both ends of pair 8 fixed. Shuffle the other prime marks among sites that clear all prime divisors through 719. Count arrangements with exactly 35 mirror pairs at the center.</p>
         <p>Under that model, pair 8 belongs to an average of 9.00 boxes with a standard deviation of 3.18. The observed 13 is 1.26 standard deviations above the mean. We picked this diagonal after exploring the grid.</p>
         <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_solid_pairs.py">Reproduce the exact comparison ↗</a></p>
+      </details>
+    </section>
+    <section id="fifteen" aria-labelledby="fifteen-title">
+      <h2 id="fifteen-title">Two ways to reach 15 primes</h2>
+      <p>Stretch the <a href="#nine">nine-prime box</a> as far as you can while keeping every grid point on or inside it prime. Two shapes tie at 15. They share 14 primes. Each has a different tip.</p>
+      <div id="hull-presets" role="group" aria-label="Compare shapes">
+        <button data-hull="box">Box</button>
+        <button data-hull="mirror">Mirror pair</button>
+        <button data-hull="first">Tip 1</button>
+        <button data-hull="second">Tip 2</button>
+        <button data-hull="merge">Merge tips</button>
+      </div>
+      <div class="star-view">
+        <div>
+          <canvas id="hull-plot" role="group" tabindex="0" aria-label="Convex hull of the selected grid points. Use left and right arrows to inspect each point."></canvas>
+          <div class="turn">Drag to rotate or tap a point <button id="hull-turn">Turn 30°</button><button id="hull-reset">Reset view</button></div>
+        </div>
+        <div class="hull-controls">
+          <div role="status" aria-atomic="true">
+            <h3 id="hull-score"></h3>
+            <p id="hull-description"></p>
+            <div id="hull-point"></div>
+            <b id="hull-number"></b>
+            <div id="hull-detail"></div>
+          </div>
+          <div class="chooser">
+            <button id="hull-prev" aria-label="Previous shape">←</button>
+            <b id="hull-position"></b>
+            <button id="hull-next" aria-label="Next shape">→</button>
+          </div>
+          <input id="hull-slider" type="range" min="1" aria-label="Browse 64 all-prime shapes and the merged shape">
+        </div>
+      </div>
+      <details>
+        <summary>Why do the tips clash?</summary>
+        <p>The tips are <strong>6,189,523,857,295,483</strong> and <strong>5,701,536,585,883,843</strong>. Any convex shape containing both includes the entire line segment between them. The midpoint lands exactly on a grid point. Its value is divisible by 73.</p>
+        <p>We tried adding each of the 376 remaining primes to the box. Only seven kept the enclosed grid points prime. Checking all 128 subsets of those seven gave 64 distinct all-prime shapes, including the starting box. The slider visits them in order of size, then merges the two largest.</p>
+        <p><a href="https://github.com/lucronn/prime-grid/blob/main/research/prime-pattern-research/prime_thirteen_hulls.md">Read the proof and reproduce the search ↗</a></p>
+      </details>
+      <details>
+        <summary>How far can mirror symmetry take us?</summary>
+        <p>Choose any prime in this grid as the center. Require every point to have an opposite point the same distance away. Among all three-dimensional convex shapes with only prime grid points, exactly one symmetric shape reaches <strong>11</strong>, and none reaches 13. It’s the original box plus pair 3 of the <a href="#star">35 mirror pairs</a>.</p>
       </details>
     </section>
     <section id="five" aria-labelledby="five-title">

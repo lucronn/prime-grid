@@ -4,6 +4,10 @@
 
 Can we identify promising prime candidates cheaply enough to save more computation than we spend ranking them? The search tests that question against conventional sieving, measures the cost of each method and accounts for the work of proving a discovery.
 
+## Two ways to reach 15 primes
+
+The nine-prime box can grow into 64 distinct convex shapes, including the original, with every enclosed grid point prime. The two largest share 14 primes and add one tip each. Joining the tips forces a composite exactly halfway between them. With symmetry around a prime required, the largest three-dimensional all-prime shape anywhere on this grid contains 11 sites. [Rotate the shapes and merge the tips](https://lucronn.github.io/prime-grid/junction/#fifteen) · [Proof and replay](research/prime-pattern-research/prime_thirteen_hulls.md)
+
 ## Nine grid points, nine primes
 
 The three lines define a 13 × 14 × 13 grid with 385 primes. Among 179 parallelepipeds with eight prime corners and a prime center, one contains only primes. It has the smallest possible volume, two grid cells. Its gold diagonal follows the first three terms of the grid’s five-prime run. Compare all 179 by volume, or filter down to the 13 that share this diagonal and center. [Explore the boxes](https://lucronn.github.io/prime-grid/junction/#nine)
