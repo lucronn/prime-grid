@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Five Prime Paths · Prime Grid</title>
-  <meta name="description" content="How can five different patterns of 13 primes give the same counts? Follow four dots through a swap, then see how one tilt reveals all five patterns.">
+  <title>How five lists of primes can give the same counts · Prime Grid</title>
+  <meta name="description" content="A worked example shows why matching row, column and diagonal counts can hide differences between five lists of primes. It explains what a search would lose by treating those lists as duplicates.">
   <style>
     :root { color-scheme: dark; background: #081420; color: #f5f3eb; font: 16px/1.5 system-ui, sans-serif; }
     body, h1, p { margin: 0; }
@@ -15,7 +15,16 @@
     a { color: #64f1d4; text-underline-offset: 4px; }
     .toolbar { margin: 4px 0 14px; }
     p { color: #c4d4df; text-wrap: pretty; }
-    .explanation { max-width: 69ch; padding: 0 0 24px; line-height: 1.65; }
+    .explanation { max-width: 73ch; padding: 12px 0 36px; line-height: 1.68; font-size: 17px; }
+    .explanation p { margin: 0 0 1em; }
+    h2 { font: 400 clamp(24px, 2vw, 30px)/1.25 "Iowan Old Style", Georgia, serif; margin: 0 0 .55em; }
+    .toolbar p { flex: 1 1 500px; max-width: 77ch; }
+    .toolbar { gap: 14px 35px; }
+    .toolbar nav { flex-shrink: 0; }
+    @media (max-width: 500px) {
+      .toolbar nav { grid-template-columns: auto auto; }
+      nav span { display: block; }
+    }
     .explanation strong { color: #ffda86; }
     nav { display: inline-flex; gap: 3px; padding: 4px; border-radius: 11px; background: #132c3d; }
     nav a { color: #d6e2e9; font-weight: 600; font-size: 15px; padding: 9px 14px; text-decoration: none; border-radius: 8px; }
@@ -41,33 +50,36 @@
 <body>
   <main>
     <header>
-      <h1>Five Prime Paths</h1>
+      <h1>How five different lists of primes can give the same counts</h1>
       <a href="../">Prime Grid</a>
     </header>
     <div class="toolbar">
-      <p>How can five different patterns of 13 primes give the same counts?</p>
+      <p>Suppose a search program counts dots along lines on a grid to decide which lists of primes it has already seen. In this example, it could mistake four different lists for copies of the first.</p>
       <nav aria-label="Choose a video">
-        <a href="#guide" aria-current="page">Quick guide <span>1:46</span></a>
+        <a href="#guide" aria-current="page">Worked example <span>6:59</span></a>
         <a href="#proof">Full proof <span>5:34</span></a>
       </nav>
     </div>
-    <section data-film="guide" aria-label="Quick guide">
-      <video controls playsinline preload="metadata" poster="quick-guide.jpg" aria-label="Five Prime Paths — Quick guide">
-        <source src="quick-guide.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="quick-guide.vtt">
-        <a href="quick-guide.mp4">Watch the quick guide</a>
+    <section data-film="guide" aria-label="Worked example">
+      <video controls playsinline preload="metadata" poster="quick-guide.jpg?v=2" aria-label="Five Prime Paths — Worked example">
+        <source src="quick-guide.mp4?v=2" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="quick-guide.vtt?v=2">
+        <a href="quick-guide.mp4?v=2">Watch the worked example</a>
       </video>
       <footer>
         <select aria-label="Jump to chapter">
-          <option value="0">0:00 · Count the dots</option>
-          <option value="13.16">0:13 · Watch the swap</option>
-          <option value="31">0:31 · Turn primes into dots</option>
-          <option value="50.2">0:50 · Build five patterns</option>
-          <option value="66.84">1:07 · Three views match</option>
-          <option value="84.92">1:25 · Tell them apart</option>
+          <option value="0">0:00 · What a comparison could overlook</option>
+          <option value="35.56">0:36 · Where the numbers come from</option>
+          <option value="75">1:15 · What each dot represents</option>
+          <option value="122.04">2:02 · Which choices the totals leave out</option>
+          <option value="156.92">2:37 · How to count along a diagonal</option>
+          <option value="210.56">3:31 · Why five lists give the same counts</option>
+          <option value="261.44">4:21 · How a different slope identifies each list</option>
+          <option value="302.96">5:03 · Reading the two locations</option>
+          <option value="339.16">5:39 · What this means for the prime search</option>
         </select>
         <span>1080p · English captions</span>
-        <a download href="quick-guide.mp4">Download MP4 (8.8 MB)</a>
+        <a download="Five Prime Paths - Worked Example.mp4" href="quick-guide.mp4?v=2">Download MP4 (28.5 MB)</a>
       </footer>
     </section>
     <section data-film="proof" aria-label="Full proof" hidden>
@@ -94,7 +106,17 @@
         <a download href="five-prime-paths.mp4">Download MP4 (25 MB)</a>
       </footer>
     </section>
-    <p class="explanation">Two dots can trade places and still leave one dot at each spot. Tilt the view halfway and they land together. Follow the <strong>gold 2s</strong> to see where that happens in each of the five patterns.</p>
+    <article class="explanation">
+      <h2>What information do the counts leave out?</h2>
+      <p>We started with thirteen equally spaced primes and put them in the middle row, one per column. In each column, we checked all the whole numbers within six of the original prime. The only other primes we found were six higher or six lower, so we put them in the top and bottom rows respectively.</p>
+      <p>To make a list, we choose one prime per column and mark it with a dot. In column 2, for example, the first list uses 219,824,879 and the second uses 219,824,873. The column total is one in both cases, so the total alone can’t tell us which number we chose.</p>
+      <p>Counting across the rows gives us more information. In both lists, two dots sit in the top row. In the first list they’re in columns 1 and 2. In the second list they’re in columns 1 and 10. The row total tells us how many times we picked a higher prime, but we still need to know where we did it.</p>
+      <p>Now imagine a ruler along the middle row, with a mark for each column. We draw a diagonal through each dot and record where it crosses the ruler. If the line goes three columns to the right for each row down, the top dot in column 1 counts at mark 4. Following a parallel line up from the bottom dot in column 4 gives us a count at mark 1. We get exactly the counts we’d see if both dots were in the middle row.</p>
+      <p>When we draw the lines with a horizontal step of 1.5 columns per row, those two dots lie on the same line. It crosses the ruler at 2.5, halfway between 1 and 4. A <strong>gold 2</strong> marks that crossing. The first two lists share this pair, but their other pairs cross at 3.5 and 11.5 respectively. Once we know both crossing positions, we can tell which of the five lists we have.</p>
+      <h2>How does this affect the search for a 100-million-digit prime?</h2>
+      <p>If a search uses these counts to flag possible duplicates, it needs to compare the actual choices before discarding a list. Of the 596 grids we checked, one produced eight groups of five lists that matched in three directions. The video follows one of those groups.</p>
+      <p>We knew which numbers were prime before drawing the grid. The geometry explains why their counts agree. Using this pattern to find a new prime would require evidence that it helps choose better candidates or reduces the work of testing them. We have yet to demonstrate either benefit.</p>
+    </article>
     <noscript><a href="five-prime-paths.mp4">Watch the full proof</a></noscript>
   </main>
   <script>

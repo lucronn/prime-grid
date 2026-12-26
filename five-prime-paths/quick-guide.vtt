@@ -1,136 +1,499 @@
 WEBVTT
 
-00:01.250 --> 00:03.381
-Can you tell when two dots trade places?
+00:01.250 --> 00:03.569
+Suppose you're comparing
+two lists of prime numbers,
 
-00:03.742 --> 00:04.757
-Look straight down.
+00:03.570 --> 00:06.973
+and you've drawn each list
+as a set of dots on a grid.
 
-00:04.758 --> 00:07.166
-Count how many dots land at each spot.
+00:07.484 --> 00:10.230
+One way to compare the
+drawings is to count how
 
-00:07.527 --> 00:09.560
-One, one, one, one.
+00:10.231 --> 00:12.720
+many dots appear in each
+row and each column.
 
-00:09.921 --> 00:12.235
-Those four counts are
-what we call a shadow.
+00:13.231 --> 00:15.922
+If the counts differ, you
+know the drawings differ.
 
-00:13.960 --> 00:15.322
-Now tilt the lines.
+00:15.923 --> 00:18.183
+What can you conclude
+if every count agrees?
 
-00:15.323 --> 00:17.272
-Watch the green and orange dots.
+00:18.694 --> 00:22.991
+On this grid, even after we counted
+along diagonal lines as well,
 
-00:17.633 --> 00:19.082
-Green lands at four.
+00:22.992 --> 00:25.655
+five different lists gave
+exactly the same results.
 
-00:19.083 --> 00:20.531
-Orange lands at one.
+00:26.166 --> 00:28.558
+A search program that
+kept just one list for
 
-00:20.892 --> 00:24.159
-They switched places, but the
-counts look exactly the same.
+00:28.559 --> 00:31.200
+each set of counts would
+lose four of the five.
 
-00:24.520 --> 00:25.491
-Tilt back halfway.
+00:31.201 --> 00:34.498
+Let's see which information gets
+lost, and how we can recover it.
 
-00:25.492 --> 00:27.529
-The two dots meet in the middle.
+00:36.360 --> 00:39.644
+We'll build the grid from a
+particular list of thirteen primes.
 
-00:27.890 --> 00:30.072
-Now the empty ends give away the swap.
+00:39.645 --> 00:42.646
+A prime is a whole number
+greater than one whose
 
-00:31.800 --> 00:35.983
-We found this same trick in a list of
-thirteen evenly spaced prime numbers.
+00:42.647 --> 00:44.803
+only positive divisors are one and itself.
 
-00:36.344 --> 00:38.844
-Each white dot stands
-for one of those primes.
+00:45.314 --> 00:47.352
+For example, seven is prime.
 
-00:39.205 --> 00:40.448
-Take the first one.
+00:47.353 --> 00:51.655
+Eight can also be divided evenly
+by two, so eight doesn't qualify.
 
-00:40.449 --> 00:42.670
-Add six, and you get another prime.
+00:52.166 --> 00:54.716
+Our first prime is the number on the left.
 
-00:43.031 --> 00:44.944
-At spot four, subtract six.
+00:54.717 --> 00:57.081
+Adding two million, six
+hundred twelve thousand,
 
-00:44.945 --> 00:46.357
-That's a prime too.
+00:57.082 --> 01:00.161
+six hundred ten gives us the
+next number on our list.
 
-00:46.718 --> 00:49.281
-Choose those two instead,
-and there's our swap.
+01:00.672 --> 01:02.844
+We add that same amount each time.
 
-00:51.000 --> 00:53.438
-Each ring marks another
-prime we can choose.
+01:02.845 --> 01:04.634
+We checked all thirteen results,
 
-00:53.799 --> 00:55.560
-Four pairs can swap places.
+01:04.635 --> 01:07.276
+including the starting
+number, and each is prime.
 
-00:55.561 --> 00:58.258
-Look at the pairs that share spot four.
+01:07.787 --> 01:09.677
+There are other primes in the gaps.
 
-00:58.619 --> 01:03.020
-We can only pick one prime per spot,
-so those two pairs can't go together.
+01:09.678 --> 01:11.567
+We chose these thirteen
+because the distance
 
-01:03.381 --> 01:05.920
-That leaves five ways to pick two pairs.
+01:11.568 --> 01:13.951
+from one to the next is always the same.
 
-01:07.640 --> 01:09.476
-Here are all five patterns.
+01:15.800 --> 01:18.594
+Each of those thirteen
+numbers gets its own column.
 
-01:09.477 --> 01:10.987
-Each has thirteen dots.
+01:18.595 --> 01:21.099
+The original prime goes in the middle row.
 
-01:11.348 --> 01:12.470
-Count from above.
+01:21.610 --> 01:24.310
+To see what other primes
+we could choose nearby,
 
-01:12.471 --> 01:14.207
-Every spot gets one dot.
+01:24.311 --> 01:27.889
+we checked the six whole numbers on
+either side of each original prime.
 
-01:14.568 --> 01:15.705
-Count from the side.
+01:28.400 --> 01:32.472
+In column one, the original number
+ends in two hundred sixty-three.
 
-01:15.706 --> 01:18.873
-Two on top, nine in the
-middle, two on the bottom.
+01:32.473 --> 01:36.213
+Adding six gives another prime,
+ending in two hundred sixty-nine.
 
-01:19.234 --> 01:20.139
-Count diagonally.
+01:36.724 --> 01:38.975
+We put that choice in the top row.
 
-01:20.140 --> 01:24.001
-The pairs swap places, and
-every spot gets one again.
+01:38.976 --> 01:41.566
+In column four, subtracting
+six gives a prime,
 
-01:25.720 --> 01:28.172
-So how can we tell which
-pattern we're looking at?
+01:41.567 --> 01:43.818
+so that choice goes in the bottom row.
 
-01:28.533 --> 01:29.314
-Tilt halfway.
+01:44.329 --> 01:46.984
+Across these thirteen columns,
+every additional prime
 
-01:29.315 --> 01:31.276
-Watch where the dots double up.
+01:46.985 --> 01:50.391
+we found was exactly six
+above or below its original.
 
-01:31.637 --> 01:34.184
-Each pattern has its
-own pair of gold twos.
+01:50.392 --> 01:53.159
+That's why this grid
+only needs three rows.
 
-01:34.545 --> 01:37.239
-Of the five hundred and
-ninety-six grids we checked,
+01:53.670 --> 01:56.382
+Each circle stands for
+a prime we can choose.
 
-01:37.240 --> 01:39.241
-only one gave us a five-way tie.
+01:56.383 --> 02:00.964
+When we fill in one circle per column,
+we've chosen a list of thirteen primes.
 
-01:39.602 --> 01:41.523
-Three views hide the differences.
+02:02.840 --> 02:05.640
+These are two different
+ways to fill in the grid.
 
-01:41.524 --> 01:43.444
-Every other angle reveals them.
+02:05.641 --> 02:07.560
+For example, look at column two.
+
+02:08.071 --> 02:11.113
+The first list uses the
+higher prime in that column.
+
+02:11.114 --> 02:15.484
+The second list uses the original prime
+in column two, which is six less.
+
+02:15.995 --> 02:19.930
+If we record the column counts,
+both lists give us thirteen ones,
+
+02:19.931 --> 02:22.088
+because we made one choice per column.
+
+02:22.599 --> 02:26.719
+If we count across each row, both
+lists have two dots in the top row,
+
+02:26.720 --> 02:29.224
+nine in the middle, and two in the bottom.
+
+02:29.735 --> 02:32.940
+The top row count tells us
+we chose two higher primes.
+
+02:32.941 --> 02:35.871
+It leaves out which two
+columns we chose them from.
+
+02:37.720 --> 02:40.837
+Since a diagonal passes through
+several rows and columns,
+
+02:40.838 --> 02:44.667
+you might expect diagonal counts to
+tell us which choices went together.
+
+02:45.178 --> 02:47.699
+Here are the first four
+columns of the second list.
+
+02:47.700 --> 02:51.321
+The dots stay in place as we lay
+a ruler along the middle row,
+
+02:51.322 --> 02:52.895
+with a mark for each column.
+
+02:53.406 --> 02:55.881
+We choose a slant that
+takes us three columns
+
+02:55.882 --> 02:58.356
+to the right for each row we go down.
+
+02:58.357 --> 03:01.601
+We chose three because columns one
+and four are three spaces apart.
+
+03:02.112 --> 03:04.685
+Draw a line through the
+top dot in column one.
+
+03:04.686 --> 03:08.141
+It crosses the ruler at four,
+so we record that dot at four.
+
+03:08.652 --> 03:12.151
+Through the bottom dot in column
+four, draw a parallel line.
+
+03:12.152 --> 03:15.651
+Following it back up takes us
+three spaces left, to one.
+
+03:16.162 --> 03:19.078
+The middle dots already sit on
+the ruler at two and three.
+
+03:19.079 --> 03:21.765
+Each of the four marks
+now has a count of one.
+
+03:22.276 --> 03:26.298
+We'd get exactly those counts if all
+four dots were in the middle row.
+
+03:26.299 --> 03:29.498
+The two outside dots have exchanged
+which marks they count toward.
+
+03:31.360 --> 03:35.116
+We can repeat that exchange
+wherever the top row offers a prime
+
+03:35.117 --> 03:38.279
+and the bottom row offers one
+three columns farther right.
+
+03:38.790 --> 03:41.169
+On this grid that works in four places.
+
+03:41.170 --> 03:43.548
+The first pair uses columns one and four.
+
+03:43.549 --> 03:47.661
+The others use two and five, four
+and seven, or ten and thirteen.
+
+03:48.172 --> 03:51.728
+To get the row totals we saw
+earlier, we need two pairs.
+
+03:51.729 --> 03:54.751
+Each pair contributes one
+top dot and one bottom dot,
+
+03:54.752 --> 03:56.530
+leaving nine choices in the middle.
+
+03:57.041 --> 04:00.023
+There are six ways to choose
+two of the four pairs.
+
+04:00.024 --> 04:02.494
+One combination asks us
+to take both the top
+
+04:02.495 --> 04:04.454
+and the bottom prime in column four.
+
+04:04.965 --> 04:07.951
+That would break our rule
+of one prime per column.
+
+04:07.952 --> 04:11.218
+The other five combinations give
+the five lists you see here.
+
+04:11.729 --> 04:14.206
+Each pair exchanges two
+marks on the ruler.
+
+04:14.207 --> 04:17.630
+With two separate pairs, every
+mark still gets one dot,
+
+04:17.631 --> 04:20.395
+so the diagonal counts match
+across all five lists.
+
+04:22.240 --> 04:25.038
+We can find out which pairs a list uses by
+
+04:25.039 --> 04:27.049
+changing the slope of the counting lines.
+
+04:27.050 --> 04:29.585
+We'll keep the same dots
+and the same ruler.
+
+04:30.096 --> 04:32.868
+This time, for each row we go down,
+
+04:32.869 --> 04:35.836
+we travel one and a half
+columns to the right.
+
+04:35.837 --> 04:38.247
+That's half the horizontal
+distance we used before.
+
+04:38.758 --> 04:41.779
+Starting at the top of column
+one, we reach the ruler
+
+04:41.780 --> 04:44.555
+halfway between two and
+three, at two and a half.
+
+04:45.066 --> 04:47.756
+From the bottom of column four, going up
+
+04:47.757 --> 04:50.548
+and left brings us to
+exactly the same place.
+
+04:50.549 --> 04:53.918
+The gold two means this line
+passes through two chosen primes.
+
+04:54.429 --> 04:56.108
+The location tells us which two.
+
+04:56.109 --> 04:59.214
+Go back one and a half
+spaces to get column one,
+
+04:59.215 --> 05:01.903
+or forward one and a
+half to get column four.
+
+05:03.760 --> 05:06.513
+The first two lists both
+use columns one and four,
+
+05:06.514 --> 05:09.352
+so both have a gold two at two and a half.
+
+05:09.863 --> 05:13.186
+In the first list the other
+pair uses columns two and five.
+
+05:13.187 --> 05:15.197
+Their midpoint is three and a half.
+
+05:15.708 --> 05:19.286
+In the second list the other pair
+uses columns ten and thirteen,
+
+05:19.287 --> 05:21.614
+so their midpoint is eleven and a half.
+
+05:22.125 --> 05:24.555
+All five lists have two gold markers.
+
+05:24.556 --> 05:28.146
+The two locations taken together
+are different for every list,
+
+05:28.147 --> 05:30.259
+so we can identify all five.
+
+05:30.770 --> 05:33.534
+For these five lists, any
+fourth direction distinct
+
+05:33.535 --> 05:35.512
+from the original three will work.
+
+05:35.513 --> 05:38.085
+The proof video on this page explains why.
+
+05:39.960 --> 05:42.314
+The collection we checked
+contains five hundred
+
+05:42.315 --> 05:44.560
+and ninety-six grids, including this one.
+
+05:44.561 --> 05:47.223
+Each grid started with
+thirteen equally spaced primes
+
+05:47.224 --> 05:49.885
+and used the same search
+for nearby choices.
+
+05:50.396 --> 05:53.613
+We found eight groups of five lists
+that agreed in three directions.
+
+05:53.614 --> 05:56.322
+All eight came from the
+grid we've been looking at.
+
+05:56.323 --> 05:58.523
+We've just worked through
+one of those groups.
+
+05:59.034 --> 06:03.013
+For example, we used the middle prime
+in column three in all five lists.
+
+06:03.014 --> 06:05.952
+If we choose the higher
+prime there in every list,
+
+06:05.953 --> 06:10.193
+the counts change in exactly the same
+way for all five, so they still match.
+
+06:10.704 --> 06:13.837
+We also have a second choice
+in columns nine and eleven.
+
+06:13.838 --> 06:16.972
+Taking either of two choices
+in each of these three columns
+
+06:16.973 --> 06:20.550
+gives us eight groups, because
+two times two times two is eight.
+
+06:21.061 --> 06:23.836
+If we use line counts
+to organize a search,
+
+06:23.837 --> 06:26.705
+a difference in counts lets us
+separate two lists immediately.
+
+06:26.706 --> 06:29.481
+When the counts match,
+we need to check the
+
+06:29.482 --> 06:31.542
+actual choices before
+we discard either list.
+
+06:32.053 --> 06:34.130
+The primes determine
+which dots are available.
+
+06:34.131 --> 06:37.567
+The reason the counts agree is
+the way those dots line up.
+
+06:38.078 --> 06:41.477
+For the goal of finding a prime
+with a hundred million digits,
+
+06:41.478 --> 06:44.199
+we'd need evidence that a
+pattern helps predict which new
+
+06:44.200 --> 06:47.088
+numbers are prime, or reduces
+the work of testing them.
+
+06:47.599 --> 06:50.143
+What we learned here is
+how to avoid throwing
+
+06:50.144 --> 06:51.897
+away distinct lists of known primes.
+
+06:51.898 --> 06:54.443
+We have yet to show that these counts can
+
+06:54.444 --> 06:56.988
+predict a new prime or
+shorten a primality test.
