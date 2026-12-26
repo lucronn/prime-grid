@@ -1,0 +1,136 @@
+WEBVTT
+
+00:01.250 --> 00:03.381
+Can you tell when two dots trade places?
+
+00:03.742 --> 00:04.757
+Look straight down.
+
+00:04.758 --> 00:07.166
+Count how many dots land at each spot.
+
+00:07.527 --> 00:09.560
+One, one, one, one.
+
+00:09.921 --> 00:12.235
+Those four counts are
+what we call a shadow.
+
+00:13.960 --> 00:15.322
+Now tilt the lines.
+
+00:15.323 --> 00:17.272
+Watch the green and orange dots.
+
+00:17.633 --> 00:19.082
+Green lands at four.
+
+00:19.083 --> 00:20.531
+Orange lands at one.
+
+00:20.892 --> 00:24.159
+They switched places, but the
+counts look exactly the same.
+
+00:24.520 --> 00:25.491
+Tilt back halfway.
+
+00:25.492 --> 00:27.529
+The two dots meet in the middle.
+
+00:27.890 --> 00:30.072
+Now the empty ends give away the swap.
+
+00:31.800 --> 00:35.983
+We found this same trick in a list of
+thirteen evenly spaced prime numbers.
+
+00:36.344 --> 00:38.844
+Each white dot stands
+for one of those primes.
+
+00:39.205 --> 00:40.448
+Take the first one.
+
+00:40.449 --> 00:42.670
+Add six, and you get another prime.
+
+00:43.031 --> 00:44.944
+At spot four, subtract six.
+
+00:44.945 --> 00:46.357
+That's a prime too.
+
+00:46.718 --> 00:49.281
+Choose those two instead,
+and there's our swap.
+
+00:51.000 --> 00:53.438
+Each ring marks another
+prime we can choose.
+
+00:53.799 --> 00:55.560
+Four pairs can swap places.
+
+00:55.561 --> 00:58.258
+Look at the pairs that share spot four.
+
+00:58.619 --> 01:03.020
+We can only pick one prime per spot,
+so those two pairs can't go together.
+
+01:03.381 --> 01:05.920
+That leaves five ways to pick two pairs.
+
+01:07.640 --> 01:09.476
+Here are all five patterns.
+
+01:09.477 --> 01:10.987
+Each has thirteen dots.
+
+01:11.348 --> 01:12.470
+Count from above.
+
+01:12.471 --> 01:14.207
+Every spot gets one dot.
+
+01:14.568 --> 01:15.705
+Count from the side.
+
+01:15.706 --> 01:18.873
+Two on top, nine in the
+middle, two on the bottom.
+
+01:19.234 --> 01:20.139
+Count diagonally.
+
+01:20.140 --> 01:24.001
+The pairs swap places, and
+every spot gets one again.
+
+01:25.720 --> 01:28.172
+So how can we tell which
+pattern we're looking at?
+
+01:28.533 --> 01:29.314
+Tilt halfway.
+
+01:29.315 --> 01:31.276
+Watch where the dots double up.
+
+01:31.637 --> 01:34.184
+Each pattern has its
+own pair of gold twos.
+
+01:34.545 --> 01:37.239
+Of the five hundred and
+ninety-six grids we checked,
+
+01:37.240 --> 01:39.241
+only one gave us a five-way tie.
+
+01:39.602 --> 01:41.523
+Three views hide the differences.
+
+01:41.524 --> 01:43.444
+Every other angle reveals them.
